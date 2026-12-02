@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="TroopStats" load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/troop_stats.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/units/character_3.tscn" id="2"]
+[resource]
+script = ExtResource("1")
+title = "盾剑卫队"
+role = 0
+health = 105.0
+damage = 13.0
+speed = 78.0
+reach = 40.0
+shield = 45.0
+training = 0.85
+visual_scene = ExtResource("2")

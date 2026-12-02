@@ -1,0 +1,610 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle.gd" id="battle"]
+
+[ext_resource type="PackedScene" path="res://scenes/battlefield.tscn" id="map"]
+
+[ext_resource type="Script" path="res://scripts/battle_audio.gd" id="audio"]
+[ext_resource type="Script" path="res://scripts/tactical_overlay.gd" id="overlay"]
+[ext_resource type="Script" path="res://scripts/legion_battle_hud.gd" id="hud"]
+
+[ext_resource type="FontFile" path="res://assets/fonts/ui.ttc" id="font"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+
+bg_color = Color(0.055,0.10,0.105,0.96)
+
+border_color = Color(0.35,0.45,0.41,0.6)
+
+border_width_left = 1
+
+border_width_top = 1
+
+border_width_right = 1
+
+border_width_bottom = 1
+
+corner_radius_top_left = 14
+
+corner_radius_top_right = 14
+
+corner_radius_bottom_left = 14
+
+corner_radius_bottom_right = 14
+
+content_margin_left = 16.0
+
+content_margin_right = 16.0
+
+[sub_resource type="StyleBoxFlat" id="button"]
+
+bg_color = Color(0.12,0.19,0.19,1)
+
+border_color = Color(0.32,0.43,0.39,1)
+
+border_width_left = 1
+
+border_width_top = 1
+
+border_width_right = 1
+
+border_width_bottom = 1
+
+corner_radius_top_left = 8
+
+corner_radius_top_right = 8
+
+corner_radius_bottom_left = 8
+
+corner_radius_bottom_right = 8
+
+content_margin_left = 16.0
+
+content_margin_right = 16.0
+
+[sub_resource type="StyleBoxFlat" id="hover"]
+
+bg_color = Color(0.19,0.30,0.29,1)
+
+border_color = Color(0.6,0.80,0.69,1)
+
+border_width_left = 1
+
+border_width_top = 1
+
+border_width_right = 1
+
+border_width_bottom = 1
+
+corner_radius_top_left = 8
+
+corner_radius_top_right = 8
+
+corner_radius_bottom_left = 8
+
+corner_radius_bottom_right = 8
+
+content_margin_left = 16.0
+
+content_margin_right = 16.0
+
+[sub_resource type="StyleBoxFlat" id="pressed"]
+
+bg_color = Color(0.10,0.30,0.32,1)
+
+border_color = Color(0.60,0.88,0.88,1)
+
+border_width_left = 1
+
+border_width_top = 1
+
+border_width_right = 1
+
+border_width_bottom = 1
+
+corner_radius_top_left = 8
+
+corner_radius_top_right = 8
+
+corner_radius_bottom_left = 8
+
+corner_radius_bottom_right = 8
+
+content_margin_left = 16.0
+
+content_margin_right = 16.0
+
+[sub_resource type="StyleBoxFlat" id="primary"]
+
+bg_color = Color(0.73,0.57,0.32,1)
+
+border_color = Color(0.98,0.83,0.54,1)
+
+border_width_left = 1
+
+border_width_top = 1
+
+border_width_right = 1
+
+border_width_bottom = 1
+
+corner_radius_top_left = 8
+
+corner_radius_top_right = 8
+
+corner_radius_bottom_left = 8
+
+corner_radius_bottom_right = 8
+
+content_margin_left = 16.0
+
+content_margin_right = 16.0
+
+[sub_resource type="Theme" id="theme"]
+
+default_font = ExtResource("font")
+
+default_font_size = 19
+
+Button/styles/normal = SubResource("button")
+
+Button/styles/hover = SubResource("hover")
+
+Button/styles/pressed = SubResource("pressed")
+
+Button/colors/font_color = Color(0.90,0.93,0.87,1)
+
+Button/constants/outline_size = 0
+
+Button/font_sizes/font_size = 18
+
+Label/colors/font_color = Color(0.91,0.93,0.86,1)
+
+[node name="Battle" type="Node2D"]
+y_sort_enabled = true
+
+script = ExtResource("battle")
+
+[node name="Battlefield" parent="." instance=ExtResource("map")]
+
+[node name="Units" type="Node2D" parent="."]
+
+y_sort_enabled = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+position = Vector2(0,-12)
+
+zoom = Vector2(0.79,0.79)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("hud")
+
+[node name="Root" type="Control" parent="HUD"]
+
+layout_mode = 3
+
+anchors_preset = 15
+
+anchor_right = 1.0
+
+anchor_bottom = 1.0
+
+grow_horizontal = 2
+
+grow_vertical = 2
+
+mouse_filter = 2
+
+theme = SubResource("theme")
+
+[node name="Top" type="Panel" parent="HUD/Root"]
+
+layout_mode = 0
+
+offset_left = 22.0
+
+offset_top = 18.0
+
+offset_right = 1578.0
+
+offset_bottom = 112.0
+
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Title" type="Label" parent="HUD/Root/Top"]
+
+layout_mode = 0
+
+offset_left = 24.0
+
+offset_top = 7.0
+
+offset_right = 314.0
+
+offset_bottom = 49.0
+
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 28
+
+text = "异世界生活"
+
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="HUD/Root/Top"]
+
+layout_mode = 0
+
+offset_left = 26.0
+
+offset_top = 50.0
+
+offset_right = 386.0
+
+offset_bottom = 80.0
+
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 14
+
+text = "双渡口遭遇战"
+
+vertical_alignment = 1
+
+theme_override_colors/font_color = Color(0.64,0.74,0.69,1)
+
+[node name="Strength" type="Label" parent="HUD/Root/Top"]
+
+layout_mode = 0
+
+offset_left = 518.0
+
+offset_top = 15.0
+
+offset_right = 1038.0
+
+offset_bottom = 61.0
+
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 28
+
+text = "蓝方 40 / 40 敌方"
+
+vertical_alignment = 1
+
+[node name="StrengthHint" type="Label" parent="HUD/Root/Top"]
+
+layout_mode = 0
+
+offset_left = 518.0
+
+offset_top = 59.0
+
+offset_right = 1038.0
+
+offset_bottom = 81.0
+
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 15
+
+text = "40 v 40  ·  无等级  ·  编队指挥"
+
+vertical_alignment = 1
+
+theme_override_colors/font_color = Color(0.64,0.74,0.69,1)
+
+[node name="Phase" type="Label" parent="HUD/Root/Top"]
+
+layout_mode = 0
+
+offset_left = 1186.0
+
+offset_top = 18.0
+
+offset_right = 1536.0
+
+offset_bottom = 54.0
+
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 19
+
+text = "部署中"
+
+vertical_alignment = 1
+
+[node name="SpeedHint" type="Label" parent="HUD/Root/Top"]
+
+layout_mode = 0
+
+offset_left = 1186.0
+
+offset_top = 55.0
+
+offset_right = 1526.0
+
+offset_bottom = 79.0
+
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 13
+
+text = "Tab 慢速  ·  滚轮缩放  ·  WASD 平移"
+
+vertical_alignment = 1
+
+theme_override_colors/font_color = Color(0.64,0.74,0.69,1)
+
+[node name="Banner" type="Label" parent="HUD/Root"]
+
+layout_mode = 0
+
+offset_left = 260.0
+
+offset_top = 126.0
+
+offset_right = 1340.0
+
+offset_bottom = 171.0
+
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 20
+
+text = ""
+
+vertical_alignment = 1
+
+theme_override_colors/font_color = Color(1,0.90,0.66,1)
+
+horizontal_alignment = 1
+
+theme_override_colors/font_shadow_color = Color(0.08,0.13,0.11,1)
+
+theme_override_constants/shadow_offset_x = 2
+
+theme_override_constants/shadow_offset_y = 2
+
+[node name="MapHint" type="Label" parent="HUD/Root"]
+
+layout_mode = 0
+
+offset_left = 36.0
+
+offset_top = 128.0
+
+offset_right = 266.0
+
+offset_bottom = 193.0
+
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 16
+
+text = "战场要点
+石桥牵制 · 浅滩迂回 · 林地掩护"
+
+vertical_alignment = 1
+
+theme_override_colors/font_color = Color(0.88,0.94,0.80,1)
+
+[node name="Bottom" type="Panel" parent="HUD/Root"]
+
+layout_mode = 0
+
+offset_left = 22.0
+
+offset_top = 806.0
+
+offset_right = 1578.0
+
+offset_bottom = 982.0
+
+theme_override_styles/panel = SubResource("panel")
+
+anchor_top = 1.0
+
+anchor_bottom = 1.0
+
+offset_top = -194.0
+
+offset_bottom = -18.0
+
+grow_vertical = 0
+
+[node name="Detail" type="Label" parent="HUD/Root/Bottom"]
+
+layout_mode = 0
+
+offset_left = 22.0
+
+offset_top = 8.0
+
+offset_right = 282.0
+
+offset_bottom = 138.0
+
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 17
+
+text = "编队指挥"
+
+vertical_alignment = 1
+
+[node name="Card1" type="Button" parent="HUD/Root/Bottom"]
+
+layout_mode = 0
+
+offset_left = 290.0
+
+offset_top = 18.0
+
+offset_right = 484.0
+
+offset_bottom = 135.0
+
+focus_mode = 0
+
+text = "1   盾剑卫队"
+
+[node name="Card2" type="Button" parent="HUD/Root/Bottom"]
+
+layout_mode = 0
+
+offset_left = 497.0
+
+offset_top = 18.0
+
+offset_right = 691.0
+
+offset_bottom = 135.0
+
+focus_mode = 0
+
+text = "2   长枪阵列"
+
+[node name="Card3" type="Button" parent="HUD/Root/Bottom"]
+
+layout_mode = 0
+
+offset_left = 704.0
+
+offset_top = 18.0
+
+offset_right = 898.0
+
+offset_bottom = 135.0
+
+focus_mode = 0
+
+text = "3   林地弓手"
+
+[node name="Card4" type="Button" parent="HUD/Root/Bottom"]
+
+layout_mode = 0
+
+offset_left = 911.0
+
+offset_top = 18.0
+
+offset_right = 1105.0
+
+offset_bottom = 135.0
+
+focus_mode = 0
+
+text = "4   战斧突击队"
+
+[node name="Start" type="Button" parent="HUD/Root/Bottom"]
+
+layout_mode = 0
+
+offset_left = 1138.0
+
+offset_top = 18.0
+
+offset_right = 1328.0
+
+offset_bottom = 69.0
+
+focus_mode = 0
+
+text = "开始战斗 [Enter]"
+
+theme_override_styles/normal = SubResource("primary")
+
+theme_override_colors/font_color = Color(0.10,0.15,0.13,1)
+
+[node name="Pause" type="Button" parent="HUD/Root/Bottom"]
+
+layout_mode = 0
+
+offset_left = 1340.0
+
+offset_top = 18.0
+
+offset_right = 1530.0
+
+offset_bottom = 69.0
+
+focus_mode = 0
+
+text = "暂停 [Space]"
+
+[node name="Rally" type="Button" parent="HUD/Root/Bottom"]
+
+layout_mode = 0
+
+offset_left = 1138.0
+
+offset_top = 83.0
+
+offset_right = 1328.0
+
+offset_bottom = 134.0
+
+focus_mode = 0
+
+text = "重整 [F]"
+
+[node name="Spell" type="Button" parent="HUD/Root/Bottom"]
+
+layout_mode = 0
+
+offset_left = 1340.0
+
+offset_top = 83.0
+
+offset_right = 1530.0
+
+offset_bottom = 134.0
+
+focus_mode = 0
+
+text = "震慑冲击 [Q]"
+
+[node name="Controls" type="Label" parent="HUD/Root/Bottom"]
+
+layout_mode = 0
+
+offset_left = 24.0
+
+offset_top = 142.0
+
+offset_right = 1524.0
+
+offset_bottom = 168.0
+
+mouse_filter = 2
+
+theme_override_font_sizes/font_size = 14
+
+text = "左键 / 框选 · Shift 多选　右键移动 / 攻击 · 拖拽列阵　Shift 右键追加路点　双击右键奔跑　Ctrl+数字编组　H 停止"
+
+vertical_alignment = 1
+
+theme_override_colors/font_color = Color(0.62,0.73,0.68,1)
+
+[node name="Context" type="Label" parent="HUD/Root"]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 207.0
+offset_right = 430.0
+offset_bottom = 270.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(0.96,0.90,0.73,1)
+theme_override_colors/font_shadow_color = Color(0.08,0.13,0.11,1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+
+[node name="BattleAudio" type="Node2D" parent="."]
+script = ExtResource("audio")
+
+[node name="TacticalOverlay" type="Node2D" parent="."]
+z_index = 30
+script = ExtResource("overlay")

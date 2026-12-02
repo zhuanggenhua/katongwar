@@ -1,0 +1,29 @@
+config_version=5
+
+[application]
+config/name="异世界生活"
+run/max_fps=60
+run/main_scene="res://scenes/battle.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+config/description="40v40 编队战斗原型。取消等级；敌我共享规则。"
+
+[autoload]
+McpInteractionServer="*res://scripts/mcp_bridge.gd"
+
+[display]
+window/vsync/vsync_mode=0
+window/size/viewport_width=1600
+window/size/viewport_height=1000
+window/size/window_width_override=1440
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.12, 0.19, 0.16, 1)
+textures/canvas_textures/default_texture_filter=2
+
+[debug]
+gdscript/warnings/untyped_declaration=1

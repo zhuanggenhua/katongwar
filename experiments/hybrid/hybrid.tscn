@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://experiments/hybrid/forest_battle_3d.gd" id="battle"]
+[ext_resource type="Script" path="res://experiments/hybrid/terrain.gd" id="terrain"]
+[ext_resource type="Script" path="res://experiments/hybrid/actors.gd" id="actors"]
+[ext_resource type="Script" path="res://experiments/hybrid/tactics.gd" id="tactics"]
+[ext_resource type="Script" path="res://experiments/hybrid/forest_battle_camera.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://experiments/hybrid/hud_3d.tscn" id="hud"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.2, 0.29, 0.26, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.86, 0.92, 1, 1)
+ambient_light_energy = 0.54
+
+[node name="Battle3D" type="Node3D"]
+script = ExtResource("battle")
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Environment" type="WorldEnvironment" parent="World"]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="World"]
+rotation_degrees = Vector3(-53, -30, 0)
+light_color = Color(1, 0.93, 0.80, 1)
+light_energy = 0.78
+shadow_enabled = true
+shadow_bias = 0.065
+shadow_normal_bias = 0.85
+directional_shadow_mode = 0
+directional_shadow_max_distance = 36.0
+
+[node name="Camera3D" type="Camera3D" parent="World"]
+fov = 45.0
+current = true
+near = 0.12
+far = 65.0
+script = ExtResource("camera")
+
+[node name="Terrain" type="Node3D" parent="World"]
+script = ExtResource("terrain")
+
+[node name="Actors" type="MeshInstance3D" parent="World"]
+script = ExtResource("actors")
+
+[node name="AnimatedSource" type="Node2D" parent="."]
+visible = false
+
+[node name="TacticalCanvas" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Tactics" type="Node2D" parent="TacticalCanvas"]
+script = ExtResource("tactics")
+
+[node name="HUD" parent="." instance=ExtResource("hud")]

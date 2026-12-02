@@ -1,0 +1,1139 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/battlefield.gd" id="1_b8syy"]
+[ext_resource type="Texture2D" path="res://assets/world/Forest_Field.png" id="2_78d74"]
+[ext_resource type="Texture2D" path="res://assets/world/Forest_Road.png" id="3_8fi2b"]
+[ext_resource type="Texture2D" path="res://assets/world/Woodfence.png" id="4_us61c"]
+[ext_resource type="Texture2D" path="res://assets/world/Tree_07_YellowGreen.png" id="5_k0cfc"]
+[ext_resource type="Texture2D" path="res://assets/world/Tree_10_Green.png" id="6_quuw8"]
+[ext_resource type="Texture2D" path="res://assets/world/Tree_17_Green.png" id="7_d073p"]
+[ext_resource type="Texture2D" path="res://assets/world/Grass_04_YellowGreen.png" id="8_7lxhk"]
+[ext_resource type="Texture2D" path="res://assets/world/Plant_Flower_02_Yellow.png" id="9_twoku"]
+[ext_resource type="Texture2D" path="res://assets/world/Stone_01_Gray.png" id="10_u1mon"]
+[ext_resource type="Texture2D" path="res://assets/world/Stone_05_Gray.png" id="11_l67xx"]
+[ext_resource type="Texture2D" path="res://assets/world/Plant_Aquatic_Reed_03.png" id="12_p3t0g"]
+[ext_resource type="Texture2D" path="res://assets/world/Bush_03_YellowGreen.png" id="13_vogoa"]
+[ext_resource type="Texture2D" path="res://assets/world/Down_01_Brown.png" id="14_guplj"]
+[ext_resource type="Texture2D" path="res://assets/world/Roof_01_Blue.png" id="15_sy78n"]
+[ext_resource type="Texture2D" path="res://assets/world/Door_01.png" id="16_jv3in"]
+[ext_resource type="Texture2D" path="res://assets/world/Window_03_Ivory.png" id="17_kw6pu"]
+[ext_resource type="Texture2D" path="res://assets/world/Chimney_02.png" id="18_ay64m"]
+[ext_resource type="Texture2D" path="res://assets/world/Box_03.png" id="19_1kg8a"]
+[ext_resource type="Texture2D" path="res://assets/world/WeaponRack_01.png" id="20_ja1qe"]
+[ext_resource type="Texture2D" path="res://assets/world/Furnace_01.png" id="21_6nfrs"]
+[ext_resource type="Texture2D" path="res://assets/world/Anvil_01.png" id="22_dk3xs"]
+[ext_resource type="Texture2D" path="res://assets/world/Ork_01.png" id="23_ci47b"]
+[ext_resource type="Texture2D" path="res://assets/world/Tower_01.png" id="24_ljw2a"]
+[ext_resource type="Script" path="res://scripts/arrow_tower.gd" id="25_8ei7q"]
+[ext_resource type="Texture2D" path="res://assets/world/PopUpTent_02.png" id="26_1dd1g"]
+[ext_resource type="Texture2D" path="res://assets/world/Campfire_01.png" id="27_ceyoc"]
+[ext_resource type="Texture2D" path="res://assets/world/Sign_04.png" id="28_mbh8r"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6bg4x"]
+texture = ExtResource("2_78d74")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+0:5/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+1:3/0 = 0
+1:4/0 = 0
+1:5/0 = 0
+1:6/0 = 0
+1:7/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+2:3/0 = 0
+2:4/0 = 0
+2:5/0 = 0
+2:6/0 = 0
+2:7/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+3:4/0 = 0
+3:5/0 = 0
+3:6/0 = 0
+3:7/0 = 0
+4:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+4:4/0 = 0
+4:5/0 = 0
+4:6/0 = 0
+4:7/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+5:2/0 = 0
+5:3/0 = 0
+5:4/0 = 0
+5:5/0 = 0
+5:6/0 = 0
+5:7/0 = 0
+6:0/0 = 0
+6:1/0 = 0
+6:2/0 = 0
+6:3/0 = 0
+6:4/0 = 0
+6:5/0 = 0
+6:6/0 = 0
+6:7/0 = 0
+7:0/0 = 0
+7:1/0 = 0
+7:2/0 = 0
+7:3/0 = 0
+7:4/0 = 0
+7:5/0 = 0
+7:6/0 = 0
+7:7/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_islbe"]
+texture = ExtResource("3_8fi2b")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+0:5/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+1:3/0 = 0
+1:4/0 = 0
+1:5/0 = 0
+1:6/0 = 0
+1:7/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+2:3/0 = 0
+2:4/0 = 0
+2:5/0 = 0
+2:6/0 = 0
+2:7/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+3:4/0 = 0
+3:5/0 = 0
+3:6/0 = 0
+3:7/0 = 0
+4:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+4:4/0 = 0
+4:5/0 = 0
+4:6/0 = 0
+4:7/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+5:2/0 = 0
+5:3/0 = 0
+5:4/0 = 0
+5:5/0 = 0
+5:6/0 = 0
+5:7/0 = 0
+6:0/0 = 0
+6:1/0 = 0
+6:2/0 = 0
+6:3/0 = 0
+6:4/0 = 0
+6:5/0 = 0
+6:6/0 = 0
+6:7/0 = 0
+7:0/0 = 0
+7:1/0 = 0
+7:2/0 = 0
+7:3/0 = 0
+7:4/0 = 0
+7:5/0 = 0
+7:6/0 = 0
+7:7/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6sf12"]
+texture = ExtResource("4_us61c")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+0:5/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+1:0/0 = 0
+1:1/0 = 0
+1:2/0 = 0
+1:3/0 = 0
+1:4/0 = 0
+1:5/0 = 0
+1:6/0 = 0
+1:7/0 = 0
+2:0/0 = 0
+2:1/0 = 0
+2:2/0 = 0
+2:3/0 = 0
+2:4/0 = 0
+2:5/0 = 0
+2:6/0 = 0
+2:7/0 = 0
+3:0/0 = 0
+3:1/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+3:4/0 = 0
+3:5/0 = 0
+3:6/0 = 0
+3:7/0 = 0
+4:0/0 = 0
+4:1/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+4:4/0 = 0
+4:5/0 = 0
+4:6/0 = 0
+4:7/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+5:2/0 = 0
+5:3/0 = 0
+5:4/0 = 0
+5:5/0 = 0
+5:6/0 = 0
+5:7/0 = 0
+6:0/0 = 0
+6:1/0 = 0
+6:2/0 = 0
+6:3/0 = 0
+6:4/0 = 0
+6:5/0 = 0
+6:6/0 = 0
+6:7/0 = 0
+7:0/0 = 0
+7:1/0 = 0
+7:2/0 = 0
+7:3/0 = 0
+7:4/0 = 0
+7:5/0 = 0
+7:6/0 = 0
+7:7/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_l2lj5"]
+tile_size = Vector2i(256, 256)
+sources/0 = SubResource("TileSetAtlasSource_6bg4x")
+sources/1 = SubResource("TileSetAtlasSource_islbe")
+sources/2 = SubResource("TileSetAtlasSource_6sf12")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0s88b"]
+atlas = ExtResource("3_8fi2b")
+region = Rect2(512, 1536, 768, 256)
+
+[node name="Battlefield" type="Node2D" unique_id=1033299033]
+y_sort_enabled = true
+script = ExtResource("1_b8syy")
+
+[node name="GrassAndRiver" type="TileMapLayer" parent="." unique_id=504854683]
+z_index = -100
+scale = Vector2(0.25, 0.25)
+tile_map_data = PackedByteArray("AADu//X/AAAEAAMAAADu//b/AAAEAAMAAADu//f/AAAEAAMAAADu//j/AAAEAAMAAADu//n/AAAEAAMAAADu//r/AAAEAAMAAADu//v/AAAEAAMAAADu//z/AAAEAAMAAADu//3/AAAEAAMAAADu//7/AAAEAAMAAADu////AAAEAAMAAADu/wAAAAAEAAMAAADu/wEAAAAEAAMAAADu/wIAAAAEAAMAAADu/wMAAAAEAAMAAADu/wQAAAAEAAMAAADu/wUAAAAEAAMAAADu/wYAAAAEAAMAAADu/wcAAAAEAAMAAADu/wgAAAAEAAMAAADu/wkAAAAEAAMAAADu/woAAAAEAAMAAADv//X/AAAEAAMAAADv//b/AAAEAAMAAADv//f/AAAEAAMAAADv//j/AAAEAAMAAADv//n/AAAEAAMAAADv//r/AAAEAAMAAADv//v/AAAEAAMAAADv//z/AAAEAAMAAADv//3/AAAEAAMAAADv//7/AAAEAAMAAADv////AAAEAAMAAADv/wAAAAAEAAMAAADv/wEAAAAEAAMAAADv/wIAAAAEAAMAAADv/wMAAAAEAAMAAADv/wQAAAAEAAMAAADv/wUAAAAEAAMAAADv/wYAAAAEAAMAAADv/wcAAAAEAAMAAADv/wgAAAAEAAMAAADv/wkAAAAEAAMAAADv/woAAAAEAAMAAADw//X/AAAEAAMAAADw//b/AAAEAAMAAADw//f/AAAEAAMAAADw//j/AAAEAAMAAADw//n/AAAEAAMAAADw//r/AAAEAAMAAADw//v/AAAEAAMAAADw//z/AAAEAAMAAADw//3/AAAEAAMAAADw//7/AAAEAAMAAADw////AAAEAAMAAADw/wAAAAAEAAMAAADw/wEAAAAEAAMAAADw/wIAAAAEAAMAAADw/wMAAAAEAAMAAADw/wQAAAAEAAMAAADw/wUAAAAEAAMAAADw/wYAAAAEAAMAAADw/wcAAAAEAAMAAADw/wgAAAAEAAMAAADw/wkAAAAEAAMAAADw/woAAAAEAAMAAADx//X/AAAEAAMAAADx//b/AAAEAAMAAADx//f/AAAEAAMAAADx//j/AAAEAAMAAADx//n/AAAEAAMAAADx//r/AAAEAAMAAADx//v/AAAEAAMAAADx//z/AAAEAAMAAADx//3/AAAEAAMAAADx//7/AAAEAAMAAADx////AAAEAAMAAADx/wAAAAAEAAMAAADx/wEAAAAEAAMAAADx/wIAAAAEAAMAAADx/wMAAAAEAAMAAADx/wQAAAAEAAMAAADx/wUAAAAEAAMAAADx/wYAAAAEAAMAAADx/wcAAAAEAAMAAADx/wgAAAAEAAMAAADx/wkAAAAEAAMAAADx/woAAAAEAAMAAADy//X/AAAEAAMAAADy//b/AAAEAAMAAADy//f/AAAEAAMAAADy//j/AAAEAAMAAADy//n/AAAEAAMAAADy//r/AAAEAAMAAADy//v/AAAEAAMAAADy//z/AAAEAAMAAADy//3/AAAEAAMAAADy//7/AAAEAAMAAADy////AAAEAAMAAADy/wAAAAAEAAMAAADy/wEAAAAEAAMAAADy/wIAAAAEAAMAAADy/wMAAAAEAAMAAADy/wQAAAAEAAMAAADy/wUAAAAEAAMAAADy/wYAAAAEAAMAAADy/wcAAAAEAAMAAADy/wgAAAAEAAMAAADy/wkAAAAEAAMAAADy/woAAAAEAAMAAADz//X/AAAEAAMAAADz//b/AAAEAAMAAADz//f/AAAEAAMAAADz//j/AAAEAAMAAADz//n/AAAEAAMAAADz//r/AAAEAAMAAADz//v/AAAEAAMAAADz//z/AAAEAAMAAADz//3/AAAEAAMAAADz//7/AAAEAAMAAADz////AAAEAAMAAADz/wAAAAAEAAMAAADz/wEAAAAEAAMAAADz/wIAAAAEAAMAAADz/wMAAAAEAAMAAADz/wQAAAAEAAMAAADz/wUAAAAEAAMAAADz/wYAAAAEAAMAAADz/wcAAAAEAAMAAADz/wgAAAAEAAMAAADz/wkAAAAEAAMAAADz/woAAAAEAAMAAAD0//X/AAAEAAMAAAD0//b/AAAEAAMAAAD0//f/AAAEAAMAAAD0//j/AAAEAAMAAAD0//n/AAAEAAMAAAD0//r/AAAEAAMAAAD0//v/AAAEAAMAAAD0//z/AAAEAAMAAAD0//3/AAAEAAMAAAD0//7/AAAEAAMAAAD0////AAAEAAMAAAD0/wAAAAAEAAMAAAD0/wEAAAAEAAMAAAD0/wIAAAAEAAMAAAD0/wMAAAAEAAMAAAD0/wQAAAAEAAMAAAD0/wUAAAAEAAMAAAD0/wYAAAAEAAMAAAD0/wcAAAAEAAMAAAD0/wgAAAAEAAMAAAD0/wkAAAAEAAMAAAD0/woAAAAEAAMAAAD1//X/AAAEAAMAAAD1//b/AAAEAAMAAAD1//f/AAAEAAMAAAD1//j/AAAEAAMAAAD1//n/AAAEAAMAAAD1//r/AAAEAAMAAAD1//v/AAAEAAMAAAD1//z/AAAEAAMAAAD1//3/AAAEAAMAAAD1//7/AAAEAAMAAAD1////AAAEAAMAAAD1/wAAAAAEAAMAAAD1/wEAAAAEAAMAAAD1/wIAAAAEAAMAAAD1/wMAAAAEAAMAAAD1/wQAAAAEAAMAAAD1/wUAAAAEAAMAAAD1/wYAAAAEAAMAAAD1/wcAAAAEAAMAAAD1/wgAAAAEAAMAAAD1/wkAAAAEAAMAAAD1/woAAAAEAAMAAAD2//X/AAAEAAMAAAD2//b/AAAEAAMAAAD2//f/AAAEAAMAAAD2//j/AAAEAAMAAAD2//n/AAAEAAMAAAD2//r/AAAEAAMAAAD2//v/AAAEAAMAAAD2//z/AAAEAAMAAAD2//3/AAAEAAMAAAD2//7/AAAEAAMAAAD2////AAAEAAMAAAD2/wAAAAAEAAMAAAD2/wEAAAAEAAMAAAD2/wIAAAAEAAMAAAD2/wMAAAAEAAMAAAD2/wQAAAAEAAMAAAD2/wUAAAAEAAMAAAD2/wYAAAAEAAMAAAD2/wcAAAAEAAMAAAD2/wgAAAAEAAMAAAD2/wkAAAAEAAMAAAD2/woAAAAEAAMAAAD3//X/AAAEAAMAAAD3//b/AAAEAAMAAAD3//f/AAAEAAMAAAD3//j/AAAEAAMAAAD3//n/AAAEAAMAAAD3//r/AAAEAAMAAAD3//v/AAAEAAMAAAD3//z/AAAEAAMAAAD3//3/AAAEAAMAAAD3//7/AAAEAAMAAAD3////AAAEAAMAAAD3/wAAAAAEAAMAAAD3/wEAAAAEAAMAAAD3/wIAAAAEAAMAAAD3/wMAAAAEAAMAAAD3/wQAAAAEAAMAAAD3/wUAAAAEAAMAAAD3/wYAAAAEAAMAAAD3/wcAAAAEAAMAAAD3/wgAAAAEAAMAAAD3/wkAAAAEAAMAAAD3/woAAAAEAAMAAAD4//X/AAAEAAMAAAD4//b/AAAEAAMAAAD4//f/AAAEAAMAAAD4//j/AAAEAAMAAAD4//n/AAAEAAMAAAD4//r/AAAEAAMAAAD4//v/AAAEAAMAAAD4//z/AAAEAAMAAAD4//3/AAAEAAMAAAD4//7/AAAEAAMAAAD4////AAAEAAMAAAD4/wAAAAAEAAMAAAD4/wEAAAAEAAMAAAD4/wIAAAAEAAMAAAD4/wMAAAAEAAMAAAD4/wQAAAAEAAMAAAD4/wUAAAAEAAMAAAD4/wYAAAAEAAMAAAD4/wcAAAAEAAMAAAD4/wgAAAAEAAMAAAD4/wkAAAAEAAMAAAD4/woAAAAEAAMAAAD5//X/AAAEAAMAAAD5//b/AAAEAAMAAAD5//f/AAAEAAMAAAD5//j/AAAEAAMAAAD5//n/AAAEAAMAAAD5//r/AAAEAAMAAAD5//v/AAAEAAMAAAD5//z/AAAEAAMAAAD5//3/AAAEAAMAAAD5//7/AAAEAAMAAAD5////AAAEAAMAAAD5/wAAAAAEAAMAAAD5/wEAAAAEAAMAAAD5/wIAAAAEAAMAAAD5/wMAAAAEAAMAAAD5/wQAAAAEAAMAAAD5/wUAAAAEAAMAAAD5/wYAAAAEAAMAAAD5/wcAAAAEAAMAAAD5/wgAAAAEAAMAAAD5/wkAAAAEAAMAAAD5/woAAAAEAAMAAAD6//X/AAAEAAMAAAD6//b/AAAEAAMAAAD6//f/AAAEAAMAAAD6//j/AAAEAAMAAAD6//n/AAAEAAMAAAD6//r/AAAEAAMAAAD6//v/AAAEAAMAAAD6//z/AAAEAAMAAAD6//3/AAAEAAMAAAD6//7/AAAEAAMAAAD6////AAAEAAMAAAD6/wAAAAAEAAMAAAD6/wEAAAAEAAMAAAD6/wIAAAAEAAMAAAD6/wMAAAAEAAMAAAD6/wQAAAAEAAMAAAD6/wUAAAAEAAMAAAD6/wYAAAAEAAMAAAD6/wcAAAAEAAMAAAD6/wgAAAAEAAMAAAD6/wkAAAAEAAMAAAD6/woAAAAEAAMAAAD7//X/AAAEAAMAAAD7//b/AAAEAAMAAAD7//f/AAAEAAMAAAD7//j/AAAEAAMAAAD7//n/AAAEAAMAAAD7//r/AAAEAAMAAAD7//v/AAAEAAMAAAD7//z/AAAEAAMAAAD7//3/AAAEAAMAAAD7//7/AAAEAAMAAAD7////AAAEAAMAAAD7/wAAAAAEAAMAAAD7/wEAAAAEAAMAAAD7/wIAAAAEAAMAAAD7/wMAAAAEAAMAAAD7/wQAAAAEAAMAAAD7/wUAAAAEAAMAAAD7/wYAAAAEAAMAAAD7/wcAAAAEAAMAAAD7/wgAAAAEAAMAAAD7/wkAAAAEAAMAAAD7/woAAAAEAAMAAAD8//X/AAAEAAMAAAD8//b/AAAEAAMAAAD8//f/AAAEAAMAAAD8//j/AAAEAAMAAAD8//n/AAAEAAMAAAD8//r/AAAEAAMAAAD8//v/AAAEAAMAAAD8//z/AAAEAAMAAAD8//3/AAAEAAMAAAD8//7/AAAEAAMAAAD8////AAAEAAMAAAD8/wAAAAAEAAMAAAD8/wEAAAAEAAMAAAD8/wIAAAAEAAMAAAD8/wMAAAAEAAMAAAD8/wQAAAAEAAMAAAD8/wUAAAAEAAMAAAD8/wYAAAAEAAMAAAD8/wcAAAAEAAMAAAD8/wgAAAAEAAMAAAD8/wkAAAAEAAMAAAD8/woAAAAEAAMAAAD9//X/AAAEAAMAAAD9//b/AAAEAAMAAAD9//f/AAAEAAMAAAD9//j/AAAEAAMAAAD9//n/AAAEAAMAAAD9//r/AAAEAAMAAAD9//v/AAAEAAMAAAD9//z/AAAEAAMAAAD9//3/AAAEAAMAAAD9//7/AAAEAAMAAAD9////AAAEAAMAAAD9/wAAAAAEAAMAAAD9/wEAAAAEAAMAAAD9/wIAAAAEAAMAAAD9/wMAAAAEAAMAAAD9/wQAAAAEAAMAAAD9/wUAAAAEAAMAAAD9/wYAAAAEAAMAAAD9/wcAAAAEAAMAAAD9/wgAAAAEAAMAAAD9/wkAAAAEAAMAAAD9/woAAAAEAAMAAAD+//X/AAAHAAcAAAD+//b/AAAHAAcAAAD+//f/AAAHAAcAAAD+//j/AAAHAAcAAAD+//n/AAAHAAcAAAD+//r/AAAHAAcAAAD+//v/AAAHAAcAAAD+//z/AAAHAAcAAAD+//3/AAAHAAcAAAD+//7/AAAHAAcAAAD+////AAAHAAcAAAD+/wAAAAAHAAcAAAD+/wEAAAAHAAcAAAD+/wIAAAAHAAcAAAD+/wMAAAAHAAcAAAD+/wQAAAAHAAcAAAD+/wUAAAAHAAcAAAD+/wYAAAAHAAcAAAD+/wcAAAAHAAcAAAD+/wgAAAAHAAcAAAD+/wkAAAAHAAcAAAD+/woAAAAHAAcAAAD///X/AAAHAAcAAAD///b/AAAHAAcAAAD///f/AAAHAAcAAAD///j/AAAHAAcAAAD///n/AAAHAAcAAAD///r/AAAHAAcAAAD///v/AAAHAAcAAAD///z/AAAHAAcAAAD///3/AAAHAAcAAAD///7/AAAHAAcAAAD/////AAAHAAcAAAD//wAAAAAHAAcAAAD//wEAAAAHAAcAAAD//wIAAAAHAAcAAAD//wMAAAAHAAcAAAD//wQAAAAHAAcAAAD//wUAAAAHAAcAAAD//wYAAAAHAAcAAAD//wcAAAAHAAcAAAD//wgAAAAHAAcAAAD//wkAAAAHAAcAAAD//woAAAAHAAcAAAAAAPX/AAAHAAcAAAAAAPb/AAAHAAcAAAAAAPf/AAAHAAcAAAAAAPj/AAAHAAcAAAAAAPn/AAAHAAcAAAAAAPr/AAAHAAcAAAAAAPv/AAAHAAcAAAAAAPz/AAAHAAcAAAAAAP3/AAAHAAcAAAAAAP7/AAAHAAcAAAAAAP//AAAHAAcAAAAAAAAAAAAHAAcAAAAAAAEAAAAHAAcAAAAAAAIAAAAHAAcAAAAAAAMAAAAHAAcAAAAAAAQAAAAHAAcAAAAAAAUAAAAHAAcAAAAAAAYAAAAHAAcAAAAAAAcAAAAHAAcAAAAAAAgAAAAHAAcAAAAAAAkAAAAHAAcAAAAAAAoAAAAHAAcAAAABAPX/AAAHAAcAAAABAPb/AAAHAAcAAAABAPf/AAAHAAcAAAABAPj/AAAHAAcAAAABAPn/AAAHAAcAAAABAPr/AAAHAAcAAAABAPv/AAAHAAcAAAABAPz/AAAHAAcAAAABAP3/AAAHAAcAAAABAP7/AAAHAAcAAAABAP//AAAHAAcAAAABAAAAAAAHAAcAAAABAAEAAAAHAAcAAAABAAIAAAAHAAcAAAABAAMAAAAHAAcAAAABAAQAAAAHAAcAAAABAAUAAAAHAAcAAAABAAYAAAAHAAcAAAABAAcAAAAHAAcAAAABAAgAAAAHAAcAAAABAAkAAAAHAAcAAAABAAoAAAAHAAcAAAACAPX/AAAEAAMAAAACAPb/AAAEAAMAAAACAPf/AAAEAAMAAAACAPj/AAAEAAMAAAACAPn/AAAEAAMAAAACAPr/AAAEAAMAAAACAPv/AAAEAAMAAAACAPz/AAAEAAMAAAACAP3/AAAEAAMAAAACAP7/AAAEAAMAAAACAP//AAAEAAMAAAACAAAAAAAEAAMAAAACAAEAAAAEAAMAAAACAAIAAAAEAAMAAAACAAMAAAAEAAMAAAACAAQAAAAEAAMAAAACAAUAAAAEAAMAAAACAAYAAAAEAAMAAAACAAcAAAAEAAMAAAACAAgAAAAEAAMAAAACAAkAAAAEAAMAAAACAAoAAAAEAAMAAAADAPX/AAAEAAMAAAADAPb/AAAEAAMAAAADAPf/AAAEAAMAAAADAPj/AAAEAAMAAAADAPn/AAAEAAMAAAADAPr/AAAEAAMAAAADAPv/AAAEAAMAAAADAPz/AAAEAAMAAAADAP3/AAAEAAMAAAADAP7/AAAEAAMAAAADAP//AAAEAAMAAAADAAAAAAAEAAMAAAADAAEAAAAEAAMAAAADAAIAAAAEAAMAAAADAAMAAAAEAAMAAAADAAQAAAAEAAMAAAADAAUAAAAEAAMAAAADAAYAAAAEAAMAAAADAAcAAAAEAAMAAAADAAgAAAAEAAMAAAADAAkAAAAEAAMAAAADAAoAAAAEAAMAAAAEAPX/AAAEAAMAAAAEAPb/AAAEAAMAAAAEAPf/AAAEAAMAAAAEAPj/AAAEAAMAAAAEAPn/AAAEAAMAAAAEAPr/AAAEAAMAAAAEAPv/AAAEAAMAAAAEAPz/AAAEAAMAAAAEAP3/AAAEAAMAAAAEAP7/AAAEAAMAAAAEAP//AAAEAAMAAAAEAAAAAAAEAAMAAAAEAAEAAAAEAAMAAAAEAAIAAAAEAAMAAAAEAAMAAAAEAAMAAAAEAAQAAAAEAAMAAAAEAAUAAAAEAAMAAAAEAAYAAAAEAAMAAAAEAAcAAAAEAAMAAAAEAAgAAAAEAAMAAAAEAAkAAAAEAAMAAAAEAAoAAAAEAAMAAAAFAPX/AAAEAAMAAAAFAPb/AAAEAAMAAAAFAPf/AAAEAAMAAAAFAPj/AAAEAAMAAAAFAPn/AAAEAAMAAAAFAPr/AAAEAAMAAAAFAPv/AAAEAAMAAAAFAPz/AAAEAAMAAAAFAP3/AAAEAAMAAAAFAP7/AAAEAAMAAAAFAP//AAAEAAMAAAAFAAAAAAAEAAMAAAAFAAEAAAAEAAMAAAAFAAIAAAAEAAMAAAAFAAMAAAAEAAMAAAAFAAQAAAAEAAMAAAAFAAUAAAAEAAMAAAAFAAYAAAAEAAMAAAAFAAcAAAAEAAMAAAAFAAgAAAAEAAMAAAAFAAkAAAAEAAMAAAAFAAoAAAAEAAMAAAAGAPX/AAAEAAMAAAAGAPb/AAAEAAMAAAAGAPf/AAAEAAMAAAAGAPj/AAAEAAMAAAAGAPn/AAAEAAMAAAAGAPr/AAAEAAMAAAAGAPv/AAAEAAMAAAAGAPz/AAAEAAMAAAAGAP3/AAAEAAMAAAAGAP7/AAAEAAMAAAAGAP//AAAEAAMAAAAGAAAAAAAEAAMAAAAGAAEAAAAEAAMAAAAGAAIAAAAEAAMAAAAGAAMAAAAEAAMAAAAGAAQAAAAEAAMAAAAGAAUAAAAEAAMAAAAGAAYAAAAEAAMAAAAGAAcAAAAEAAMAAAAGAAgAAAAEAAMAAAAGAAkAAAAEAAMAAAAGAAoAAAAEAAMAAAAHAPX/AAAEAAMAAAAHAPb/AAAEAAMAAAAHAPf/AAAEAAMAAAAHAPj/AAAEAAMAAAAHAPn/AAAEAAMAAAAHAPr/AAAEAAMAAAAHAPv/AAAEAAMAAAAHAPz/AAAEAAMAAAAHAP3/AAAEAAMAAAAHAP7/AAAEAAMAAAAHAP//AAAEAAMAAAAHAAAAAAAEAAMAAAAHAAEAAAAEAAMAAAAHAAIAAAAEAAMAAAAHAAMAAAAEAAMAAAAHAAQAAAAEAAMAAAAHAAUAAAAEAAMAAAAHAAYAAAAEAAMAAAAHAAcAAAAEAAMAAAAHAAgAAAAEAAMAAAAHAAkAAAAEAAMAAAAHAAoAAAAEAAMAAAAIAPX/AAAEAAMAAAAIAPb/AAAEAAMAAAAIAPf/AAAEAAMAAAAIAPj/AAAEAAMAAAAIAPn/AAAEAAMAAAAIAPr/AAAEAAMAAAAIAPv/AAAEAAMAAAAIAPz/AAAEAAMAAAAIAP3/AAAEAAMAAAAIAP7/AAAEAAMAAAAIAP//AAAEAAMAAAAIAAAAAAAEAAMAAAAIAAEAAAAEAAMAAAAIAAIAAAAEAAMAAAAIAAMAAAAEAAMAAAAIAAQAAAAEAAMAAAAIAAUAAAAEAAMAAAAIAAYAAAAEAAMAAAAIAAcAAAAEAAMAAAAIAAgAAAAEAAMAAAAIAAkAAAAEAAMAAAAIAAoAAAAEAAMAAAAJAPX/AAAEAAMAAAAJAPb/AAAEAAMAAAAJAPf/AAAEAAMAAAAJAPj/AAAEAAMAAAAJAPn/AAAEAAMAAAAJAPr/AAAEAAMAAAAJAPv/AAAEAAMAAAAJAPz/AAAEAAMAAAAJAP3/AAAEAAMAAAAJAP7/AAAEAAMAAAAJAP//AAAEAAMAAAAJAAAAAAAEAAMAAAAJAAEAAAAEAAMAAAAJAAIAAAAEAAMAAAAJAAMAAAAEAAMAAAAJAAQAAAAEAAMAAAAJAAUAAAAEAAMAAAAJAAYAAAAEAAMAAAAJAAcAAAAEAAMAAAAJAAgAAAAEAAMAAAAJAAkAAAAEAAMAAAAJAAoAAAAEAAMAAAAKAPX/AAAEAAMAAAAKAPb/AAAEAAMAAAAKAPf/AAAEAAMAAAAKAPj/AAAEAAMAAAAKAPn/AAAEAAMAAAAKAPr/AAAEAAMAAAAKAPv/AAAEAAMAAAAKAPz/AAAEAAMAAAAKAP3/AAAEAAMAAAAKAP7/AAAEAAMAAAAKAP//AAAEAAMAAAAKAAAAAAAEAAMAAAAKAAEAAAAEAAMAAAAKAAIAAAAEAAMAAAAKAAMAAAAEAAMAAAAKAAQAAAAEAAMAAAAKAAUAAAAEAAMAAAAKAAYAAAAEAAMAAAAKAAcAAAAEAAMAAAAKAAgAAAAEAAMAAAAKAAkAAAAEAAMAAAAKAAoAAAAEAAMAAAALAPX/AAAEAAMAAAALAPb/AAAEAAMAAAALAPf/AAAEAAMAAAALAPj/AAAEAAMAAAALAPn/AAAEAAMAAAALAPr/AAAEAAMAAAALAPv/AAAEAAMAAAALAPz/AAAEAAMAAAALAP3/AAAEAAMAAAALAP7/AAAEAAMAAAALAP//AAAEAAMAAAALAAAAAAAEAAMAAAALAAEAAAAEAAMAAAALAAIAAAAEAAMAAAALAAMAAAAEAAMAAAALAAQAAAAEAAMAAAALAAUAAAAEAAMAAAALAAYAAAAEAAMAAAALAAcAAAAEAAMAAAALAAgAAAAEAAMAAAALAAkAAAAEAAMAAAALAAoAAAAEAAMAAAAMAPX/AAAEAAMAAAAMAPb/AAAEAAMAAAAMAPf/AAAEAAMAAAAMAPj/AAAEAAMAAAAMAPn/AAAEAAMAAAAMAPr/AAAEAAMAAAAMAPv/AAAEAAMAAAAMAPz/AAAEAAMAAAAMAP3/AAAEAAMAAAAMAP7/AAAEAAMAAAAMAP//AAAEAAMAAAAMAAAAAAAEAAMAAAAMAAEAAAAEAAMAAAAMAAIAAAAEAAMAAAAMAAMAAAAEAAMAAAAMAAQAAAAEAAMAAAAMAAUAAAAEAAMAAAAMAAYAAAAEAAMAAAAMAAcAAAAEAAMAAAAMAAgAAAAEAAMAAAAMAAkAAAAEAAMAAAAMAAoAAAAEAAMAAAANAPX/AAAEAAMAAAANAPb/AAAEAAMAAAANAPf/AAAEAAMAAAANAPj/AAAEAAMAAAANAPn/AAAEAAMAAAANAPr/AAAEAAMAAAANAPv/AAAEAAMAAAANAPz/AAAEAAMAAAANAP3/AAAEAAMAAAANAP7/AAAEAAMAAAANAP//AAAEAAMAAAANAAAAAAAEAAMAAAANAAEAAAAEAAMAAAANAAIAAAAEAAMAAAANAAMAAAAEAAMAAAANAAQAAAAEAAMAAAANAAUAAAAEAAMAAAANAAYAAAAEAAMAAAANAAcAAAAEAAMAAAANAAgAAAAEAAMAAAANAAkAAAAEAAMAAAANAAoAAAAEAAMAAAAOAPX/AAAEAAMAAAAOAPb/AAAEAAMAAAAOAPf/AAAEAAMAAAAOAPj/AAAEAAMAAAAOAPn/AAAEAAMAAAAOAPr/AAAEAAMAAAAOAPv/AAAEAAMAAAAOAPz/AAAEAAMAAAAOAP3/AAAEAAMAAAAOAP7/AAAEAAMAAAAOAP//AAAEAAMAAAAOAAAAAAAEAAMAAAAOAAEAAAAEAAMAAAAOAAIAAAAEAAMAAAAOAAMAAAAEAAMAAAAOAAQAAAAEAAMAAAAOAAUAAAAEAAMAAAAOAAYAAAAEAAMAAAAOAAcAAAAEAAMAAAAOAAgAAAAEAAMAAAAOAAkAAAAEAAMAAAAOAAoAAAAEAAMAAAAPAPX/AAAEAAMAAAAPAPb/AAAEAAMAAAAPAPf/AAAEAAMAAAAPAPj/AAAEAAMAAAAPAPn/AAAEAAMAAAAPAPr/AAAEAAMAAAAPAPv/AAAEAAMAAAAPAPz/AAAEAAMAAAAPAP3/AAAEAAMAAAAPAP7/AAAEAAMAAAAPAP//AAAEAAMAAAAPAAAAAAAEAAMAAAAPAAEAAAAEAAMAAAAPAAIAAAAEAAMAAAAPAAMAAAAEAAMAAAAPAAQAAAAEAAMAAAAPAAUAAAAEAAMAAAAPAAYAAAAEAAMAAAAPAAcAAAAEAAMAAAAPAAgAAAAEAAMAAAAPAAkAAAAEAAMAAAAPAAoAAAAEAAMAAAAQAPX/AAAEAAMAAAAQAPb/AAAEAAMAAAAQAPf/AAAEAAMAAAAQAPj/AAAEAAMAAAAQAPn/AAAEAAMAAAAQAPr/AAAEAAMAAAAQAPv/AAAEAAMAAAAQAPz/AAAEAAMAAAAQAP3/AAAEAAMAAAAQAP7/AAAEAAMAAAAQAP//AAAEAAMAAAAQAAAAAAAEAAMAAAAQAAEAAAAEAAMAAAAQAAIAAAAEAAMAAAAQAAMAAAAEAAMAAAAQAAQAAAAEAAMAAAAQAAUAAAAEAAMAAAAQAAYAAAAEAAMAAAAQAAcAAAAEAAMAAAAQAAgAAAAEAAMAAAAQAAkAAAAEAAMAAAAQAAoAAAAEAAMAAAARAPX/AAAEAAMAAAARAPb/AAAEAAMAAAARAPf/AAAEAAMAAAARAPj/AAAEAAMAAAARAPn/AAAEAAMAAAARAPr/AAAEAAMAAAARAPv/AAAEAAMAAAARAPz/AAAEAAMAAAARAP3/AAAEAAMAAAARAP7/AAAEAAMAAAARAP//AAAEAAMAAAARAAAAAAAEAAMAAAARAAEAAAAEAAMAAAARAAIAAAAEAAMAAAARAAMAAAAEAAMAAAARAAQAAAAEAAMAAAARAAUAAAAEAAMAAAARAAYAAAAEAAMAAAARAAcAAAAEAAMAAAARAAgAAAAEAAMAAAARAAkAAAAEAAMAAAARAAoAAAAEAAMAAAA=")
+tile_set = SubResource("TileSet_l2lj5")
+
+[node name="RiverBase" type="Polygon2D" parent="." unique_id=92355607]
+z_index = -101
+color = Color(0.2509804, 0.6156863, 0.70980394, 1)
+polygon = PackedVector2Array(-128, -704, 128, -704, 128, 704, -128, 704)
+
+[node name="RoadAndCrossings" type="TileMapLayer" parent="." unique_id=581431146]
+z_index = -99
+scale = Vector2(0.25, 0.25)
+tile_map_data = PackedByteArray("AADu/wAAAQABAAEAAADu/wEAAQABAAEAAADu/wIAAQABAAEAAADv/wAAAQABAAEAAADv/wEAAQABAAEAAADv/wIAAQABAAEAAADw/wAAAQABAAEAAADw/wEAAQABAAEAAADw/wIAAQABAAEAAADx/wAAAQABAAEAAADx/wEAAQABAAEAAADx/wIAAQABAAEAAADy/wAAAQABAAEAAADy/wEAAQABAAEAAADy/wIAAQABAAEAAADz/wAAAQABAAEAAADz/wEAAQABAAEAAADz/wIAAQABAAEAAAD0/wAAAQABAAEAAAD0/wEAAQABAAEAAAD0/wIAAQABAAEAAAD1/wAAAQABAAEAAAD1/wEAAQABAAEAAAD1/wIAAQABAAEAAAD2//r/AQABAAEAAAD2//v/AQABAAEAAAD2/wAAAQABAAEAAAD2/wEAAQABAAEAAAD2/wIAAQABAAEAAAD3//r/AQABAAEAAAD3//v/AQABAAEAAAD3/wAAAQABAAEAAAD3/wEAAQABAAEAAAD3/wIAAQABAAEAAAD4//r/AQABAAEAAAD4//v/AQABAAEAAAD4/wAAAQABAAEAAAD4/wEAAQABAAEAAAD4/wIAAQABAAEAAAD5//r/AQABAAEAAAD5//v/AQABAAEAAAD5/wAAAQABAAEAAAD5/wEAAQABAAEAAAD5/wIAAQABAAEAAAD6//r/AQABAAEAAAD6//v/AQABAAEAAAD6/wAAAQABAAEAAAD6/wEAAQABAAEAAAD6/wIAAQABAAEAAAD7//r/AQABAAEAAAD7//v/AQABAAEAAAD7/wAAAQABAAEAAAD7/wEAAQABAAEAAAD7/wIAAQABAAEAAAD8//r/AQABAAEAAAD8//v/AQABAAEAAAD8/wAAAQABAAEAAAD8/wEAAQABAAEAAAD8/wIAAQABAAEAAAD9//r/AQABAAEAAAD9//v/AQABAAEAAAD9/wAAAQABAAEAAAD9/wEAAQABAAEAAAD9/wIAAQABAAEAAAD+//r/AQACAAcAAAD+//v/AQACAAcAAAD///r/AQADAAcAAAD///v/AQADAAcAAAAAAPr/AQAEAAcAAAAAAPv/AQAEAAcAAAABAPr/AQAFAAcAAAABAPv/AQAFAAcAAAACAPr/AQABAAEAAAACAPv/AQABAAEAAAACAAAAAQABAAEAAAACAAEAAQABAAEAAAACAAIAAQABAAEAAAADAPr/AQABAAEAAAADAPv/AQABAAEAAAADAAAAAQABAAEAAAADAAEAAQABAAEAAAADAAIAAQABAAEAAAAEAPr/AQABAAEAAAAEAPv/AQABAAEAAAAEAAAAAQABAAEAAAAEAAEAAQABAAEAAAAEAAIAAQABAAEAAAAFAPr/AQABAAEAAAAFAPv/AQABAAEAAAAFAAAAAQABAAEAAAAFAAEAAQABAAEAAAAFAAIAAQABAAEAAAAGAPr/AQABAAEAAAAGAPv/AQABAAEAAAAGAAAAAQABAAEAAAAGAAEAAQABAAEAAAAGAAIAAQABAAEAAAAHAPr/AQABAAEAAAAHAPv/AQABAAEAAAAHAAAAAQABAAEAAAAHAAEAAQABAAEAAAAHAAIAAQABAAEAAAAIAPr/AQABAAEAAAAIAPv/AQABAAEAAAAIAAAAAQABAAEAAAAIAAEAAQABAAEAAAAIAAIAAQABAAEAAAAJAPr/AQABAAEAAAAJAPv/AQABAAEAAAAJAAAAAQABAAEAAAAJAAEAAQABAAEAAAAJAAIAAQABAAEAAAAKAPr/AQABAAEAAAAKAPv/AQABAAEAAAAKAAAAAQABAAEAAAAKAAEAAQABAAEAAAAKAAIAAQABAAEAAAALAAAAAQABAAEAAAALAAEAAQABAAEAAAALAAIAAQABAAEAAAAMAAAAAQABAAEAAAAMAAEAAQABAAEAAAAMAAIAAQABAAEAAAANAAAAAQABAAEAAAANAAEAAQABAAEAAAANAAIAAQABAAEAAAAOAAAAAQABAAEAAAAOAAEAAQABAAEAAAAOAAIAAQABAAEAAAAPAAAAAQABAAEAAAAPAAEAAQABAAEAAAAPAAIAAQABAAEAAAAQAAAAAQABAAEAAAAQAAEAAQABAAEAAAAQAAIAAQABAAEAAAARAAAAAQABAAEAAAARAAEAAQABAAEAAAARAAIAAQABAAEAAAD1//n/AQABAAEAAAD1//r/AQABAAEAAAD1//v/AQABAAEAAAD1//z/AQABAAEAAAD1//3/AQABAAEAAAD1//7/AQABAAEAAAD1////AQABAAEAAAALAPn/AQABAAEAAAALAPr/AQABAAEAAAALAPv/AQABAAEAAAALAPz/AQABAAEAAAALAP3/AQABAAEAAAALAP7/AQABAAEAAAALAP//AQABAAEAAAAIAPz/AQACAAQAAAAIAP3/AQACAAQAAAAIAP7/AQACAAQAAAAIAP//AQACAAQAAAAJAPz/AQAGAAUAAAAKAPz/AQADAAUAAAA=")
+tile_set = SubResource("TileSet_l2lj5")
+
+[node name="Scenery" type="Node2D" parent="." unique_id=138154713]
+y_sort_enabled = true
+
+[node name="Tree_07_YellowGreen_0" type="Sprite2D" parent="Scenery" unique_id=1308139522 groups=["map_obstacle"]]
+position = Vector2(-824.8499, 527.02856)
+scale = Vector2(0.5390158, 0.5390158)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_10_Green_1" type="Sprite2D" parent="Scenery" unique_id=1193675169 groups=["map_obstacle"]]
+position = Vector2(-1015.44214, 410.5976)
+scale = Vector2(0.39409664, 0.39409664)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_17_Green_2" type="Sprite2D" parent="Scenery" unique_id=1104796861 groups=["map_obstacle"]]
+position = Vector2(-755.69867, 76.1781)
+scale = Vector2(0.55020523, 0.55020523)
+texture = ExtResource("7_d073p")
+offset = Vector2(0, -133.56)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_07_YellowGreen_3" type="Sprite2D" parent="Scenery" unique_id=1227370027 groups=["map_obstacle"]]
+position = Vector2(-774.95374, -54.87668)
+scale = Vector2(0.43393183, 0.43393183)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_10_Green_4" type="Sprite2D" parent="Scenery" unique_id=2079935149 groups=["map_obstacle"]]
+position = Vector2(-739.96234, -41.365723)
+scale = Vector2(0.30284745, 0.30284745)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_17_Green_5" type="Sprite2D" parent="Scenery" unique_id=99970559 groups=["map_obstacle"]]
+position = Vector2(-821.3712, -97.69351)
+scale = Vector2(0.61541075, 0.61541075)
+texture = ExtResource("7_d073p")
+offset = Vector2(0, -133.56)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_07_YellowGreen_6" type="Sprite2D" parent="Scenery" unique_id=96570142 groups=["map_obstacle"]]
+position = Vector2(-859.13306, -200.65683)
+scale = Vector2(0.534597, 0.534597)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_10_Green_7" type="Sprite2D" parent="Scenery" unique_id=1183137358 groups=["map_obstacle"]]
+position = Vector2(-1012.40735, -493.57434)
+scale = Vector2(0.3978637, 0.3978637)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_17_Green_8" type="Sprite2D" parent="Scenery" unique_id=637843132 groups=["map_obstacle"]]
+position = Vector2(-925.0113, 489.71863)
+scale = Vector2(0.6236445, 0.6236445)
+texture = ExtResource("7_d073p")
+offset = Vector2(0, -133.56)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_07_YellowGreen_9" type="Sprite2D" parent="Scenery" unique_id=1153016524 groups=["map_obstacle"]]
+position = Vector2(-769.3626, 17.65564)
+scale = Vector2(0.5592, 0.5592)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_10_Green_10" type="Sprite2D" parent="Scenery" unique_id=1281825212 groups=["map_obstacle"]]
+position = Vector2(-949.4701, -358.08337)
+scale = Vector2(0.32615542, 0.32615542)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_17_Green_11" type="Sprite2D" parent="Scenery" unique_id=354352064 groups=["map_obstacle"]]
+position = Vector2(-995.8561, 230.58179)
+scale = Vector2(0.5559963, 0.5559963)
+texture = ExtResource("7_d073p")
+offset = Vector2(0, -133.56)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_07_YellowGreen_12" type="Sprite2D" parent="Scenery" unique_id=2127140413 groups=["map_obstacle"]]
+position = Vector2(-970.17773, 18.274963)
+scale = Vector2(0.5946097, 0.5946097)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_10_Green_13" type="Sprite2D" parent="Scenery" unique_id=721717585 groups=["map_obstacle"]]
+position = Vector2(-984.1567, 267.43176)
+scale = Vector2(0.40481547, 0.40481547)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_17_Green_14" type="Sprite2D" parent="Scenery" unique_id=1624753915 groups=["map_obstacle"]]
+position = Vector2(-920.7261, 496.94598)
+scale = Vector2(0.5527842, 0.5527842)
+texture = ExtResource("7_d073p")
+offset = Vector2(0, -133.56)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_07_YellowGreen_15" type="Sprite2D" parent="Scenery" unique_id=36784137 groups=["map_obstacle"]]
+position = Vector2(-956.6649, -434.54684)
+scale = Vector2(0.50752383, 0.50752383)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Grass_04_YellowGreen_16" type="Sprite2D" parent="Scenery" unique_id=2046689200]
+position = Vector2(-395.93756, 434.85742)
+scale = Vector2(0.50806665, 0.50806665)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Plant_Flower_02_Yellow_17" type="Sprite2D" parent="Scenery" unique_id=2134551805]
+position = Vector2(-794.95526, 330.98175)
+scale = Vector2(0.15498395, 0.15498395)
+texture = ExtResource("9_twoku")
+offset = Vector2(0, -58.38)
+
+[node name="Grass_04_YellowGreen_18" type="Sprite2D" parent="Scenery" unique_id=309907952]
+position = Vector2(-209.64212, 478.4392)
+scale = Vector2(0.5870988, 0.5870988)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Grass_04_YellowGreen_19" type="Sprite2D" parent="Scenery" unique_id=110723966]
+position = Vector2(-203.68263, 310.04218)
+scale = Vector2(0.6267756, 0.6267756)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Grass_04_YellowGreen_20" type="Sprite2D" parent="Scenery" unique_id=491971286]
+position = Vector2(-558.6444, -494.9119)
+scale = Vector2(0.38150543, 0.38150543)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Plant_Flower_02_Yellow_21" type="Sprite2D" parent="Scenery" unique_id=1091721411]
+position = Vector2(-531.6927, -156.34436)
+scale = Vector2(0.16060412, 0.16060412)
+texture = ExtResource("9_twoku")
+offset = Vector2(0, -58.38)
+
+[node name="Grass_04_YellowGreen_22" type="Sprite2D" parent="Scenery" unique_id=847931729]
+position = Vector2(-695.6936, 307.49646)
+scale = Vector2(0.5506458, 0.5506458)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Grass_04_YellowGreen_23" type="Sprite2D" parent="Scenery" unique_id=1659318904]
+position = Vector2(-482.92532, -130.31506)
+scale = Vector2(0.38038412, 0.38038412)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Plant_Flower_02_Yellow_24" type="Sprite2D" parent="Scenery" unique_id=752271378]
+position = Vector2(-526.9231, 414.49847)
+scale = Vector2(0.1592044, 0.1592044)
+texture = ExtResource("9_twoku")
+offset = Vector2(0, -58.38)
+
+[node name="Plant_Flower_02_Yellow_25" type="Sprite2D" parent="Scenery" unique_id=914565420]
+position = Vector2(-520.155, -199.3472)
+scale = Vector2(0.12048772, 0.12048772)
+texture = ExtResource("9_twoku")
+offset = Vector2(0, -58.38)
+
+[node name="Grass_04_YellowGreen_26" type="Sprite2D" parent="Scenery" unique_id=1005614597]
+position = Vector2(-289.89877, 479.53656)
+scale = Vector2(0.5084254, 0.5084254)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Plant_Flower_02_Yellow_27" type="Sprite2D" parent="Scenery" unique_id=1849512975]
+position = Vector2(-822.0336, -116.20343)
+scale = Vector2(0.14135431, 0.14135431)
+texture = ExtResource("9_twoku")
+offset = Vector2(0, -58.38)
+
+[node name="Plant_Flower_02_Yellow_28" type="Sprite2D" parent="Scenery" unique_id=2006668280]
+position = Vector2(-278.3957, 433.6411)
+scale = Vector2(0.17599405, 0.17599405)
+texture = ExtResource("9_twoku")
+offset = Vector2(0, -58.38)
+
+[node name="Stone_01_Gray_29" type="Sprite2D" parent="Scenery" unique_id=126971390 groups=["map_obstacle"]]
+position = Vector2(-265, -125)
+scale = Vector2(0.61165047, 0.61165047)
+texture = ExtResource("10_u1mon")
+offset = Vector2(0, -43.26)
+metadata/footprint = Vector2(58, 34)
+
+[node name="Stone_05_Gray_30" type="Sprite2D" parent="Scenery" unique_id=2118485093 groups=["map_obstacle"]]
+position = Vector2(-190, 350)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("11_l67xx")
+offset = Vector2(0, -21)
+metadata/footprint = Vector2(37, 21)
+
+[node name="Plant_Aquatic_Reed_03_31" type="Sprite2D" parent="Scenery" unique_id=1164447156]
+position = Vector2(-148, -205)
+scale = Vector2(0.53608245, 0.53608245)
+texture = ExtResource("12_p3t0g")
+offset = Vector2(0, -40.74)
+
+[node name="Plant_Aquatic_Reed_03_32" type="Sprite2D" parent="Scenery" unique_id=854820980]
+position = Vector2(-145, 338)
+scale = Vector2(0.49484536, 0.49484536)
+texture = ExtResource("12_p3t0g")
+offset = Vector2(0, -40.74)
+
+[node name="Tree_07_YellowGreen_33" type="Sprite2D" parent="Scenery" unique_id=873004439 groups=["map_obstacle"]]
+position = Vector2(976.6527, -110.23215)
+scale = Vector2(0.47739995, 0.47739995)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_10_Green_34" type="Sprite2D" parent="Scenery" unique_id=1135696443 groups=["map_obstacle"]]
+position = Vector2(803.64935, 353.36737)
+scale = Vector2(0.31023383, 0.31023383)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_17_Green_35" type="Sprite2D" parent="Scenery" unique_id=580434758 groups=["map_obstacle"]]
+position = Vector2(781.3441, 423.40363)
+scale = Vector2(0.64253473, 0.64253473)
+texture = ExtResource("7_d073p")
+offset = Vector2(0, -133.56)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_07_YellowGreen_36" type="Sprite2D" parent="Scenery" unique_id=1098739929 groups=["map_obstacle"]]
+position = Vector2(777.82764, 212.12036)
+scale = Vector2(0.46307456, 0.46307456)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_10_Green_37" type="Sprite2D" parent="Scenery" unique_id=1183556301 groups=["map_obstacle"]]
+position = Vector2(745.42523, -220.9838)
+scale = Vector2(0.42919976, 0.42919976)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_17_Green_38" type="Sprite2D" parent="Scenery" unique_id=547644940 groups=["map_obstacle"]]
+position = Vector2(905.47015, 60.096375)
+scale = Vector2(0.5205078, 0.5205078)
+texture = ExtResource("7_d073p")
+offset = Vector2(0, -133.56)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_07_YellowGreen_39" type="Sprite2D" parent="Scenery" unique_id=2020602931 groups=["map_obstacle"]]
+position = Vector2(819.9757, 441.61456)
+scale = Vector2(0.5737467, 0.5737467)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_10_Green_40" type="Sprite2D" parent="Scenery" unique_id=366974285 groups=["map_obstacle"]]
+position = Vector2(940.0474, 347.0468)
+scale = Vector2(0.42417827, 0.42417827)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_17_Green_41" type="Sprite2D" parent="Scenery" unique_id=1299166248 groups=["map_obstacle"]]
+position = Vector2(823.9003, 236.42285)
+scale = Vector2(0.56540394, 0.56540394)
+texture = ExtResource("7_d073p")
+offset = Vector2(0, -133.56)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_07_YellowGreen_42" type="Sprite2D" parent="Scenery" unique_id=1525508025 groups=["map_obstacle"]]
+position = Vector2(906.9832, -184.51184)
+scale = Vector2(0.39944282, 0.39944282)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_10_Green_43" type="Sprite2D" parent="Scenery" unique_id=151179546 groups=["map_obstacle"]]
+position = Vector2(785.16144, -97.45297)
+scale = Vector2(0.30206794, 0.30206794)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_17_Green_44" type="Sprite2D" parent="Scenery" unique_id=1865001892 groups=["map_obstacle"]]
+position = Vector2(744.9488, 304.39478)
+scale = Vector2(0.4598995, 0.4598995)
+texture = ExtResource("7_d073p")
+offset = Vector2(0, -133.56)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_07_YellowGreen_45" type="Sprite2D" parent="Scenery" unique_id=1874757826 groups=["map_obstacle"]]
+position = Vector2(1011.11914, 387.45514)
+scale = Vector2(0.58349043, 0.58349043)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_10_Green_46" type="Sprite2D" parent="Scenery" unique_id=422958573 groups=["map_obstacle"]]
+position = Vector2(758.4341, -5.8945923)
+scale = Vector2(0.44897354, 0.44897354)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_17_Green_47" type="Sprite2D" parent="Scenery" unique_id=787480668 groups=["map_obstacle"]]
+position = Vector2(1005.5693, -254.00584)
+scale = Vector2(0.58243376, 0.58243376)
+texture = ExtResource("7_d073p")
+offset = Vector2(0, -133.56)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Tree_07_YellowGreen_48" type="Sprite2D" parent="Scenery" unique_id=1188280720 groups=["map_obstacle"]]
+position = Vector2(730.07025, 17.67334)
+scale = Vector2(0.42859218, 0.42859218)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(40, 32)
+
+[node name="Plant_Flower_02_Yellow_49" type="Sprite2D" parent="Scenery" unique_id=947792426]
+position = Vector2(400.07166, -181.2944)
+scale = Vector2(0.17370808, 0.17370808)
+texture = ExtResource("9_twoku")
+offset = Vector2(0, -58.38)
+
+[node name="Grass_04_YellowGreen_50" type="Sprite2D" parent="Scenery" unique_id=134937670]
+position = Vector2(264.3785, 463.67493)
+scale = Vector2(0.45531383, 0.45531383)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Plant_Flower_02_Yellow_51" type="Sprite2D" parent="Scenery" unique_id=115297562]
+position = Vector2(224.24452, -442.5323)
+scale = Vector2(0.10979547, 0.10979547)
+texture = ExtResource("9_twoku")
+offset = Vector2(0, -58.38)
+
+[node name="Grass_04_YellowGreen_52" type="Sprite2D" parent="Scenery" unique_id=1138079420]
+position = Vector2(688.32935, 321.01947)
+scale = Vector2(0.47731242, 0.47731242)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Grass_04_YellowGreen_53" type="Sprite2D" parent="Scenery" unique_id=469750242]
+position = Vector2(713.1612, 404.17145)
+scale = Vector2(0.6232796, 0.6232796)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Plant_Flower_02_Yellow_54" type="Sprite2D" parent="Scenery" unique_id=2037789421]
+position = Vector2(544.3417, 413.66443)
+scale = Vector2(0.13806714, 0.13806714)
+texture = ExtResource("9_twoku")
+offset = Vector2(0, -58.38)
+
+[node name="Grass_04_YellowGreen_55" type="Sprite2D" parent="Scenery" unique_id=2005274269]
+position = Vector2(292.5165, 376.38983)
+scale = Vector2(0.63575757, 0.63575757)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="Plant_Flower_02_Yellow_56" type="Sprite2D" parent="Scenery" unique_id=1372769096]
+position = Vector2(670.14307, 490.9876)
+scale = Vector2(0.16708687, 0.16708687)
+texture = ExtResource("9_twoku")
+offset = Vector2(0, -58.38)
+
+[node name="Stone_01_Gray_57" type="Sprite2D" parent="Scenery" unique_id=1475979685 groups=["map_obstacle"]]
+position = Vector2(265, -125)
+scale = Vector2(0.61165047, 0.61165047)
+texture = ExtResource("10_u1mon")
+offset = Vector2(0, -43.26)
+metadata/footprint = Vector2(58, 34)
+
+[node name="Stone_05_Gray_58" type="Sprite2D" parent="Scenery" unique_id=1621332874 groups=["map_obstacle"]]
+position = Vector2(190, 350)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("11_l67xx")
+offset = Vector2(0, -21)
+metadata/footprint = Vector2(37, 21)
+
+[node name="Plant_Aquatic_Reed_03_59" type="Sprite2D" parent="Scenery" unique_id=893720838]
+position = Vector2(148, -205)
+scale = Vector2(0.53608245, 0.53608245)
+texture = ExtResource("12_p3t0g")
+offset = Vector2(0, -40.74)
+
+[node name="Plant_Aquatic_Reed_03_60" type="Sprite2D" parent="Scenery" unique_id=1385776109]
+position = Vector2(145, 338)
+scale = Vector2(0.49484536, 0.49484536)
+texture = ExtResource("12_p3t0g")
+offset = Vector2(0, -40.74)
+
+[node name="Tree_07_YellowGreen_61" type="Sprite2D" parent="Scenery" unique_id=53531738 groups=["map_obstacle"]]
+position = Vector2(-625, -207)
+scale = Vector2(0.35649547, 0.35649547)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(25, 21)
+
+[node name="Bush_03_YellowGreen_62" type="Sprite2D" parent="Scenery" unique_id=410711790]
+position = Vector2(-600, -194)
+scale = Vector2(0.22297297, 0.22297297)
+texture = ExtResource("13_vogoa")
+offset = Vector2(0, -62.16)
+
+[node name="Tree_10_Green_63" type="Sprite2D" parent="Scenery" unique_id=130897734 groups=["map_obstacle"]]
+position = Vector2(-568, -116)
+scale = Vector2(0.29345372, 0.29345372)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(25, 21)
+
+[node name="Bush_03_YellowGreen_64" type="Sprite2D" parent="Scenery" unique_id=1034739096]
+position = Vector2(-543, -103)
+scale = Vector2(0.22297297, 0.22297297)
+texture = ExtResource("13_vogoa")
+offset = Vector2(0, -62.16)
+
+[node name="Tree_07_YellowGreen_65" type="Sprite2D" parent="Scenery" unique_id=1784325687 groups=["map_obstacle"]]
+position = Vector2(-511, -207)
+scale = Vector2(0.42900303, 0.42900303)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(25, 21)
+
+[node name="Bush_03_YellowGreen_66" type="Sprite2D" parent="Scenery" unique_id=874448803]
+position = Vector2(-486, -194)
+scale = Vector2(0.22297297, 0.22297297)
+texture = ExtResource("13_vogoa")
+offset = Vector2(0, -62.16)
+
+[node name="Tree_10_Green_67" type="Sprite2D" parent="Scenery" unique_id=518442251 groups=["map_obstacle"]]
+position = Vector2(-454, -116)
+scale = Vector2(0.26636568, 0.26636568)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(25, 21)
+
+[node name="Bush_03_YellowGreen_68" type="Sprite2D" parent="Scenery" unique_id=1126950557]
+position = Vector2(-429, -103)
+scale = Vector2(0.22297297, 0.22297297)
+texture = ExtResource("13_vogoa")
+offset = Vector2(0, -62.16)
+
+[node name="Tree_07_YellowGreen_69" type="Sprite2D" parent="Scenery" unique_id=714070325 groups=["map_obstacle"]]
+position = Vector2(-397, -207)
+scale = Vector2(0.39274925, 0.39274925)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(25, 21)
+
+[node name="Bush_03_YellowGreen_70" type="Sprite2D" parent="Scenery" unique_id=1777095]
+position = Vector2(-372, -194)
+scale = Vector2(0.22297297, 0.22297297)
+texture = ExtResource("13_vogoa")
+offset = Vector2(0, -62.16)
+
+[node name="Tree_07_YellowGreen_71" type="Sprite2D" parent="Scenery" unique_id=486193898 groups=["map_obstacle"]]
+position = Vector2(505, 260)
+scale = Vector2(0.35649547, 0.35649547)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(25, 21)
+
+[node name="Bush_03_YellowGreen_72" type="Sprite2D" parent="Scenery" unique_id=1867852702]
+position = Vector2(530, 273)
+scale = Vector2(0.22297297, 0.22297297)
+texture = ExtResource("13_vogoa")
+offset = Vector2(0, -62.16)
+
+[node name="Tree_10_Green_73" type="Sprite2D" parent="Scenery" unique_id=1298675883 groups=["map_obstacle"]]
+position = Vector2(562, 351)
+scale = Vector2(0.29345372, 0.29345372)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(25, 21)
+
+[node name="Bush_03_YellowGreen_74" type="Sprite2D" parent="Scenery" unique_id=1029631584]
+position = Vector2(587, 364)
+scale = Vector2(0.22297297, 0.22297297)
+texture = ExtResource("13_vogoa")
+offset = Vector2(0, -62.16)
+
+[node name="Tree_07_YellowGreen_75" type="Sprite2D" parent="Scenery" unique_id=1726875030 groups=["map_obstacle"]]
+position = Vector2(619, 260)
+scale = Vector2(0.42900303, 0.42900303)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(25, 21)
+
+[node name="Bush_03_YellowGreen_76" type="Sprite2D" parent="Scenery" unique_id=1351692541]
+position = Vector2(644, 273)
+scale = Vector2(0.22297297, 0.22297297)
+texture = ExtResource("13_vogoa")
+offset = Vector2(0, -62.16)
+
+[node name="Tree_10_Green_77" type="Sprite2D" parent="Scenery" unique_id=633863659 groups=["map_obstacle"]]
+position = Vector2(676, 351)
+scale = Vector2(0.26636568, 0.26636568)
+texture = ExtResource("6_quuw8")
+offset = Vector2(0, -186.06)
+metadata/footprint = Vector2(25, 21)
+
+[node name="Bush_03_YellowGreen_78" type="Sprite2D" parent="Scenery" unique_id=1081889739]
+position = Vector2(701, 364)
+scale = Vector2(0.22297297, 0.22297297)
+texture = ExtResource("13_vogoa")
+offset = Vector2(0, -62.16)
+
+[node name="Tree_07_YellowGreen_79" type="Sprite2D" parent="Scenery" unique_id=2019256647 groups=["map_obstacle"]]
+position = Vector2(733, 260)
+scale = Vector2(0.39274925, 0.39274925)
+texture = ExtResource("5_k0cfc")
+offset = Vector2(0, -139.02)
+metadata/footprint = Vector2(25, 21)
+
+[node name="Bush_03_YellowGreen_80" type="Sprite2D" parent="Scenery" unique_id=942472922]
+position = Vector2(758, 273)
+scale = Vector2(0.22297297, 0.22297297)
+texture = ExtResource("13_vogoa")
+offset = Vector2(0, -62.16)
+
+[node name="VillageHouse81" type="Node2D" parent="Scenery" unique_id=1329673552]
+position = Vector2(-765, -420)
+
+[node name="Down_01_Brown_81" type="Sprite2D" parent="Scenery/VillageHouse81" unique_id=1194726048]
+scale = Vector2(0.9570552, 0.9570552)
+texture = ExtResource("14_guplj")
+offset = Vector2(0, -68.46)
+
+[node name="Roof_01_Blue_82" type="Sprite2D" parent="Scenery/VillageHouse81" unique_id=866093959]
+position = Vector2(0, -82)
+scale = Vector2(0.5365854, 0.5365854)
+texture = ExtResource("15_sy78n")
+offset = Vector2(0, -120.54)
+
+[node name="Door_01_83" type="Sprite2D" parent="Scenery/VillageHouse81" unique_id=493231138]
+position = Vector2(0, 4)
+scale = Vector2(0.55789477, 0.55789477)
+texture = ExtResource("16_jv3in")
+offset = Vector2(0, -39.9)
+
+[node name="Window_03_Ivory_84" type="Sprite2D" parent="Scenery/VillageHouse81" unique_id=1115233090]
+position = Vector2(-47, -12)
+scale = Vector2(0.3018868, 0.3018868)
+texture = ExtResource("17_kw6pu")
+offset = Vector2(0, -44.52)
+
+[node name="Chimney_02_85" type="Sprite2D" parent="Scenery/VillageHouse81" unique_id=830583197]
+position = Vector2(48, -137)
+scale = Vector2(0.29787233, 0.29787233)
+texture = ExtResource("18_ay64m")
+offset = Vector2(0, -59.22)
+
+[node name="HouseFootprint" type="Sprite2D" parent="Scenery" unique_id=1306682845 groups=["map_obstacle"]]
+visible = false
+position = Vector2(-765, -420)
+metadata/footprint = Vector2(145, 85)
+
+[node name="Box_03_86" type="Sprite2D" parent="Scenery" unique_id=921415725 groups=["map_obstacle"]]
+position = Vector2(-649, -416)
+scale = Vector2(0.4691358, 0.4691358)
+texture = ExtResource("19_1kg8a")
+offset = Vector2(0, -34.02)
+metadata/footprint = Vector2(30, 23)
+
+[node name="WeaponRack_01_87" type="Sprite2D" parent="Scenery" unique_id=907713987 groups=["map_obstacle"]]
+position = Vector2(-720, -310)
+scale = Vector2(0.89855075, 0.89855075)
+texture = ExtResource("20_ja1qe")
+offset = Vector2(0, -28.98)
+metadata/footprint = Vector2(54, 23)
+
+[node name="VillageHouse88" type="Node2D" parent="Scenery" unique_id=803898367]
+position = Vector2(790, -215)
+
+[node name="Down_01_Brown_88" type="Sprite2D" parent="Scenery/VillageHouse88" unique_id=781477004]
+scale = Vector2(0.9570552, 0.9570552)
+texture = ExtResource("14_guplj")
+offset = Vector2(0, -68.46)
+
+[node name="Roof_01_Blue_89" type="Sprite2D" parent="Scenery/VillageHouse88" unique_id=1285361039]
+position = Vector2(0, -82)
+scale = Vector2(0.5365854, 0.5365854)
+texture = ExtResource("15_sy78n")
+offset = Vector2(0, -120.54)
+
+[node name="Door_01_90" type="Sprite2D" parent="Scenery/VillageHouse88" unique_id=9995499]
+position = Vector2(0, 4)
+scale = Vector2(0.55789477, 0.55789477)
+texture = ExtResource("16_jv3in")
+offset = Vector2(0, -39.9)
+
+[node name="Window_03_Ivory_91" type="Sprite2D" parent="Scenery/VillageHouse88" unique_id=1165094929]
+position = Vector2(-47, -12)
+scale = Vector2(0.3018868, 0.3018868)
+texture = ExtResource("17_kw6pu")
+offset = Vector2(0, -44.52)
+
+[node name="Chimney_02_92" type="Sprite2D" parent="Scenery/VillageHouse88" unique_id=205492222]
+position = Vector2(48, -137)
+scale = Vector2(0.29787233, 0.29787233)
+texture = ExtResource("18_ay64m")
+offset = Vector2(0, -59.22)
+
+[node name="@Sprite2D@4" type="Sprite2D" parent="Scenery" unique_id=732655172 groups=["map_obstacle"]]
+visible = false
+position = Vector2(790, -215)
+metadata/footprint = Vector2(145, 85)
+
+[node name="Stone_05_Gray_93" type="Sprite2D" parent="Scenery" unique_id=345629997 groups=["map_obstacle"]]
+position = Vector2(703, -151)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("11_l67xx")
+offset = Vector2(0, -21)
+metadata/footprint = Vector2(42, 25)
+
+[node name="Grass_04_YellowGreen_94" type="Sprite2D" parent="Scenery" unique_id=2066202698]
+position = Vector2(-225, -255)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("8_7lxhk")
+offset = Vector2(0, -16.8)
+
+[node name="VillageHouse95" type="Node2D" parent="Scenery" unique_id=1906307276]
+position = Vector2(665, -405)
+
+[node name="Down_01_Brown_95" type="Sprite2D" parent="Scenery/VillageHouse95" unique_id=924599120]
+scale = Vector2(0.9570552, 0.9570552)
+texture = ExtResource("14_guplj")
+offset = Vector2(0, -68.46)
+
+[node name="Roof_01_Blue_96" type="Sprite2D" parent="Scenery/VillageHouse95" unique_id=1936922617]
+position = Vector2(0, -82)
+scale = Vector2(0.5365854, 0.5365854)
+texture = ExtResource("15_sy78n")
+offset = Vector2(0, -120.54)
+
+[node name="Door_01_97" type="Sprite2D" parent="Scenery/VillageHouse95" unique_id=1008824744]
+position = Vector2(0, 4)
+scale = Vector2(0.55789477, 0.55789477)
+texture = ExtResource("16_jv3in")
+offset = Vector2(0, -39.9)
+
+[node name="Window_03_Ivory_98" type="Sprite2D" parent="Scenery/VillageHouse95" unique_id=2088693153]
+position = Vector2(-47, -12)
+scale = Vector2(0.3018868, 0.3018868)
+texture = ExtResource("17_kw6pu")
+offset = Vector2(0, -44.52)
+
+[node name="Chimney_02_99" type="Sprite2D" parent="Scenery/VillageHouse95" unique_id=1939659908]
+position = Vector2(48, -137)
+scale = Vector2(0.29787233, 0.29787233)
+texture = ExtResource("18_ay64m")
+offset = Vector2(0, -59.22)
+
+[node name="@Sprite2D@5" type="Sprite2D" parent="Scenery" unique_id=161903426 groups=["map_obstacle"]]
+visible = false
+position = Vector2(665, -405)
+metadata/footprint = Vector2(145, 85)
+
+[node name="Furnace_01_100" type="Sprite2D" parent="Scenery" unique_id=1437311170 groups=["map_obstacle"]]
+position = Vector2(511, -410)
+scale = Vector2(0.4722222, 0.4722222)
+texture = ExtResource("21_6nfrs")
+offset = Vector2(0, -75.6)
+metadata/footprint = Vector2(55, 35)
+
+[node name="Anvil_01_101" type="Sprite2D" parent="Scenery" unique_id=850008297 groups=["map_obstacle"]]
+position = Vector2(606, -223)
+scale = Vector2(0.41860464, 0.41860464)
+texture = ExtResource("22_dk3xs")
+offset = Vector2(0, -36.12)
+metadata/footprint = Vector2(34, 24)
+
+[node name="Ork_01_102" type="Sprite2D" parent="Scenery" unique_id=1126052804 groups=["map_obstacle"]]
+position = Vector2(755, -365)
+scale = Vector2(0.48351648, 0.48351648)
+texture = ExtResource("23_ci47b")
+offset = Vector2(0, -38.22)
+metadata/footprint = Vector2(35, 28)
+
+[node name="WeaponRack_01_103" type="Sprite2D" parent="Scenery" unique_id=620896448 groups=["map_obstacle"]]
+position = Vector2(662, -232)
+scale = Vector2(0.942029, 0.942029)
+texture = ExtResource("20_ja1qe")
+offset = Vector2(0, -28.98)
+metadata/footprint = Vector2(60, 25)
+
+[node name="EastGateArrowTower" type="Sprite2D" parent="Scenery" unique_id=803100273 groups=["arrow_tower", "map_obstacle"]]
+position = Vector2(475, -116)
+scale = Vector2(0.6906475, 0.6906475)
+texture = ExtResource("24_ljw2a")
+offset = Vector2(0, -116.76)
+script = ExtResource("25_8ei7q")
+metadata/footprint = Vector2(82, 52)
+
+[node name="PennantOutline" type="Polygon2D" parent="Scenery/EastGateArrowTower" unique_id=1810114545]
+color = Color(0.23137255, 0.14117648, 0.12941177, 1)
+polygon = PackedVector2Array(42, -179, 76, -179, 76, -118, 59, -127, 42, -118)
+
+[node name="RedGarrisonPennant" type="Polygon2D" parent="Scenery/EastGateArrowTower" unique_id=90293494]
+color = Color(0.4627451, 0.4, 0.31764707, 1)
+polygon = PackedVector2Array(46, -175, 72, -175, 72, -125, 59, -132, 46, -125)
+
+[node name="PennantChevron" type="Polygon2D" parent="Scenery/EastGateArrowTower" unique_id=2117854128]
+color = Color(0.9647059, 0.76862746, 0.49803922, 1)
+polygon = PackedVector2Array(49, -163, 59, -153, 69, -163, 69, -157, 59, -147, 49, -157)
+
+[node name="FrontLadder" type="Node2D" parent="Scenery/EastGateArrowTower" unique_id=353023582]
+
+[node name="LeftRail" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder" unique_id=1386323316]
+color = Color(0.2784314, 0.1882353, 0.13725491, 1)
+polygon = PackedVector2Array(-25, -145, -15, -145, -15, 47, -25, 47)
+
+[node name="Wood" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder/LeftRail" unique_id=1574551053]
+color = Color(0.76862746, 0.5686275, 0.31764707, 1)
+polygon = PackedVector2Array(-23, -143, -17, -143, -17, 45, -23, 45)
+
+[node name="RightRail" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder" unique_id=100268359]
+color = Color(0.2784314, 0.1882353, 0.13725491, 1)
+polygon = PackedVector2Array(16, -145, 26, -145, 26, 47, 16, 47)
+
+[node name="Wood" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder/RightRail" unique_id=252514973]
+color = Color(0.76862746, 0.5686275, 0.31764707, 1)
+polygon = PackedVector2Array(18, -143, 24, -143, 24, 45, 18, 45)
+
+[node name="Rung0" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder" unique_id=170092800]
+color = Color(0.2784314, 0.1882353, 0.13725491, 1)
+polygon = PackedVector2Array(-18, -126, 19, -126, 19, -118, -18, -118)
+
+[node name="Wood" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder/Rung0" unique_id=2060352047]
+color = Color(0.76862746, 0.5686275, 0.31764707, 1)
+polygon = PackedVector2Array(-16, -124, 17, -124, 17, -120, -16, -120)
+
+[node name="Rung1" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder" unique_id=1162966467]
+color = Color(0.2784314, 0.1882353, 0.13725491, 1)
+polygon = PackedVector2Array(-18, -104, 19, -104, 19, -96, -18, -96)
+
+[node name="Wood" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder/Rung1" unique_id=1697262799]
+color = Color(0.76862746, 0.5686275, 0.31764707, 1)
+polygon = PackedVector2Array(-16, -102, 17, -102, 17, -98, -16, -98)
+
+[node name="Rung2" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder" unique_id=946363598]
+color = Color(0.2784314, 0.1882353, 0.13725491, 1)
+polygon = PackedVector2Array(-18, -82, 19, -82, 19, -74, -18, -74)
+
+[node name="Wood" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder/Rung2" unique_id=1709653883]
+color = Color(0.76862746, 0.5686275, 0.31764707, 1)
+polygon = PackedVector2Array(-16, -80, 17, -80, 17, -76, -16, -76)
+
+[node name="Rung3" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder" unique_id=2078795726]
+color = Color(0.2784314, 0.1882353, 0.13725491, 1)
+polygon = PackedVector2Array(-18, -60, 19, -60, 19, -52, -18, -52)
+
+[node name="Wood" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder/Rung3" unique_id=1624019451]
+color = Color(0.76862746, 0.5686275, 0.31764707, 1)
+polygon = PackedVector2Array(-16, -58, 17, -58, 17, -54, -16, -54)
+
+[node name="Rung4" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder" unique_id=300156458]
+color = Color(0.2784314, 0.1882353, 0.13725491, 1)
+polygon = PackedVector2Array(-18, -38, 19, -38, 19, -30, -18, -30)
+
+[node name="Wood" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder/Rung4" unique_id=1063064745]
+color = Color(0.76862746, 0.5686275, 0.31764707, 1)
+polygon = PackedVector2Array(-16, -36, 17, -36, 17, -32, -16, -32)
+
+[node name="Rung5" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder" unique_id=1335435662]
+color = Color(0.2784314, 0.1882353, 0.13725491, 1)
+polygon = PackedVector2Array(-18, -16, 19, -16, 19, -8, -18, -8)
+
+[node name="Wood" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder/Rung5" unique_id=2010296200]
+color = Color(0.76862746, 0.5686275, 0.31764707, 1)
+polygon = PackedVector2Array(-16, -14, 17, -14, 17, -10, -16, -10)
+
+[node name="Rung6" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder" unique_id=138523159]
+color = Color(0.2784314, 0.1882353, 0.13725491, 1)
+polygon = PackedVector2Array(-18, 6, 19, 6, 19, 14, -18, 14)
+
+[node name="Wood" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder/Rung6" unique_id=1598839069]
+color = Color(0.76862746, 0.5686275, 0.31764707, 1)
+polygon = PackedVector2Array(-16, 8, 17, 8, 17, 12, -16, 12)
+
+[node name="Rung7" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder" unique_id=1610965665]
+color = Color(0.2784314, 0.1882353, 0.13725491, 1)
+polygon = PackedVector2Array(-18, 28, 19, 28, 19, 36, -18, 36)
+
+[node name="Wood" type="Polygon2D" parent="Scenery/EastGateArrowTower/FrontLadder/Rung7" unique_id=2010118899]
+color = Color(0.76862746, 0.5686275, 0.31764707, 1)
+polygon = PackedVector2Array(-16, 30, 17, 30, 17, 34, -16, 34)
+
+[node name="PopUpTent_02_105" type="Sprite2D" parent="Scenery" unique_id=853188057 groups=["map_obstacle"]]
+position = Vector2(-700, 350)
+scale = Vector2(1.081081, 1.081081)
+texture = ExtResource("26_1dd1g")
+offset = Vector2(0, -46.62)
+metadata/footprint = Vector2(108, 70)
+
+[node name="Box_03_106" type="Sprite2D" parent="Scenery" unique_id=990193137 groups=["map_obstacle"]]
+position = Vector2(-592, 369)
+scale = Vector2(0.50617284, 0.50617284)
+texture = ExtResource("19_1kg8a")
+offset = Vector2(0, -34.02)
+metadata/footprint = Vector2(31, 24)
+
+[node name="Campfire_01_107" type="Sprite2D" parent="Scenery" unique_id=262074839]
+position = Vector2(-540, 352)
+scale = Vector2(0.50526315, 0.50526315)
+texture = ExtResource("27_ceyoc")
+offset = Vector2(0, -39.9)
+
+[node name="Sign_04_108" type="Sprite2D" parent="Scenery" unique_id=169732283]
+position = Vector2(-190, -420)
+scale = Vector2(0.7878788, 0.7878788)
+texture = ExtResource("28_mbh8r")
+offset = Vector2(0, -27.72)
+
+[node name="WatchpostYardRailFootprint" type="Sprite2D" parent="Scenery" unique_id=43303276 groups=["map_obstacle"]]
+visible = false
+position = Vector2(640, -96)
+metadata/footprint = Vector2(126, 18)
+
+[node name="PalisadeFootprint" type="Sprite2D" parent="Scenery" unique_id=2131425779 groups=["map_obstacle"]]
+visible = false
+position = Vector2(544, -480)
+metadata/footprint = Vector2(310, 18)
+
+[node name="StoneBridge" type="Sprite2D" parent="." unique_id=344864596]
+z_index = -98
+position = Vector2(0, 96)
+scale = Vector2(0.5, 0.7)
+texture = SubResource("AtlasTexture_0s88b")
+
+[node name="WoodlandWest" type="Node2D" parent="." unique_id=2002476060 groups=["forest_zone"]]
+position = Vector2(-510, -172)
+metadata/size = Vector2(280, 165)
+
+[node name="@Polygon2D@2" type="Polygon2D" parent="WoodlandWest" unique_id=1125423578]
+z_index = -97
+color = Color(0.15, 0.27, 0.12, 0.22)
+polygon = PackedVector2Array(-150, -55, -95, -90, 95, -80, 155, -25, 120, 75, -90, 90, -155, 30)
+
+[node name="WoodlandEast" type="Node2D" parent="." unique_id=1842315342 groups=["forest_zone"]]
+position = Vector2(620, 295)
+metadata/size = Vector2(280, 165)
+
+[node name="@Polygon2D@3" type="Polygon2D" parent="WoodlandEast" unique_id=201365579]
+z_index = -97
+color = Color(0.15, 0.27, 0.12, 0.22)
+polygon = PackedVector2Array(-150, -55, -95, -90, 95, -80, 155, -25, 120, 75, -90, 90, -155, 30)
+
+[node name="VillageFence" type="TileMapLayer" parent="." unique_id=1871887707]
+z_index = 10
+scale = Vector2(0.25, 0.25)
+tile_map_data = PackedByteArray("AAAGAPj/AgAEAAAAAAAHAPj/AgAEAAAAAAAIAPj/AgAEAAAAAAAJAPj/AgAEAAAAAAAKAPj/AgAEAAAAAAAJAP7/AgAEAAAAAAAKAP7/AgAEAAAAAAA=")
+tile_set = SubResource("TileSet_l2lj5")
+
+[node name="WatchpostLaneBed" type="Polygon2D" parent="." unique_id=1596090800]
+z_index = -100
+color = Color(0.72156864, 0.5803922, 0.45882353, 1)
+polygon = PackedVector2Array(523, -258, 565, -258, 565, -245, 651, -245, 651, -202, 565, -202, 565, 2, 523, 2)
