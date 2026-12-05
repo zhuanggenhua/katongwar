@@ -1,0 +1,115 @@
+{
+  "master": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-4a771a05-4e78-4d02-9f7f-1d22ac5a46e8.png",
+  "method": "Original part plus approved master per built-in imagegen call. Mechanical alpha crop, uniform scale and translation only; body and wooden sword reused from native assets.",
+  "parts": [
+    {
+      "part": "head",
+      "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-67fa663b-be57-4822-bd0a-299fd7d959c0.png",
+      "canvas": [
+        67,
+        52
+      ],
+      "original_ink": [
+        1,
+        1,
+        66,
+        51
+      ],
+      "crop": [
+        126,
+        26,
+        1254,
+        1086
+      ],
+      "scale": 0.04716981132075472,
+      "size": [
+        53,
+        50
+      ],
+      "offset": [
+        7,
+        1
+      ],
+      "output": "E:\\zhanggenhua\\temp\\project\\ForestLegions\\assets\\hero\\training\\mannequin_head_straw_v7.png",
+      "sha256": "df6aa9b99742763171342c0a129ba04440ad72fbc92ad82cfab9b2dc534cc832"
+    },
+    {
+      "part": "wrap",
+      "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-ee0ab87f-3f6a-44c3-b43c-1576a98ebe91.png",
+      "canvas": [
+        78,
+        70
+      ],
+      "original_ink": [
+        6,
+        11,
+        66,
+        58
+      ],
+      "target_ink": [
+        6,
+        11,
+        66,
+        67
+      ],
+      "crop": [
+        151,
+        223,
+        1247,
+        966
+      ],
+      "scale": 0.05474452554744526,
+      "size": [
+        60,
+        41
+      ],
+      "offset": [
+        6,
+        26
+      ],
+      "output": "E:\\zhanggenhua\\temp\\project\\ForestLegions\\assets\\hero\\training\\mannequin_wrap_straw_v7.png",
+      "sha256": "452e052077d83f47e5db0a37b899592b72648f3a470199527ede3615f999b64d"
+    },
+    {
+      "part": "shield",
+      "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-a9e1fd82-9b0e-47f0-9a1e-f292ba3d4f21.png",
+      "canvas": [
+        52,
+        58
+      ],
+      "original_ink": [
+        10,
+        10,
+        41,
+        43
+      ],
+      "crop": [
+        426,
+        640,
+        832,
+        1103
+      ],
+      "scale": 0.07127429805615551,
+      "size": [
+        29,
+        33
+      ],
+      "offset": [
+        11,
+        10
+      ],
+      "output": "E:\\zhanggenhua\\temp\\project\\ForestLegions\\assets\\hero\\training\\mannequin_shield_straw_v7.png",
+      "sha256": "7b5ff57acfb00367b77f79ac242e4945a2d9a23bc435f56a0f8c03687e777e1f"
+    },
+    {
+      "part": "body",
+      "reused_source": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\codex-dummy-parts-20261204\\original_body.png",
+      "output": "E:\\zhanggenhua\\temp\\project\\ForestLegions\\assets\\hero\\training\\mannequin_body_straw_v7.png"
+    },
+    {
+      "part": "sword",
+      "reused_source": "C:\\Users\\Administrator\\Documents\\Codex\\2026-12-01\\e-zhanggenhua-temp-x20\\outputs\\剑盾假人参考筛选\\images\\Sword_002_Wood.png",
+      "output": "E:\\zhanggenhua\\temp\\project\\ForestLegions\\assets\\hero\\training\\mannequin_sword_straw_v7.png"
+    }
+  ]
+}

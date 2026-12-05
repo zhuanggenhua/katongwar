@@ -1,0 +1,154 @@
+{
+  "scope": "Original 3D models and direct texture/buffer dependencies consumed by the prototype; excludes engine cache and test artifacts",
+  "sources": [
+    {
+      "package": "adventurers",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+      "commit": "672074b73ba276876a19e8816ecdc5241817ab47",
+      "license": "CC0"
+    },
+    {
+      "package": "medieval",
+      "url": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0",
+      "commit": "84fa4e91af6a88989be7c99e0891cede11f2ca38",
+      "license": "CC0"
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/full3d/adventurers/Assets/gltf/arrow.bin",
+      "bytes": 2648,
+      "sha256": "4b12b8c3d0d6a13d50e2f56a07be898d9663052b61ab878659f28875464381f5"
+    },
+    {
+      "path": "assets/full3d/adventurers/Assets/gltf/arrow.gltf",
+      "bytes": 3058,
+      "sha256": "316d885d2377b8d389edab91df4fc2797264beff317adfd66bc88357d68f6b8c"
+    },
+    {
+      "path": "assets/full3d/adventurers/Assets/gltf/rogue_texture.png",
+      "bytes": 16670,
+      "sha256": "a4032e877c3b91939f5cdbb630349c1998fdbc3211bbd587c111125500fe4cc5"
+    },
+    {
+      "path": "assets/full3d/adventurers/Characters/gltf/Barbarian.glb",
+      "bytes": 3613268,
+      "sha256": "cefc311a0e10c7858b6141f5ada7e33268727564fb8ac1347aab97d000669cc6"
+    },
+    {
+      "path": "assets/full3d/adventurers/Characters/gltf/Knight.glb",
+      "bytes": 3659532,
+      "sha256": "60428e3abc09ba83e595d256e3af8c5c976b46cdae599f0802fc82b4a3445168"
+    },
+    {
+      "path": "assets/full3d/adventurers/Characters/gltf/Rogue_Hooded.glb",
+      "bytes": 3597652,
+      "sha256": "93e6e25213009952276d9cf34f5d96a243767334c66f280db0433ddfabb91545"
+    },
+    {
+      "path": "assets/full3d/adventurers/LICENSE.txt",
+      "bytes": 891,
+      "sha256": "ae322141814056dda0deea7540d74c41d87aee1da319977cd1bd84ee5a923629"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/buildings/blue/building_home_A_blue.bin",
+      "bytes": 55348,
+      "sha256": "31c30bc9d4fb9ac6182e20331f2501ec153131ca01a57d8412a6b8e6219c23fd"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/buildings/blue/building_home_A_blue.gltf",
+      "bytes": 3090,
+      "sha256": "60b3568e086d586b491eed8168c46acb61bb9670fb2c296faa64929b18dfcbea"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/buildings/blue/building_tavern_blue.bin",
+      "bytes": 170848,
+      "sha256": "00a4f91c275d168a4fcaea5f35cd4839047b498232f5f807d29ec17aa9490fe9"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/buildings/blue/building_tavern_blue.gltf",
+      "bytes": 3093,
+      "sha256": "58a3573cf468f9c5f1d03a6da74fbc884f5f662ccddbfef2a10860abfe50109b"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/buildings/blue/hexagons_medieval.png",
+      "bytes": 15783,
+      "sha256": "5301a06866ba3be68dcc14cc429bd6d0f69004b72884283715d7e233f2e9782e"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/buildings/neutral/hexagons_medieval.png",
+      "bytes": 15783,
+      "sha256": "5301a06866ba3be68dcc14cc429bd6d0f69004b72884283715d7e233f2e9782e"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/buildings/neutral/wall_straight.bin",
+      "bytes": 31088,
+      "sha256": "919cfc7da53ddfba6143eccfbdf8bdffa4bdb5a01e7099d289b99832971d18f4"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/buildings/neutral/wall_straight.gltf",
+      "bytes": 3009,
+      "sha256": "7f466420a00fac9c6eb568178a81ef2719ac3c710f1fdc4027f8fc46a262ad7a"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/buildings/neutral/wall_straight_gate.bin",
+      "bytes": 47288,
+      "sha256": "9e64ec5b8c23113bc1bdb57ae824e067216dcf3d8475e6303e3198556fb8da28"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/buildings/neutral/wall_straight_gate.gltf",
+      "bytes": 7198,
+      "sha256": "877f3e95f89c23741c38b9d2f8f307c1369042ec5c354d7858d72ab2b9666c3a"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/decoration/nature/hexagons_medieval.png",
+      "bytes": 15783,
+      "sha256": "5301a06866ba3be68dcc14cc429bd6d0f69004b72884283715d7e233f2e9782e"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/decoration/nature/trees_A_large.bin",
+      "bytes": 57024,
+      "sha256": "0f4fe0b3677bfc15b841632db34db8b50c45319492a8e89b6663f679b2525227"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/decoration/nature/trees_A_large.gltf",
+      "bytes": 3066,
+      "sha256": "8747dd5f3d7209e0b01c4b6af662a776db451374b7ee11671d8fa9676d89c33f"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/tiles/base/hex_grass.bin",
+      "bytes": 2456,
+      "sha256": "a0a3b96bc755cb0a7b0520e7e5fbc94a4e26663d818450d6c4328d86d386745e"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/tiles/base/hex_grass.gltf",
+      "bytes": 2966,
+      "sha256": "9197814431b5becf69b22bb7a20e340d63155c4aeddfb3a678c3f041ca585e41"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/tiles/base/hexagons_medieval.png",
+      "bytes": 15783,
+      "sha256": "5301a06866ba3be68dcc14cc429bd6d0f69004b72884283715d7e233f2e9782e"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/tiles/roads/hex_road_A.bin",
+      "bytes": 3708,
+      "sha256": "c99db8877fbbbd27673d5e43923ac551f1ebd119c8a503ac2c86e1edfe5d82ee"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/tiles/roads/hex_road_A.gltf",
+      "bytes": 2995,
+      "sha256": "ea21573bb6dee5bf3b23c3205738bce9601a91079b48be594501d2f9ed07d296"
+    },
+    {
+      "path": "assets/full3d/medieval/Assets/gltf/tiles/roads/hexagons_medieval.png",
+      "bytes": 15783,
+      "sha256": "5301a06866ba3be68dcc14cc429bd6d0f69004b72884283715d7e233f2e9782e"
+    },
+    {
+      "path": "assets/full3d/medieval/LICENSE.txt",
+      "bytes": 1027,
+      "sha256": "881e50d3629fba90629bedc65e9e6f47cfab3609598c296dcb7f70ea83174360"
+    }
+  ]
+}

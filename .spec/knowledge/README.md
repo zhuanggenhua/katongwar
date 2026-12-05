@@ -16,6 +16,8 @@ metadata:
 | [`standards/godot-architecture-and-language.md`](standards/godot-architecture-and-language.md) | Godot 架构与语言分工：GDScript/C# 边界、生命周期分层、三层分离与 AI 可推进性设计 |
 | [`standards/godot-scene-and-resources.md`](standards/godot-scene-and-resources.md) | Godot 场景与资源规范：Inspector 引用、`data/` 与 `scenes/units/` 落位、命名与编码安全 |
 | [`standards/godot-testing-and-visual.md`](standards/godot-testing-and-visual.md) | Godot 测试与视觉验收：正式回归入口、三层测试、产物目录与视觉验收标准 |
+| [`standards/level-design-gates.md`](standards/level-design-gates.md) | 关卡、建筑和道具的参考可见性、对象身份、样件与实机截图放行条件 |
+| [`standards/art-asset-mode-and-vfx.md`](standards/art-asset-mode-and-vfx.md) | 形象／换皮分流、两图分件与独立风格验收、认可母版的v7部件、共用短受击及特效入口 |
 | [`standards/code-design.md`](standards/code-design.md) | 代码设计原则、设计模式选择、新类型来源门槛与反模式预防规范 |
 | [`standards/code-style.md`](standards/code-style.md) | 代码与文档风格：中文优先、正式主语命名、注释纪律、生成物与 skill frontmatter 约定 |
 | [`standards/runtime-implementation-boundaries.md`](standards/runtime-implementation-boundaries.md) | 运行时实现边界：单一配置真相、首帧同步、正式依赖入口、缺失报错与热路径性能边界 |
@@ -27,7 +29,9 @@ metadata:
 | 文档 | 一句话 |
 |------|--------|
 | [`features/project/README.md`](features/project/README.md) | 当前 Godot 项目事实入口：产品方向、引擎版本、核心闭环、目录布局与已采用插件 |
-| [`features/project/game-design.md`](features/project/game-design.md) | 设计总纲：已确认边界、原型基线、创新用户故事、战斗和战略待定项 |
+| [`features/project/game-design.md`](features/project/game-design.md) | 设计总纲：多身份沙盒定位、广度优先路线、会战基线、双攻击假人测试和候选用户故事 |
+| [`features/project/2d-source-reference-review.md`](features/project/2d-source-reference-review.md) | 纯2D源码对照：单向素材、接敌、盾面、已复现问题及参考边界 |
+| [`features/project/character-preview.md`](features/project/character-preview.md) | 统一动作预览、项目新Hit与原Stun分离、单假人试斩及实际特效 |
 
 ## skills/（项目流程 · 需要执行时读取）
 
@@ -36,7 +40,7 @@ metadata:
 | [`before-you-code`](../skills/before-you-code/SKILL.md) | 动手前锁定四项前提（对象、真相来源、目标环境、验收口径）与多参考源裁决标准 |
 | [`brainstorming`](../skills/brainstorming/SKILL.md) | 需求或方案未收敛时先探索意图、比较候选、经用户确认后再实施 |
 | [`task-breakdown`](../skills/task-breakdown/SKILL.md) | 把多模块、多文件集或需要交接的任务拆成互不重叠、可独立验收的任务卡 |
-| [`subagent-driven-development`](../skills/subagent-driven-development/SKILL.md) | 任务拆清后派发子 agent 并行或隔离执行的边界、配置与收口要求 |
+| [`subagent-driven-development`](../skills/subagent-driven-development/SKILL.md) | 子代理边界、Terry High参考搜集筛选排序、其他例行任务派发与主代理验收 |
 | [`systematic-debugging`](../skills/systematic-debugging/SKILL.md) | 遇到 bug、测试失败或 Godot 报错时，按根因排查与单一假设验证执行 |
 | [`verification-before-completion`](../skills/verification-before-completion/SKILL.md) | 声称完成、修好、通过或可提交前，核对新鲜证据的强制收口门禁 |
 | [`receiving-code-review`](../skills/receiving-code-review/SKILL.md) | 收到审查反馈后先核实再处理，不盲从、不表演式认同 |

@@ -453,5 +453,385 @@
     "original": "Assets/Layer Lab/2D Minimal-CharacterMaker/Extenstions/Parts Pack Base/Parts/HandRight/Axe/FA_WP_Main_Axe_005_WoodGray.png",
     "destination": "assets/character_maker/sprites/Extenstions/Parts Pack Base/Parts/HandRight/Axe/FA_WP_Main_Axe_005_WoodGray.png",
     "sha256": "82a13ce2792cd640a7aa9f910cea0a35474459f84d40f2521c9b3c89be2cd0e2"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_01_Red.png",
+    "destination": "assets/world/Roof_01_Red.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_01_Green.png",
+    "destination": "assets/world/Roof_01_Green.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_02_Brown.png",
+    "destination": "assets/world/Roof_02_Brown.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Well_01.png",
+    "destination": "assets/world/Well_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/Tile/Cobblestone.png",
+    "destination": "assets/world/Cobblestone.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Down_01_Ivory.png",
+    "destination": "assets/world/Down_01_Ivory.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Down_02_Brown.png",
+    "destination": "assets/world/Down_02_Brown.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Door_02.png",
+    "destination": "assets/world/Door_02.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Door_03.png",
+    "destination": "assets/world/Door_03.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Chimney_01.png",
+    "destination": "assets/world/Chimney_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_03_Green.png",
+    "destination": "assets/world/Roof_03_Green.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Module_Side_02.png",
+    "destination": "assets/world/Module_Side_02.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Common/Sprites/Shadow.png",
+    "destination": "assets/world/HouseShadow.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Chair_01_Brown.png",
+    "destination": "assets/world/Chair_01_Brown.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Bucket_01_Water.png",
+    "destination": "assets/world/Bucket_01_Water.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Box_02_Open.png",
+    "destination": "assets/world/Box_02_Open.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/PopUpTable_03.png",
+    "destination": "assets/world/PopUpTable_03.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Table_04.png",
+    "destination": "assets/world/Table_04.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Board_01.png",
+    "destination": "assets/world/Board_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Box_01.png",
+    "destination": "assets/world/Box_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/Nature/ResourcesData/Sprites/Bush/Bush_02_Green.png",
+    "destination": "assets/world/Bush_02_Green.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Carriage_01.png",
+    "destination": "assets/world/Carriage_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Down_03_Brown.png",
+    "destination": "assets/world/Down_03_Brown.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Down_Width_01_Bridge_Ivory.png",
+    "destination": "assets/world/Down_Width_01_Bridge_Ivory.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Down_Width_01_Ivory.png",
+    "destination": "assets/world/Down_Width_01_Ivory.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Down_Width_02_Brown.png",
+    "destination": "assets/world/Down_Width_02_Brown.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Down_Width_03_Brown.png",
+    "destination": "assets/world/Down_Width_03_Brown.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/DryingRack_02.png",
+    "destination": "assets/world/DryingRack_02.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Garden_01.png",
+    "destination": "assets/world/Garden_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Lamp_01.png",
+    "destination": "assets/world/Lamp_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Lamp_02.png",
+    "destination": "assets/world/Lamp_02.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Log_Pile_01.png",
+    "destination": "assets/world/Log_Pile_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Log_Pile_02.png",
+    "destination": "assets/world/Log_Pile_02.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Module_Apothecary_01.png",
+    "destination": "assets/world/Module_Apothecary_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Module_Side_01_Orange.png",
+    "destination": "assets/world/Module_Side_01_Orange.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Ork_01_Close.png",
+    "destination": "assets/world/Ork_01_Close.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/Nature/ResourcesData/Sprites/Water/Plant_Aquatic_Lily-Pad_02.png",
+    "destination": "assets/world/Plant_Aquatic_Lily-Pad_02.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/Nature/ResourcesData/Sprites/Water/Plant_Aquatic_Reed_01.png",
+    "destination": "assets/world/Plant_Aquatic_Reed_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/PopUpTable_01.png",
+    "destination": "assets/world/PopUpTable_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/PopUpTent_03.png",
+    "destination": "assets/world/PopUpTent_03.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/PopUpTent_04.png",
+    "destination": "assets/world/PopUpTent_04.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_01_Orange.png",
+    "destination": "assets/world/Roof_01_Orange.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_04_Blue.png",
+    "destination": "assets/world/Roof_04_Blue.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_Width_01_DarkGray.png",
+    "destination": "assets/world/Roof_Width_01_DarkGray.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_Width_01_End_DarkGray.png",
+    "destination": "assets/world/Roof_Width_01_End_DarkGray.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_Width_01_End_Orange.png",
+    "destination": "assets/world/Roof_Width_01_End_Orange.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_Width_01_Orange.png",
+    "destination": "assets/world/Roof_Width_01_Orange.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_Width_02_End_Yellow.png",
+    "destination": "assets/world/Roof_Width_02_End_Yellow.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Roof_Width_02_Yellow.png",
+    "destination": "assets/world/Roof_Width_02_Yellow.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Common/Sprites/Shadow2.png",
+    "destination": "assets/world/Shadow2.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Sign_05.png",
+    "destination": "assets/world/Sign_05.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Signboard_01_Brown.png",
+    "destination": "assets/world/Signboard_01_Brown.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Signboard_02_Gray.png",
+    "destination": "assets/world/Signboard_02_Gray.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Signboard_04_Brown.png",
+    "destination": "assets/world/Signboard_04_Brown.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/StockTank_01.png",
+    "destination": "assets/world/StockTank_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/Nature/ResourcesData/Sprites/Stone/Stone_02_Gray.png",
+    "destination": "assets/world/Stone_02_Gray.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Straw_02.png",
+    "destination": "assets/world/Straw_02.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Straw_03.png",
+    "destination": "assets/world/Straw_03.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Stump_Axe_01.png",
+    "destination": "assets/world/Stump_Axe_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Table_01.png",
+    "destination": "assets/world/Table_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Table_02.png",
+    "destination": "assets/world/Table_02.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Table_03.png",
+    "destination": "assets/world/Table_03.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Table_06.png",
+    "destination": "assets/world/Table_06.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/Nature/ResourcesData/Sprites/Tree/Tree_03_Green.png",
+    "destination": "assets/world/Tree_03_Green.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/Nature/ResourcesData/Sprites/Tree/Tree_08_Green.png",
+    "destination": "assets/world/Tree_08_Green.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/Nature/Common/Sprites/Tree/Tree_13_Green.png",
+    "destination": "assets/world/Tree_13_Green.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Weapon_01.png",
+    "destination": "assets/world/Weapon_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Weapon_03.png",
+    "destination": "assets/world/Weapon_03.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Prop/Weapon_04.png",
+    "destination": "assets/world/Weapon_04.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Windmill_Wing_01.png",
+    "destination": "assets/world/Windmill_Wing_01.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Window_01_Ivory.png",
+    "destination": "assets/world/Window_01_Ivory.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Window_02_Brown.png",
+    "destination": "assets/world/Window_02_Brown.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Window_03_Brown.png",
+    "destination": "assets/world/Window_03_Brown.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Window_05_Ivory.png",
+    "destination": "assets/world/Window_05_Ivory.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Sprites/Building/Window_In.png",
+    "destination": "assets/world/Window_In.png"
+  },
+  {
+    "source": "2D Minimal World - Forest Village.unitypackage",
+    "original": "Assets/Layer Lab/2D Minimal World/Pack/Forest/ForestVillage/ResourcesData/Particle/Smoke2.png",
+    "destination": "assets/world/HearthSmoke.png"
   }
 ]

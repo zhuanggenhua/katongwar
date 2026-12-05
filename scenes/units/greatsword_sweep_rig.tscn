@@ -1,0 +1,224 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/greatsword_sweep_rig.gd" id="1_mo7g5"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/140693ca500a72c040fd0295e36c4146.tres" id="2_4admg"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/c60d8c7670bd94516400646cdfac1020.tres" id="3_2f72y"]
+[ext_resource type="Texture2D" path="res://assets/hero/greatsword_skin/black_mantle.png" id="4_17rbs"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/a3c60b394d099132f99cf9a5d2fffdc0.tres" id="5_8xisg"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/09cf39682f8d3eec07fd4665226355a5.tres" id="6_hls2h"]
+[ext_resource type="Texture2D" path="res://assets/hero/greatsword_skin/black_hair.png" id="7_78q5w"]
+[ext_resource type="Texture2D" path="res://assets/hero/greatsword_skin/slab_sword.png" id="9_w0qsq"]
+[ext_resource type="Animation" path="res://assets/hero/greatsword_skin/sweep_bones.tres" id="10_b6rub"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y2w5e"]
+_data = {
+&"WaistSweep": ExtResource("10_b6rub")
+}
+
+[node name="GreatswordSweepRig" type="Node2D" unique_id=1961747536]
+script = ExtResource("1_mo7g5")
+
+[node name="Skeleton2D" type="Skeleton2D" parent="." unique_id=1862741224]
+scale = Vector2(0.6, 0.6)
+
+[node name="Shadow" type="Sprite2D" parent="Skeleton2D" unique_id=572094207]
+self_modulate = Color(1, 1, 1, 0.33)
+z_index = -1
+texture = ExtResource("2_4admg")
+
+[node name="Hips" type="Bone2D" parent="Skeleton2D" unique_id=820179667]
+position = Vector2(0.60001, -15)
+rest = Transform2D(1, 0, 0, 1, 0.60001, -15)
+auto_calculate_length_and_angle = false
+length = 14.0
+bone_angle = 0.0
+
+[node name="RearLeg" type="Bone2D" parent="Skeleton2D/Hips" unique_id=592966202]
+z_index = -1
+position = Vector2(-6, 0)
+rest = Transform2D(1, 0, 0, 1, -6, 0)
+auto_calculate_length_and_angle = false
+length = 10.0
+bone_angle = 0.0
+
+[node name="Panel" type="Node2D" parent="Skeleton2D/Hips/RearLeg" unique_id=838857171]
+
+[node name="Outline" type="Polygon2D" parent="Skeleton2D/Hips/RearLeg/Panel" unique_id=248300395]
+color = Color(0.09803922, 0.101960786, 0.11764706, 1)
+antialiased = true
+polygon = PackedVector2Array(-3, -4.95, 12, -3.87, 12, 3.87, -3, 4.95)
+
+[node name="Plate" type="Polygon2D" parent="Skeleton2D/Hips/RearLeg/Panel" unique_id=1532138085]
+color = Color(0.26666668, 0.2784314, 0.31764707, 1)
+antialiased = true
+polygon = PackedVector2Array(-1, -3.6, 10.6, -2.61, 10.6, 2.43, -1, 3.6)
+
+[node name="Facet" type="Polygon2D" parent="Skeleton2D/Hips/RearLeg/Panel" unique_id=1071518216]
+color = Color(0.45490196, 0.46666667, 0.5058824, 1)
+antialiased = true
+polygon = PackedVector2Array(-0.5, -3.15, 10, -2.25, 9.5, -0.54, 0, -1.35)
+
+[node name="Lower" type="Bone2D" parent="Skeleton2D/Hips/RearLeg" unique_id=1336234371]
+position = Vector2(10, 0)
+rest = Transform2D(1, 0, 0, 1, 10, 0)
+auto_calculate_length_and_angle = false
+length = 8.0
+bone_angle = 0.0
+
+[node name="Panel" type="Node2D" parent="Skeleton2D/Hips/RearLeg/Lower" unique_id=456053614]
+
+[node name="Outline" type="Polygon2D" parent="Skeleton2D/Hips/RearLeg/Lower/Panel" unique_id=417011288]
+color = Color(0.09803922, 0.101960786, 0.11764706, 1)
+antialiased = true
+polygon = PackedVector2Array(-3, -4.4, 10, -3.44, 10, 3.44, -3, 4.4)
+
+[node name="Plate" type="Polygon2D" parent="Skeleton2D/Hips/RearLeg/Lower/Panel" unique_id=1471280201]
+color = Color(0.3372549, 0.34901962, 0.39215687, 1)
+antialiased = true
+polygon = PackedVector2Array(-1, -3.2, 8.6, -2.32, 8.6, 2.16, -1, 3.2)
+
+[node name="Facet" type="Polygon2D" parent="Skeleton2D/Hips/RearLeg/Lower/Panel" unique_id=274036576]
+color = Color(0.45490196, 0.46666667, 0.5058824, 1)
+antialiased = true
+polygon = PackedVector2Array(-0.5, -2.8, 8, -2, 7.5, -0.48, 0, -1.2)
+
+[node name="Contact" type="Bone2D" parent="Skeleton2D/Hips/RearLeg/Lower" unique_id=435624098]
+position = Vector2(8, 0)
+rest = Transform2D(1, 0, 0, 1, 8, 0)
+auto_calculate_length_and_angle = false
+length = 4.0
+bone_angle = 0.0
+
+[node name="BootOutline" type="Polygon2D" parent="Skeleton2D/Hips/RearLeg/Lower/Contact" unique_id=2107943032]
+color = Color(0.09019608, 0.09803922, 0.11764706, 1)
+antialiased = true
+polygon = PackedVector2Array(-4, -5, 3, -4, 9, -1, 9, 3, -5, 3)
+
+[node name="BootPlate" type="Polygon2D" parent="Skeleton2D/Hips/RearLeg/Lower/Contact" unique_id=1233650869]
+color = Color(0.33333334, 0.34117648, 0.3764706, 1)
+antialiased = true
+polygon = PackedVector2Array(-2, -3, 3, -2, 7, 0, 7, 1.4, -3, 1.4)
+
+[node name="FrontLeg" type="Bone2D" parent="Skeleton2D/Hips" unique_id=678628962]
+z_index = -1
+position = Vector2(7, 0)
+rest = Transform2D(1, 0, 0, 1, 7, 0)
+auto_calculate_length_and_angle = false
+length = 10.0
+bone_angle = 0.0
+
+[node name="Panel" type="Node2D" parent="Skeleton2D/Hips/FrontLeg" unique_id=1314642719]
+
+[node name="Outline" type="Polygon2D" parent="Skeleton2D/Hips/FrontLeg/Panel" unique_id=532159873]
+color = Color(0.09803922, 0.101960786, 0.11764706, 1)
+antialiased = true
+polygon = PackedVector2Array(-3, -4.95, 12, -3.87, 12, 3.87, -3, 4.95)
+
+[node name="Plate" type="Polygon2D" parent="Skeleton2D/Hips/FrontLeg/Panel" unique_id=1140392541]
+color = Color(0.26666668, 0.2784314, 0.31764707, 1)
+antialiased = true
+polygon = PackedVector2Array(-1, -3.6, 10.6, -2.61, 10.6, 2.43, -1, 3.6)
+
+[node name="Facet" type="Polygon2D" parent="Skeleton2D/Hips/FrontLeg/Panel" unique_id=388743125]
+color = Color(0.45490196, 0.46666667, 0.5058824, 1)
+antialiased = true
+polygon = PackedVector2Array(-0.5, -3.15, 10, -2.25, 9.5, -0.54, 0, -1.35)
+
+[node name="Lower" type="Bone2D" parent="Skeleton2D/Hips/FrontLeg" unique_id=42586459]
+position = Vector2(10, 0)
+rest = Transform2D(1, 0, 0, 1, 10, 0)
+auto_calculate_length_and_angle = false
+length = 8.0
+bone_angle = 0.0
+
+[node name="Panel" type="Node2D" parent="Skeleton2D/Hips/FrontLeg/Lower" unique_id=196738933]
+
+[node name="Outline" type="Polygon2D" parent="Skeleton2D/Hips/FrontLeg/Lower/Panel" unique_id=1597354145]
+color = Color(0.09803922, 0.101960786, 0.11764706, 1)
+antialiased = true
+polygon = PackedVector2Array(-3, -4.4, 10, -3.44, 10, 3.44, -3, 4.4)
+
+[node name="Plate" type="Polygon2D" parent="Skeleton2D/Hips/FrontLeg/Lower/Panel" unique_id=2106491875]
+color = Color(0.3372549, 0.34901962, 0.39215687, 1)
+antialiased = true
+polygon = PackedVector2Array(-1, -3.2, 8.6, -2.32, 8.6, 2.16, -1, 3.2)
+
+[node name="Facet" type="Polygon2D" parent="Skeleton2D/Hips/FrontLeg/Lower/Panel" unique_id=1712605501]
+color = Color(0.45490196, 0.46666667, 0.5058824, 1)
+antialiased = true
+polygon = PackedVector2Array(-0.5, -2.8, 8, -2, 7.5, -0.48, 0, -1.2)
+
+[node name="Contact" type="Bone2D" parent="Skeleton2D/Hips/FrontLeg/Lower" unique_id=1125200190]
+position = Vector2(8, 0)
+rest = Transform2D(1, 0, 0, 1, 8, 0)
+auto_calculate_length_and_angle = false
+length = 4.0
+bone_angle = 0.0
+
+[node name="BootOutline" type="Polygon2D" parent="Skeleton2D/Hips/FrontLeg/Lower/Contact" unique_id=1178807238]
+color = Color(0.09019608, 0.09803922, 0.11764706, 1)
+antialiased = true
+polygon = PackedVector2Array(-4, -5, 3, -4, 9, -1, 9, 3, -5, 3)
+
+[node name="BootPlate" type="Polygon2D" parent="Skeleton2D/Hips/FrontLeg/Lower/Contact" unique_id=2017023111]
+color = Color(0.33333334, 0.34117648, 0.3764706, 1)
+antialiased = true
+polygon = PackedVector2Array(-2, -3, 3, -2, 7, 0, 7, 1.4, -3, 1.4)
+
+[node name="Chest" type="Bone2D" parent="Skeleton2D/Hips" unique_id=567651424]
+position = Vector2(0, -2.59999)
+rest = Transform2D(1, 0, 0, 1, 0, -2.59999)
+auto_calculate_length_and_angle = false
+length = 20.0
+bone_angle = 0.0
+
+[node name="Tunic" type="Sprite2D" parent="Skeleton2D/Hips/Chest" unique_id=976621292]
+self_modulate = Color(0.2627451, 0.25490198, 0.2901961, 1)
+texture = ExtResource("3_2f72y")
+
+[node name="Cape" type="Bone2D" parent="Skeleton2D/Hips/Chest" unique_id=442399512]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 13.0
+bone_angle = 0.0
+
+[node name="Mantle" type="Sprite2D" parent="Skeleton2D/Hips/Chest/Cape" unique_id=1917967239]
+texture = ExtResource("4_17rbs")
+
+[node name="Head" type="Bone2D" parent="Skeleton2D/Hips/Chest" unique_id=1561011762]
+z_index = 4
+position = Vector2(-3.000003, -31.5)
+rest = Transform2D(1, 0, 0, 1, -3.000003, -31.5)
+auto_calculate_length_and_angle = false
+length = 12.0
+bone_angle = 0.0
+
+[node name="Face" type="Sprite2D" parent="Skeleton2D/Hips/Chest/Head" unique_id=785314055]
+self_modulate = Color(1, 0.81, 0.61, 1)
+texture = ExtResource("5_8xisg")
+
+[node name="Eyes" type="Sprite2D" parent="Skeleton2D/Hips/Chest/Head" unique_id=683192667]
+position = Vector2(13.5, 5.5)
+texture = ExtResource("6_hls2h")
+
+[node name="Hair" type="Sprite2D" parent="Skeleton2D/Hips/Chest/Head" unique_id=358522089]
+position = Vector2(2.5, -2.5)
+texture = ExtResource("7_78q5w")
+
+[node name="Sword" type="Bone2D" parent="Skeleton2D" unique_id=1755985729]
+position = Vector2(-27.292582, -11.011615)
+rest = Transform2D(1, 0, 0, 1, -27.292582, -11.011615)
+auto_calculate_length_and_angle = false
+length = 72.0
+bone_angle = 0.0
+
+[node name="Projection" type="Node2D" parent="Skeleton2D/Sword" unique_id=139744652]
+
+[node name="SlabSword" type="Sprite2D" parent="Skeleton2D/Sword/Projection" unique_id=1146564378]
+z_index = 2
+position = Vector2(52.5, 0)
+texture = ExtResource("9_w0qsq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1406888021]
+callback_mode_process = 2
+libraries/ = SubResource("AnimationLibrary_y2w5e")

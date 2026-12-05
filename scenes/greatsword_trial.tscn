@@ -1,0 +1,97 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/greatsword_trial.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/battlefield.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/greatsword_hero.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/units/character_3.tscn" id="4"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui.ttc" id="5"]
+[ext_resource type="Animation" path="res://assets/hero/greatsword_skin/sweep.tres" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/units/greatsword_sweep_rig.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/units/greatsword_trail.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/units/training_dummy.tscn" id="13"]
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(0.06, 0.10, 0.11, 0.92)
+border_width_bottom = 2
+border_color = Color(0.83, 0.61, 0.28, 0.85)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+
+[node name="GreatswordTrial" type="Node2D"]
+script = ExtResource("1")
+training_dummy = ExtResource("13")
+
+[node name="Battlefield" parent="." instance=ExtResource("2")]
+
+[node name="Actors" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Hero" type="Node2D" parent="Actors"]
+script = ExtResource("3")
+sweep_animation = ExtResource("9")
+
+[node name="Rig" parent="Actors/Hero" instance=ExtResource("4")]
+
+[node name="BoneSweep" parent="Actors/Hero" instance=ExtResource("11")]
+legacy_cut_trail = false
+
+[node name="BladeTrail" parent="Actors/Hero" instance=ExtResource("12")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.12, 1.12)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="HUD"]
+offset_left = 28.0
+offset_top = 25.0
+offset_right = 531.0
+offset_bottom = 177.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Card")
+
+[node name="Title" type="Label" parent="HUD/Panel"]
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 482.0
+offset_bottom = 47.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 27
+theme_override_colors/font_color = Color(0.96, 0.88, 0.71, 1)
+text = "大剑英雄 · 假人试斩"
+
+[node name="Controls" type="Label" parent="HUD/Panel"]
+offset_left = 20.0
+offset_top = 47.0
+offset_right = 482.0
+offset_bottom = 79.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.82, 0.87, 0.82, 1)
+text = "WASD 移动　左键横扫　Tab 慢放　R 重置"
+
+[node name="AnimationMode" type="Label" parent="HUD/Panel"]
+offset_left = 20.0
+offset_top = 79.0
+offset_right = 482.0
+offset_bottom = 105.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.82, 0.87, 0.82, 1)
+text = "Q 旋风斩　假人与士兵共用短受击"
+
+[node name="Status" type="Label" parent="HUD/Panel"]
+offset_left = 20.0
+offset_top = 111.0
+offset_right = 482.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("5")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.99, 0.81, 0.49, 1)
+text = "假人归零　选择挥砍方向"

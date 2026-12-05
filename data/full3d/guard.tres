@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Full3dUnitProfile" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/full3d/adventurers/Characters/gltf/Knight.glb" id="1_u51yp"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_unit_profile.gd" id="2_uopiu"]
+[ext_resource type="Resource" path="res://data/shield_guard.tres" id="3_agcgm"]
+
+[resource]
+script = ExtResource("2_uopiu")
+title = "盾剑卫队"
+stats = ExtResource("3_agcgm")
+model = ExtResource("1_u51yp")
+hidden_meshes = PackedStringArray("1H_Sword_Offhand", "Badge_Shield", "Rectangle_Shield", "Spike_Shield", "2H_Sword")
+shield_mesh = &"Round_Shield"
+attack_clips = Array[StringName]([&"1H_Melee_Attack_Slice_Diagonal"])
+model_scale = 0.75

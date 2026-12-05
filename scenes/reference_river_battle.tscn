@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/battle.tscn" id="battle"]
+[ext_resource type="PackedScene" path="res://scenes/reference_river_battlefield.tscn" id="map"]
+
+[node name="ReferenceRiverBattle" instance=ExtResource("battle")]
+battlefield_scene = ExtResource("map")
+
+[node name="Camera2D" parent="." index="1"]
+position = Vector2(755, -116)
+zoom = Vector2(0.60, 0.60)

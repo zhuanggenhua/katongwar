@@ -52,3 +52,25 @@ python tools/import_character_maker.py 'E:\zhanggenhua\temp\换皮测试\卡通�
 原生动作 9,582 项检查通过，覆盖源曲线与 Godot 实际姿态、一次命中、暂停、状态复位、PNG 枢轴、死亡、最后一击后的死亡与胜利动作。原战斗 30 项检查通过。
 
 临时近景核对使用正式四套场景实例，在相同朝向、时间点查看 Attack 0.500 / 0.917 / 1.000 / 1.167 / 1.833、Jump Attack 0.817、Stun 0.600、Dead1 / Dead2 0.500；这里只做等比放大以检查挂点，没有改图。诊断图片、录制暂存、日志全部位于工程外的本次会话 work 目录，唯一维护来源仍是本正式工程。
+
+## 大剑英雄旋风斩
+
+2026-12-04 用户确定采用修改前的旧版骨骼动作，作为后续技能动作与特效测试基线。正式试斩使用现有 `Skeleton2D`、基础 `AnimationPlayer` 姿势及 `greatsword_sweep_rig.gd` 的 `pose_whirlwind`，动作长 1.24 秒。
+
+旧版辅助来源为 [Michael Games 的 ARPG 示例](https://github.com/michaelmalaska/aarpg-tutorial/blob/main/Player/player.tscn)中的俯视单手剑 `charge_attack`。源动画驱动 `Sprite2D:frame` 的 66–73 帧，仅用于刀路和前后遮挡分析。双手大剑的完整同视角动作主参考仍待核实。
+
+Guts 横版回旋参考试做被用户因视角不符否决。该试做录屏保留在工程外的原对照页，标明已否决及来源，正式角色场景恢复原资源引用。视角匹配遵循 [ADR 0006](.spec/decisions/0006-topdown-action-reference-view.md)。
+
+每个目标每次技能结算一次。结束相位在本物理步结算后清除，避免卡顿跨过结束点时漏击。`tests/hero_tests.gd` 覆盖当前基线的固定剑长与贴图、左右镜像尺寸、回到横扫和待机、正式 Q 输入、连续释放、六个范围内目标各命中一次及跨结束点结算。原横版试做特有的水平刀路和提剑时间断言随该动作退出正式入口而移除，当前测试按恢复后的基线验证。
+
+## 训练假人分件换皮与特效
+
+`RunHeroPrototype.cmd` 当前只展示一个面向玩家角色的假人，继承 `character_3.tscn`，v7沿用原Head（67×52）、Body（44×48）、Chest（78×70）、Shield（52×58）及Sword（120×61）五个槽位，保留原层级、枢轴、offset、影子与 `native_library.tres`。头、衣身、盾按对应原部件＋用户认可母版两图生成；躯干与木剑复用原包。具体输入与导出记录见[来源记录](assets/hero/training/SOURCES.md)。旧木柱和整身假人贴图均已退出当前运行引用；多目标只用于范围伤害回归夹具。
+
+原包没有独立Hit/Hurt，历史Stun前段占位不算受击。用户随后授权自主制作，当前假人和普通士兵共用项目新作`reactions/Hit`，0.30秒非循环，时长读取同一Animation；RESET后播放并回Idle。原分件、装备、形象不变，八条关节轨道只做位置／旋转。来源与实际关键姿势验收见[Hit说明](data/animations/README.md)。原20段和Stun曲线未改；网页在普通列表展示项目新Hit，不恢复project_hurt派生项或专用入口。
+
+修复核验：实际原剑盾兵与假人分别由receive_hit/step_visual驱动，在0.04、0.10、0.20秒比较头、身和持剑节点局部Transform；0.25秒均回Idle，慢放、重复命中和跨帧恢复也在原英雄回归内核验。9张同步捕获覆盖进入、0.10/0.217秒推进、0.233秒退出及0.30/0.50秒待机，由主代理和Terry复看；不把抽样检查称为全动作视觉覆盖。
+
+v4旧造型在原Head和Chest槽位内重画为无耳布包X头、T形草束短袖，现已由无脸布包剑盾v5替代。历史输入和被退回候选见 `generation-prompts-v4.json`，当前五部件输入见 `generation-prompts-v5.json`。源动作对照为同镜头、同相位的原角色与换皮假人，造型审阅不替代动作验收。
+
+英雄的横扫与旧版旋风斩仍用原骨骼、贴图、尺寸和时间轴。`GreatswordTrail` 只记录实际刃路。pixelfx 库的横扫／旋风斩／命中原样例已另外导出校验，尚未替换当前效果，不能将库预览当项目成品。假人仅累计测试伤害，不重复实现护甲或盾牌。

@@ -1,0 +1,60 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-12-04",
+  "mode": "original component texture reskin; original inherited character_3 scene and AnimationPlayer retained",
+  "parts": [
+    {
+      "slot": "Visual/Body/Head",
+      "prompt": "Edit the FIRST reference image as ONE HEAD COMPONENT TEXTURE for an EXISTING separated-part 2D character rig. This is a component reskin, NOT a new character.\nSource slot: Visual/Body/Head. Original texture canvas 67x52, centered pivot (33.5,26), existing head silhouette and orientation as shown. Preserve the original horizontal chibi head shape, silhouette, thick dark contour and transparent canvas arrangement. Keep the silhouette's small left side nub as a tied cloth nub instead of a human ear, without changing the outline footprint. The existing rig supplies all motion; generate NO body, NO neck, NO limbs, NO clothes, NO stand, NO ground shadow and NO background.\nChange ONLY the white interior into a simple warm pale-tan stuffed cloth head for a training mannequin. A single simple dark stitched seam near the lower-left front, no face or eyes. Two flat tan color planes at most, hard-edged fill and a modest side shade, no texture weave, no gradients, no fabric wrinkles or realistic shading. Second reference (original straw bundle) only defines the game's warm ochre/tan palette and flat cartoon treatment. Match the original head component's clean near-black outline exactly in visual treatment. NO new silhouette, NO tall egg-shaped head, NO full mannequin. Only the original-shaped isolated HEAD sprite, filling the same relative area of the canvas, genuine transparent alpha background.",
+      "source": "a3c60b394d099132f99cf9a5d2fffdc0.tres",
+      "canvas": [
+        67,
+        52
+      ],
+      "original_ink": [
+        1,
+        1,
+        66,
+        51
+      ],
+      "image": "exec-2671b82f-b127-41a7-8474-87dec1c29a34.png",
+      "file": "mannequin_head.png"
+    },
+    {
+      "slot": "Visual/Body",
+      "prompt": "Edit FIRST reference as ONE BODY COMPONENT TEXTURE for the EXISTING original 2D character rig. Source slot Visual/Body, original canvas 44x48 pixels, centered pivot (22,24). This is not a new whole character.\nPreserve the first reference's compact rounded oval body outline, its upright orientation, simple bold near-black contour and transparent margins. Replace only the plain white interior with warm tan stuffed-cloth coloring and one small simple stitched seam at the lower side. Second reference (existing straw bundle) provides original game flat warm ochre/tan color treatment only. Use two flat solid fill colors maximum; no cloth weave, no noise, no gradients, no realistic wrinkles. No head, neck, face, hands, arms, legs, feet, rope belt, cape, stand, weapon or shadow. The cloth wrap and head are separate existing slots; do not paint any of them into this body component. Deliver ONLY this small original-shaped OVAL BODY PART on genuine transparent alpha background. Match the original silhouette footprint and center position, do not create a new body shape or a full mannequin.",
+      "source": "c60d8c7670bd94516400646cdfac1020.tres",
+      "canvas": [
+        44,
+        48
+      ],
+      "original_ink": [
+        2,
+        2,
+        43,
+        47
+      ],
+      "image": "exec-543eb1a0-8d22-4954-a200-98ec339c0462.png",
+      "file": "mannequin_body.png"
+    },
+    {
+      "slot": "Visual/Body/Chest",
+      "prompt": "Edit FIRST reference as ONE CHEST/CLOTH-OVERLAY COMPONENT for an EXISTING separated-part 2D character rig, NOT a new whole character.\nExisting slot: Visual/Body/Chest, original 78x70 canvas, centered pivot (39,35), texture footprint mainly inside x6..66 y11..58. Preserve that compact chest/garment footprint and anchoring arrangement. The source is a simple blue cape/garment piece; replace it with a simple warm-tan stuffed cloth wrap/tunic overlay for a training mannequin, viewed at the same 3/4 orientation. A short rope tie across its middle and a few broad golden straw tips peeking out at the two cut cloth sides. These are just the edges of the garment overlay, NOT new human arms or limb artwork. Keep it compact within the original garment footprint, with a slight uneven cloth hem. No head, face, body silhouette below the garment, hand, arm, leg, boot, wood pole, stand, weapon or shadow. The existing original rig and separate Head and Body textures supply those parts.\nSecond reference (original straw bundle) ONLY defines the warm golden straw color, flat broad color planes and simple dark cartoon contour. Two/three flat colors maximum, clean thick dark outlines matching the original component, sparse rope marks, no weave texture, no realistic folds or gradients, no decorative costume or equipment. The output is ONLY this isolated CHEST OVERLAY sprite on genuine transparent alpha, keep the rest of canvas empty. Do not draw a full mannequin or rearrange the asset into a new character.",
+      "source": "14b019a6e9dbe79e0887d3040ae43e09.tres",
+      "canvas": [
+        78,
+        70
+      ],
+      "original_ink": [
+        6,
+        11,
+        66,
+        58
+      ],
+      "image": "exec-74099eb1-4c0d-4acf-ad9d-8183f4d4ab4c.png",
+      "file": "mannequin_wrap.png"
+    }
+  ],
+  "reference_roles": "Each call uploaded the actual corresponding extracted original component plus assets/world/Straw_02.png; no whole-character master used.",
+  "import": "Crop transparent excess, scale isotropically into original ink bounding box, center within that box on original-size canvas. No deformation or new skeleton."
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "part": "head",
+    "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-043e2086-3dbc-45d1-b71d-5362c36dee08.png",
+    "crop": [
+      116,
+      42,
+      1286,
+      1065
+    ],
+    "original_canvas": [
+      67,
+      52
+    ],
+    "original_ink": [
+      1,
+      1,
+      66,
+      51
+    ],
+    "scale": 0.04887585532746823,
+    "scaled_size": [
+      57,
+      50
+    ],
+    "offset": [
+      5,
+      1
+    ],
+    "output": "E:\\zhanggenhua\\temp\\project\\ForestLegions\\assets\\hero\\training\\mannequin_head_straw_v6.png",
+    "sha256": "3d309701a3b99780d6545e6607cee38f90d100d71ed606015d1f67b66a489a8a",
+    "method": "uniform resize and translation into actual original visible footprint; no deformation or new smaller target"
+  },
+  {
+    "part": "body",
+    "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-c609e8f9-3ef2-491b-a38c-dae5de16b6ab.png",
+    "crop": [
+      213,
+      169,
+      956,
+      1193
+    ],
+    "original_canvas": [
+      44,
+      48
+    ],
+    "original_ink": [
+      2,
+      2,
+      43,
+      47
+    ],
+    "scale": 0.0439453125,
+    "scaled_size": [
+      33,
+      45
+    ],
+    "offset": [
+      6,
+      2
+    ],
+    "output": "E:\\zhanggenhua\\temp\\project\\ForestLegions\\assets\\hero\\training\\mannequin_body_straw_v6.png",
+    "sha256": "a1447882e8e6ce9383a77fc0ec28979b35b7eb74f6f71f00617b10158aecdf01",
+    "method": "uniform resize and translation into actual original visible footprint; no deformation or new smaller target"
+  },
+  {
+    "part": "wrap",
+    "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-15ef15c6-e622-4699-92f5-cb4572f2f267.png",
+    "crop": [
+      84,
+      291,
+      1243,
+      1064
+    ],
+    "original_canvas": [
+      78,
+      70
+    ],
+    "original_ink": [
+      6,
+      11,
+      66,
+      58
+    ],
+    "scale": 0.05176876617773943,
+    "scaled_size": [
+      60,
+      40
+    ],
+    "offset": [
+      6,
+      14
+    ],
+    "output": "E:\\zhanggenhua\\temp\\project\\ForestLegions\\assets\\hero\\training\\mannequin_wrap_straw_v6.png",
+    "sha256": "9a47db151e8673d8e61d09bbc5afc8b0a46f93f044189fd0e6686a0021778f40",
+    "method": "uniform resize and translation into actual original visible footprint; no deformation or new smaller target"
+  },
+  {
+    "part": "shield",
+    "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-8721a10b-f55c-4107-a2ed-dfdd7deb9936.png",
+    "crop": [
+      175,
+      240,
+      1012,
+      1117
+    ],
+    "original_canvas": [
+      52,
+      58
+    ],
+    "original_ink": [
+      10,
+      10,
+      41,
+      43
+    ],
+    "scale": 0.037037037037037035,
+    "scaled_size": [
+      31,
+      32
+    ],
+    "offset": [
+      10,
+      10
+    ],
+    "output": "E:\\zhanggenhua\\temp\\project\\ForestLegions\\assets\\hero\\training\\mannequin_shield_straw_v6.png",
+    "sha256": "1c0b5b98c025448595e9a14e989eb8bd0eaf95fd898ddc28347d736bd4226721",
+    "method": "uniform resize and translation into actual original visible footprint; no deformation or new smaller target"
+  },
+  {
+    "part": "sword",
+    "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-8a856a05-b0ea-4987-9daf-3bb0d0f7d10d.png",
+    "crop": [
+      200,
+      232,
+      1563,
+      661
+    ],
+    "original_canvas": [
+      120,
+      61
+    ],
+    "original_ink": [
+      15,
+      15,
+      90,
+      45
+    ],
+    "scale": 0.055025678650036686,
+    "scaled_size": [
+      75,
+      24
+    ],
+    "offset": [
+      15,
+      18
+    ],
+    "output": "E:\\zhanggenhua\\temp\\project\\ForestLegions\\assets\\hero\\training\\mannequin_sword_straw_v6.png",
+    "sha256": "914c9cfa3524a0252187469278501f809e7f9804dc11e00ff3bbe4f242bac959",
+    "method": "uniform resize and translation into actual original visible footprint; no deformation or new smaller target"
+  }
+]

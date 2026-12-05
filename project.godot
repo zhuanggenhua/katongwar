@@ -3,9 +3,9 @@ config_version=5
 [application]
 config/name="异世界生活"
 run/max_fps=60
-run/main_scene="res://scenes/battle.tscn"
+run/main_scene="res://scenes/walled_town_session.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/description="40v40 编队战斗原型。取消等级；敌我共享规则。"
+config/description="日常进村与同图守村的 2D 原型。"
 
 [autoload]
 McpInteractionServer="*res://scripts/mcp_bridge.gd"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Full3dUnitProfile" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/units/character_5.tscn" id="1_2if8y"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_unit_profile.gd" id="2_u6i4j"]
+[ext_resource type="Resource" path="res://data/spears.tres" id="3_lst23"]
+
+[resource]
+script = ExtResource("2_u6i4j")
+title = "长枪阵列"
+stats = ExtResource("3_lst23")
+native_scene = ExtResource("1_2if8y")
+hidden_meshes = PackedStringArray()
+walk_clip = &"Walk"
+run_clip = &"Run"
+death_clip = &"Dead1"
+hit_clip = &"Stun"
+attack_clips = Array[StringName]([&"Attack"])
+attack_contact_fraction = 0.5454545256198354
+walk_reference_speed = 3.0
+run_reference_speed = 4.3

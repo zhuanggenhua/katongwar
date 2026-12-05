@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>角色工作台 · 异世界生活</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/viewer.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">异</span><div><h1>角色工作台</h1><p>异世界生活 <span class="brand-divider">/</span> 动作与特效</p></div></div>
+    <div class="build-info"><span id="build-status" role="status">正在连接素材库</span><button id="rebuild" class="button secondary">刷新素材</button></div>
+  </header>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <div class="workspace">
+    <aside class="sidebar">
+      <label class="search-label" for="search">素材搜索</label>
+      <input id="search" type="search" placeholder="角色、动作、特效…" autocomplete="off">
+      <nav class="mode-nav" aria-label="预览范围">
+        <button data-mode="characters" class="active"><span>全部角色</span><span id="character-count" class="count">—</span></button>
+        <button data-mode="animations"><span>角色动画墙</span><span id="animation-scope" class="nav-hint">已接入</span></button>
+        <button data-mode="effects"><span>特效与技能组合</span><span id="effect-count" class="count">—</span></button>
+      </nav>
+      <div class="sidebar-heading">角色目录 <span id="catalog-count"></span></div>
+      <div id="catalog" class="catalog" aria-label="选择角色"></div>
+      <div class="sidebar-note">播放内容来自正式工程。<br>源动作、游戏使用与未接入样例分别标记。</div>
+    </aside>
+    <main>
+      <section class="view-heading">
+        <div><p id="view-eyebrow" class="eyebrow">素材总览</p><h2 id="view-title">全部角色</h2><p id="view-description">同一时钟播放，直接对照造型、动作与特效。</p></div>
+        <div class="view-options"><label id="action-label">统一动作 <select id="global-action"><option value="">各自默认动作</option></select></label><label id="effect-filter-label" hidden>显示 <select id="effect-filter"><option value="all">全部特效与组合</option><option value="combo">技能组合</option><option value="effect">独立特效</option></select></label><span id="visible-count" class="view-count"></span></div>
+      </section>
+      <section class="display-controls" aria-label="画面设置">
+        <label class="check" id="include-source-label"><input id="include-source" type="checkbox">包含未接入动作</label>
+        <label>背景 <select id="background"><option value="checker">透明棋盘</option><option value="dark">深色</option><option value="light">浅色</option><option value="field">草地色</option></select></label>
+        <label>缩放 <input id="zoom" type="range" min="0.4" max="2" step="0.1" value="1"><output id="zoom-value">100%</output></label>
+        <label class="check"><input id="mirror" type="checkbox">镜像</label>
+        <span class="control-divider"></span>
+        <label class="check"><input id="character-layer" type="checkbox" checked>角色</label>
+        <label class="check"><input id="effect-layer" type="checkbox" checked>特效</label>
+        <span id="renderer-status" class="renderer-status"></span>
+      </section>
+      <p id="action-feedback" class="action-feedback" role="status" hidden></p>
+      <div id="empty" class="empty-state" role="status"><span class="loading-dot"></span><h3>正在载入正式素材</h3><p>首次导出可能需要一点时间，完成后会自动显示。</p></div>
+      <section id="cards" class="preview-grid" aria-label="动画预览"></section>
+      <details id="warnings-section" class="source-notes" hidden><summary>素材核验提示 <span id="warnings-count"></span></summary><ul id="warnings"></ul></details>
+      <footer class="page-foot">原生骨骼与游戏特效由正式工程采样 · 网页仅播放，不改动作与命中逻辑</footer>
+    </main>
+  </div>
+  <section class="transport" aria-label="同步播放控制">
+    <div class="transport-buttons"><button id="play" class="button primary" aria-label="暂停">暂停</button><button id="previous-frame" class="button secondary" title="上一采样帧（左方向键）">上一帧</button><button id="next-frame" class="button secondary" title="下一采样帧（右方向键）">下一帧</button></div>
+    <div class="timeline-group"><div class="timeline-meta"><span>同步时间轴</span><output id="time-label">0.00 / 0.00 秒</output></div><input id="timeline" type="range" min="0" max="1" step="0.001" value="0" aria-label="播放时间"><div id="events" class="timeline-events"></div></div>
+    <div class="transport-options"><label>速度 <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label><label class="check"><input id="repeat" type="checkbox" checked>循环</label></div>
+  </section>
+</body>
+</html>

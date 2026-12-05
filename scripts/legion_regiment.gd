@@ -36,7 +36,9 @@ var engaged_count: int = 0
 var layout_count: int = 0
 var crossing_phase: int = 0
 var crossing_id: int = -1
-var crossing_y: float = 96.0
+var terrain_revision: int = -1
+var crossing_x: float = 0.0
+var crossing_y: float = 0.0
 var crossing_direction: float = 1.0
 var crossing_files: int = 4
 var crossing_front: Vector2 = Vector2.RIGHT
@@ -128,7 +130,7 @@ func order(point: Vector2, front: Vector2, width: int = 0) -> void:
         s.set_melee_focus(null)
         if s.alive and s.attack_time>0.0:s.cancel_attack()
     if crossing_phase!=2:
-        if absf(center.x)>156.0:layout_count=living_count()
+        layout_count=living_count()
         crossing_phase=0
         crossing_id=-1
     destination = point

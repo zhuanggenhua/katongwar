@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Full3dUnitProfile" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/full3d/adventurers/Characters/gltf/Rogue_Hooded.glb" id="1_iumrc"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_unit_profile.gd" id="2_qogks"]
+[ext_resource type="Resource" path="res://data/archers.tres" id="3_7fuks"]
+
+[resource]
+script = ExtResource("2_qogks")
+title = "林地弩手"
+stats = ExtResource("3_7fuks")
+model = ExtResource("1_iumrc")
+hidden_meshes = PackedStringArray("Knife_Offhand", "1H_Crossbow", "Knife", "Throwable")
+attack_clips = Array[StringName]([&"2H_Ranged_Shoot"])
+attack_contact_fraction = 0.25
+model_scale = 0.75

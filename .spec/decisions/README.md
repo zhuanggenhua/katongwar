@@ -14,3 +14,11 @@
 |------|------|------|
 | 0001 | [现阶段采用 GDScript 承载战术会战](0001-gdscript-battle-runtime.md) | 采用 |
 | 0002 | [独立持有攻击命中时间线](0002-combat-resolution.md) | 采用 |
+| 0003 | [大剑英雄采用统一骨骼表现](0003-greatsword-bone-presentation.md) | 采用 |
+| 0004 | [耗时例行任务可委派给 Terry High](0004-routine-task-delegation.md) | 采用；参考筛选配置由0008明确 |
+| 0005 | [角色动作参考优先检索同类 2D 素材](0005-2d-action-reference-priority.md) | 采用，由 0006 补充 |
+| 0006 | [俯视角色动作主参考必须匹配实际视角](0006-topdown-action-reference-view.md) | 采用 |
+| 0007 | [参考搜集类例行工作优先委派 Luna](0007-luna-reference-research.md) | 默认模型由0008取代 |
+| 0008 | [参考检索与视觉筛选改用 Terry High](0008-terry-reference-screening.md) | 采用 |
+| 0009 | [停止全部3D试验并以源码对照前置2D修改](0009-pure-2d-source-reference-gate.md) | 采用；执行次序由0010纠正 |
+| 0010 | [场景优先，按同职责场景参考与源数据验证](0010-scene-first-reference.md) | 场景优先保留；镇区参考对象误读，当前按游戏设计中的Legatus战斗地图纠正 |

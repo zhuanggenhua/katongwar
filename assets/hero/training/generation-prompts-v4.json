@@ -1,0 +1,78 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-12-04",
+  "mode": "Repaint attachment identity inside unchanged slots; preserve rig/canvas/anchor, not human-ear/cape silhouette.",
+  "parts": {
+    "head": {
+      "canvas": [
+        67,
+        52
+      ],
+      "prompt": "EDIT ONE EXISTING RIG HEAD COMPONENT, not a whole character. Reference 1 is the CURRENT REJECTED head texture and is only an edit target / slot reference. Its human EAR and human bald-head shape are WRONG and must be removed, not preserved. Keep the component's centered anchor and original 67x52 destination canvas contract, but REPLACE the shape inside it.\nMake the head of a stuffed TRAINING DUMMY: a small rounded-square burlap sack, subtly flattened top with two little folded cloth corners, softly squared bottom, a clear simple stitched X on the front. No ears, no nose, no eyes, no mouth, no skin, no hair, no neck. Pale warm cream/tan cloth, one hard-edged ochre side plane, bold near-black cartoon contour, sparse flat fill only. The square sack silhouette and X stitch must read clearly at small size.\nReference 2 (Elthen training dummy preview) is ONLY the dummy's stuffed-cloth identity/structure reference, not pixel rendering or equipment. Reference 3 (the original straw bundle) is ONLY palette and flat cartoon treatment from our game. Do not draw anyone from these references.\nGenerate ONLY this isolated SACK HEAD COMPONENT centered on genuine transparent alpha. NO body, torso, arm, sleeve, waist, leg, cape, stand, rope belt, weapon, shield, target ring, UI or background. The separate existing Body and Chest slots and original animations are reused unchanged in the engine. This is a replacement head attachment, never a full mannequin. Preserve the canvas/anchor contract, NOT the rejected human ear or silhouette.",
+      "initial_output": "exec-2fc79e50-5ff1-4e49-b165-a2dc8bb083fe.png",
+      "initial_rejection": "Two top cloth corners read as ears.",
+      "cleanup_prompt": "Edit this isolated HEAD COMPONENT only. The two projecting triangular points on the upper left and upper right read as animal ears and are WRONG. REMOVE BOTH PROJECTIONS completely. Replace the top contour with one plain gently rounded horizontal sack edge joining smoothly into the left and right sides. No ears, no horns, no tied projections, no top corners sticking out. Keep the rounded-square stuffed burlap sack head, the cream/tan two-tone fill, bold dark contour and large front X stitch. Keep it a clean plain cloth target head. No head below/body/neck/human face/limbs/background, no new decorations. Same centered component, genuine transparent alpha. This is only an earless rounded-square HEAD ATTACHMENT for an existing rig.",
+      "final_output": "exec-5b2892cc-88f4-4649-b634-067f82c4a8ea.png",
+      "file": "mannequin_head.png",
+      "import_box": [
+        1,
+        1,
+        66,
+        51
+      ],
+      "actual_ink_size": [
+        58,
+        50
+      ]
+    },
+    "chest": {
+      "canvas": [
+        78,
+        70
+      ],
+      "prompt": "EDIT ONE CHEST OVERLAY COMPONENT for our EXISTING separated-part character rig. Reference 1 is the current WRONG cape-shaped overlay; its slanted CAPE silhouette is rejected. Preserve only its slot contract: original canvas 78x70, centered pivot (39,35), artwork fits mostly x6..66 y11..58, same 3/4 camera. The outline MAY change inside that slot.\nRedraw this as the PADDED T-SHAPED TORSO of a sword-training DUMMY: straight broad shoulders, two SHORT HORIZONTAL STUFFED CLOTH SLEEVE ENDS, a small cluster of golden straw sticking out from each open side end, and a short simple rope tie across the waist. Keep it squat, centered and nearly symmetrical, torso stops at waist with a simple hem. It must read as a straw-filled training mannequin torso, not a cape, robe or live person's outfit. No long cape tail and no diagonal open cape panel. Short stuffed sleeve shapes belong entirely to THIS overlay image, not new arm bones.\nReference 2 (the Elthen dummy preview) is the functional shape reference: stuffed cloth chest and short horizontal ends; do not copy pixel rendering, shield, weapon, other characters, or head. Reference 3 (original game straw) supplies simple flat warm palette, bold dark outline and low detail density. Warm cream/tan cloth with one broad ochre shade, short gold straw, very few marks, clean smooth near-black outline. No realistic weave or gradients.\nOnly the CHEST/TORSO OVERLAY component on genuine transparent alpha. NO head, face, human hands, full arms, legs, boots, lower-body oval, support post, base, ground, shadow, target ring, weapon or backdrop. The original Body and Head nodes are separate and reused. No full character drawing. Preserve canvas/pivot/mode, not the rejected cape silhouette.",
+      "final_output": "exec-af129f6c-7993-4721-a932-5beac6a0a3fb.png",
+      "file": "mannequin_wrap.png",
+      "import_box": [
+        2,
+        10,
+        76,
+        60
+      ],
+      "actual_ink_size": [
+        74,
+        49
+      ]
+    },
+    "body": {
+      "file": "mannequin_body.png",
+      "status": "unchanged from v3",
+      "canvas": [
+        44,
+        48
+      ]
+    }
+  },
+  "actual_inputs": {
+    "head": [
+      "v3 mannequin_head.png (rejected human-ear edit target, snapshot previous_v3_mannequin_head.png in delivery)",
+      "Elthen original frame 0 (dummy identity only)",
+      "assets/world/Straw_02.png (palette)"
+    ],
+    "head_cleanup": [
+      "exec-2fc79e50-5ff1-4e49-b165-a2dc8bb083fe.png"
+    ],
+    "chest": [
+      "v3 mannequin_wrap.png (rejected cape edit target, snapshot previous_v3_mannequin_wrap.png in delivery)",
+      "Elthen original frame 0 (stuffed torso identity only)",
+      "assets/world/Straw_02.png (palette)"
+    ]
+  },
+  "animation": {
+    "source": "assets/character_maker/animations/native_library.tres::Stun",
+    "source_length": 2,
+    "source_loop": true,
+    "current": "play one full source cycle at original speed then Idle; length read from resource",
+    "not_claimed": "No independent short Hit/Hurt was found in matching packs; the two-second Stun is dizziness, not a dedicated hit recoil."
+  }
+}

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Full3dUnitProfile" format=3]
+
+[ext_resource type="PackedScene" path="res://assets/full3d/adventurers/Characters/gltf/Knight.glb" id="1_wtlhs"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_unit_profile.gd" id="2_658qw"]
+[ext_resource type="Script" path="res://scripts/troop_stats.gd" id="3_bcxyd"]
+
+[sub_resource type="Resource" id="Resource_uwg0b"]
+script = ExtResource("3_bcxyd")
+title = "大剑卫队"
+role = 3
+health = 90.0
+damage = 15.0
+speed = 69.0
+reach = 48.0
+shield = 0.0
+
+[resource]
+script = ExtResource("2_658qw")
+title = "大剑卫队"
+stats = SubResource("Resource_uwg0b")
+model = ExtResource("1_wtlhs")
+hidden_meshes = PackedStringArray("1H_Sword_Offhand", "Badge_Shield", "Rectangle_Shield", "Spike_Shield", "1H_Sword", "Round_Shield")
+idle_clip = &"2H_Melee_Idle"
+attack_clips = Array[StringName]([&"2H_Melee_Attack_Chop"])
+attack_contact_fraction = 0.51
+model_scale = 0.75

@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arrow_tower.gd" id="1_ofjih"]
+[ext_resource type="Texture2D" path="res://assets/fortifications/east_gate_masonry.png" id="2_0t7n8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rx8wh"]
+atlas = ExtResource("2_0t7n8")
+region = Rect2(0, 98, 724, 238)
+filter_clip = true
+
+[node name="EastCurtain" type="Sprite2D" unique_id=2099312997 groups=["map_obstacle"]]
+script = ExtResource("1_ofjih")
+deck_height = 52.0
+deck_slots = PackedVector2Array(-14, -112, -14, -71, -14, -30, -14, 11, -14, 52, -14, 93, -14, 134, -14, 175, -14, 216)
+entrance_offset = Vector2(-108, 0)
+staging_offset = Vector2(-195, 0)
+interaction_area = Rect2(-82, -249.9, 164, 499.8)
+metadata/footprint = Vector2(154, 500.8)
+metadata/fortification_name = "城墙"
+
+[node name="MasonryAndWalkway0" type="Sprite2D" parent="." unique_id=1627067891]
+position = Vector2(0, -214.2)
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_rx8wh")
+
+[node name="MasonryAndWalkway1" type="Sprite2D" parent="." unique_id=390580445]
+position = Vector2(0, -142.8)
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_rx8wh")
+
+[node name="MasonryAndWalkway2" type="Sprite2D" parent="." unique_id=60075607]
+position = Vector2(0, -71.4)
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_rx8wh")
+
+[node name="MasonryAndWalkway3" type="Sprite2D" parent="." unique_id=1366004886]
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_rx8wh")
+
+[node name="MasonryAndWalkway4" type="Sprite2D" parent="." unique_id=659522155]
+position = Vector2(0, 71.4)
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_rx8wh")
+
+[node name="MasonryAndWalkway5" type="Sprite2D" parent="." unique_id=861001897]
+position = Vector2(0, 142.8)
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_rx8wh")
+
+[node name="MasonryAndWalkway6" type="Sprite2D" parent="." unique_id=393321474]
+position = Vector2(0, 214.2)
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_rx8wh")

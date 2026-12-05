@@ -1,0 +1,301 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/arrow_tower.gd" id="1_ado3j"]
+[ext_resource type="Texture2D" path="res://assets/world/Forest_Road.png" id="2_jril0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_va410"]
+resource_name = "Facing"
+atlas = ExtResource("2_jril0")
+region = Rect2(581, 1626, 535, 86)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hnt20"]
+resource_name = "Tread"
+atlas = ExtResource("2_jril0")
+region = Rect2(603, 1573, 73, 31)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yi6ex"]
+resource_name = "Slabs"
+atlas = ExtResource("2_jril0")
+region = Rect2(615, 1620, 500, 94)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dah6f"]
+resource_name = "Stringcourse"
+atlas = ExtResource("2_jril0")
+region = Rect2(600, 1572, 76, 35)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4yrb"]
+resource_name = "Capstone"
+atlas = ExtResource("2_jril0")
+region = Rect2(555, 1568, 42, 46)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ggxbt"]
+resource_name = "Shadow"
+atlas = ExtResource("2_jril0")
+region = Rect2(603, 1597, 73, 10)
+filter_clip = true
+
+[node name="WallDeck" type="Sprite2D" unique_id=457646331 groups=["arrow_tower", "map_obstacle"]]
+script = ExtResource("1_ado3j")
+deck_height = 86.0
+deck_slots = PackedVector2Array(-165, 17, -83, 17, 0, 17, 83, 17, 165, 17, -125, -13, -42, -13, 42, -13, 125, -13)
+entrance_offset = Vector2(0, -153)
+staging_offset = Vector2(0, -208)
+interaction_area = Rect2(-208, -165, 416, 197)
+metadata/footprint = Vector2(416, 58)
+metadata/fortification_name = "城墙"
+
+[node name="InnerStair" type="Node2D" parent="." unique_id=431828019]
+
+[node name="Landing" type="Sprite2D" parent="InnerStair" unique_id=1350084643]
+modulate = Color(0.68235296, 0.73333335, 0.7372549, 1)
+position = Vector2(-41, -165)
+scale = Vector2(0.15327103, 0.29069766)
+texture = SubResource("AtlasTexture_va410")
+centered = false
+
+[node name="Step1" type="Sprite2D" parent="InnerStair" unique_id=618958628]
+modulate = Color(0.82, 0.86, 0.85, 1)
+position = Vector2(-39.5, -157)
+scale = Vector2(1.0821918, 0.27419356)
+texture = SubResource("AtlasTexture_hnt20")
+centered = false
+
+[node name="Step2" type="Sprite2D" parent="InnerStair" unique_id=1763252612]
+modulate = Color(0.848, 0.88, 0.87, 1)
+position = Vector2(-38.9, -150)
+scale = Vector2(1.0657535, 0.27419356)
+texture = SubResource("AtlasTexture_hnt20")
+centered = false
+
+[node name="Step3" type="Sprite2D" parent="InnerStair" unique_id=1312241505]
+modulate = Color(0.876, 0.9, 0.89, 1)
+position = Vector2(-38.3, -143)
+scale = Vector2(1.0493151, 0.27419356)
+texture = SubResource("AtlasTexture_hnt20")
+centered = false
+
+[node name="Step4" type="Sprite2D" parent="InnerStair" unique_id=1146485718]
+modulate = Color(0.904, 0.92, 0.91, 1)
+position = Vector2(-37.7, -136)
+scale = Vector2(1.0328767, 0.27419356)
+texture = SubResource("AtlasTexture_hnt20")
+centered = false
+
+[node name="Step5" type="Sprite2D" parent="InnerStair" unique_id=1465242446]
+modulate = Color(0.932, 0.94, 0.93, 1)
+position = Vector2(-37.1, -129)
+scale = Vector2(1.0164384, 0.27419356)
+texture = SubResource("AtlasTexture_hnt20")
+centered = false
+
+[node name="Step6" type="Sprite2D" parent="InnerStair" unique_id=1167104860]
+modulate = Color(0.96, 0.96, 0.95, 1)
+position = Vector2(-36.5, -122)
+scale = Vector2(1, 0.27419356)
+texture = SubResource("AtlasTexture_hnt20")
+centered = false
+
+[node name="WallWalk" type="Node2D" parent="." unique_id=1970439806]
+
+[node name="Paving" type="Sprite2D" parent="WallWalk" unique_id=1703424314]
+modulate = Color(0.91764706, 0.9372549, 0.91764706, 1)
+position = Vector2(-208, -117)
+scale = Vector2(0.832, 0.7659575)
+texture = SubResource("AtlasTexture_yi6ex")
+centered = false
+
+[node name="InnerWestCoping" type="Sprite2D" parent="WallWalk" unique_id=1139350913]
+modulate = Color(0.7137255, 0.77254903, 0.7607843, 1)
+position = Vector2(-208, -123)
+scale = Vector2(2.2368422, 0.34285715)
+texture = SubResource("AtlasTexture_dah6f")
+centered = false
+
+[node name="InnerEastCoping" type="Sprite2D" parent="WallWalk" unique_id=1666284408]
+modulate = Color(0.7137255, 0.77254903, 0.7607843, 1)
+position = Vector2(38, -123)
+scale = Vector2(2.2368422, 0.34285715)
+texture = SubResource("AtlasTexture_dah6f")
+centered = false
+
+[node name="StairCheek1" type="Sprite2D" parent="WallWalk" unique_id=1728642081]
+modulate = Color(0.7019608, 0.7529412, 0.7411765, 1)
+position = Vector2(-45, -128)
+scale = Vector2(0.23809524, 0.36956522)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="StairCheek81" type="Sprite2D" parent="WallWalk" unique_id=1251138665]
+modulate = Color(0.7019608, 0.7529412, 0.7411765, 1)
+position = Vector2(35, -128)
+scale = Vector2(0.23809524, 0.36956522)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="ExteriorMasonry" type="Node2D" parent="." unique_id=99946330]
+
+[node name="AshlarFace" type="Sprite2D" parent="ExteriorMasonry" unique_id=965841815]
+modulate = Color(0.5764706, 0.62352943, 0.61960787, 1)
+position = Vector2(-208, -43)
+scale = Vector2(0.77757007, 0.7790698)
+texture = SubResource("AtlasTexture_va410")
+centered = false
+
+[node name="Foundation" type="Sprite2D" parent="ExteriorMasonry" unique_id=2046395093]
+modulate = Color(0.5058824, 0.57254905, 0.57254905, 1)
+position = Vector2(-208, 19)
+scale = Vector2(5.4736843, 0.37142858)
+texture = SubResource("AtlasTexture_dah6f")
+centered = false
+
+[node name="Buttress1" type="Node2D" parent="ExteriorMasonry" unique_id=1125940127]
+
+[node name="Foot" type="Sprite2D" parent="ExteriorMasonry/Buttress1" unique_id=920959729]
+modulate = Color(0.61960787, 0.68235296, 0.6784314, 1)
+position = Vector2(-122, 15)
+scale = Vector2(0.85714287, 0.36956522)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Course1" type="Sprite2D" parent="ExteriorMasonry/Buttress1" unique_id=1205026021]
+modulate = Color(0.654902, 0.70980394, 0.6901961, 1)
+position = Vector2(-117, -35)
+scale = Vector2(0.61904764, 0.4347826)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Course2" type="Sprite2D" parent="ExteriorMasonry/Buttress1" unique_id=1888530388]
+modulate = Color(0.654902, 0.70980394, 0.6901961, 1)
+position = Vector2(-117, -17)
+scale = Vector2(0.61904764, 0.4347826)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Course3" type="Sprite2D" parent="ExteriorMasonry/Buttress1" unique_id=274175520]
+modulate = Color(0.654902, 0.70980394, 0.6901961, 1)
+position = Vector2(-117, 1)
+scale = Vector2(0.61904764, 0.4347826)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Shoulder" type="Sprite2D" parent="ExteriorMasonry/Buttress1" unique_id=1164119089]
+modulate = Color(0.7411765, 0.79607844, 0.7764706, 1)
+position = Vector2(-120, -42)
+scale = Vector2(0.7619048, 0.3043478)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Buttress2" type="Node2D" parent="ExteriorMasonry" unique_id=1216481849]
+
+[node name="Foot" type="Sprite2D" parent="ExteriorMasonry/Buttress2" unique_id=2122626835]
+modulate = Color(0.61960787, 0.68235296, 0.6784314, 1)
+position = Vector2(86, 15)
+scale = Vector2(0.85714287, 0.36956522)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Course1" type="Sprite2D" parent="ExteriorMasonry/Buttress2" unique_id=1269064590]
+modulate = Color(0.654902, 0.70980394, 0.6901961, 1)
+position = Vector2(91, -35)
+scale = Vector2(0.61904764, 0.4347826)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Course2" type="Sprite2D" parent="ExteriorMasonry/Buttress2" unique_id=533789738]
+modulate = Color(0.654902, 0.70980394, 0.6901961, 1)
+position = Vector2(91, -17)
+scale = Vector2(0.61904764, 0.4347826)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Course3" type="Sprite2D" parent="ExteriorMasonry/Buttress2" unique_id=534478136]
+modulate = Color(0.654902, 0.70980394, 0.6901961, 1)
+position = Vector2(91, 1)
+scale = Vector2(0.61904764, 0.4347826)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Shoulder" type="Sprite2D" parent="ExteriorMasonry/Buttress2" unique_id=1284168516]
+modulate = Color(0.7411765, 0.79607844, 0.7764706, 1)
+position = Vector2(88, -42)
+scale = Vector2(0.7619048, 0.3043478)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="OuterBattlements" type="Node2D" parent="." unique_id=21307020]
+z_index = 3
+
+[node name="ParapetFoot" type="Sprite2D" parent="OuterBattlements" unique_id=1019244033]
+modulate = Color(0.4627451, 0.5372549, 0.53333336, 1)
+position = Vector2(-208, -40)
+scale = Vector2(5.6986303, 0.7)
+texture = SubResource("AtlasTexture_ggxbt")
+centered = false
+
+[node name="Coping" type="Sprite2D" parent="OuterBattlements" unique_id=1762007406]
+modulate = Color(0.78431374, 0.827451, 0.80784315, 1)
+position = Vector2(-208, -55)
+scale = Vector2(5.4736843, 0.45714286)
+texture = SubResource("AtlasTexture_dah6f")
+centered = false
+
+[node name="Merlon1" type="Sprite2D" parent="OuterBattlements" unique_id=432415649]
+modulate = Color(0.8235294, 0.8745098, 0.84705883, 1)
+position = Vector2(-196, -67)
+scale = Vector2(0.6666667, 0.6086956)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Merlon2" type="Sprite2D" parent="OuterBattlements" unique_id=2090833522]
+modulate = Color(0.8235294, 0.8745098, 0.84705883, 1)
+position = Vector2(-144, -67)
+scale = Vector2(0.6666667, 0.6086956)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Merlon3" type="Sprite2D" parent="OuterBattlements" unique_id=1602475989]
+modulate = Color(0.8235294, 0.8745098, 0.84705883, 1)
+position = Vector2(-92, -67)
+scale = Vector2(0.6666667, 0.6086956)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Merlon4" type="Sprite2D" parent="OuterBattlements" unique_id=2070959929]
+modulate = Color(0.8235294, 0.8745098, 0.84705883, 1)
+position = Vector2(-40, -67)
+scale = Vector2(0.6666667, 0.6086956)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Merlon5" type="Sprite2D" parent="OuterBattlements" unique_id=321028660]
+modulate = Color(0.8235294, 0.8745098, 0.84705883, 1)
+position = Vector2(12, -67)
+scale = Vector2(0.6666667, 0.6086956)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Merlon6" type="Sprite2D" parent="OuterBattlements" unique_id=1714004744]
+modulate = Color(0.8235294, 0.8745098, 0.84705883, 1)
+position = Vector2(64, -67)
+scale = Vector2(0.6666667, 0.6086956)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Merlon7" type="Sprite2D" parent="OuterBattlements" unique_id=1439290719]
+modulate = Color(0.8235294, 0.8745098, 0.84705883, 1)
+position = Vector2(116, -67)
+scale = Vector2(0.6666667, 0.6086956)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false
+
+[node name="Merlon8" type="Sprite2D" parent="OuterBattlements" unique_id=1298661611]
+modulate = Color(0.8235294, 0.8745098, 0.84705883, 1)
+position = Vector2(168, -67)
+scale = Vector2(0.6666667, 0.6086956)
+texture = SubResource("AtlasTexture_l4yrb")
+centered = false

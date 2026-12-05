@@ -24,6 +24,8 @@ func place(r: LegionRegiment, point: Vector2) -> void:
     r.destination=point
     r.facing=Vector2.RIGHT if r.team==0 else Vector2.LEFT
     r.desired_facing=r.facing
+    r.columns=4
+    r.travel_columns=4
     for i: int in r.soldiers.size():
         r.soldiers[i].slot_index=i
         r.soldiers[i].position=r.slot(i)
@@ -44,6 +46,7 @@ func on_bank(r: LegionRegiment, direction: float) -> bool:
 
 func run() -> void:
     var b: LegionBattle = battle()
+    var ford_y: float = b.field.layout.crossings[b.field.layout.ford_index].get_center().y
     var r: LegionRegiment = b.regiments[0]
     place(r,Vector2(-400,96))
     r.submit(LegionCommand.create(Vector2(350,96),Vector2.RIGHT,4))
@@ -56,7 +59,7 @@ func run() -> void:
         tick(b,[r])
         if r.soldiers[0].position.x<previous-0.05:reversals+=1
         narrowest=mini(narrowest,r.travel_columns)
-    verify(on_bank(r,1.0) and r.center.distance_to(r.destination)<14.0,"all twelve soldiers cross the bridge")
+    verify(on_bank(r,1.0) and r.center.distance_to(r.destination)<14.0,"all nine soldiers cross the bridge")
     verify(narrowest==4,"wide bridge keeps four files")
     verify(reversals==0,"straight crossing does not pull soldiers backwards to grid centres")
     var parked: Array[Vector2] = []
@@ -86,8 +89,8 @@ func run() -> void:
 
     b=battle()
     r=b.regiments[3]
-    place(r,Vector2(-400,-325))
-    r.submit(LegionCommand.create(Vector2(200,-325),Vector2.RIGHT,4))
+    place(r,Vector2(-400,ford_y))
+    r.submit(LegionCommand.create(Vector2(200,ford_y),Vector2.RIGHT,4))
     var switches: int = 0
     var old_files: int = 4
     var casualty_checked: bool = false
@@ -132,31 +135,31 @@ func run() -> void:
 
     b=battle()
     r=b.regiments[3]
-    place(r,Vector2(-400,-325))
-    r.submit(LegionCommand.create(Vector2(350,-325),Vector2.RIGHT,4))
+    place(r,Vector2(-400,ford_y))
+    r.submit(LegionCommand.create(Vector2(350,ford_y),Vector2.RIGHT,4))
     var shore_order: bool = false
     var early_expand: bool = false
     for frame: int in range(2400):
         if not shore_order and r.center.x>168.0:
-            r.submit(LegionCommand.create(Vector2(360,-100),Vector2.DOWN,6))
+            r.submit(LegionCommand.create(Vector2(360,ford_y+225),Vector2.DOWN,6))
             shore_order=true
         tick(b,[r])
         if shore_order and not on_bank(r,1.0) and (r.travel_columns!=2 or r.facing.dot(Vector2.RIGHT)<0.98):early_expand=true
     verify(shore_order and not early_expand,"new order near far bank preserves corridor until the real tail clears")
-    verify(r.center.distance_to(Vector2(360,-100))<14.0 and r.travel_columns==6,"shore order eventually completes and reforms on land")
+    verify(r.center.distance_to(Vector2(360,ford_y+225))<14.0 and r.travel_columns==6,"shore order eventually completes and reforms on land")
     b.free()
 
     b=battle()
     r=b.regiments[3]
-    place(r,Vector2(-400,-325))
-    r.submit(LegionCommand.create(Vector2(350,-325),Vector2.RIGHT,4))
+    place(r,Vector2(-400,ford_y))
+    r.submit(LegionCommand.create(Vector2(350,ford_y),Vector2.RIGHT,4))
     var depleted: bool = false
     for frame: int in range(2400):
         if not depleted and absf(r.center.x)<20.0:
             for s: LegionSoldier in r.soldiers:
                 if s.slot_index>=2:s.alive=false
             r.assign_slots()
-            r.submit(LegionCommand.create(Vector2(-400,-325),Vector2.LEFT,4))
+            r.submit(LegionCommand.create(Vector2(-400,ford_y),Vector2.LEFT,4))
             depleted=true
         tick(b,[r])
     verify(depleted and on_bank(r,-1.0) and r.center.x< -380.0,"two survivors can retreat from mid-ford despite an asymmetric layout")
@@ -183,13 +186,13 @@ func run() -> void:
 
     b=battle()
     r=b.regiments[3]
-    place(r,Vector2(-400,-325))
-    r.submit(LegionCommand.create(Vector2(400,-325),Vector2.RIGHT,4))
+    place(r,Vector2(-400,ford_y))
+    r.submit(LegionCommand.create(Vector2(400,ford_y),Vector2.RIGHT,4))
     var resized: bool = false
     var early_resize: bool = false
     for frame: int in range(2700):
         if not resized and absf(r.center.x)<20.0:
-            r.submit(LegionCommand.create(Vector2(400,-325),Vector2.RIGHT,1))
+            r.submit(LegionCommand.create(Vector2(400,ford_y),Vector2.RIGHT,1))
             resized=true
         tick(b,[r])
         if resized and r.crossing_phase==2 and r.actual_columns()!=2:early_resize=true

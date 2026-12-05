@@ -2,47 +2,96 @@ class_name LegionBattlefield
 extends Node2D
 
 const CELL: float = 32.0
+@export var layout: BattlefieldLayout
+## 沿用基础波纹的地图由脚本画水，带水面材质的地图自行绘制。
+@export var draw_river_ripples: bool = true
 var grid: AStarGrid2D = AStarGrid2D.new()
-var obstacles: Array[Rect2] = []
+var _movement_footprints: Dictionary[Vector2i, Array] = {}
+var _river_x_span: Vector2
+var shot_obstacles: Array[Rect2] = []
+var _movement_cells: Dictionary[Vector2i, bool] = {}
+var _shot_cells: Dictionary[Vector2i, Rect2] = {}
+var obstruction_revision: int = 0
 var water_time: float = 0.0
 var forests: Array[Rect2] = []
 
 func _ready() -> void:
-    grid.region = Rect2i(-30, -18, 60, 36)
+    assert(layout != null, "战场缺少布局资源")
+    set_process(draw_river_ripples)
+    _river_x_span = layout.river_span()
+    var first_cell: Vector2i = cell_at(layout.bounds.position)
+    var last_cell: Vector2i = cell_at(layout.bounds.end)
+    grid.region = Rect2i(first_cell, last_cell - first_cell + Vector2i.ONE)
     grid.cell_size = Vector2(CELL, CELL)
     grid.offset = Vector2(CELL * 0.5, CELL * 0.5)
     grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
     grid.update()
     for node: Node in get_tree().get_nodes_in_group(&"map_obstacle"):
         if node is Sprite2D and is_ancestor_of(node):
-            var size: Vector2 = node.get_meta(&"footprint", Vector2(52, 34))
-            obstacles.append(Rect2(node.position - size * 0.5, size))
+            var footprint: Rect2 = obstacle_footprint(node)
+            if node.get_meta(&"blocks_movement", true):_index_movement_footprint(footprint.grow(10.0))
+            if node.get_meta(&"blocks_shots", true):shot_obstacles.append(footprint)
     for zone: Node in get_tree().get_nodes_in_group(&"forest_zone"):
         if zone is Node2D and is_ancestor_of(zone):
             var size: Vector2 = zone.get_meta(&"size",Vector2(240,160))
-            forests.append(Rect2(zone.position-size*0.5,size))
-    for x: int in range(-30, 30):
-        for y: int in range(-18, 18):
+            forests.append(Rect2(to_local(zone.global_position)-size*0.5,size))
+    for x: int in range(grid.region.position.x, grid.region.end.x):
+        for y: int in range(grid.region.position.y, grid.region.end.y):
             var cell: Vector2i = Vector2i(x, y)
             grid.set_point_solid(cell, not terrain_open(grid.get_point_position(cell)))
 
+func obstacle_footprint(node: Node2D) -> Rect2:
+    var size: Vector2 = node.get_meta(&"footprint",Vector2(52,34))
+    if node.get_meta(&"local_footprint",false):
+        return (global_transform.affine_inverse() * node.global_transform) * Rect2(-size*0.5,size)
+    return Rect2(to_local(node.global_position)-size*0.5,size)
+
 func terrain_open(point: Vector2) -> bool:
-    if absf(point.x) > 930.0 or absf(point.y) > 545.0:
+    var cell: Vector2i = cell_at(point)
+    if not layout.bounds.has_point(point) or _movement_cells.has(cell):
         return false
-    if absf(point.x) < 128.0 and not (point.y > 12.0 and point.y < 180.0) and not (point.y > -365.0 and point.y < -285.0):
-        return false
-    for obstacle: Rect2 in obstacles:
-        if obstacle.grow(10.0).has_point(point):
+    if point.x > _river_x_span.x and point.x < _river_x_span.y and layout.crossing_at(point.y) < 0 and layout.river_contains(point):
+        if not layout.shore_platforms.any(func(platform: Rect2) -> bool: return platform.has_point(point)):
             return false
+    if _movement_footprints.has(cell):
+        for obstacle: Rect2 in _movement_footprints[cell]:
+            if obstacle.has_point(point):
+                return false
     return true
+
+func _index_movement_footprint(footprint: Rect2) -> void:
+    var first: Vector2i = cell_at(footprint.position)
+    var last: Vector2i = cell_at(footprint.end)
+    for x: int in range(first.x,last.x+1):
+        for y: int in range(first.y,last.y+1):
+            var cell: Vector2i = Vector2i(x,y)
+            if not _movement_footprints.has(cell):
+                _movement_footprints[cell] = []
+            _movement_footprints[cell].append(footprint)
+
+func set_cell_obstruction(cell: Vector2i, blocks_movement: bool, blocks_shots: bool) -> void:
+    if not grid.is_in_boundsv(cell):
+        return
+    if _movement_cells.has(cell) != blocks_movement:
+        if blocks_movement:
+            _movement_cells[cell] = true
+        else:
+            _movement_cells.erase(cell)
+        grid.set_point_solid(cell, not terrain_open(grid.get_point_position(cell)))
+        obstruction_revision += 1
+    if blocks_shots:
+        _shot_cells[cell] = Rect2(Vector2(cell) * CELL, Vector2.ONE * CELL)
+    else:
+        _shot_cells.erase(cell)
 
 func cell_at(point: Vector2) -> Vector2i:
     return Vector2i(floori(point.x / CELL), floori(point.y / CELL))
 
 func closest_open(point: Vector2) -> Vector2:
     var cell: Vector2i = cell_at(point)
-    cell.x = clampi(cell.x, -29, 28)
-    cell.y = clampi(cell.y, -17, 16)
+    var minimum: Vector2i = grid.region.position
+    var maximum: Vector2i = grid.region.end - Vector2i.ONE
+    cell = cell.clamp(minimum, maximum)
     if not grid.is_point_solid(cell):
         return grid.get_point_position(cell)
     for radius: int in range(1, 20):
@@ -60,7 +109,45 @@ func closest_open(point: Vector2) -> Vector2:
                         best = pos
         if best != Vector2.INF:
             return best
-    return Vector2(-400, 80)
+    return point
+
+func deployment_point(team: int, requested: Vector2, front: Vector2, columns: int, count: int) -> Vector2:
+    var zone: Rect2 = layout.deployment_zones[team]
+    var offsets: PackedVector2Array = PackedVector2Array()
+    var formation: Rect2 = Rect2(Vector2.ZERO, Vector2.ZERO)
+    for index: int in count:
+        var offset: Vector2 = FormationPlanner.offset(index, columns, count, front)
+        offsets.append(offset)
+        formation = formation.expand(offset)
+    var minimum: Vector2 = zone.position - formation.position + Vector2.ONE
+    var maximum: Vector2 = zone.end - formation.end - Vector2.ONE
+    if minimum.x > maximum.x or minimum.y > maximum.y:
+        return Vector2.INF
+    var bounded: Vector2 = requested.clamp(minimum, maximum)
+    if _formation_open(bounded, offsets):
+        return bounded
+    var best: Vector2 = Vector2.INF
+    var score: float = INF
+    var first: Vector2i = cell_at(minimum)
+    var last: Vector2i = cell_at(maximum)
+    for x: int in range(first.x, last.x + 1):
+        for y: int in range(first.y, last.y + 1):
+            var candidate: Vector2 = grid.get_point_position(Vector2i(x,y))
+            var distance: float = bounded.distance_squared_to(candidate)
+            if distance >= score or candidate != candidate.clamp(minimum,maximum):
+                continue
+            if _formation_open(candidate, offsets):
+                best = candidate
+                score = distance
+    return best
+
+func _formation_open(center: Vector2, offsets: PackedVector2Array) -> bool:
+    if not terrain_open(center):
+        return false
+    for offset: Vector2 in offsets:
+        if not terrain_open(center + offset):
+            return false
+    return true
 
 func walk_segment(from: Vector2, to: Vector2, margin: float = 6.0) -> bool:
     var steps: int = maxi(1,ceili(from.distance_to(to)/8.0))
@@ -90,35 +177,44 @@ func path_to(from: Vector2, to: Vector2) -> PackedVector2Array:
         cursor=next+1
     return result
 
-func clear_shot(from: Vector2, to: Vector2, ignore: Rect2 = Rect2()) -> bool:
+func clear_shot(from: Vector2, to: Vector2, origin_cover: Rect2 = Rect2(), target_cover: Rect2 = Rect2()) -> bool:
     var bounds: Rect2 = Rect2(from,to-from).abs().grow(0.001)
-    for obstacle: Rect2 in obstacles:
-        # The rail leaves the 2D firing lane open. Scenery uses its existing solid footprint.
-        if obstacle == ignore or not obstacle.intersects(bounds,true):
-            continue
-        if obstacle.has_point(from) or obstacle.has_point(to):
+    for obstacle: Rect2 in shot_obstacles:
+        if obstacle != origin_cover and obstacle != target_cover and _blocks_segment(obstacle, bounds, from, to):
             return false
-        var a: Vector2 = obstacle.position
-        var b: Vector2 = Vector2(obstacle.end.x,a.y)
-        var c: Vector2 = obstacle.end
-        var d: Vector2 = Vector2(a.x,c.y)
-        if Geometry2D.segment_intersects_segment(from,to,a,b) != null \
-        or Geometry2D.segment_intersects_segment(from,to,b,c) != null \
-        or Geometry2D.segment_intersects_segment(from,to,c,d) != null \
-        or Geometry2D.segment_intersects_segment(from,to,d,a) != null:
+    for obstacle: Rect2 in _shot_cells.values():
+        if _blocks_segment(obstacle, bounds, from, to):
             return false
     return true
+
+func _blocks_segment(obstacle: Rect2, bounds: Rect2, from: Vector2, to: Vector2) -> bool:
+    if not obstacle.intersects(bounds,true):
+        return false
+    if obstacle.has_point(from) or obstacle.has_point(to):
+        return true
+    var a: Vector2 = obstacle.position
+    var b: Vector2 = Vector2(obstacle.end.x,a.y)
+    var c: Vector2 = obstacle.end
+    var d: Vector2 = Vector2(a.x,c.y)
+    return Geometry2D.segment_intersects_segment(from,to,a,b) != null \
+        or Geometry2D.segment_intersects_segment(from,to,b,c) != null \
+        or Geometry2D.segment_intersects_segment(from,to,c,d) != null \
+        or Geometry2D.segment_intersects_segment(from,to,d,a) != null
 
 func _process(delta: float) -> void:
     water_time += delta
     queue_redraw()
 
 func _draw() -> void:
-    for i: int in range(34):
-        var y: float = fmod(float(i) * 41.0 + water_time * 16.0 + 900.0, 1200.0) - 600.0
-        if y > 0.0 and y < 192.0 or y > -384.0 and y < -256.0:
+    if not draw_river_ripples:
+        return
+    var length: float = layout.bounds.size.y
+    var count: int = ceili(length / 38.0)
+    for i: int in count:
+        var y: float = layout.bounds.position.y + fposmod(float(i) * length / float(count) + water_time * 16.0,length)
+        if layout.crossing_at(y) >= 0:
             continue
-        var x: float = sin(float(i) * 1.6) * 50.0
+        var x: float = layout.river_center(y) + sin(float(i) * 1.6) * 74.0
         draw_line(Vector2(x - 12, y), Vector2(x + 12, y), Color(0.72, 0.92, 0.94, 0.23), 2.0, true)
 
 func closest_formation_slot(point: Vector2) -> Vector2:
@@ -131,8 +227,11 @@ func in_forest(point: Vector2) -> bool:
 
 func speed_at(point: Vector2) -> float:
     if in_forest(point):return 0.76
-    if absf(point.x) < 145.0 and point.y < -270.0:return 0.70
+    if in_ford(point):return 0.70
     return 1.0
+
+func in_ford(point: Vector2) -> bool:
+    return layout.ford_index >= 0 and layout.ford_index < layout.crossings.size() and layout.crossings[layout.ford_index].has_point(point)
 
 func ranged_damage_at(point: Vector2) -> float:
     return 0.65 if in_forest(point) else 1.0

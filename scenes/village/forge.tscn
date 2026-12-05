@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/HouseShadow.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/world/Table_06.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/world/Shadow2.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/world/Ork_01_Close.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/world/Ork_01.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/world/Table_03.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/world/Down_03_Brown.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/world/Roof_04_Blue.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/world/WeaponRack_01.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/world/Chimney_02.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/world/Signboard_02_Gray.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/world/Weapon_01.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/world/Weapon_04.png" id="13"]
+[ext_resource type="Texture2D" path="res://assets/world/Weapon_03.png" id="14"]
+
+[node name="Forge" type="Node2D"]
+
+[node name="HouseShadow1" type="NinePatchRect" parent="."]
+offset_left = -93.440
+offset_top = -109.120
+offset_right = 96.000
+offset_bottom = 15.680
+mouse_filter = 2
+texture = ExtResource("1")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="HouseShadow2" type="NinePatchRect" parent="."]
+offset_left = -60.800
+offset_top = -75.392
+offset_right = 128.640
+offset_bottom = -19.072
+mouse_filter = 2
+texture = ExtResource("1")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Table_061" type="Sprite2D" parent="."]
+position = Vector2(33.9200, -41.6640)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("2")
+offset = Vector2(0.0000, -25.0800)
+
+[node name="Shadow21" type="NinePatchRect" parent="."]
+offset_left = -121.088
+offset_top = -57.856
+offset_right = -55.168
+offset_bottom = -18.176
+mouse_filter = 2
+texture = ExtResource("3")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Ork_01_Close1" type="Sprite2D" parent="."]
+position = Vector2(-88.3200, -32.0000)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("4")
+offset = Vector2(0.0000, -32.7600)
+
+[node name="Shadow22" type="NinePatchRect" parent="."]
+offset_left = -134.016
+offset_top = -33.216
+offset_right = -68.096
+offset_bottom = 6.464
+mouse_filter = 2
+texture = ExtResource("3")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Ork_011" type="Sprite2D" parent="."]
+position = Vector2(-101.2480, -7.3600)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("5")
+offset = Vector2(0.0000, -32.7600)
+
+[node name="HouseShadow3" type="NinePatchRect" parent="."]
+offset_left = 62.464
+offset_top = -82.688
+offset_right = 120.704
+offset_bottom = 33.152
+mouse_filter = 2
+texture = ExtResource("1")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Table_031" type="Sprite2D" parent="."]
+position = Vector2(91.8400, -1.1520)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("6")
+offset = Vector2(0.0000, -50.4350)
+
+[node name="Down_03_Brown1" type="Sprite2D" parent="."]
+position = Vector2(0.0000, 0.6400)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("7")
+offset = Vector2(0.0000, -87.5000)
+
+[node name="Roof_04_Blue1" type="Sprite2D" parent="."]
+position = Vector2(-0.3840, -94.6560)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("8")
+offset = Vector2(0.0000, -76.8000)
+
+[node name="HouseShadow4" type="NinePatchRect" parent="."]
+offset_left = -138.112
+offset_top = -7.168
+offset_right = 36.608
+offset_bottom = 28.672
+mouse_filter = 2
+texture = ExtResource("1")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="WeaponRack_011" type="Sprite2D" parent="."]
+position = Vector2(-50.7520, 16.3200)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("9")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Chimney_021" type="Sprite2D" parent="."]
+position = Vector2(-0.3200, -176.4480)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("10")
+offset = Vector2(0.0000, -59.9250)
+
+[node name="Signboard_02_Gray1" type="Sprite2D" parent="."]
+position = Vector2(0.0000, -108.8000)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("11")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Weapon_011" type="Sprite2D" parent="."]
+position = Vector2(-34.6880, 6.6560)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("12")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Weapon_041" type="Sprite2D" parent="."]
+position = Vector2(-54.6560, 6.7200)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("13")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Weapon_031" type="Sprite2D" parent="."]
+position = Vector2(-73.6000, 6.9120)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("14")
+offset = Vector2(0.0000, 0.0000)

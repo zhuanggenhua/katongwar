@@ -3,6 +3,9 @@ extends Node2D
 
 signal strike_ready(strike: LegionStrike)
 
+## 项目新作独立Hit，原20动作库和Stun曲线不改；时长以Animation资源为准。
+const HIT_REACTION_CLIP: StringName = &"reactions/Hit"
+
 class HitResult:
     var blocked: bool = false
     var broken: bool = false
@@ -40,6 +43,7 @@ var _death_finished: bool = false
 var _outcome_clip: StringName = &""
 @onready var visual: Node2D = $Visual
 @onready var animation: AnimationPlayer = $AnimationPlayer
+@onready var hit_reaction: Animation = animation.get_animation(HIT_REACTION_CLIP)
 @onready var shield_sprite: Sprite2D = $Visual/HandLeft/Shield
 @onready var cape: Sprite2D = $Visual/Body/Chest
 
@@ -167,7 +171,7 @@ func step_visual(delta: float) -> void:
         queue_redraw()
         return
     elif hit_time > 0.0:
-        state = &"Stun"
+        state = HIT_REACTION_CLIP
     elif moving:
         state = &"Run" if regiment.routing or regiment.running or regiment.order_text == "冲锋" or regiment.stats.role == TroopStats.Role.RAIDER else &"Walk"
     var gait: bool = state == &"Walk" or state == &"Run"
@@ -191,21 +195,15 @@ func receive_hit(amount: float, source: Vector2, ranged: bool = false) -> HitRes
     if not alive:
         return result
     var front: bool = regiment.facing.dot(position.direction_to(source)) > 0.45
-    result.flank = not front
-    result.blocked = front and shield > 0.0
-    var dealt: float = amount
-    if result.blocked:
-        shield -= amount * 0.7
-        dealt *= 0.27 if ranged else 0.35
-        if shield <= 0.0:
-            shield = 0.0
-            result.broken = true
-            regiment.lose_morale(2.2)
-    elif not front:
-        dealt *= 1.25
-        regiment.lose_morale(0.7)
-    health -= dealt
-    hit_time = 0.22
+    var resolved: CombatDamage.Resolution = CombatDamage.resolve(health, shield, amount, front, ranged)
+    health = resolved.health
+    shield = resolved.shield
+    result.flank = resolved.flank
+    result.blocked = resolved.blocked
+    result.broken = resolved.broken
+    if resolved.impact_morale_loss > 0.0:
+        regiment.lose_morale(resolved.impact_morale_loss)
+    hit_time = hit_reaction.length
     if health <= 0.0:
         alive = false
         set_melee_focus(null)
@@ -213,6 +211,8 @@ func receive_hit(amount: float, source: Vector2, ranged: bool = false) -> HitRes
         _pending_strike = null
         _play_native(&"Dead2" if regiment.stats.role == TroopStats.Role.RAIDER else &"Dead1")
         regiment.lose_morale(90.0 / float(regiment.initial_count))
+    elif _state == HIT_REACTION_CLIP and attack_time <= 0.0:
+        _play_native(HIT_REACTION_CLIP)
     queue_redraw()
     result.killed = not alive
     return result

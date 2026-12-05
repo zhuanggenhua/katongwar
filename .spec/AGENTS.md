@@ -19,6 +19,7 @@
 
 - **需求未收敛**：用户目标、方案或验收口径还不清楚时，先用 `brainstorming` 探索；需要跨会话长期计划时，再用 `writing-plans`。
 - **需求拆分**：目标涉及多个模块、多个文件集、多个验收入口，或需要交接 / 并行时，先用 [`task-breakdown`](skills/task-breakdown/SKILL.md) 拆成互不重叠、可独立验收的任务卡；单模块小改不强制建卡。
+- **耗时例行任务**：参考搜集、核图、筛选排序和素材盘点优先交给 Terry High，交回前完成筛选；其他任务按[子代理执行流程](skills/subagent-driven-development/SKILL.md#耗时例行任务)配置。
 - **修复与排障**：用户已经明确要求实现 / 修复，且四项前提已锁定时，直接进入实施；bug、测试失败、异常行为或 Godot 报错先用 `systematic-debugging` 找根因。
 - **完成声明**：声称完成、修好、通过、可提交或可交付前，走 `verification-before-completion` 核对新鲜证据。
 - **收口门槛**：`.spec` 结构改动默认跑 `node .spec/tools/spec-lint.mjs`；涉及战斗规则或 Godot 场景修改时，按 [`godot-testing-and-visual.md`](knowledge/standards/godot-testing-and-visual.md) 执行对应测试与验证。
@@ -33,6 +34,9 @@
 - 写运行时逻辑、配置真相、依赖入口、UI 或性能热路径时，先读 [`knowledge/standards/runtime-implementation-boundaries.md`](knowledge/standards/runtime-implementation-boundaries.md)。
 - 运行工程回归测试或动作视觉逐帧验收前，先读 [`knowledge/standards/godot-testing-and-visual.md`](knowledge/standards/godot-testing-and-visual.md)。
 - 只做当前目标要求的改动，不顺手重构、不夹带玩法、不引入任务外新依赖。
+- 游戏美术、换皮和特效先读[素材模式与特效入口](knowledge/standards/art-asset-mode-and-vfx.md)，按原分件／骨骼模式调用宿主美术技能；特效走 `game-vfx` 与库试跑入口。
+- 关卡、城防、建筑及世界内信息的视觉改造按[关卡改造阶段门禁](knowledge/standards/level-design-gates.md)执行。
+- 角色动作参考的检索、委派与选用按[2D 角色动作参考流程](knowledge/standards/workflow.md#2d-角色动作参考)执行。
 
 ## 宿主差异
 

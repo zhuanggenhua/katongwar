@@ -1,0 +1,74 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/units/character_3.tscn" id="1_stock"]
+[ext_resource type="Script" path="res://scripts/training_dummy.gd" id="2_dummy"]
+[ext_resource type="Texture2D" path="res://assets/hero/training/mannequin_body_straw_v7.png" id="3_body"]
+[ext_resource type="Texture2D" path="res://assets/hero/training/mannequin_head_straw_v7.png" id="4_head"]
+[ext_resource type="Texture2D" path="res://assets/hero/training/mannequin_wrap_straw_v7.png" id="5_wrap"]
+[ext_resource type="Texture2D" path="res://assets/hero/training/straw_impact.png" id="6_impact"]
+[ext_resource type="Texture2D" path="res://assets/hero/training/mannequin_shield_straw_v7.png" id="7_shield"]
+[ext_resource type="Texture2D" path="res://assets/hero/training/mannequin_sword_straw_v7.png" id="8_sword"]
+
+[node name="TrainingDummy" instance=ExtResource("1_stock")]
+script = ExtResource("2_dummy")
+
+[node name="Bone" parent="Visual/Dead" index="0"]
+texture = null
+
+[node name="Bone2" parent="Visual/Dead" index="1"]
+texture = null
+
+[node name="Bone3" parent="Visual/Dead" index="2"]
+texture = null
+
+[node name="Bone4" parent="Visual/Dead" index="3"]
+texture = null
+
+[node name="Ghost" parent="Visual/Dead" index="4"]
+texture = null
+
+[node name="Gravestone" parent="Visual/Dead" index="5"]
+texture = null
+
+[node name="Body" parent="Visual" index="4"]
+self_modulate = Color(0.94, 0.83, 0.68, 1)
+texture = ExtResource("3_body")
+
+[node name="Chest" parent="Visual/Body" index="0"]
+texture = ExtResource("5_wrap")
+
+[node name="Head" parent="Visual/Body" index="1"]
+self_modulate = Color(1, 1, 1, 1)
+texture = ExtResource("4_head")
+
+[node name="Eye_Defeat" parent="Visual/Body/Head/Ani_Eye" index="0"]
+texture = null
+
+[node name="Eye_Defeat2" parent="Visual/Body/Head/Ani_Eye" index="1"]
+texture = null
+
+[node name="Eye_Stun" parent="Visual/Body/Head/Ani_Eye" index="2"]
+texture = null
+
+[node name="Eye_Stun2" parent="Visual/Body/Head/Ani_Eye" index="3"]
+texture = null
+
+[node name="Eye" parent="Visual/Body/Head" index="1"]
+texture = null
+
+[node name="Helmet" parent="Visual/Body/Head" index="5"]
+texture = null
+
+[node name="Shield" parent="Visual/HandLeft" index="0"]
+texture = ExtResource("7_shield")
+
+[node name="Sword" parent="Visual/HandRight" index="6"]
+texture = ExtResource("8_sword")
+
+[node name="Impact" type="Sprite2D" parent="." index="2"]
+visible = false
+z_index = 2
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("6_impact")
+hframes = 2
+vframes = 2

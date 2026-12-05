@@ -153,7 +153,7 @@ for kind,equip in looks.items():
     if kind==6:
         selected['HandRight/Bow/Arrow']=arrow
         for p in ['HandRight/Bow/Bow_Line_Up','HandRight/Bow/Bow_Line_Down']:selected[p]=nodes[p]['sprite']
-    refs={};lines=['[gd_scene load_steps=30 format=3]','[ext_resource type="Script" path="res://scripts/legion_soldier.gd" id="script"]','[ext_resource type="AnimationLibrary" path="res://assets/character_maker/animations/native_library.tres" id="library"]']
+    refs={};lines=['[gd_scene load_steps=31 format=3]','[ext_resource type="Script" path="res://scripts/legion_soldier.gd" id="script"]','[ext_resource type="AnimationLibrary" path="res://assets/character_maker/animations/native_library.tres" id="library"]','[ext_resource type="AnimationLibrary" path="res://data/animations/humanoid_reactions.tres" id="reactions"]']
     for p,name in selected.items():
         if name is None:continue
         relative=name.split('2D Minimal-CharacterMaker/')[-1];dest=native/'sprites'/relative
@@ -180,7 +180,7 @@ for kind,equip in looks.items():
             if p in ['Body','Body/Head']:lines.append('self_modulate = Color(1,0.81,0.61,1)')
             if p=='Body/Head/Hair':lines.append('self_modulate = Color(0.46,0.24,0.09,1)')
         elif p=='Mount' or p=='Tool_Fishing_Point':lines.append('visible = false')
-    lines.extend(['[node name="AnimationPlayer" type="AnimationPlayer" parent="."]','callback_mode_process = 2','callback_mode_method = 1','libraries = {&"": ExtResource("library")}'])
+    lines.extend(['[node name="AnimationPlayer" type="AnimationPlayer" parent="."]','callback_mode_process = 2','callback_mode_method = 1','libraries = {&"": ExtResource("library"), &"reactions": ExtResource("reactions")}'])
     (ROOT/f'scenes/units/character_{kind}.tscn').write_text('\n'.join(lines)+'\n','utf-8')
 report['appearance']=source_manifest
 (native/'conversion_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),'utf-8')

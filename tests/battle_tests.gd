@@ -22,42 +22,53 @@ func _verify_enemy_tactics() -> void:
     var guard: LegionRegiment = battle.regiments[4]
     var first: LegionRegiment = battle.regiments[0]
     var threat: LegionRegiment = battle.regiments[1]
-    guard.center = Vector2(310,120)
-    first.center = Vector2(-130,90)
-    threat.center = Vector2(-430,220)
+    guard.center = Vector2(-310,120)
+    first.center = Vector2(130,90)
+    threat.center = Vector2(430,220)
     battle._enemy_orders()
     verify(guard.target == first,"enemy guard initially follows nearest target")
-    threat.center = Vector2(171,160)
+    threat.center = Vector2(-171,160)
     battle._enemy_orders()
     verify(guard.target == threat,"enemy guard responds to a much closer threat")
-    first.center = Vector2(175,107)
+    first.center = Vector2(-175,107)
     battle._enemy_orders()
     verify(guard.target == threat,"enemy guard does not oscillate between nearly equal threats")
 
     for regiment: LegionRegiment in battle.regiments:
         regiment.withdrawn = regiment.id not in [0,3,7]
-    first.center = Vector2(-430,100)
+    first.center = Vector2(430,100)
     var raiders: LegionRegiment = battle.regiments[7]
     var blocking: LegionRegiment = battle.regiments[3]
     battle._enemy_orders()
-    verify(raiders.ai_stage == 1 and raiders.target == null and raiders.destination.x < -235.0,"raiders try an open ford")
-    blocking.center = Vector2(52,-325)
+    verify(raiders.ai_stage == 1 and raiders.target == null and raiders.destination.x > 235.0,"raiders try an open ford")
+    var ford: Vector2 = battle.field.layout.crossings[battle.field.layout.ford_index].get_center()
+    blocking.center = ford + Vector2(52,0)
     battle._enemy_orders()
     verify(raiders.target == blocking and raiders.commands.is_empty(),"raiders respond to a contested ford")
 
     for regiment: LegionRegiment in battle.regiments:
         regiment.withdrawn = regiment.id not in [0,1,6]
     var archers: LegionRegiment = battle.regiments[6]
-    threat.center = Vector2(-160,96)
-    first.center = Vector2(-390,220)
+    threat.center = Vector2(160,96)
+    first.center = Vector2(390,220)
     battle._enemy_orders()
-    verify(archers.destination.x >= 158.0 and archers.destination.x <= 260.0,"archers find a near-bank firing line")
+    verify(archers.destination.x <= -158.0 and archers.destination.x >= -260.0,"archers find a near-bank firing line")
+    guard.withdrawn = false
+    guard.crossing_phase = 1
+    guard.crossing_id = 0
+    guard.crossing_direction = 1.0
+    archers.center = Vector2(-175,113)
+    archers.destination = archers.center
+    threat.center = Vector2(90,113)
+    battle._enemy_orders()
+    var bridge: Rect2 = battle.field.layout.crossings[0]
+    verify(absf(archers.destination.y-bridge.get_center().y) >= bridge.size.y*0.5+28.0,"archers vacate the bridge lane for friendly melee columns")
     var bow: LegionSoldier = archers.soldiers[0]
     var behind_cover: LegionSoldier = first.soldiers[0]
     var exposed: LegionSoldier = threat.soldiers[0]
     for soldier: LegionSoldier in battle.soldiers:
         soldier.alive = soldier in [bow,behind_cover,exposed]
-    battle.field.obstacles = [Rect2(-378,91,40,31)]
+    battle.field.shot_obstacles = [Rect2(-378,91,40,31)]
     bow.position = Vector2(-417,105)
     behind_cover.position = Vector2(-290,105)
     exposed.position = Vector2(-270,238)
@@ -75,6 +86,8 @@ func _verify_individual_contact() -> void:
         regiment.withdrawn = regiment not in [blue,red]
     for regiment: LegionRegiment in [blue,red]:
         regiment.center = Vector2(-697 if regiment == blue else -357,192)
+        regiment.columns = 4
+        regiment.travel_columns = 4
         for soldier: LegionSoldier in regiment.soldiers:
             soldier.position = regiment.slot(soldier.slot_index)
         var opponent: LegionRegiment = red if regiment == blue else blue
@@ -133,29 +146,217 @@ func _verify_arrow_flight() -> void:
     verify(battle.statistics["arrows"] == 2, "two completed arrows increment hit statistics exactly twice")
     battle.free()
 
+func _verify_tower_garrison() -> void:
+    var battle: LegionBattle = load("res://scenes/battle.tscn").instantiate()
+    root.add_child(battle)
+    battle.set_physics_process(false)
+    battle.started = true
+    battle.ai_timer = 9999.0
+    var archers: LegionRegiment = battle.regiments[2]
+    var enemy: LegionRegiment = battle.regiments[7]
+    for regiment: LegionRegiment in battle.regiments:
+        regiment.withdrawn = regiment not in [archers, enemy]
+    enemy.center = Vector2(216,68)
+    enemy.destination = enemy.center
+    for soldier: LegionSoldier in enemy.soldiers:
+        soldier.position = enemy.slot(soldier.slot_index)
+        soldier.health = 500.0
+
+    var tower: LegionBattle.ArrowTower = battle.arrow_towers[0]
+    var tower_footprint: Rect2 = battle.field.obstacle_footprint(tower)
+    verify(tower.capacity() == 9 and battle.field.shot_obstacles.has(tower_footprint),
+        "the nine-seat tower is present and its own footprint participates in sight checks")
+    var original_art: Sprite2D = tower.get_node_or_null("OriginalTowerArt") as Sprite2D
+    verify(original_art != null and original_art.texture == preload("res://assets/world/Tower_01.png")
+        and original_art.scale.x > 1.0 and is_equal_approx(original_art.scale.x, original_art.scale.y),
+        "the tower uses the original texture enlarged by the same factor on both axes")
+    verify(battle.field.terrain_open(tower.entrance_point()), "the tower's approach opens onto traversable ground")
+    var tower_point: Vector2 = tower.position + tower.deck_slots[4] - Vector2(0.0,tower.deck_height)
+    var origins: Dictionary[Vector2,bool] = {}
+    battle.combat.arrow_released.connect(
+        func(_origin: Vector2, _target: Vector2, _flight: float, from_tower: bool, ground: Vector2) -> void:
+            if from_tower:origins[ground] = true
+    )
+
+    battle._select_card(2)
+    _right_click(battle, tower_point)
+    verify(tower.group == archers, "right click on the actual deck assigns the selected archers")
+    for frame: int in 960:
+        battle._physics_process(1.0/60.0)
+        if origins.size() == 9:break
+
+    verify(tower.occupied_slots() == 9 and archers.living_count() == 9, "all nine living archers occupy the deck")
+    var seated_positions: Dictionary[Vector2,bool] = {}
+    for soldier: LegionSoldier in archers.soldiers:
+        if tower.on_deck(soldier):
+            seated_positions[soldier.position - tower.position] = true
+    var all_slots_used: bool = seated_positions.size() == tower.capacity()
+    for slot: Vector2 in tower.deck_slots:
+        all_slots_used = all_slots_used and seated_positions.has(slot)
+    verify(all_slots_used, "all nine troops stand on distinct authored positions")
+    verify(origins.size() == 9, "all nine original troops release arrows from their elevated stations")
+    var defender: LegionSoldier = archers.soldiers[0]
+    for soldier: LegionSoldier in archers.soldiers:
+        if tower_footprint.has_point(soldier.position):
+            defender = soldier
+            break
+    var hostile_shooter: LegionSoldier = enemy.soldiers[0]
+    # Isolate the deck slot as a target and use an otherwise open line from across the apron.
+    for soldier: LegionSoldier in archers.soldiers:soldier.alive = soldier == defender
+    hostile_shooter.position = Vector2(216,68)
+    verify(battle._nearest_enemy(hostile_shooter,390.0,true) == defender,
+        "ground fire can target a deck occupant past the tower's own footprint")
+    for soldier: LegionSoldier in archers.soldiers:soldier.alive = true
+
+    var withdrawal: Vector2 = Vector2(610,106)
+    _right_click(battle, withdrawal)
+    for frame: int in 900:
+        battle._physics_process(1.0/60.0)
+        if tower.group == null and archers.center.distance_to(withdrawal) < 12.0 and archers.settled:break
+    verify(tower.group == null and archers.center.distance_to(withdrawal) < 12.0 and archers.soldiers.all(
+        func(soldier: LegionSoldier) -> bool: return soldier.tower_height == 0.0 and soldier.position.distance_to(withdrawal) < 85.0),
+        "right click away clears the tower and reunites all nine troops at their next order")
+
+    _right_click(battle, tower_point)
+    for frame: int in 720:
+        battle._physics_process(1.0/60.0)
+        if tower.has_members_above_ground():break
+    verify(tower.has_members_above_ground() and tower.occupied_slots() == 0, "the first archer enters the tower before appearing on the deck")
+    _right_click(battle, withdrawal)
+    for frame: int in 720:
+        battle._physics_process(1.0/60.0)
+        if tower.group == null and archers.settled and archers.center.distance_to(withdrawal) < 12.0:break
+    verify(tower.group == null and archers.soldiers.all(
+        func(soldier: LegionSoldier) -> bool: return soldier.tower_height == 0.0), "changing the order during entry returns the archer to ground and frees the tower")
+    battle.free()
+
+func _right_click(battle: LegionBattle, point: Vector2) -> void:
+    var event: InputEventMouseButton = InputEventMouseButton.new()
+    event.button_index = MOUSE_BUTTON_RIGHT
+    event.position = battle.get_canvas_transform() * point
+    event.pressed = true
+    battle._unhandled_input(event)
+    event.pressed = false
+    battle._unhandled_input(event)
+
+func _verify_village_rules() -> void:
+    var battle: LegionBattle = load("res://scenes/battle.tscn").instantiate()
+    root.add_child(battle)
+    battle.set_physics_process(false)
+    var field: LegionBattlefield = battle.field
+    var downstream: Vector2 = Vector2(field.layout.river_center(1120.0),1120.0)
+    verify(downstream.x > field.layout.river_half_width and not field.terrain_open(downstream),"the downstream river bend blocks movement where the water is drawn")
+    verify(field.terrain_open(Vector2(0,1120.0)),"the land left by the downstream bend stays traversable")
+    var outer_route: PackedVector2Array = field.path_to(Vector2(-1300,200),Vector2(1540,490))
+    verify(not outer_route.is_empty() and outer_route[-1].distance_to(Vector2(1540,490)) < 35.0,"pathfinding connects staging grounds across several screens")
+    var center: Vector2 = Vector2(16,112)
+    var cell: Vector2i = field.cell_at(center)
+    var west: Vector2 = Vector2(-48,112)
+    var east: Vector2 = Vector2(80,112)
+    field.set_cell_obstruction(cell,true,false)
+    verify(field.grid.is_point_solid(cell) and not field.walk_segment(west,east),"temporary obstruction blocks the grid and direct movement")
+    verify(field.clear_shot(west,east),"movement-only obstruction keeps the shooting lane open")
+    var detour: PackedVector2Array = field.path_to(west,east)
+    verify(detour.size() > 1 and detour[-1] == east,"a new route avoids the blocked bridge cell")
+    field.set_cell_obstruction(cell,false,true)
+    verify(field.walk_segment(west,east) and not field.clear_shot(west,east),"shot-only obstruction keeps the movement lane open")
+    field.set_cell_obstruction(cell,false,false)
+    verify(not field.grid.is_point_solid(cell) and field.clear_shot(west,east),"removing an obstruction restores the bridge cell and shooting lane")
+    var guard: LegionRegiment = battle.regiments[0]
+    var invader: LegionRegiment = battle.regiments[4]
+    guard.lose_morale(100.0)
+    guard.center = field.layout.retreat_zones[1].get_center()
+    battle._advance_regiment(guard,1.0/60.0)
+    verify(not guard.withdrawn,"a routed defender cannot withdraw through the attacker's exit")
+    guard.center = field.layout.retreat_zones[0].get_center()
+    battle._advance_regiment(guard,1.0/60.0)
+    verify(guard.withdrawn,"the defender withdraws at its own exit")
+    invader.center = field.layout.village_square.get_center()
+    var reserve: LegionRegiment = battle.regiments[3]
+    reserve.center = field.layout.village_square.end + Vector2(100,0)
+    battle._check_victory(field.layout.capture_seconds - 1.0)
+    verify(not battle.ended and battle.village_capture_elapsed > 0.0,"uncontested attackers start capturing the village")
+    reserve.center = invader.center
+    battle._check_victory(1.0)
+    verify(not battle.ended and battle.village_capture_elapsed == 0.0,"returning defenders interrupt the capture")
+    reserve.center = field.layout.village_square.end + Vector2(100,0)
+    battle._check_victory(field.layout.capture_seconds)
+    verify(battle.ended and battle.village_capture_elapsed >= field.layout.capture_seconds,"continuous capture ends the battle while defenders still live")
+    battle.free()
+
+func _verify_east_retreat_route() -> void:
+    var battle: LegionBattle = load("res://scenes/battle.tscn").instantiate()
+    root.add_child(battle)
+    battle.set_physics_process(false)
+    var guard: LegionRegiment = battle.regiments[0]
+    for regiment: LegionRegiment in battle.regiments:
+        regiment.withdrawn = regiment != guard
+    guard.lose_morale(100.0)
+    for frame: int in range(3600):
+        battle._advance_regiment(guard,1.0/60.0)
+        if guard.withdrawn:
+            break
+        battle._advance_soldiers(guard,1.0/60.0)
+    verify(guard.withdrawn and guard.living_count() == guard.initial_count,"the full east guard escapes from deployment to its distant retreat route")
+    battle.free()
+
+func _verify_depleted_ford_contact() -> void:
+    var battle: LegionBattle = load("res://scenes/battle.tscn").instantiate()
+    root.add_child(battle)
+    battle.set_physics_process(false)
+    battle.started = true
+    battle.ai_timer = 999.0
+    var layout: BattlefieldLayout = battle.field.layout
+    var ford: Vector2 = layout.crossings[layout.ford_index].get_center()
+    var first: LegionRegiment = battle.regiments[3]
+    var second: LegionRegiment = battle.regiments[7]
+    for regiment: LegionRegiment in battle.regiments:
+        regiment.withdrawn = regiment not in [first,second]
+    # Isolate the depleted clash from prior battles' corridor, fatigue and slot state.
+    for regiment: LegionRegiment in [first,second]:
+        var on_west: bool = regiment == first
+        regiment.center = ford + Vector2(-60.0 if on_west else 60.0,5.0)
+        regiment.facing = Vector2.RIGHT if on_west else Vector2.LEFT
+        regiment.desired_facing = regiment.facing
+        regiment.target = second if on_west else first
+        regiment.layout_count = 2
+        for index: int in regiment.soldiers.size():
+            regiment.soldiers[index].alive = index < 2
+        for index: int in 2:
+            regiment.soldiers[index].position = regiment.slot(index)
+    for frame: int in range(1200):
+        battle._physics_process(1.0/60.0)
+    verify(battle.statistics["attacks"] > 0,"depleted short-reach ranks close and attack")
+    battle.free()
+
 func run() -> void:
     _verify_arrow_flight()
+    _verify_tower_garrison()
     _verify_enemy_tactics()
     _verify_individual_contact()
+    _verify_village_rules()
+    _verify_east_retreat_route()
+    _verify_depleted_ford_contact()
     var battle: LegionBattle = load("res://scenes/battle.tscn").instantiate()
     root.add_child(battle)
     current_scene = battle
     battle.set_physics_process(false)
     battle.field.set_process(false)
-    verify(battle.soldiers.size() == 80, "80 soldiers")
+    verify(battle.soldiers.size() == 72, "72 soldiers")
     verify(battle.regiments.size() == 8, "8 regiments")
+    verify(battle.regiments.all(func(regiment: LegionRegiment) -> bool: return regiment.initial_count == 9 and regiment.actual_columns() == 3), "every regiment deploys in three ranks of three")
     for i: int in range(4):
         verify(battle.regiments[i].stats == battle.regiments[i+4].stats, "same faction rules %d" % i)
     var r: LegionRegiment = battle.regiments[0]
     var s: LegionSoldier = r.soldiers[0]
     var before: float = s.health
-    var result: LegionSoldier.HitResult = s.receive_hit(20,s.position+Vector2(60,0))
+    var result: LegionSoldier.HitResult = s.receive_hit(20,s.position+r.facing*60.0)
     verify(result.blocked and is_equal_approx(before-s.health,7.0), "front shield blocks")
     before = s.health
-    result = s.receive_hit(20,s.position-Vector2(60,0))
+    result = s.receive_hit(20,s.position-r.facing*60.0)
     verify(not result.blocked and is_equal_approx(before-s.health,25.0), "rear bypasses shield")
     s.shield = 1
-    result = s.receive_hit(20,s.position+Vector2(60,0))
+    result = s.receive_hit(20,s.position+r.facing*60.0)
     verify(result.broken and s.shield == 0, "shield breaks")
     s.health = r.stats.health
     s.shield = r.stats.shield
@@ -173,7 +374,8 @@ func run() -> void:
     r.morale = 100
     verify(not battle.field.terrain_open(Vector2(0,-160)), "river impassable")
     verify(battle.field.terrain_open(Vector2(0,96)), "bridge passable")
-    verify(battle.field.terrain_open(Vector2(0,-320)), "ford passable")
+    var ford_y: float = battle.field.layout.crossings[battle.field.layout.ford_index].get_center().y
+    verify(battle.field.terrain_open(Vector2(0,ford_y+5)), "ford passable")
     var path: PackedVector2Array = battle.field.path_to(Vector2(-350,20),Vector2(350,20))
     verify(not path.is_empty() and path[-1].distance_to(Vector2(350,20))<2.0, "cross-river path reaches destination")
     var path_valid: bool = true
@@ -203,7 +405,7 @@ func run() -> void:
     verify(battle.statistics["arrows"] > 0, "real combat archers fire")
     verify(battle.statistics["breaks"] > 0, "real combat breaks shields")
     verify(battle.statistics["charges"] > 0, "real combat charges")
-    verify(battle.regiments[3].living_count() < 8 or battle.regiments[7].living_count() < 8, "short-reach formations actually engage across ford")
+    verify(battle.regiments[3].living_count() < battle.regiments[3].initial_count or battle.regiments[7].living_count() < battle.regiments[7].initial_count, "short-reach formations actually engage across ford")
     verify(invalid_positions == 0, "soldiers do not enter blocked terrain")
     battle.ended = false
     battle.spell_targeting = true
@@ -219,39 +421,6 @@ func run() -> void:
     battle.spell_targeting = true
     battle.cast_spell(Vector2.ZERO)
     verify(battle.statistics["spells"] == 1 and battle.spell_ready == 20, "spell cooldown prevents repeated casts")
-    # Two reduced ranks must still close to melee range; this caught the fixed 85px stop gap.
-    var a: LegionRegiment = battle.regiments[3]
-    var b: LegionRegiment = battle.regiments[7]
-    for reg: LegionRegiment in battle.regiments:
-        reg.withdrawn = reg != a and reg != b
-    for reg: LegionRegiment in [a,b]:
-        reg.withdrawn = false
-        reg.routing = false
-        reg.morale = 100
-        reg.columns = 4
-        reg.center = Vector2(-60 if reg==a else 60,-320)
-        reg.facing = Vector2.RIGHT if reg==a else Vector2.LEFT
-        reg.desired_facing = reg.facing
-        reg.target = b if reg==a else a
-        reg.path.clear()
-        reg.repath_time = 0
-        for i: int in reg.soldiers.size():
-            reg.soldiers[i].alive = i<2
-            reg.soldiers[i].health = 95
-            reg.soldiers[i]._outcome_clip = &""
-            reg.soldiers[i]._death_finished = false
-            reg.soldiers[i].attack_time = 0
-            reg.soldiers[i].cooldown = 0
-            reg.soldiers[i].position = reg.slot(i%2)
-            reg.soldiers[i].repath_time = 0
-            reg.soldiers[i].path.clear()
-        for i: int in range(2):reg.soldiers[i].position = reg.slot(i)
-    var old_attacks: int = battle.statistics["attacks"]
-    battle.speed = 1
-    battle.ended = false
-    battle.ai_timer = 999
-    for i: int in range(1200):battle._physics_process(1.0/60.0)
-    verify(battle.statistics["attacks"] > old_attacks, "depleted short-reach ranks close and attack")
     print("COMBAT: ",JSON.stringify(battle.statistics))
     print("SIMULATION: 120 seconds; mean tick ", accumulated_ms/7200.0," ms; peak ",peak_ms," ms")
     print("RESULT: ",checks-failures.size(),"/",checks," passed; failures=",failures)

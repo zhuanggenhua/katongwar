@@ -32,6 +32,8 @@
 
 ## 规范治理
 
+- 项目中的可见美术与面向用户的预览、样件和交付，禁止使用手工绘制的 SVG。此条适用于场景、建筑、地形、道具、角色、特效与界面美术，也禁止将手绘 SVG 转成位图充当替代品。使用已确认来源的原素材，或按素材规范制作和验收位图。
+
 - 新增规则、更新规范、新建或修改 skill 前，必须先用 `spec-steward` 判断落点。
 - 不得把本该进 skill 或 `standards/` 的具体 SOP、参数、命令顺序直接塞进根 `AGENTS.md`。
 - `.spec` 结构、知识索引、skill 路由有改动时，必须同步 `.spec/knowledge/README.md` 并通过 `node .spec/tools/spec-lint.mjs`。

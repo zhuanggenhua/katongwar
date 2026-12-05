@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/siege_gate.gd" id="1_nh0f3"]
+[ext_resource type="Texture2D" path="res://assets/fortifications/east_gate_masonry.png" id="2_akci5"]
+[ext_resource type="Texture2D" path="res://assets/fortifications/east_gate_barrier.png" id="3_g5ck0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wq53g"]
+atlas = ExtResource("2_akci5")
+region = Rect2(0, 0, 1, 1)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvdqs"]
+atlas = ExtResource("2_akci5")
+region = Rect2(0, 98, 724, 1892)
+filter_clip = true
+
+[node name="CityGate" type="Node2D" unique_id=1652292990 node_paths=PackedStringArray("appearance")]
+script = ExtResource("1_nh0f3")
+passable_size = Vector2(164, 144)
+passage_direction = Vector2(1, 0)
+appearance = NodePath("Appearance")
+open_texture = SubResource("AtlasTexture_wq53g")
+closed_texture = ExtResource("3_g5ck0")
+interaction_area = Rect2(-110, -170, 220, 340)
+
+[node name="StaticMasonry" type="Sprite2D" parent="." unique_id=1331823000]
+position = Vector2(0, 0.9)
+scale = Vector2(0.3, 0.3)
+texture = SubResource("AtlasTexture_vvdqs")
+
+[node name="Appearance" type="Sprite2D" parent="." unique_id=1995473906]
+position = Vector2(35, 0)
+scale = Vector2(0.1, 0.1)
+texture = SubResource("AtlasTexture_wq53g")
+
+[node name="NorthPier" type="Sprite2D" parent="." unique_id=695434730 groups=["map_obstacle"]]
+position = Vector2(0, -177.9)
+metadata/footprint = Vector2(164, 210)
+
+[node name="SouthPier" type="Sprite2D" parent="." unique_id=141436578 groups=["map_obstacle"]]
+position = Vector2(0, 178.8)
+metadata/footprint = Vector2(164, 211.8)

@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-04",
+  "tool": "内置 image_gen.imagegen",
+  "mode": "以实际原部件为编辑目标，用户指定GIF作造型参考；原节点/枢轴/AnimationPlayer保留",
+  "user_reference": "C:/Users/ADMINI~1/AppData/Local/Temp/codex-clipboard-fa2194a6-aa50-4f09-9e9f-29a381ad51f6.gif",
+  "reference_extraction": "完整第0帧，700x400；不从GIF制作新动作；没有上传此前整身概念或Hades",
+  "input_lookup": {
+    "original_parts": "从实际 res://assets/character_maker/atlas/parts.png 的各AtlasTexture region提取；调用输入暂存在本轮临时目录",
+    "reference_frame": "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/user-reference-frame-000.png",
+    "stock_guard_actual": "项目外 outputs/剑盾假人参考筛选/images/stock_guard_actual.png，仅画风",
+    "wooden_sword": "项目外 outputs/剑盾假人参考筛选/images/Sword_002_Wood.png，原包木剑，图生图编辑目标"
+  },
+  "calls": [
+    {
+      "part": "head",
+      "inputs": [
+        "original_head.png",
+        "user-reference-frame-000.png",
+        "stock_guard_actual.png"
+      ],
+      "prompt": "IMAGE-TO-IMAGE EDIT, ONE HEAD COMPONENT for an existing separated-part 2D game character. INPUT 1 is the actual original HEAD texture, extracted from Visual/Body/Head in the user's project, canvas 67x52 centered pivot (33.5,26). Edit this component ONLY, keep its slot, centered composition and single-part role. INPUT 2 is USER-APPROVED SHAPE REFERENCE: the faceless straw/cloth training dummy at upper center of the 700x400 GIF frame. INPUT 3 is the actual game drawing style only. Repaint the original head as that dummy's SIMPLE FACELESS PALE CLOTH SACK HEAD. Rounded top, mildly tapered lower chin, slightly irregular but clean broad outline, slightly narrower than original human head, no ear or side nub and no human features. Do not copy the old ear silhouette, do not give a huge circular head. Plain warm ivory-beige cloth with only one flat taupe side plane on the left, two discrete solid tones, clean near-black dark outline matching the source component. Head height about46/52 of canvas, width about43/67 of canvas, centered on the same pivot with transparent margins. No face, stitched X eyes, mouth, nose, ears, hair, helmet, hat, neck, shoulder, body, rope knot, arm, leg, equipment, shadow, UI or text. The head sits on a separate body in the original rig. No added weave, stitches, bandages, texture or decoration; the reference head is deliberately blank. No gradients, no highlights, no soft rendering, no photorealism, no pixelation. ONLY a single isolated head attachment, no full mannequin or character and no sheet. Genuine transparent background. Production delivery will be normalized to 67x52 without deformation; keep the shape and content clean and unclipped.",
+      "raw_output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-80712e50-2b4e-4593-baad-7ef9e669c4fa.png",
+      "status": "采用，已按实际槽位导出"
+    },
+    {
+      "part": "body",
+      "inputs": [
+        "original_body.png",
+        "user-reference-frame-000.png",
+        "exec-80712e50-2b4e-4593-baad-7ef9e669c4fa.png"
+      ],
+      "prompt": "IMAGE-TO-IMAGE EDIT: ONE LOWER BODY COMPONENT ONLY for original separated-part game rig. INPUT1 is actual original Visual/Body texture, 44x48 canvas, centered pivot(22,24). INPUT2 is the user's selected cloth/straw sword-shield training dummy at upper middle of GIF frame: ONLY use its plain stuffed-cloth material and small straw hem, NOT the other characters, layout or animation. INPUT3 is the HEAD component just generated and supplies exact simple cream/taupe material and near-black contour for a consistent set. Repaint the original simple oval Body attachment into a compact plump cream cloth lower-body sack with a narrow tied opening at the bottom and 3 short broad golden straw tips poking below the opening. Keep the oval compact inside original 44x48 proportions; original centered pivot remains. IMPORTANT layering: a separate Chest attachment will cover the upper and central torso, so draw only a continuous simple cloth oval lower body and tiny hem straw; NO belt, neck rope, arms, sleeves, head, hands, legs, feet, wood pole, pedestal, shadow or equipment, no whole character. No human skin. No extra seams, scratches, folds, shiny highlights or fabric weave. Two discrete FLAT cream and muted tan color areas, one golden straw color, simple crisp thick near-black outline matching the head. Warm but muted colors. No gradients, no texture, no blur or pixel art. Composition one centered isolated BODY component with transparent margins, warm pale cream same as head, production will normalize without deformation to original 44x48 slot. Genuine transparent alpha background.",
+      "raw_output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-1142d880-c980-4ca1-bd97-5b08b92ec05c.png",
+      "status": "采用，已按实际槽位导出"
+    },
+    {
+      "part": "wrap",
+      "inputs": [
+        "original_chest.png",
+        "user-reference-frame-000.png",
+        "exec-80712e50-2b4e-4593-baad-7ef9e669c4fa.png"
+      ],
+      "prompt": "IMAGE-TO-IMAGE EDIT. Generate ONE CHEST/TORSO OVERLAY ATTACHMENT for an EXISTING separated-part 2D rig, NOT a whole training dummy. INPUT1 is the ACTUAL source Chest garment attachment (blue cloth shape), 78x70 original canvas with centered pivot(39,35). This is the EDIT TARGET: replace its visible blue garment with the requested plain stuffed-cloth TORSO OVERLAY in the same slot. Do NOT preserve a cape/old garment silhouette or blue color. INPUT2 is USER'S approved dummy reference at upper middle: copy the simple pale cloth torso, yellow neck tie and yellow lower binding, very sparse straw emerging from short cut cloth edges. INPUT3 is generated Head attachment used only for consistent cream/taupe and clean dark contour. Shape: one short plump stuffed tunic/chest, rounded shoulders with VERY short cloth sleeve stubs at the two side edges, a narrow neck opening with one golden tied cord near top, compact curved cloth sides and a small straight bottom hem with one simple golden binding band. Minimal: the source dummy has a plain faceless cloth bag, NOT a detailed costume. Center the piece on its original pivot. Its main torso silhouette is about 48 pixels wide and45 high inside the 78x70 canvas (leave transparent margins). Sleeve stubs may extend total width up to56px but NO separate arms/hands or elbow anatomy, NO human limbs, NO long crossbar/T-pole, NO wood supports. The Head and lower Body are separate and must NOT be drawn into this overlay. NO head, eyes, face, hair, helmet, leg, foot, boots, shield, sword, shadow, standalone full character or multi-part sheet. Keep cloth one light ivory-beige base plus ONE muted taupe side plane, gold cord, sparse straw; crisp bold near-black contour to match the original game parts and Input3. Flat broad shapes and low detail; no weave, seams, badges, folds, wraps crossing entire torso, belts with buckle, extra knots, fabric wrinkles, gradients or realism. One isolated attachment on true transparent alpha. No text or scenery. This artwork must read as a simple filled sack torso when placed beneath the separately provided head and above separate lower Body; don't reshape it into a cape.",
+      "raw_output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-c3c2707d-0125-4fb8-bcaa-ddbd0a4f7c44.png",
+      "status": "采用，已按实际槽位导出"
+    },
+    {
+      "part": "shield_initial_rejected",
+      "inputs": [
+        "original_shield.png",
+        "user-reference-frame-000.png"
+      ],
+      "prompt": "IMAGE-TO-IMAGE EDIT, one SHIELD ATTACHMENT for the user's existing 2D separated-parts game rig. INPUT1 is actual original Shield texture canvas52x58, centered pivot(26,29), currently a small gold round shield. Repaint this shield in the same slot, changing its shape to the user's reference. INPUT2 is the user-approved cloth training dummy in upper middle of the 700x400 source: its shield is the simple BROWN PLANK SHIELD on the LEFT of the dummy. Preserve that simple shape: broad almost rectangular flat wooden board, gently rounded corners and slightly sloped/rounded lower edge, only 3 broad vertical wooden planks. Do NOT make a round shield, pointed heraldic shield, metal boss, bolt pattern or fancy trim. Slight three-quarter oblique game view as reference; recognizable simple board shield facing viewer, a narrow darker left thickness edge, medium muted brown flat fill with one darker plank band. No gloves, arms, hand, straps hanging outside, rope, body, head, character, sword, background, shadow, text or effects. Use project's simple thick clean near-black border and only two or three FLAT brown tones. No wood grain, scratches, grain lines, gradients, bevel shine or photorealism. No elaborate reinforced rim. A single isolated shield piece centered in its original52x58 canvas/pivot with transparent margins; visible shield target width about30px and height36px, not filling entire canvas. Genuine transparent alpha. Produce the component alone, no sheet, no mannequin.",
+      "raw_output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-5c8d6bf4-e349-468c-b49e-2cfeec18d68c.png",
+      "status": "未采用：像素阶梯轮廓"
+    },
+    {
+      "part": "shield_final",
+      "inputs": [
+        "exec-5c8d6bf4-e349-468c-b49e-2cfeec18d68c.png",
+        "exec-80712e50-2b4e-4593-baad-7ef9e669c4fa.png",
+        "stock_guard_actual.png"
+      ],
+      "prompt": "EDIT THE FIRST IMAGE: keep this exact single brown wooden shield design, three vertical broad wood planks, broad top and rounded lower end, centered composition. Fix ONLY its rendering: remove ALL square stair-step pixel edges. Redraw the border as a smooth continuous clean thick near-black 2D cartoon contour, like the HEAD COMPONENT in image2 and the actual cartoon game's shield in image3. This must be a NON-PIXEL smooth vector-like raster sprite with smooth antialiased curved corners, not pixel art or a low-res image enlarged. Keep warm brown flat plank colors, simple low-detail construction. No gradients, no grain, no added boss or metal rim, no shine. No character, hands, arms, shadow, text or backdrop. One shield attachment isolated on transparent alpha, same shape and proportions as image1. Do not copy any objects from the supporting references.",
+      "raw_output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-1ba12579-45d4-498b-8d07-463d8f8a9931.png",
+      "status": "采用，已按实际槽位导出"
+    },
+    {
+      "part": "sword_final",
+      "inputs": [
+        "Sword_002_Wood.png",
+        "user-reference-frame-000.png",
+        "exec-c3c2707d-0125-4fb8-bcaa-ddbd0a4f7c44.png"
+      ],
+      "prompt": "IMAGE-TO-IMAGE EDIT for ONE WOODEN TRAINING SWORD ATTACHMENT, not a full character. IMAGE1 is the ACTUAL project's original wooden Sword_002_Wood texture, original canvas120x61. This is the edit target; retain its simple blunt wooden practice-sword shape and hilt style, flat brown colors, smooth near-black outline and low detail. IMAGE2 is the user's selected training dummy: the sword is held up beside the torso, NOT laid flat across the body's bottom. IMAGE3 is the generated cloth torso attachment solely for the warm ivory/taupe cloth and outline style of the grip wrap. Reorient ONLY this isolated sword to an UPRIGHT ready orientation: blade pointing up, very slightly leaning right (about10 degrees). Include a tiny compact ivory cloth wrapped grip at the handle just BELOW the crossguard, so the grip reads as a tied stuffed-cloth hold aligned to the existing weapon slot. It is only a SMALL cloth cuff around the existing handle, not an extra arm or a human hand: no fingers, elbow, long sleeve or body. Three simple cloth areas maximum on the grip, one narrow golden binding. Short broad straight blunt brown blade above a small crossguard; keep the blade clearly a sword, not a bat or stick. No metal shine, realistic wood grain, stitches, weapon trail, background, shadow, character or other equipment. One isolated narrow upright sword with cloth-wrapped grip only. Entire blade and hilt must be visible. Keep thick smooth clean dark cartoon contour, two discrete flat wood tones, no texture or gradients, no pixel stair steps. True transparent alpha. Center subject with ample transparent margins. Production will fit it back onto the original120x61 canvas around the existing grip point; this is one replaceable part, do not draw an entire dummy or include a body.",
+      "raw_output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-ed7dd663-2817-48f2-a877-f25ffc64c018.png",
+      "status": "采用，已按实际槽位导出"
+    }
+  ],
+  "export": "同目录 generation-contract-v5.json；仅等比缩放和平移，保留原画布与握点；没有新增肢体节点",
+  "validation": "Terry High与主代理核对实际正常视口及诊断放大视口、待机和抽查Stun姿态。木剑第一轮横挡下摆被退回，改为短剑上举+包布握柄后抽帧复核通过。英雄回归已通过；无新受击动作，不宣称逐帧临摹或全动作覆盖。",
+  "difference": "剑位于画面左侧、盾位于右侧且更贴身，与参考同向布局不同；沿用原装备槽。"
+}

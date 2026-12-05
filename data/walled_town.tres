@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattlefieldLayout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battlefield_layout.gd" id="layout"]
+
+[resource]
+script = ExtResource("layout")
+bounds = Rect2(-3300, -1700, 8500, 3400)
+river_half_width = 0.0
+river_spine = PackedVector2Array()
+crossings = Array[Rect2]([])
+crossing_files = PackedInt32Array()
+ford_index = -1
+deployment_zones = Array[Rect2]([Rect2(-1950, -680, 860, 1360), Rect2(650, -680, 1100, 1360)])
+spawn_points = PackedVector2Array(-1250, -330, -1230, 290, -1650, 0, -1260, 600, 1000, -260, 1000, 250, 1480, 0, 1380, 480)
+retreat_zones = Array[Rect2]([Rect2(-3280, -700, 180, 1400), Rect2(5000, -700, 180, 1400)])
+village_square = Rect2(-1560, -170, 320, 340)
+objective_name = "城门内院"
+capture_seconds = 20.0

@@ -70,6 +70,10 @@ def main() -> None:
             args.error(f"找不到必需文件：{path}")
 
     restore_world(world_package)
+    subprocess.run(
+        [options.godot, "--headless", "--path", str(ROOT), "--script", "res://tools/build_road_surface.gd", "--", "--no-mcp"],
+        check=True,
+    )
     if not local_font.is_file():
         local_font.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(options.font, local_font)

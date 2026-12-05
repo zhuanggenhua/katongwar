@@ -10,6 +10,16 @@
 | FREE_SkeletonPack_ByPhewcumber.zip | 17 张骷髅序列图集 | 风格不同，本版未使用 |
 | 街机骷髅分件.zip、单张骷髅图 | 现有试作分件 / 静图 | 本版未使用 |
 
+### Forest Village 房屋复原
+
+本地包的 `Demo/ForestVillage.unity` 提供完整村庄示例，`ResourcesData/Prefabs/Preset/` 含带预览图的成套房屋。当前地图使用 `House_Red`、`House_Front_Blue`、`House_Brown_Wood` 和 `House_Green` 四个来源。项目生成器按预制体的子节点位置、贴图导入枢轴、绘制顺序和地面碰撞换算到 Godot，整幢统一缩放。恢复清单记录了实际引用的原素材文件。 [官方演示](https://layerlab.itch.io/2d-minimal-world-forest-village) · [地图生成器](tools/build_battlefield.gd)
+
+渡溪村另使用原包 `Inn`、`Forge`、`Apothecary`、`House_Width_Yellow` 与 `House_Width_DarkGray_Open_3` 五组部件，在 `scenes/village/` 中保留 Godot 子场景。渡溪村的土路和碎石取自原厂图集，顺着实地的门径、院坪、铺地合并；石桥和卸货台使用原厂道路图集中的石桥与木桥切片，木台的地面范围由布局资源记录。风车在 Godot 的 `AnimationPlayer` 内播放连续旋转，参考原包 `Windmill_Wing_Idle` 的 9 秒周期；炊烟使用原包 `Smoke2.png` 与 Godot 粒子节点。恢复清单登记了原 PNG 位置。
+
+渡溪村石城门为项目新制透明贴图 `assets/village/stone_city_gate.png`。内置 ImageGen 使用上一轮渡溪村门内首街实机截图作为画风参考，提示词指定 2D 斜俯视卡通、透明门洞、暖灰石墙、两侧不同轮廓的塔楼和短城墙，局部墙段由 Godot 图集区域重复组装。阿克塞尔城门官方背景用于目视核对门墙与道路的关系。 [城门背景原图](https://pbs.twimg.com/media/EVitL3cUMAYl0hM.jpg?name=orig)
+
+多屏战场的道路纹理由本地素材恢复流程从原道路图集裁出，保存在忽略的 `assets/world/RoadSurface.png`。正式场景以外部纹理引用使用它。
+
 ## 新增素材与当前使用
 
 `2D Minimal - Character Maker 1.1.0.unitypackage`：933 PNG、20 anim、2 prefab、1 controller、29 C#。已使用原 Character/Rider 层级与原动画，选取兼容角色 / 武器部件用于四类兵；具体来源、时长、事件、外观变化与当前未使用动作见 `NATIVE_ANIMATIONS.md`。原包只读，Unity C# 不进入游戏。新增包含坐骑图片，当前战斗尚未配置骑兵。

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Full3dUnitProfile" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/units/character_1.tscn" id="1_t0b6u"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_unit_profile.gd" id="2_60g48"]
+[ext_resource type="Resource" path="res://data/raiders.tres" id="3_kv7vp"]
+
+[resource]
+script = ExtResource("2_60g48")
+title = "战斧突击队"
+stats = ExtResource("3_kv7vp")
+native_scene = ExtResource("1_t0b6u")
+hidden_meshes = PackedStringArray()
+walk_clip = &"Walk"
+run_clip = &"Run"
+death_clip = &"Dead2"
+hit_clip = &"Stun"
+attack_clips = Array[StringName]([&"Attack"])
+attack_contact_fraction = 0.5454545256198354
+walk_reference_speed = 3.0
+run_reference_speed = 4.3

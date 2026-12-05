@@ -1,5 +1,6 @@
 # Godot 缓存、导入产物与本地编辑器状态
 /.godot/
+/.cache/
 /.import/
 /.export/
 /.mono/
@@ -20,8 +21,17 @@
 /captures/
 /recordings/
 /test-results/
+/screenshots/
+/test-artifacts/
+/artifacts/
+/logs/
 /tests/artifacts/
 /tests/test-results/
+**/screenshots/
+**/test-results/
+**/test-artifacts/
+**/temp/
+**/tmp/
 *.log
 *.tmp
 *.temp

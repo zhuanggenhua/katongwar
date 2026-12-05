@@ -7,10 +7,13 @@ signal rally_requested
 signal spell_requested
 signal regiment_selected(index: int)
 
+@export var aftermath_action_text: String = ""
+
 var _notice_remaining: float = 0.0
 
 @onready var _strength: Label = $Root/Top/Strength
 @onready var _phase: Label = $Root/Top/Phase
+@onready var _objective: Label = $Root/Top/StrengthHint
 @onready var _banner: Label = $Root/Banner
 @onready var _context: Label = $Root/Context
 @onready var _detail: Label = $Root/Bottom/Detail
@@ -52,6 +55,8 @@ func refresh(battle: LegionBattle) -> void:
         else:
             active[regiment.team] += living
     _strength.text = "蓝方  %02d    /    %02d  敌方" % [active[0], active[1]]
+    _objective.text = battle.village_objective_text()
+    _objective.modulate = Color("ffc0a4") if battle.village_capture_elapsed > 0.0 else Color.WHITE
 
     var phase_text: String = "部署中"
     if battle.tactical_pause:
@@ -64,6 +69,8 @@ func refresh(battle: LegionBattle) -> void:
         phase_text, floori(battle.elapsed / 60.0), int(battle.elapsed) % 60, battle.speed,
     ]
     _start.text = "重开 [R]" if battle.started else "开始战斗 [Enter]"
+    if battle.ended and not aftermath_action_text.is_empty():
+        _start.text = aftermath_action_text
     _pause.text = "继续 [Space]" if battle.tactical_pause else "暂停 [Space]"
     _spell.text = "震慑 %.0fs" % battle.spell_ready if battle.spell_ready > 0.0 else "震慑冲击 [Q]"
 
@@ -90,8 +97,10 @@ func _update_context(battle: LegionBattle) -> void:
         ]
     elif battle.field.in_forest(point):
         _context.text = "树林：减速 / 降低箭伤"
-    elif absf(point.x) < 150.0 and point.y < -270.0:
+    elif battle.field.in_ford(point):
         _context.text = "上游浅滩：窄道 / 涉水减速"
+    elif not battle.started and battle.field.layout.deployment_zones[0].has_point(point):
+        _context.text = "本方部署区"
     else:
         _context.text = ""
 

@@ -1,0 +1,178 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_session.gd" id="1_klrxp"]
+[ext_resource type="PackedScene" path="res://experiments/full3d/battlefield.tscn" id="2_7jwlb"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_world.gd" id="3_irddy"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_unit_profile.gd" id="4_yafaq"]
+[ext_resource type="Resource" path="res://data/full3d/guard.tres" id="5_4hmhe"]
+[ext_resource type="Resource" path="res://data/full3d/greatsword.tres" id="6_aq5t5"]
+[ext_resource type="Resource" path="res://data/full3d/crossbow.tres" id="7_wtfrd"]
+[ext_resource type="Resource" path="res://data/full3d/axe.tres" id="8_onk1d"]
+[ext_resource type="PackedScene" path="res://assets/full3d/adventurers/Assets/gltf/arrow.gltf" id="9_ibckc"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_camera.gd" id="10_dweks"]
+[ext_resource type="FontFile" path="res://assets/fonts/ui.ttc" id="11_v2qyk"]
+
+[sub_resource type="Theme" id="Theme_ohadx"]
+default_font = ExtResource("11_v2qyk")
+default_font_size = 19
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vdwgm"]
+bg_color = Color(0.045, 0.08, 0.075, 0.94)
+border_width_bottom = 2
+border_color = Color(0.48, 0.57, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jg27g"]
+bg_color = Color(0.045, 0.08, 0.075, 0.94)
+border_width_bottom = 2
+border_color = Color(0.48, 0.57, 0.4, 1)
+
+[node name="Full3dBattle" type="Node3D" unique_id=1199088619 node_paths=PackedStringArray("world", "camera", "gate", "title_label", "status_label", "cards", "start_button", "pause_button", "gate_button", "selection_overlay")]
+script = ExtResource("1_klrxp")
+world = NodePath("World")
+camera = NodePath("TacticalCamera3D")
+gate = NodePath("Battlefield3D/NavigationRegion3D/Structures/MainGate")
+title_label = NodePath("HUD/View/TopBar/Title")
+status_label = NodePath("HUD/View/TopBar/Status")
+cards = [NodePath("HUD/View/CommandBar/Squad0"), NodePath("HUD/View/CommandBar/Squad1"), NodePath("HUD/View/CommandBar/Squad2"), NodePath("HUD/View/CommandBar/Squad3")]
+start_button = NodePath("HUD/View/CommandBar/Start")
+pause_button = NodePath("HUD/View/CommandBar/Pause")
+gate_button = NodePath("HUD/View/CommandBar/Gate")
+selection_overlay = NodePath("HUD/View/SelectionOverlay")
+
+[node name="Battlefield3D" type="Node3D" parent="." unique_id=1302123897 instance=ExtResource("2_7jwlb")]
+
+[node name="World" type="Node3D" parent="." unique_id=1688967044 node_paths=PackedStringArray("navigation_region", "units_root")]
+script = ExtResource("3_irddy")
+navigation_region = NodePath("../Battlefield3D/NavigationRegion3D")
+units_root = NodePath("../Battlefield3D/UnitsRoot")
+blue_profiles = Array[ExtResource("4_yafaq")]([ExtResource("5_4hmhe"), ExtResource("6_aq5t5"), ExtResource("7_wtfrd"), ExtResource("8_onk1d")])
+red_profiles = Array[ExtResource("4_yafaq")]([ExtResource("5_4hmhe"), ExtResource("6_aq5t5"), ExtResource("7_wtfrd"), ExtResource("8_onk1d")])
+blue_spawn = PackedVector3Array(-11, 0.04, -7, -11, 0.04, 7, -23, 0.04, -7, -23, 0.04, 7)
+red_spawn = PackedVector3Array(15, 0.04, -7, 15, 0.04, 7, 27, 0.04, -7, 27, 0.04, 7)
+bounds = Rect2(-60, -36, 120, 72)
+projectile_scene = ExtResource("9_ibckc")
+
+[node name="TacticalCamera3D" type="Camera3D" parent="." unique_id=1135185253]
+current = true
+size = 48.0
+near = 0.1
+far = 220.0
+script = ExtResource("10_dweks")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1730655812]
+
+[node name="View" type="Control" parent="HUD" unique_id=1978128152]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = SubResource("Theme_ohadx")
+
+[node name="TopBar" type="Panel" parent="HUD/View" unique_id=2031957660]
+layout_mode = 0
+anchor_right = 1.0
+offset_bottom = 68.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vdwgm")
+
+[node name="Title" type="Label" parent="HUD/View/TopBar" unique_id=146811900]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 10.0
+offset_right = 594.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 23
+
+[node name="Status" type="Label" parent="HUD/View/TopBar" unique_id=2012712850]
+layout_mode = 0
+offset_left = 670.0
+offset_top = 12.0
+offset_right = 1570.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 20
+
+[node name="CommandBar" type="Panel" parent="HUD/View" unique_id=1750192073]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -152.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_jg27g")
+
+[node name="Squad0" type="Button" parent="HUD/View/CommandBar" unique_id=2963403]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 12.0
+offset_right = 270.0
+offset_bottom = 104.0
+focus_mode = 0
+toggle_mode = true
+
+[node name="Squad1" type="Button" parent="HUD/View/CommandBar" unique_id=1479849675]
+layout_mode = 0
+offset_left = 285.0
+offset_top = 12.0
+offset_right = 535.0
+offset_bottom = 104.0
+focus_mode = 0
+toggle_mode = true
+
+[node name="Squad2" type="Button" parent="HUD/View/CommandBar" unique_id=1619646017]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 12.0
+offset_right = 800.0
+offset_bottom = 104.0
+focus_mode = 0
+toggle_mode = true
+
+[node name="Squad3" type="Button" parent="HUD/View/CommandBar" unique_id=873215375]
+layout_mode = 0
+offset_left = 815.0
+offset_top = 12.0
+offset_right = 1065.0
+offset_bottom = 104.0
+focus_mode = 0
+toggle_mode = true
+
+[node name="Start" type="Button" parent="HUD/View/CommandBar" unique_id=46152624]
+layout_mode = 0
+offset_left = 1090.0
+offset_top = 12.0
+offset_right = 1325.0
+offset_bottom = 55.0
+focus_mode = 0
+text = "开战 [Enter]"
+
+[node name="Pause" type="Button" parent="HUD/View/CommandBar" unique_id=453807724]
+layout_mode = 0
+offset_left = 1335.0
+offset_top = 12.0
+offset_right = 1580.0
+offset_bottom = 55.0
+focus_mode = 0
+text = "暂停 [Space]"
+
+[node name="Gate" type="Button" parent="HUD/View/CommandBar" unique_id=1357469740]
+layout_mode = 0
+offset_left = 1090.0
+offset_top = 63.0
+offset_right = 1580.0
+offset_bottom = 104.0
+focus_mode = 0
+text = "关闭城门 [E]"
+
+[node name="Controls" type="Label" parent="HUD/View/CommandBar" unique_id=1873098705]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 116.0
+offset_right = 1582.0
+offset_bottom = 142.0
+theme_override_font_sizes/font_size = 16
+text = "左键选队 / 拖框多选 · Shift 加选 · 右键移动 / 攻击 / 拖阵 · 1～4 选队 · H 停止 · WASD 平移 · 中键拖动旋转 · 滚轮缩放 · Home 复位 · Tab 慢速 · R 重开"
+
+[node name="SelectionOverlay" type="Control" parent="HUD/View" unique_id=1644346528]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

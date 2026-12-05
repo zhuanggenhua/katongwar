@@ -1,0 +1,129 @@
+[gd_resource type="SpriteFrames" load_steps=15 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/hero/greatsword_skin/sweep_cels.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="Cel00"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel01"]
+atlas = ExtResource("1")
+region = Rect2(192, 0, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel02"]
+atlas = ExtResource("1")
+region = Rect2(384, 0, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel03"]
+atlas = ExtResource("1")
+region = Rect2(576, 0, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel04"]
+atlas = ExtResource("1")
+region = Rect2(768, 0, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel05"]
+atlas = ExtResource("1")
+region = Rect2(960, 0, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel06"]
+atlas = ExtResource("1")
+region = Rect2(1152, 0, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel07"]
+atlas = ExtResource("1")
+region = Rect2(0, 112, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel08"]
+atlas = ExtResource("1")
+region = Rect2(192, 112, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel09"]
+atlas = ExtResource("1")
+region = Rect2(384, 112, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel10"]
+atlas = ExtResource("1")
+region = Rect2(576, 112, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel11"]
+atlas = ExtResource("1")
+region = Rect2(768, 112, 192, 112)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cel12"]
+atlas = ExtResource("1")
+region = Rect2(960, 112, 192, 112)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [
+{
+"duration": 5.0,
+"texture": SubResource("Cel00")
+},
+{
+"duration": 5.0,
+"texture": SubResource("Cel01")
+},
+{
+"duration": 9.0,
+"texture": SubResource("Cel02")
+},
+{
+"duration": 4.0,
+"texture": SubResource("Cel03")
+},
+{
+"duration": 2.0,
+"texture": SubResource("Cel04")
+},
+{
+"duration": 3.0,
+"texture": SubResource("Cel05")
+},
+{
+"duration": 3.0,
+"texture": SubResource("Cel06")
+},
+{
+"duration": 3.0,
+"texture": SubResource("Cel07")
+},
+{
+"duration": 7.0,
+"texture": SubResource("Cel08")
+},
+{
+"duration": 3.0,
+"texture": SubResource("Cel09")
+},
+{
+"duration": 9.0,
+"texture": SubResource("Cel10")
+},
+{
+"duration": 12.0,
+"texture": SubResource("Cel11")
+},
+{
+"duration": 7.0,
+"texture": SubResource("Cel12")
+}
+],
+"loop": false,
+"name": &"Horizontal Sweep",
+"speed": 60.0
+}]

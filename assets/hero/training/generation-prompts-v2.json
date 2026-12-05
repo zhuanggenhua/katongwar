@@ -1,0 +1,52 @@
+{
+  "tool": "image_gen.imagegen",
+  "date": "2026-12-04",
+  "correction": "Training mannequin with head, stuffed torso, arm stubs, straw, belt and support; previous support-post-only image rejected.",
+  "current": {
+    "training_mannequin": {
+      "prompt": "Create ONE production-ready transparent 2D game sprite of a HUMANOID TRAINING MANNEQUIN, the stuffed practice dummy used for sword combat training, in the established chunky cute 3/4 top-down cartoon style of the supplied original game assets.\nREFERENCE ROLES:\n1. The Elthen preview with several pixel characters fighting straw dummies defines OBJECT IDENTITY and elevated camera projection ONLY: retain its separate rounded dummy HEAD, padded humanoid TORSO, short outstretched dummy ARM STUBS, straw/stuffed fabric construction, and wooden support planted on ground. Do NOT copy its pixel rendering or its equipped shield/weapon.\n2. The original stack of logs defines warm wood/straw color palette, simple flat shading, dark cartoon outlines, and low detail density.\n3. The approved black-clothed chibi swordsman screenshot defines smooth bold cartoon outline weight, rounded chibi proportions and simple two/three-color flat planes ONLY; do not draw or modify that hero.\nDESIGN: a rounded pale tan burlap sack head, visibly separated at the neck, slightly oversized like the project's chibi characters; a squat padded burlap chest/torso with recognizable broad shoulders, two short rounded stuffed cloth arm stubs extending diagonally left and right; a little golden straw visibly peeking out at the neck and two arm ends; a dark simple cross stitch on the blank cloth head so it reads as an artificial target, NOT a human face; a plain rope belt/tie at the waist. The entire soft dummy is mounted on a short warm-brown wooden post below its torso, firmly attached to a small low wooden foot support, not floating. Compact readable silhouette, about 1.5–1.7 times tall as wide. View from an elevated 3/4 oblique top-down camera, show top and front/right planes. The dummy is a humanoid stuffed target, NOT a bare log with a crossbar. Its head, chest, shoulders, arm stubs, stuffing, waist and support must all be clearly identifiable.\nSTYLE: clean smooth antialiased bold dark-brown/near-black outer outlines, very few simple broad flat color shapes, golden ochre straw, cream/tan cloth, warm brown wood. Match the supplied LayerLab-style art. No photorealistic fabric weave, no fine noisy fibers, no painterly brushwork, no metallic rendering, no gradients beyond simple broad flat shading. No pixel art. Small isolated game sprite. Center entire dummy in the canvas with generous transparent margins around all edges, include bottom feet/support. Tiny simple oval ground contact only if needed.\nDo not add a sword, shield, helmet, armor, clothing outfit, eyes, pupils, mouth, human flesh, blood, decorative banners, target rings, labels, UI, frame, background scene, or VFX. Exactly one mannequin, no variants, no animation sheet. GENUINE transparent background with alpha. Preserve the defining training-mannequin parts instead of simplifying them away.",
+      "references": [
+        {
+          "file": "elthen_dummy_frame00.png",
+          "source": "https://elthen.itch.io/2d-pixel-art-training-dummy",
+          "role": "Actual uploaded primary object structure reference"
+        },
+        {
+          "file": "assets/village/firewood_stack.png",
+          "role": "Actual uploaded original palette/style"
+        },
+        {
+          "file": "approved_current_look.png",
+          "role": "Actual uploaded approved hero style"
+        }
+      ],
+      "output": "exec-7b39017f-9d34-40f5-8925-f81fa5d34af3.png"
+    },
+    "straw_impact": {
+      "prompt": "A flat printable cut-paper style sprite asset on a truly transparent background: four equal cells in a 2 by 2 grid, no lines or labels. Each cell contains just a few tiny short irregular GOLDEN STRAW SLIVERS. Straw is thin tan angular pointed pieces, each edged by a crisp dark brown line, with flat solid yellow/ochre interiors and no extra rendering whatsoever. Each straw offcut looks like a little tapered triangle with a bent tip. Cells are equally spaced. Cell 1: two small straw slivers close together at center. Cell 2: six short slivers loosely scattered in a small circle near the center. Cell 3: the same slivers spread a little farther outward/down. Cell 4: only two little straw slivers farther down. Sparse simple shapes, distinct empty transparent space around every sliver. Solid flat graphic shapes like a clean cartoon game sprite, smooth antialiased edges. Blank transparent canvas everywhere outside the few isolated pieces. This is a sheet of isolated miniature straw cutouts, not a scene or illustration. Only the small straw cutouts themselves may have any pixels. No light sources, star shapes, circles, ground shadows, fog, dust, color mist, texture, shading around objects, gradients, dark fill or backdrop.",
+      "references": [],
+      "output": "exec-7803b13e-f1a0-497e-abe9-84ca5c4b290f.png"
+    }
+  },
+  "rejected_straw_candidates": [
+    {
+      "output": "exec-aaa680cd-96cc-4549-8e2d-91df5208e8d3.png",
+      "reason": "Unwanted haze/glow",
+      "prompt": "Create one transparent 2D game impact VFX sheet, 2 columns x 2 rows (FOUR animation cells), no labels or grid. All four rectangular cells equal width and equal height, each same camera and same center. Overall landscape composition. ONLY small flying straw fragments and a tiny contact flash, no mannequin/object shown.\nReference image is the final approved-style training mannequin design: it defines straw color, smooth chunky dark brown outline, flat cream/ochre shade style. We need a light sword hit on its STUFFED CLOTH TORSO, so use GOLDEN STRAW SLIVERS, not solid stones or wooden chunks.\nFrame 1 top left: tiny crisp ivory 4-point contact flash at the cell center, with two small golden straw slivers starting beside it.\nFrame 2 top right: flash half as large, six separated short angular golden straw slivers radiating 15–25 percent of cell width from that same center; thin taper strokes, very simple one/two tone ochre and pale yellow flat shapes.\nFrame 3 bottom left: no flash, the same straw slivers farther apart and gently lower, fading.\nFrame 4 bottom right: only two tiny faint straw slivers at the lower outer positions, almost gone.\nKeep effect centered in each equal rectangular cell with comfortable transparent margins and no overlap between cells. Clean smooth 2D cartoon rendering, simplified pieces that stay legible in a small top-down game. Genuine transparent alpha background. No dust or smoke clouds, no black backdrop, no frame, no text, no human, no wood chunks, no rock chips, no fire, no sparks ring, no magic energy. Very restrained physical straw tuft hit."
+    },
+    {
+      "output": "exec-14621d04-05b6-4e17-9827-d65c7cb22187.png",
+      "reason": "Edit retained unwanted haze/glow",
+      "prompt": "Edit this four-cell game impact VFX sprite sheet. Preserve the 2x2 equal grid, the positions and phases of the golden straw slivers and the small ivory contact flash. REMOVE ALL of the soft brown/yellow haze, halos, bloom, glow and fog behind every cell. All pixels between and around the crisply drawn slivers and flash must be completely transparent, with clean antialiased edges only. Keep exactly the existing flat cartoon straw pieces and flash, no dark or gray backing, no shadow, no smudges, no radiating glows. Do not add an object or scene. The result is a production transparent alpha sprite sheet with four small sparse hard-edged physical straw-hit frames, not a magic effect. Top-left tiny flash plus two straw; top-right shrinking flash and six straw; bottom-left straw only; bottom-right two fading straw. Transparent margins within each cell."
+    }
+  ],
+  "identity_checks": [
+    "head",
+    "stuffed torso",
+    "arm stubs",
+    "visible straw",
+    "waist tie",
+    "wood support"
+  ],
+  "reference_visible_in_chat": true
+}

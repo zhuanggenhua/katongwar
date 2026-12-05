@@ -1,0 +1,176 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/HouseShadow.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/world/Shadow2.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/world/Ork_01_Close.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/world/Straw_03.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/world/Box_01.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/world/Down_Width_02_Brown.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/world/Down_Width_03_Brown.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/world/Roof_Width_01_End_DarkGray.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/world/Roof_Width_01_DarkGray.png" id="9"]
+
+[node name="House_Width_DarkGray_Open_3" type="Node2D"]
+
+[node name="HouseShadow1" type="NinePatchRect" parent="."]
+offset_left = -160.128
+offset_top = -91.904
+offset_right = 171.392
+offset_bottom = 20.736
+mouse_filter = 2
+texture = ExtResource("1")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Shadow21" type="NinePatchRect" parent="."]
+offset_left = -108.864
+offset_top = -72.512
+offset_right = -42.944
+offset_bottom = -32.832
+mouse_filter = 2
+texture = ExtResource("2")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Ork_01_Close1" type="Sprite2D" parent="."]
+position = Vector2(-76.0960, -46.6560)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("3")
+offset = Vector2(0.0000, -32.7600)
+
+[node name="HouseShadow2" type="NinePatchRect" parent="."]
+offset_left = -3.392
+offset_top = -72.448
+offset_right = 52.288
+offset_bottom = -37.888
+mouse_filter = 2
+texture = ExtResource("1")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Straw_031" type="Sprite2D" parent="."]
+position = Vector2(24.4480, -45.8240)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("4")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="HouseShadow3" type="NinePatchRect" parent="."]
+offset_left = -46.720
+offset_top = -59.904
+offset_right = 8.960
+offset_bottom = -25.344
+mouse_filter = 2
+texture = ExtResource("1")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Straw_032" type="Sprite2D" parent="."]
+position = Vector2(-18.8800, -33.2800)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("4")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Shadow22" type="NinePatchRect" parent="."]
+offset_left = -146.240
+offset_top = -56.448
+offset_right = -80.320
+offset_bottom = -16.768
+mouse_filter = 2
+texture = ExtResource("2")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Ork_01_Close2" type="Sprite2D" parent="."]
+position = Vector2(-113.4720, -30.5920)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("3")
+offset = Vector2(0.0000, -32.7600)
+
+[node name="HouseShadow4" type="NinePatchRect" parent="."]
+offset_left = 7.552
+offset_top = -44.416
+offset_right = 81.792
+offset_bottom = 4.224
+mouse_filter = 2
+texture = ExtResource("1")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Box_011" type="Sprite2D" parent="."]
+position = Vector2(42.3680, -10.8800)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("5")
+offset = Vector2(0.0000, -32.5600)
+
+[node name="Shadow23" type="NinePatchRect" parent="."]
+offset_left = -148.672
+offset_top = -29.888
+offset_right = -82.752
+offset_bottom = 9.792
+mouse_filter = 2
+texture = ExtResource("2")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Ork_01_Close3" type="Sprite2D" parent="."]
+position = Vector2(-115.9040, -4.0320)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("3")
+offset = Vector2(0.0000, -32.7600)
+
+[node name="Down_Width_02_Brown1" type="Sprite2D" parent="."]
+position = Vector2(5.3760, 0.8960)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("6")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Down_Width_02_Brown2" type="Sprite2D" parent="."]
+position = Vector2(-92.1600, 0.8960)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("6")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Down_Width_03_Brown1" type="Sprite2D" parent="."]
+position = Vector2(102.4640, 0.8960)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("7")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Roof_Width_01_End_DarkGray1" type="Sprite2D" parent="."]
+position = Vector2(111.3600, -181.6320)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("8")
+offset = Vector2(0.0000, 77.2500)
+
+[node name="Roof_Width_01_DarkGray1" type="Sprite2D" parent="."]
+position = Vector2(5.2481, -181.5680)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("9")
+offset = Vector2(0.0000, 77.2500)
+
+[node name="Roof_Width_01_DarkGray2" type="Sprite2D" parent="."]
+position = Vector2(-100.4159, -181.6320)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("9")
+offset = Vector2(0.0000, 77.2500)

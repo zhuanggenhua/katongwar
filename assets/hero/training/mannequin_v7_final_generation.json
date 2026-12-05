@@ -1,0 +1,29 @@
+{
+  "tool": "image_gen.imagegen (built-in)",
+  "mode": "transparent part-by-part image editing",
+  "master": "mannequin_approved_master_v7.png",
+  "inputs": {
+    "head": [
+      "original_head.png from native atlas (114,292,67,52)",
+      "mannequin_approved_master_v7.png"
+    ],
+    "wrap": [
+      "original_chest.png from native atlas (2,218,78,70)",
+      "mannequin_approved_master_v7.png"
+    ],
+    "shield": [
+      "original_shield.png from native atlas (58,292,52,58)",
+      "mannequin_approved_master_v7.png"
+    ]
+  },
+  "prompts": {
+    "head": "Use case: precise-object-edit. Edit IMAGE1 actual original single Head skeletal sprite; IMAGE2 approved straw dummy is identity guide. Output HEAD ONLY transparent isolated component, no body/neck/weapons. Keep original broad chibi head occupancy and thick uniform black outline; smooth away human ear. Cream cloth sack head, two black teardrop eyes low toward right and small sewn smiling mouth like IMAGE2. Crucial production requirement: STRICTLY FLAT COLORS, one single cream base fill (#efcfaa) and optionally ONE HARD-EDGED broad beige shape on rightmost edge. Absolutely NO gradient, shading cloud, forehead shadow, blurred patch, texture, noise, painted highlights, 3D or realistic fabric. All interior cream area must be perfectly clean flat fill, a smooth drawn cartoon outline like IMAGE1. No skull details, no nose, no cheekbones, no headwear or stitches other than small mouth. Single close-fitting large head sprite with minimal transparent margin. Repaint the source part itself, not a full character or a presentation card.",
+    "wrap": "Use case precise-object-edit. Single Chest clothing component for original 2D skeletal sprite. IMAGE1 is actual original compact WIDE blue Chest sprite edit target. IMAGE2 is approved straw dummy full identity only. Repaint IMAGE1 garment in cream flat cloth with yellow neck ribbon and yellow waist band; hem has three broad yellow straw tufts. Preserve IMAGE1's WIDE squat proportions: visible art WIDTH about 1.3 times HEIGHT, NOT a narrow tall torso. Short torso, no neck opening or human anatomy; upper third plain cream lies behind head, ribbon centered at middle height. Short two tails, not huge bow. Straw tufts at the BOTTOM must extend distinctly beneath the bottom black cloth edge, keeping a visible silhouette when a sword lies across mid/lower torso. Same bold black outline as image1. No blur, noise, gradient, highlights, woven texture, rendering or depth; only clean flat cream, yellow, black and one hard-edged beige shadow. DO NOT draw head, face, arms, hand, sword, shield, boots, character, presentation. Transparent isolated single wide garment, minimal margin, smooth non-pixel 2D Minimal style. Same approved identity as image2, no new accessories.",
+    "shield": "Use case: precise-object-edit. Asset single transparent Shield component for an existing 2D skeletal character. Image1 is actual original shield sprite edit target; image2 approved straw dummy complete identity. Repaint the shield as image2's simple warm brown wooden shield: rounded upright board, slightly tapering to a blunt bottom, one broad lighter front plane and darker right plane, very thick black outline, no central boss, rivets, straps, emblem, woodgrain, hands or arm. Same native component canvas proportions and roughly same occupied silhouette scale/center as image1, original contains intentional margins: preserve those margins so weapon does not enlarge when bound. Keep object isolated, no complete character. Smooth non-pixel broad flat 2D Minimal blocks, not realistic. Transparent background."
+  },
+  "reused": {
+    "body": "native atlas (185,292,44,48), no new anatomy",
+    "sword": "LayerLab original Sword_002_Wood.png copied unchanged to mannequin_sword_straw_v7.png"
+  },
+  "review": "First head/wrap iteration rejected for cloudy head shading and hidden straw. Final head/wrap re-generated from original parts plus same approved master. Terry independently reviewed real native/dummy same-camera Idle, short-hit and recovery; complete animation visual review is separate."
+}

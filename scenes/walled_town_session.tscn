@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/creek_village_session.tscn" id="session"]
+[ext_resource type="Script" path="res://scripts/walled_town_session.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/walled_town.tscn" id="town"]
+
+[node name="WalledTownSession" instance=ExtResource("session")]
+script = ExtResource("script")
+battlefield_scene = ExtResource("town")
+
+[node name="Camera2D" parent="." index="1"]
+position = Vector2(-1140, 0)
+zoom = Vector2(0.8, 0.8)
+
+[node name="Subtitle" parent="HUD/Root/Top" index="1"]
+text = "渡溪镇东门守卫战"
+
+[node name="MapHint" parent="HUD/Root" index=2]
+visible = false
+
+[node name="Context" parent="HUD/Root" index=4]
+visible = false
+
+[node name="Title" parent="VisitHUD/Location" index="0"]
+text = "渡溪镇 · 东门"

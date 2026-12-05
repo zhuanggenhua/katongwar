@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BattlefieldLayout" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battlefield_layout.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+bounds = Rect2(-2304, -1536, 4608, 3072)
+river_half_width = 128.0
+river_spine = PackedVector2Array(-250, -1792, -160, -1344, -46, -1030, 0, -865, 0, -655, -96, -430, -52, -190, 0, -16, 0, 230, 116, 510, 224, 930, 182, 1280, 304, 1792)
+crossings = Array[Rect2]([Rect2(-128, 12, 256, 168), Rect2(-128, -800, 256, 80)])
+crossing_files = PackedInt32Array(4, 2)
+ford_index = 1
+ford_approach = Vector2(440, -742)
+deployment_zones = Array[Rect2]([Rect2(250, -830, 760, 1240), Rect2(-1470, -850, 1195, 1220)])
+spawn_points = PackedVector2Array(345, 115, 500, -700, 455, 175, 730, 145, -410, 12, -430, 213, -670, 96, -610, -755)
+retreat_zones = Array[Rect2]([Rect2(2060, 398, 175, 144), Rect2(-2235, 44, 175, 152)])
+village_square = Rect2(535, 57, 236, 154)
+capture_seconds = 20.0

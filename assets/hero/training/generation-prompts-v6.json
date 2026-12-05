@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-04",
+  "tool": "内置 image_gen.imagegen",
+  "contract": "每次仅两图：实际原版对应部件 + 用户形象参考，无递归候选或实机第三输入",
+  "shape_reference": {
+    "gif": "C:/Users/ADMINI~1/AppData/Local/Temp/codex-clipboard-fa2194a6-aa50-4f09-9e9f-29a381ad51f6.gif",
+    "frame": 0,
+    "full_size": [
+      700,
+      400
+    ],
+    "crop": [
+      328,
+      20,
+      449,
+      132
+    ],
+    "treatment": "仅提取既有上方完整假人，未重绘；首头调用用全幅，后续用此裁取"
+  },
+  "calls": [
+    {
+      "part": "head_ear_rejected",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_head.png",
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/user-reference-frame-000.png"
+      ],
+      "prompt": "Edit IMAGE 1, the actual original HEAD attachment of an existing 2D cartoon game. IMAGE 2 supplies only the cloth/straw dummy identity (beige dummy at upper center), NOT its pixel rendering or its tall proportions. Output this ONE HEAD attachment only. Preserve IMAGE 1's WIDE, big chibi head proportions, three-quarter orientation, nearly full-canvas visual occupancy and very bold PURE BLACK outline. Original canvas67x52, original visible head about65x50; keep that wide ratio, centered pivot and almost edge-to-edge footprint. DO NOT make a small tall egg or shrink the head. Change the human head into a simple FACELESS stuffed cloth sack head: remove the small human ear and ear notch, replacing that area with the continuous cloth-head contour within the same broad footprint. Fill with one solid warm pale cream and ONE small crisp flat muted-tan shadow plane, no other rendering. No eyes, X eyes, mouth, nose, ears, hair, hat, seam ornament or stitches. No body, neck, rope, arms, sword, shield or whole character. The original head source's thick black contour and simple large flat shape are the authoritative STYLE. Keep the outline visually the same heavy weight relative to head size, with rounded smooth continuous corners, NOT thin brown or gray outlines, not pixel art, no stair steps. No gradients, highlights, weave, fabric texture, realistic folds or decorative details. Transparent background, same isolated component framing and same broad silhouette proportions as IMAGE1. No text, collage or reference sheet.",
+      "output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-66b4c873-8b16-413c-9b1d-06b9b7d4589f.png",
+      "status": "退回：仍保留原人耳"
+    },
+    {
+      "part": "head_single_part_sample",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_head.png",
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/reference-selected-dummy.png"
+      ],
+      "prompt": "图生图修改图1，只生成一个头部件。图1是游戏实际原版头部件：大头、横向宽椭圆、纯黑粗描边、简单平涂。图2是用户指定的稻草布包假人，只参考无脸布包的构造，不照搬像素风或瘦长比例。把图1的人头改成图2这种填充布包头。必须去掉图1左边的人耳凸起和两条耳根黑色凹槽：用一条连续、平滑、向外凸的布包左侧轮廓取代整个耳部。最终是一颗封闭的宽椭圆布包头，没有任何耳朵、耳根、脸、眼睛、鼻子、嘴、头发或头盔。保持图1大头的宽高和画布占位：67×52原画布中可见约65×50，不能缩小或变成竖蛋。粗黑边的相对厚度与图1一样。浅米色平涂，一块边界清晰的淡棕侧面阴影即可，绝不要渐变、纹理、细褶皱、写实光照。只画这个独立头部，不画颈、身、绳结、武器、手脚。透明背景，单件，不要整个人偶。把‘去除人耳，改成连续封闭布包轮廓’作为必须完成的修改。",
+      "output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-c01a0631-e947-45bd-bfba-e19196b0e8ca.png",
+      "status": "单件占位/画风小样通过，后补扎口增强身份"
+    },
+    {
+      "part": "body_pixel_rejected",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_body.png",
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/reference-selected-dummy.png"
+      ],
+      "prompt": "图生图：编辑图1的独立身体部件，只输出这一件。图1是实际游戏原版Body，44×48画布，粗纯黑轮廓、单纯椭圆身体、平涂；原可见占位约41×45。保持图1身体的体量、轮廓视觉重量、原视角与画布相对占位，不要缩小、加大留白、细化描边。图2只提供无脸布包稻草假人的材质和构造，不采用图2的像素画风或瘦长身材。把图1白色身体换成浅米色填充布袋，底缘露出三根简洁金黄草尖；上方及中间是一块完整身体，由单独Chest衣身部件盖住，所以本件不画绳结、领子、袖子或横臂。只允许一大块浅米色平涂、一小块边界硬朗的淡棕侧影和底部金黄草尖，粗黑边与图1相同，不要棕灰细线、渐变、纹理、细皱褶、写实光照。不要头、脸、眼、人耳、人手、脚腿、独立木柱、底座、剑盾、影子，不要整个人偶。保留原Body椭圆比例和原来几乎占满44×48画布的形体，草尖在同一占位内，仅一个透明底部件。",
+      "output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-a7154a73-08bc-42e7-af68-1c50c5e81979.png",
+      "status": "退回：像素阶梯轮廓"
+    },
+    {
+      "part": "body_final",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_body.png",
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/reference-selected-dummy.png"
+      ],
+      "prompt": "Edit ONLY image1's BODY sprite. This is NON-PIXEL 2D cartoon art. The source is small but its oval edges are SMOOTH ANTIALIASED curves. Render large smooth curves, never square stair steps. Image2 only supplies the cloth-stuffed straw-dummy MATERIAL, ignore its pixel-art rendering completely. Keep image1's original oval silhouette proportions, centered original44x48 canvas relationship and full visual occupancy (~41x45); keep its thick PURE BLACK smooth outline. Fill the body with one uniform flat light cream color and ONE smaller flat tan side plane. Three short tapered straw-yellow tips at the very bottom of the oval. Clean rounded vector-like cartoon shapes with crisp flat fills, smooth clean continuous black boundary; NO square blocks, NO pixel grid, NO jagged angular pixel outline, NO grain, gradients, shading texture or shine. Only the isolated oval BODY attachment, NO head, rope, collar, sleeve, limb, human feature, leg, stand, sword, shield, shadow, text or full character. Preserve image1's broad compact simple shape and original stroke weight, NOT image2's tall silhouette. Genuine transparent alpha.",
+      "output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-c609e8f9-3ef2-491b-a38c-dae5de16b6ab.png",
+      "status": "采用"
+    },
+    {
+      "part": "wrap_initial",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_chest.png",
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/reference-selected-dummy.png"
+      ],
+      "prompt": "Edit image1's original CHEST/GARMENT attachment into the cloth-stuffed straw dummy's torso covering. Image1 is actual existing game part,78x70 canvas, visible garment footprint approximately60x47, centered original pivot. It supplies the authoritative NON-PIXEL clean cartoon style: thick PURE BLACK smooth contour, large simple flat color regions, broad compact chibi footprint. Image2 supplies only the dummy's plain stuffed-cloth identity, neck/lower yellow bindings and very sparse straw at cut cloth edges, not its pixel art or skinny proportions. Replace the blue cape identity with one compact filled beige cloth torso overlay, broad rounded shoulders and extremely short cut sleeve edges, one simple thin golden cord at neck and one plain golden binding at bottom hem, two or three broad straw tips peeking below. No hanging cape shape, long coat, high collar, shirt buttons or decorative bow. Keep visual mass and width-to-height ratio approximately the same as original blue attachment, do NOT shrink it, make it narrow/tall or add larger margins. Only one chest overlay, NO head/face/neck above, no separate arm, hand, leg, pole, base, equipment, shadow or whole dummy. Pale cream flat base and ONE crisp tan side-plane, gold bindings, smooth bold black contour of the same relative weight as image1. Broad low-detail drawing, NO gradients, texture, weave, folds, realistic lighting or highlights. Absolutely NON-PIXEL outlines: no blocky stair-step corners or enlarged pixel squares. Isolated attachment on genuine transparent alpha, same original component framing and placement.",
+      "output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-f7f0dc3c-2cee-4f64-b284-ebb90792e7ac.png",
+      "status": "同屏身份退回：草束遮挡"
+    },
+    {
+      "part": "shield_final",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_shield.png",
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/reference-selected-dummy.png"
+      ],
+      "prompt": "Edit IMAGE1, the ACTUAL original small Shield attachment for this 2D cartoon rig. Original52x58 canvas with centered pivot; keep the shield's existing visible size relative to that canvas (roughly25x29), its camera angle and very bold smooth PURE BLACK outline. IMAGE2 ONLY supplies the straw dummy's simple wooden-board shield identity, not its pixel-art style. Change image1's gold round shield into a broad compact brown plank practice shield: almost rectangular with rounded lower corners and a shallow rounded bottom, just THREE broad vertical planks. Keep it squat and chunky like the original gear, not a tiny thin plank, long kite shield or huge tower shield. Original game's clean NON-PIXEL vector-like raster shapes, smooth continuous heavy black contour, two or three large FLAT brown areas. No metal boss, screws, reinforcement, grain, scratches, shine, gradients, detailed texture or heraldry. No jagged pixel stairs or blocky outlines. Do not add arms, fingers, hands, straps hanging outside, dummy body, sword, ground shadow, text or other parts. One isolated SHIELD component on genuine transparent background, original component layout and same relative size preserved.",
+      "output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-8721a10b-f55c-4107-a2ed-dfdd7deb9936.png",
+      "status": "采用"
+    },
+    {
+      "part": "sword_final",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_sword.png",
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/reference-selected-dummy.png"
+      ],
+      "prompt": "EDIT IMAGE1'S ACTUAL ORIGINAL SWORD ATTACHMENT. Keep exactly the original broad chunky sword shape, horizontal orientation with tip pointing RIGHT, the same hilt location, original view, thick PURE BLACK contour and large simple flat shapes. Canvas120x61, source visible sword footprint about75x30; preserve that visual size and source placement, not a tiny narrow sword. IMAGE2 only tells the sword should be a simple wooden practice sword used by a cloth/straw dummy; DO NOT adopt image2's raised orientation, pixel-art edges or proportions. Change silver blade to simple flat warm mid-brown wood with ONE darker broad side plane. Change the original gray hilt/grip band to plain pale-cream cloth wrapping with a single small golden band INSIDE THE SAME ORIGINAL GRIP SILHOUETTE, keeping the handle's original attachment point; not a new hand, cuff or arm. The original game weapon is chunky, clean and blunt: do not add crossguards, protruding pommels, fingers, limbs, ties, texture grain, chips, realistic highlights, gradients, sparks or detail. Match image1's smooth bold near-black contour and NON-PIXEL antialiased continuous curves, no blocky pixel stairs. One isolated SWORD texture only, transparent background, no character, shield, shadow, scene or caption. Do not turn it vertical, change the hilt location, shrink the weapon or change its aspect ratio.",
+      "output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-8a856a05-b0ea-4987-9daf-3bb0d0f7d10d.png",
+      "status": "采用：保留原横握和宽厚体量"
+    },
+    {
+      "part": "wrap_identity_final",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_chest.png",
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/reference-selected-dummy.png"
+      ],
+      "prompt": "Edit ONLY image1's original CHEST attachment, keeping its broad compact original footprint and cartoon style (78x70 canvas, original garment occupies about60x47). Image2 supplies the cloth/straw training dummy construction, NOT its pixel style or thin proportions. Replace the blue cape with a simple plump pale-cream cloth torso overlay, smooth PURE BLACK bold outline of the same relative weight as image1, ONE flat muted-tan side shadow, no gradients or texture. Essential identity: TWO CLEAR STUFFING TUFTS made of three broad straw-yellow blades each must stick out from the LEFT and RIGHT cut sleeve edges at SHOULDER HEIGHT, spreading slightly outward/upward. They are clearly loose STRAW FILLING, not arms, feathers, wings or hands. Make these sparse but large enough to read when the part is only60 pixels wide. Do not put all straw on the bottom where a sword will hide it. The central cloth torso must remain broad and visually dominant, not shrink into a narrow shirt. Include a simple gold neck binding and one simple gold lower binding; no bow decoration or hanging ribbons. Keep body silhouette centered on source pivot, relative visible size like image1. Do not draw a head, face, long arm, pole, stand, weapon, shadow, long cape or whole dummy. No dense fibers, little stitches or elaborate seams. NON-PIXEL smooth antialiased cartoon edges, no pixel staircase. One isolated CHEST/TORSO overlay on true transparency. Match the original part's bold flat visual language; preserve its chunky scale rather than copying the pixel reference's thin body.",
+      "output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-15ef15c6-e622-4699-92f5-cb4572f2f267.png",
+      "status": "采用：现有衣身袖缘露草"
+    },
+    {
+      "part": "head_identity_final",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_head.png",
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/reference-selected-dummy.png"
+      ],
+      "prompt": "图生图只编辑图1这一颗原版头部，图2只负责稻草布包假人身份。保留图1的宽椭圆大头比例、几乎占满67×52画布的尺度、纯黑粗描边和非像素平涂画风；不要变成窄小竖蛋。必须删除图1左侧人耳凸起及耳根两处凹槽，变成光滑连续封闭的布包外轮廓。浅米色布包头，无脸、眼、鼻、嘴、耳、头发、帽子或头盔。让这个袋子下部略微收口，在头的下缘明确画一圈简洁金黄绑绳和一个短小系结，像图2假人脖子上的填充袋扎口；扎口属于这一头部件自身，必须位于头部画布下方的可见轮廓内，不能另画脖子或衣领。绑绳与结口需在游戏尺寸中能看清，仅一个简单结，不要飘带、长缨、装饰或新肢体。宽度仍接近原头65像素，包含扎口的总高度仍约50像素。大块浅米色平涂，只有一块淡棕硬边侧影，保留粗黑轮廓的视觉重量。不要渐变、纹理、细褶皱、织物颗粒、写实光照或像素阶梯。只画独立无耳布包头及其下端扎口，透明底，不画躯干、肩膀、胳膊、装备、影子，不画完整假人。",
+      "output": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-043e2086-3dbc-45d1-b71d-5362c36dee08.png",
+      "status": "采用：无耳宽布包及下缘扎口"
+    }
+  ],
+  "assembly": "保留原Node2D/Sprite2D层级、挂点、Visual scale0.6与AnimationPlayer；导出以原件实际可见alpha范围为目标，仅等比缩放和平移，不新增更小的自定义目标。",
+  "motion": "共用原Stun前0.22秒短受击及RESET，未新增动作。",
+  "review": "先单头原身原装备小样核风格，再核整套同屏；首整套因身份弱退回，改Head扎口及Chest肩侧草束后Terry复核为可审阅候选，待用户评价。",
+  "limitation": "与参考相比保留原版宽头短身及横握木剑；部分下摆仍被剑遮挡，配色比原兵素。"
+}

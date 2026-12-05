@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Full3dUnitProfile" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/units/character_3.tscn" id="1_w41jx"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_unit_profile.gd" id="2_j2h85"]
+[ext_resource type="Resource" path="res://data/shield_guard.tres" id="3_5dvel"]
+
+[resource]
+script = ExtResource("2_j2h85")
+title = "盾剑卫队"
+stats = ExtResource("3_5dvel")
+native_scene = ExtResource("1_w41jx")
+hidden_meshes = PackedStringArray()
+walk_clip = &"Walk"
+run_clip = &"Run"
+death_clip = &"Dead1"
+hit_clip = &"Stun"
+attack_clips = Array[StringName]([&"Attack"])
+attack_contact_fraction = 0.5454545256198354
+walk_reference_speed = 3.0
+run_reference_speed = 4.3

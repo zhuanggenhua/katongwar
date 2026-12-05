@@ -3,13 +3,22 @@ extends Node2D
 
 const ArrowTower = preload("res://scripts/arrow_tower.gd")
 const TROOPS: Array[TroopStats] = [preload("res://data/shield_guard.tres"), preload("res://data/spears.tres"), preload("res://data/archers.tres"), preload("res://data/raiders.tres")]
-const COUNTS: Array[int] = [12, 12, 8, 8]
+const REGIMENT_SIZE: int = 9
+const STARTING_FILES: int = 3
+const CAMERA_SPEED: float = 720.0
+const CAMERA_MAX_ZOOM: float = 1.5
+
+@export var battlefield_scene: PackedScene
+@export var show_objective_caption: bool = true
+
+var field: LegionBattlefield
 var regiments: Array[LegionRegiment] = []
 var soldiers: Array[LegionSoldier] = []
 var started: bool = false
 var tactical_pause: bool = false
 var speed: float = 1.0
 var elapsed: float = 0.0
+var village_capture_elapsed: float = 0.0
 var ai_timer: float = 0.0
 var combat_timer: float = 0.0
 var ui_timer: float = 0.0
@@ -23,6 +32,7 @@ var right_down: bool = false
 var drag_start: Vector2 = Vector2.ZERO
 var drag_screen: Vector2 = Vector2.ZERO
 var mouse_world: Vector2 = Vector2.ZERO
+var mouse_screen: Vector2 = Vector2.INF
 var panning: bool = false
 var allegiance: BattleAllegiances = BattleAllegiances.new()
 var camera_keys: Dictionary[int, bool] = {}
@@ -42,13 +52,19 @@ var hover_regiment: LegionRegiment
 const UI_FONT: Font = preload("res://assets/fonts/ui.ttc")
 var statistics: Dictionary[String, int] = {"attacks": 0, "blocks": 0, "breaks": 0, "flanks": 0, "charges": 0, "arrows": 0, "spells": 0}
 @onready var audio: BattleAudio = $BattleAudio
-@onready var field: LegionBattlefield = $Battlefield
 @onready var units: Node2D = $Units
 @onready var camera: Camera2D = $Camera2D
 @onready var hud: LegionBattleHUD = $HUD
 @onready var overlay: LegionTacticalOverlay = $TacticalOverlay
 
 func _ready() -> void:
+    assert(battlefield_scene != null, "会战缺少战场场景")
+    field = battlefield_scene.instantiate() as LegionBattlefield
+    assert(field != null, "战场场景必须使用 LegionBattlefield")
+    add_child(field)
+    move_child(field,0)
+    get_viewport().size_changed.connect(_reframe_camera)
+    _reframe_camera()
     allegiance.set_relation(0, 1, BattleAllegiances.Relation.HOSTILE)
     combat = BattleCombat.new(field)
     combat.arrow_released.connect(_on_arrow_released)
@@ -64,25 +80,27 @@ func _ready() -> void:
     hud.spell_requested.connect(_target_spell)
     hud.regiment_selected.connect(_select_card)
     _select_card(0)
-    _announce("部署阶段 · 选择编队并下达命令，准备后开始战斗", 8.0)
+    _announce("部署阶段 · 守住村心，留意上游浅滩", 8.0)
     _refresh_ui()
 
 func _spawn_armies() -> void:
-    var starts: Array[Vector2] = [Vector2(-410, 12), Vector2(-430, 213), Vector2(-670, 96), Vector2(-440, -320)]
     for team: int in range(2):
-        for kind: int in range(4):
+        for kind: int in range(TROOPS.size()):
             var r: LegionRegiment = LegionRegiment.new()
             r.id = regiments.size()
             r.team = team
             r.faction_id = team
             r.controller_id = team
             r.stats = TROOPS[kind]
-            r.initial_count = COUNTS[kind]
-            r.center = starts[kind] * Vector2(1 if team == 0 else -1, 1)
-            r.facing = Vector2.RIGHT if team == 0 else Vector2.LEFT
+            r.initial_count = REGIMENT_SIZE
+            r.columns = STARTING_FILES
+            r.travel_columns = STARTING_FILES
+            r.facing = Vector2.LEFT if team == 0 else Vector2.RIGHT
+            var start: Vector2 = field.layout.spawn_points[team * TROOPS.size() + kind]
+            r.center = field.deployment_point(team, start, r.facing, r.columns, r.initial_count)
+            assert(r.center.is_finite(), "部署区内找不到可用的编队出生位")
             r.desired_facing = r.facing
             r.destination = r.center
-            r.columns = 4
             regiments.append(r)
             for i: int in range(r.initial_count):
                 var soldier: LegionSoldier = r.stats.visual_scene.instantiate()
@@ -123,7 +141,7 @@ func _physics_process(delta: float) -> void:
             if combat_timer <= 0.0:
                 _resolve_combat()
                 combat_timer = 0.12
-            _check_victory()
+            _check_victory(dt)
         spell_flash = maxf(0.0, spell_flash - dt)
         overlay.advance_effects(dt)
     elif ended and not tactical_pause:
@@ -138,6 +156,10 @@ func _physics_process(delta: float) -> void:
 
 func _advance_regiment(r: LegionRegiment, dt: float) -> void:
     if r.withdrawn or r.living_count() == 0:return
+    var tower: ArrowTower = _tower_for(r)
+    if tower != null and (tower.departing or r.routing) and tower.has_members_above_ground():
+        r.order_text = "下塔"
+        return
     r.charge_cooldown = maxf(0.0, r.charge_cooldown - dt)
     r.repath_time -= dt
     var goal: Vector2 = r.destination
@@ -145,9 +167,10 @@ func _advance_regiment(r: LegionRegiment, dt: float) -> void:
     if r.routing:
         r.rout_time += dt
         r.morale = minf(45.0, r.morale + dt * (2.2 + r.stats.training))
-        goal = Vector2(-900 if r.team == 0 else 900, r.center.y)
+        var exit_zone: Rect2 = field.layout.retreat_zones[r.team]
+        goal = exit_zone.get_center()
         speed_factor = 1.3
-        if r.center.distance_to(goal) < 45.0:
+        if exit_zone.has_point(r.center):
             r.withdrawn = true
             for soldier: LegionSoldier in r.soldiers:
                 soldier.set_melee_focus(null)
@@ -168,9 +191,12 @@ func _advance_regiment(r: LegionRegiment, dt: float) -> void:
             r.desired_facing = to_enemy
             if r.center.distance_to(r.target.center) < attack_distance + 8.0:goal = r.center
             r.order_text = "齐射" if r.stats.role == TroopStats.Role.ARCHER else "接敌"
-    CrossingNavigation.finish_if_clear(r)
+    var bank_edge: float = field.layout.crossing_margin()
+    CrossingNavigation.finish_if_clear(r, bank_edge)
+    goal = _route_goal(r,goal)
     CrossingNavigation.prepare(r,field,goal)
-    var march_goal: Vector2 = CrossingNavigation.steering_goal(r,regiments,goal)
+    var river_goal: Vector2 = CrossingNavigation.steering_goal(r,regiments,goal,bank_edge)
+    var march_goal: Vector2 = _passage_goal(r,river_goal) if r.crossing_phase == 0 else river_goal
     var distance: float = r.center.distance_to(march_goal)
     if not r.routing and not (r.running and r.target==null) and r.engaged_count>0:
         var front_pressure: float = float(r.engaged_count) / float(r.actual_columns())
@@ -180,18 +206,19 @@ func _advance_regiment(r: LegionRegiment, dt: float) -> void:
         r.order_text = "冲锋"
     var movement: float = 0.0
     if distance > 10.0:
-        if r.repath_time <= 0.0 or r.path.is_empty():
+        if r.terrain_revision != field.obstruction_revision or r.repath_time <= 0.0 or r.path.is_empty():
             r.path = field.path_to(r.center, march_goal)
             r.repath_time = 0.8
+            r.terrain_revision = field.obstruction_revision
         while not r.path.is_empty() and r.center.distance_to(r.path[0]) < 10.0:r.path.remove_at(0)
         if not r.path.is_empty():
             var heading: Vector2 = r.center.direction_to(r.path[0])
             var march_front: Vector2 = heading if distance>60.0 or r.routing else r.desired_facing
             if r.crossing_phase>0:
                 var radius: float = Vector2(float(r.actual_columns()-1)*19.0,CrossingNavigation.half_depth(r)).length()
-                if r.crossing_phase==2 or distance<75.0 or absf(r.center.x)<152.0+radius+10.0:march_front=r.crossing_front
+                if r.crossing_phase==2 or distance<75.0 or absf(r.center.x-r.crossing_x)<bank_edge+radius+10.0:march_front=r.crossing_front
             r.facing = r.facing.rotated(clampf(r.facing.angle_to(march_front), -2.3*dt, 2.3*dt)).normalized()
-            r.travel_columns = r.crossing_files if r.crossing_phase>0 else r.columns
+            r.travel_columns = r.crossing_files if r.crossing_phase>0 else _passage_files(r)
             var fatigue: float = 0.65 if r.stamina < 8.0 else 1.0
             var pace: float = (1.40 if r.running else 1.0) * fatigue
             var turning: float = lerpf(0.35,1.0,maxf(0.0,r.facing.dot(heading)))
@@ -213,7 +240,7 @@ func _advance_regiment(r: LegionRegiment, dt: float) -> void:
     else:
         var end_front: Vector2 = r.crossing_front if r.crossing_phase>0 else r.desired_facing
         r.facing=r.facing.rotated(clampf(r.facing.angle_to(end_front),-2.6*dt,2.6*dt)).normalized()
-        r.travel_columns=r.crossing_files if r.crossing_phase>0 else r.columns
+        r.travel_columns=r.crossing_files if r.crossing_phase>0 else _passage_files(r)
         r.stamina = minf(100.0,r.stamina+dt*4.0)
         if r.target == null and not r.routing:
             r.order_text = "整队" if not r.settled else "坚守"
@@ -221,6 +248,15 @@ func _advance_regiment(r: LegionRegiment, dt: float) -> void:
     if not r.routing and r.charge_cooldown <= 0.0 and movement <= 0.01:
         r.charge_distance = maxf(0.0, r.charge_distance - dt * 12.0)
     r.assign_slots()
+
+func _route_goal(_regiment: LegionRegiment, goal: Vector2) -> Vector2:
+    return goal
+
+func _passage_goal(_regiment: LegionRegiment, goal: Vector2) -> Vector2:
+    return goal
+
+func _passage_files(regiment: LegionRegiment) -> int:
+    return regiment.columns
 
 func _advance_soldiers(r: LegionRegiment, dt: float) -> void:
     var tower: ArrowTower = _tower_for(r)
@@ -232,7 +268,7 @@ func _advance_soldiers(r: LegionRegiment, dt: float) -> void:
             if not r.withdrawn:soldier.step_visual(dt)
             continue
         if soldier.tower_height > 0.0:
-            soldier.moving = tower != null and tower.climbing(soldier)
+            soldier.moving = false
             soldier.step_visual(dt)
             continue
         var slot: Vector2 = r.slot(soldier.slot_index)
@@ -248,7 +284,13 @@ func _advance_soldiers(r: LegionRegiment, dt: float) -> void:
                 soldier.path_goal=goal
                 soldier.path=field.path_to(soldier.position,goal)
                 soldier.repath_time=0.6+fmod(soldier.phase,0.3)
-            while not soldier.path.is_empty() and soldier.position.distance_to(soldier.path[0])<5.0:soldier.path.remove_at(0)
+            while not soldier.path.is_empty():
+                var waypoint_distance: float = soldier.position.distance_to(soldier.path[0])
+                if waypoint_distance >= 5.0:
+                    # Nearby soldiers can share an AStar corner. Move on when the next leg is already clear.
+                    if waypoint_distance >= 18.0 or soldier.path.size() < 2 or not field.walk_segment(soldier.position,soldier.path[1],2.0):
+                        break
+                soldier.path.remove_at(0)
             var next: Vector2 = soldier.path[0] if not soldier.path.is_empty() else goal
             var pace: float = 1.35 if r.routing else (1.40 if r.running and r.stamina>8.0 else 1.0)
             desired=soldier.position.direction_to(next)*minf(r.stats.speed*pace*field.speed_at(soldier.position),soldier.position.distance_to(next)*4.0)
@@ -364,12 +406,18 @@ func _nearest_enemy(soldier: LegionSoldier, distance: float, needs_sight: bool =
     var result: LegionSoldier = null
     var best: float = distance * distance
     for other: LegionSoldier in soldiers:
-        if not other.alive or not allegiance.hostile(soldier.regiment, other.regiment) or other.regiment.withdrawn:
+        if not other.alive or not other.visible or not allegiance.hostile(soldier.regiment, other.regiment) or other.regiment.withdrawn:
             continue
         var d: float = soldier.position.distance_squared_to(other.position)
-        if d < best and (not needs_sight or field.clear_shot(soldier.position,other.position,origin_cover)):
-            best = d
-            result = other
+        if d >= best:
+            continue
+        if needs_sight:
+            var target_tower: ArrowTower = _tower_for(other.regiment) if other.tower_height > 0.0 else null
+            var target_cover: Rect2 = field.obstacle_footprint(target_tower) if target_tower != null else Rect2()
+            if not field.clear_shot(soldier.position,other.position,origin_cover,target_cover):
+                continue
+        best = d
+        result = other
     return result
 
 func _resolve_combat() -> void:
@@ -383,11 +431,11 @@ func _resolve_combat() -> void:
         var tower: ArrowTower = _tower_for(regiment)
         if attacker.tower_height > 0.0 and (tower == null or not tower.on_deck(attacker)):
             continue
-        if tower != null and tower.members.has(attacker) and attacker.tower_height <= 0.0 and not tower.departing:
+        if tower != null and tower.boarding(attacker):
             continue
         var from_deck: bool = tower != null and tower.on_deck(attacker)
         var reach: float = regiment.stats.reach+70.0 if from_deck else regiment.stats.reach
-        var cover: Rect2 = tower.footprint() if from_deck else Rect2()
+        var cover: Rect2 = field.obstacle_footprint(tower) if from_deck else Rect2()
         var target: LegionSoldier = _nearest_enemy(attacker,reach,true,cover)
         if target == null:
             continue
@@ -401,11 +449,12 @@ func _tower_for(regiment: LegionRegiment) -> ArrowTower:
     return null
 
 func _request_occupation(tower: ArrowTower) -> void:
+    var place: String = tower.fortification_name()
     if not started or ended:
-        _announce("开战后可命令弓箭手登塔")
+        _announce("开战后可命令弓箭手登%s" % place)
         return
     if tower.group != null:
-        _announce("这座箭塔已有编队驻守")
+        _announce("该%s已有编队驻守" % place)
         return
     for regiment: LegionRegiment in selected_regiments():
         if regiment.stats.role != TroopStats.Role.ARCHER:
@@ -413,19 +462,19 @@ func _request_occupation(tower: ArrowTower) -> void:
         var previous: ArrowTower = _tower_for(regiment)
         if previous != null:
             previous.leave()
-            _announce("待弓箭手下塔后可重新驻守")
+            _announce("待弓箭手返回地面后可重新驻守")
             return
         var point: Vector2 = field.closest_formation_slot(tower.staging_point())
-        regiment.submit(LegionCommand.create(point,regiment.facing,regiment.columns))
+        regiment.submit(LegionCommand.create(point,point.direction_to(tower.entrance_point()),regiment.columns))
         tower.begin_occupation(regiment)
         audio.cue(&"order",point)
-        _announce("弓箭手前往箭塔 · 塔台可驻守两人",2.2)
+        _announce("弓箭手前往%s · 容量 %d 人" % [place,tower.capacity()], 2.2)
         return
-    _announce("选中弓箭手，再右键箭塔",2.0)
+    _announce("选中弓箭手，再右键%s" % place,2.0)
 
 func _tower_at(point: Vector2) -> ArrowTower:
     for tower: ArrowTower in arrow_towers:
-        if tower.get_rect().has_point(tower.to_local(point)):
+        if tower.hit_test(point):
             return tower
     return null
 
@@ -462,25 +511,36 @@ func issue_order(point: Vector2, front: Vector2, width: int = 0, attack: LegionR
 
 func _commit_orders(selection: Array[LegionRegiment], plan: Array[LegionCommand], attack: LegionRegiment, append: bool, run: bool) -> void:
     if ended:return
+    var first_point: Vector2 = Vector2.INF
     for i: int in selection.size():
         var r: LegionRegiment = selection[i]
         var command: LegionCommand = plan[i]
+        command.point = _order_point(r, command, append or attack != null)
+        if not command.point.is_finite():
+            continue
+        if not first_point.is_finite():
+            first_point = command.point
         var tower: ArrowTower = _tower_for(r)
         if tower != null and not tower.departing:tower.leave()
-        if not started and not append and attack == null:command.point.x = minf(-210.0,command.point.x)
-        command.point = field.closest_open(command.point)
         command.target = attack
         command.running = run
         if not started and (append or attack != null):
             if not append:r.commands.clear()
             if r.commands.size()<12:r.commands.append(command)
         else:r.submit(command,append)
-    if not selection.is_empty():
-        audio.cue(&"order",plan[0].point)
-        order_point = plan[0].point
+    if first_point.is_finite():
+        audio.cue(&"order",first_point)
+        order_point = first_point
         order_flash = 0.8
         order_attack = attack != null
         _announce(("攻击 · " + attack.stats.title) if attack != null else ("追加路点 · Shift 连续规划" if append else ("奔跑命令 · 注意体力" if run else "编队命令已确认")), 1.8)
+    elif not selection.is_empty() and not started:
+        _announce("编队放不进部署区，请缩短阵宽", 2.0)
+
+func _order_point(regiment: LegionRegiment, command: LegionCommand, queued: bool) -> Vector2:
+    if not started and not queued:
+        return field.deployment_point(regiment.team, command.point, command.front, command.columns, regiment.living_count())
+    return field.closest_open(command.point)
 
 func _drag_plan() -> Array[LegionCommand]:
     return FormationPlanner.line(selected_regiments(),drag_start,mouse_world)
@@ -526,6 +586,7 @@ func _unhandled_input(event: InputEvent) -> void:
             KEY_Q: _target_spell()
             KEY_F: _rally()
             KEY_TAB: speed = 0.35 if speed == 1.0 else 1.0
+            KEY_HOME: _focus_selection()
             KEY_ESCAPE:
                 spell_targeting = false
                 left_down = false
@@ -539,9 +600,9 @@ func _unhandled_input(event: InputEvent) -> void:
     if event is InputEventMouseButton:
         var pointer: Vector2 = get_canvas_transform().affine_inverse() * event.position
         if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
-            camera.zoom = Vector2.ONE * minf(1.5, camera.zoom.x * 1.1)
+            _zoom_camera(event.position,1.1)
         elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
-            camera.zoom = Vector2.ONE * maxf(0.62, camera.zoom.x / 1.1)
+            _zoom_camera(event.position,1.0/1.1)
         elif event.button_index == MOUSE_BUTTON_MIDDLE:
             panning = event.pressed
         elif event.button_index == MOUSE_BUTTON_LEFT:
@@ -588,7 +649,7 @@ func _unhandled_input(event: InputEvent) -> void:
                     issue_order(end,front,0,enemy,right_append,right_run)
                 right_down = false
     elif event is InputEventMouseMotion and panning:
-        camera.position -= event.relative / camera.zoom
+        _move_camera_to(camera.position-event.relative/camera.zoom)
 
 func _input(event: InputEvent) -> void:
     # A background review window must not react to the user's work in other apps.
@@ -600,7 +661,8 @@ func _input(event: InputEvent) -> void:
         var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
         if key in [KEY_W,KEY_A,KEY_S,KEY_D]:camera_keys[key] = event.pressed and not event.ctrl_pressed
     if event is InputEventMouse:
-        mouse_world = get_canvas_transform().affine_inverse() * event.position
+        mouse_screen = event.position
+        mouse_world = get_canvas_transform().affine_inverse() * mouse_screen
     # Finish a drag even when the pointer was released over a HUD panel.
     if event is InputEventMouseButton and not event.pressed:
         if (left_down and event.button_index == MOUSE_BUTTON_LEFT) or (right_down and event.button_index == MOUSE_BUTTON_RIGHT) or (panning and event.button_index == MOUSE_BUTTON_MIDDLE):
@@ -622,7 +684,7 @@ func _finish_selection(end: Vector2) -> void:
         for r: LegionRegiment in regiments:
             if r.controller_id != 0 or r.routing or r.withdrawn:continue
             for soldier: LegionSoldier in r.soldiers:
-                if soldier.alive and area.has_point(soldier.position-Vector2(0,soldier.tower_height)):
+                if soldier.alive and soldier.visible and area.has_point(soldier.position-Vector2(0,soldier.tower_height)):
                     r.selected = true
                     break
 
@@ -630,7 +692,7 @@ func _regiment_at(point: Vector2, team: int) -> LegionRegiment:
     var result: LegionRegiment = null
     var best: float = 40.0 * 40.0
     for soldier: LegionSoldier in soldiers:
-        if soldier.alive and (team < 0 or soldier.regiment.team == team) and not soldier.regiment.withdrawn:
+        if soldier.alive and soldier.visible and (team < 0 or soldier.regiment.team == team) and not soldier.regiment.withdrawn:
             var distance: float = soldier.torso_position().distance_squared_to(point)
             if distance < best:
                 best = distance
@@ -639,9 +701,43 @@ func _regiment_at(point: Vector2, team: int) -> LegionRegiment:
 
 func _move_camera(dt: float) -> void:
     var movement: Vector2 = Vector2(float(camera_keys.get(KEY_D,false))-float(camera_keys.get(KEY_A,false)),float(camera_keys.get(KEY_S,false))-float(camera_keys.get(KEY_W,false)))
-    camera.position += movement * dt * 600.0 / camera.zoom.x
-    camera.position.x = clampf(camera.position.x, -650, 650)
-    camera.position.y = clampf(camera.position.y, -400, 400)
+    if not movement.is_zero_approx():
+        _move_camera_to(camera.position+movement.normalized()*dt*CAMERA_SPEED/camera.zoom.x)
+
+func _minimum_camera_zoom() -> float:
+    var ratios: Vector2 = get_viewport_rect().size / field.layout.bounds.size
+    return maxf(ratios.x,ratios.y)
+
+func _reframe_camera() -> void:
+    camera.zoom = Vector2.ONE*maxf(camera.zoom.x,_minimum_camera_zoom())
+    _move_camera_to(camera.position)
+
+func _move_camera_to(point: Vector2) -> void:
+    var bounds: Rect2 = field.layout.bounds
+    var viewport_half: Vector2 = (get_viewport_rect().size*0.5/camera.zoom).min(bounds.size*0.5)
+    camera.position = point.clamp(bounds.position+viewport_half,bounds.end-viewport_half)
+    camera.force_update_scroll()
+    if mouse_screen.is_finite():
+        mouse_world = get_canvas_transform().affine_inverse() * mouse_screen
+
+func _zoom_camera(pointer: Vector2, multiplier: float) -> void:
+    var world_anchor: Vector2 = get_canvas_transform().affine_inverse()*pointer
+    var next: float = clampf(camera.zoom.x*multiplier,_minimum_camera_zoom(),maxf(CAMERA_MAX_ZOOM,_minimum_camera_zoom()))
+    if is_equal_approx(next,camera.zoom.x):
+        return
+    camera.zoom = Vector2.ONE*next
+    camera.force_update_scroll()
+    var changed_anchor: Vector2 = get_canvas_transform().affine_inverse()*pointer
+    _move_camera_to(camera.position+world_anchor-changed_anchor)
+
+func _focus_selection() -> void:
+    var selection: Array[LegionRegiment] = selected_regiments()
+    if selection.is_empty():return
+    var center: Vector2 = Vector2.ZERO
+    for regiment: LegionRegiment in selection:
+        var tower: ArrowTower = _tower_for(regiment)
+        center += tower.position + tower.interaction_area.get_center() if tower != null and tower.occupied_slots() > 0 else regiment.center
+    _move_camera_to(center/float(selection.size()))
 
 func _start_or_restart() -> void:
     if started:
@@ -650,7 +746,7 @@ func _start_or_restart() -> void:
         started = true
         audio.cue(&"horn")
         _enemy_orders()
-        _announce("战斗开始 · 正面牵制，从上游侧击", 5.0)
+        _announce("守住村心 · 敌军可从石桥和上游浅滩进攻", 5.0)
 
 func _toggle_pause() -> void:
     tactical_pause = not tactical_pause
@@ -684,15 +780,39 @@ func cast_spell(point: Vector2) -> void:
     for r: LegionRegiment in affected:r.lose_morale(15.0)
     _announce("震慑冲击 · 范围伤害与士气打击", 3.0)
 
-func _check_victory() -> void:
+func _check_victory(dt: float = 0.0) -> void:
     var forces: Array[int] = [0, 0]
+    var inside_square: Array[bool] = [false, false]
     for r: LegionRegiment in regiments:
-        if not r.routing and not r.withdrawn:forces[r.team] += r.living_count()
+        if r.routing or r.withdrawn or r.living_count() == 0:
+            continue
+        forces[r.team] += r.living_count()
+        if field.layout.village_square.has_point(r.center):
+            inside_square[r.team] = true
     if forces[0] == 0 or forces[1] == 0:
-        ended = true
-        for soldier: LegionSoldier in soldiers:
-            soldier.finish_battle(forces[soldier.regiment.team] > 0)
-        _announce("双方均失去战斗能力 · 平局" if forces[0] == 0 and forces[1] == 0 else ("战斗胜利 · 敌军已被击溃" if forces[1] == 0 else "战斗失利 · 我军已被击溃"), 9999.0)
+        if forces[0] == 0 and forces[1] == 0:
+            _finish_battle(-1, "双方均失去战斗能力 · 平局")
+        elif forces[1] == 0:
+            _finish_battle(0, "村庄守住了 · 敌军已被击溃")
+        else:
+            _finish_battle(1, "村庄失守 · 守军已被击溃")
+        return
+    village_capture_elapsed = village_capture_elapsed + dt if inside_square[1] and not inside_square[0] else 0.0
+    if village_capture_elapsed >= field.layout.capture_seconds:
+        _finish_battle(1, "据点失守 · 敌军已占领%s" % field.layout.objective_name)
+
+func _finish_battle(winner: int, message: String) -> void:
+    ended = true
+    for soldier: LegionSoldier in soldiers:
+        soldier.finish_battle(soldier.regiment.team == winner)
+    _announce(message, 9999.0)
+
+func village_objective_text() -> String:
+    if village_capture_elapsed >= field.layout.capture_seconds:
+        return "%s已失守" % field.layout.objective_name
+    if village_capture_elapsed > 0.0:
+        return "敌军占领%s · %.0f 秒" % [field.layout.objective_name,ceilf(field.layout.capture_seconds - village_capture_elapsed)]
+    return "守住%s  ·  击溃进攻军" % field.layout.objective_name
 
 func _announce(text: String, duration: float = 3.0) -> void:
     hud.show_notice(text, duration)
@@ -701,8 +821,21 @@ func _refresh_ui() -> void:
     hud.refresh(self)
 
 func _draw() -> void:
+    if not started:
+        var zone: Rect2 = field.layout.deployment_zones[0]
+        draw_rect(zone,Color(0.43,0.78,0.88,0.07))
+        draw_rect(zone,Color(0.51,0.83,0.88,0.55),false,2.0,true)
+    var square: Rect2 = field.layout.village_square
+    var square_color: Color = Color("e58b70") if village_capture_elapsed > 0.0 else Color("e9cc89")
+    draw_rect(square,Color(square_color,0.64),false,2.0,true)
+    if show_objective_caption:
+        var sign_position: Vector2 = square.position + Vector2(0,-31)
+        draw_rect(Rect2(sign_position,Vector2(62,27)),Color(0.13,0.17,0.13,0.89))
+        draw_string(UI_FONT,sign_position + Vector2(11,21),field.layout.objective_name,HORIZONTAL_ALIGNMENT_LEFT,-1,20,square_color)
     for r: LegionRegiment in regiments:
         if r.withdrawn or r.living_count() <= 0:continue
+        var tower: ArrowTower = _tower_for(r)
+        if tower != null and not tower.departing and tower.occupied_slots() == r.living_count():continue
         var color: Color = Color("75dcef") if r.team == 0 else Color("f6ab87")
         if r.routing:color = Color("e9e5d4")
         if r.selected or hover_regiment == r:
@@ -729,8 +862,10 @@ func _draw() -> void:
         var plan: Array[LegionCommand] = _drag_plan() if drag_start.distance_to(mouse_world)>28.0 else FormationPlanner.translate(selection,mouse_world,selection[0].center.direction_to(mouse_world),right_append)
         for i: int in plan.size():
             var command: LegionCommand = plan[i]
-            if not started and not right_append:command.point.x = minf(-210.0,command.point.x)
-            command.point = field.closest_open(command.point)
+            var attack_preview: bool = drag_start.distance_to(mouse_world) <= 28.0 and _regiment_at(mouse_world,1) != null
+            command.point = _order_point(selection[i],command,right_append or attack_preview)
+            if not command.point.is_finite():
+                continue
             var count: int = selection[i].living_count()
             _draw_formation(command.point,command.front,command.columns,count,Color("ffdf9c"))
             for j: int in count:
@@ -761,7 +896,9 @@ func _draw_formation(point: Vector2, front: Vector2, columns: int, count: int, c
     draw_line(tip,tip-front*14-side*9,color,3,true)
 
 func _notification(what: int) -> void:
-    if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:camera_keys.clear()
+    if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+        camera_keys.clear()
+        panning = false
 
 func _exit_tree() -> void:
     if combat != null:

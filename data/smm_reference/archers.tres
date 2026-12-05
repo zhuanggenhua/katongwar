@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Full3dUnitProfile" format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/units/character_6.tscn" id="1_hck8i"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_unit_profile.gd" id="2_enxjh"]
+[ext_resource type="Resource" path="res://data/archers.tres" id="3_0kqyo"]
+
+[resource]
+script = ExtResource("2_enxjh")
+title = "林地弓手"
+stats = ExtResource("3_0kqyo")
+native_scene = ExtResource("1_hck8i")
+hidden_meshes = PackedStringArray()
+walk_clip = &"Walk"
+run_clip = &"Run"
+death_clip = &"Dead1"
+hit_clip = &"Stun"
+attack_clips = Array[StringName]([&"Attack"])
+attack_contact_fraction = 0.5454545256198354
+walk_reference_speed = 3.0
+run_reference_speed = 4.3

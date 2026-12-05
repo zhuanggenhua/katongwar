@@ -164,8 +164,7 @@ Label/colors/font_color = Color(0.91,0.93,0.86,1)
 y_sort_enabled = true
 
 script = ExtResource("battle")
-
-[node name="Battlefield" parent="." instance=ExtResource("map")]
+battlefield_scene = ExtResource("map")
 
 [node name="Units" type="Node2D" parent="."]
 
@@ -173,9 +172,9 @@ y_sort_enabled = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
-position = Vector2(0,-12)
+position = Vector2(360,-108)
 
-zoom = Vector2(0.79,0.79)
+zoom = Vector2(0.94,0.94)
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("hud")
@@ -248,7 +247,7 @@ mouse_filter = 2
 
 theme_override_font_sizes/font_size = 14
 
-text = "双渡口遭遇战"
+text = "河畔村保卫战"
 
 vertical_alignment = 1
 
@@ -270,7 +269,7 @@ mouse_filter = 2
 
 theme_override_font_sizes/font_size = 28
 
-text = "蓝方 40 / 40 敌方"
+text = "蓝方 36 / 36 敌方"
 
 vertical_alignment = 1
 
@@ -290,7 +289,7 @@ mouse_filter = 2
 
 theme_override_font_sizes/font_size = 15
 
-text = "40 v 40  ·  无等级  ·  编队指挥"
+text = "守住村心  ·  击溃进攻军"
 
 vertical_alignment = 1
 
@@ -332,7 +331,7 @@ mouse_filter = 2
 
 theme_override_font_sizes/font_size = 13
 
-text = "Tab 慢速  ·  滚轮缩放  ·  WASD 平移"
+text = "WASD / 中键平移  ·  滚轮缩放  ·  Home 定位"
 
 vertical_alignment = 1
 

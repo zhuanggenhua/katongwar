@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/HouseShadow.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/world/Garden_01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/world/Window_In.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/world/Window_03_Brown.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/world/Window_05_Ivory.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/world/Module_Apothecary_01.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/world/Door_02.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/world/Windmill_Wing_01.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/world/Signboard_04_Brown.png" id="9"]
+
+[sub_resource type="Animation" id="Animation_windmill"]
+resource_name = "windmill"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Windmill_Wing_011:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831853072]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_windmill"]
+_data = {
+&"windmill": SubResource("Animation_windmill")
+}
+
+[node name="Apothecary" type="Node2D"]
+
+[node name="HouseShadow1" type="NinePatchRect" parent="."]
+offset_left = -163.776
+offset_top = -103.488
+offset_right = 119.744
+offset_bottom = 20.672
+mouse_filter = 2
+texture = ExtResource("1")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="HouseShadow2" type="NinePatchRect" parent="."]
+offset_left = -196.736
+offset_top = -118.144
+offset_right = -15.616
+offset_bottom = 57.216
+mouse_filter = 2
+texture = ExtResource("1")
+modulate = Color(1, 1, 1, 0.22)
+patch_margin_left = 16
+patch_margin_right = 16
+patch_margin_top = 16
+patch_margin_bottom = 16
+
+[node name="Garden_011" type="Sprite2D" parent="."]
+position = Vector2(138.2400, -52.4800)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("2")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Window_In1" type="Sprite2D" parent="."]
+position = Vector2(17.7280, -98.3040)
+scale = Vector2(0.4475, 0.5949)
+texture = ExtResource("3")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Window_03_Brown1" type="Sprite2D" parent="."]
+position = Vector2(17.9200, -80.0000)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("4")
+offset = Vector2(0.0000, -17.4900)
+
+[node name="Window_In2" type="Sprite2D" parent="."]
+position = Vector2(-104.5120, -31.2320)
+scale = Vector2(1.2718, 0.6379)
+texture = ExtResource("3")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Window_05_Ivory1" type="Sprite2D" parent="."]
+position = Vector2(-104.3200, -10.2400)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("5")
+offset = Vector2(0.0000, -19.9800)
+
+[node name="Module_Apothecary_011" type="Sprite2D" parent="."]
+position = Vector2(-55.0400, 5.1200)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("6")
+offset = Vector2(0.0000, -255.2000)
+
+[node name="Door_021" type="Sprite2D" parent="."]
+position = Vector2(24.9600, 7.6800)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("7")
+offset = Vector2(0.0000, -41.8000)
+
+[node name="Windmill_Wing_011" type="Sprite2D" parent="."]
+position = Vector2(-5.1200, -262.4000)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("8")
+offset = Vector2(0.0000, 0.0000)
+
+[node name="Signboard_04_Brown1" type="Sprite2D" parent="."]
+position = Vector2(-119.0400, -123.5200)
+scale = Vector2(0.6400, 0.6400)
+texture = ExtResource("9")
+offset = Vector2(0.0000, 0.0000)
+
+
+[node name="WindmillAnimation" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_windmill")
+}
+autoplay = "windmill"

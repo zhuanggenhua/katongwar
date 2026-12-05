@@ -1,0 +1,2 @@
+# Keep the Windows preview launcher executable after checkout.
+StartCharacterPreview.cmd text eol=crlf
