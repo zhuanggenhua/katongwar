@@ -1,0 +1,25 @@
+{
+  "recorded_on": "2026-12-05",
+  "files": [
+    {
+      "path": "references/battlefield/legatus_4.png",
+      "role": "地形与视角参考",
+      "size": [
+        1920,
+        1080
+      ],
+      "bytes": 4226147,
+      "sha256": "ab1c13dcc83b29ab8280d368d343435fb0e31dde1ed9fcd16ff1cc837cfb7516"
+    },
+    {
+      "path": "assets/world/Tree_03_Green.png",
+      "role": "原厂画风参考",
+      "size": [
+        197,
+        302
+      ],
+      "bytes": 19638,
+      "sha256": "4e7eb211774527bbb71bd8a2154ae12db3959a83853a6c6db5b2f5b63d2629d3"
+    }
+  ]
+}

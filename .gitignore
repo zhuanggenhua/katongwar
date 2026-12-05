@@ -69,7 +69,8 @@ Thumbs.db
 Desktop.ini
 .DS_Store
 
-# 授权素材、本地字体和从素材包重建的资源
+# 交接参考放 references/，实验源码放 experiments/，两者应正常纳入 Git。
+# 授权素材、本地字体和从素材包重建的资源；指定交接素材单独放行。
 *.unitypackage
 *.zip
 *.7z
@@ -77,5 +78,6 @@ Desktop.ini
 /assets/characters/
 /assets/character_maker/
 /assets/fonts/
-/assets/world/
+/assets/world/*
+!/assets/world/Tree_03_Green.png
 /scenes/units/character_*.tscn

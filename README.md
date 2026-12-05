@@ -4,6 +4,8 @@
 
 开发规范见 [工程规范中心](.spec/AGENTS.md)，引擎、入口和目录现状见 [项目事实](.spec/knowledge/features/project/README.md)。
 
+跨电脑生图交接的两张实际输入已纳入仓库，见[战场参考](references/battlefield/README.md)：Legatus战斗图负责地形/视角，原厂树木负责画风。参考资料与`experiments/`源码保留在Git中；测试截图、日志、预览缓存及临时副本继续忽略。完整运行所需的其他已购素材仍按下文从授权原包还原。
+
 ## 初次检出
 
 仓库提供源码、关卡和工程规范。运行所需的 LayerLab 素材、转换后的角色与动画、本地字体由各自授权来源提供。
