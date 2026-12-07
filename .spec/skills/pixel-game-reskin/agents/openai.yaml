@@ -1,0 +1,4 @@
+interface:
+  display_name: "像素游戏换皮"
+  short_description: "先按参考确认风格与题材，按原素材结构换皮，保留动作与挂点并交付对照"
+  default_prompt: "用 $pixel-game-reskin 给现有游戏换皮。风格或具体题材未定时先给参考和方案，确认后按原素材结构制作，覆盖组合部件和后续升级，保留动作与挂点，并展示前后对照。"

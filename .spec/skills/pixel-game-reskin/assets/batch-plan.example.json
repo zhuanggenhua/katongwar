@@ -1,0 +1,28 @@
+{
+  "purpose": "制作记录模板，需填写本项目路径和真实 SHA-256；不是 imagegen 或 atlas_tools 的命令参数",
+  "reference": {
+    "path": "reference/approved-character.png",
+    "sha256": null,
+    "single_character": true,
+    "reuse_across_actions": true
+  },
+  "source": {
+    "original": "source/original.png",
+    "current": "source/current.png",
+    "backup": "source/original_bak.png"
+  },
+  "usage": {
+    "used_frames": [0, 1, 2, 3, 4, 5, 6, 7],
+    "unused_frames": [],
+    "unknown_frames": [],
+    "consumer_evidence": []
+  },
+  "original_grid": {"cell": [32, 40], "columns": 4, "rows": 2},
+  "generation_layout": {"columns": 2, "rows": 2, "maximum_frames_per_call": 4},
+  "prompt": "按图1原动作换成图2的角色。",
+  "batches": [
+    {"id": "group-0", "source_frame_ids": [0, 1, 2, 3], "edit_target": "reference/group-0.png", "output": null, "review": "pending", "bad_frames": []},
+    {"id": "group-1", "source_frame_ids": [4, 5, 6, 7], "edit_target": "reference/group-1.png", "output": null, "review": "pending", "bad_frames": []}
+  ],
+  "release": {"preview_only": true, "installed": false}
+}

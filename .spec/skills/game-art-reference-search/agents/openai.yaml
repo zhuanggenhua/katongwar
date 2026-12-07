@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏美术参考检索"
+  short_description: "后台查找同类游戏美术参考，核原图后筛选排序并展示来源与限制"
+  default_prompt: "使用 $game-art-reference-search，让 Terry High 优先核查同类游戏实际流程，再筛选展示原图与可借鉴之处。"

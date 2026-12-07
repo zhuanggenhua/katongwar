@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "grid": {"cell": [32, 32], "columns": 4, "rows": 2},
+  "allowed_frames": [1, 2],
+  "allowed_regions": [
+    {"frame": 1, "rect": [10, 12, 6, 8]},
+    {"frame": 2, "rect": [11, 11, 6, 8]}
+  ],
+  "preserve_occupancy": true,
+  "binary_alpha": true,
+  "clean_transparent_rgb": true,
+  "palette_subset": true,
+  "max_colors": 64,
+  "protected_files": [],
+  "timeline": {
+    "frames": [0, 1, 2, 3, 0],
+    "durations_ms": [100, 100, 100, 100, 50]
+  }
+}
