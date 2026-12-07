@@ -70,15 +70,5 @@ Desktop.ini
 .DS_Store
 
 # 交接参考放 references/，实验源码放 experiments/，两者应正常纳入 Git。
-# 授权素材、本地字体和从素材包重建的资源；指定交接素材单独放行。
-*.unitypackage
-*.zip
-*.7z
-*.rar
-/assets/characters/
-/assets/character_maker/
-/assets/fonts/
-/assets/world/*
-!/assets/world/*.png
-!/assets/world/Tree_03_Green.png
+# 项目素材源文件全部纳入 Git；Godot 自动生成的 .import 缓存继续忽略。
 /scenes/units/character_*.tscn
