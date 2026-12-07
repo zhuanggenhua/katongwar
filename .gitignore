@@ -79,5 +79,6 @@ Desktop.ini
 /assets/character_maker/
 /assets/fonts/
 /assets/world/*
+!/assets/world/*.png
 !/assets/world/Tree_03_Green.png
 /scenes/units/character_*.tscn
