@@ -21,4 +21,5 @@
 | 0007 | [参考搜集类例行工作优先委派 Luna](0007-luna-reference-research.md) | 默认模型由0008取代 |
 | 0008 | [参考检索与视觉筛选改用 Terry High](0008-terry-reference-screening.md) | 采用 |
 | 0009 | [停止全部3D试验并以源码对照前置2D修改](0009-pure-2d-source-reference-gate.md) | 采用；执行次序由0010纠正 |
-| 0010 | [场景优先，按同职责场景参考与源数据验证](0010-scene-first-reference.md) | 场景优先保留；镇区参考对象误读，当前按游戏设计中的Legatus战斗地图纠正 |
+| 0010 | [场景优先，按同职责场景参考与源数据验证](0010-scene-first-reference.md) | 场景优先与纯2D保留；镇区同图要求已被 0011 取代 |
+| 0011 | [取消日常城镇与守城同图，交互归大地图，战场采用纯 2D 正交双基准](0011-battle-siege-separation-2d-ortho.md) | 采用 |

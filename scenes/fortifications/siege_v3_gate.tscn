@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/siege_gate.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/fortifications/siege_gate_v3_masonry.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/fortifications/siege_gate_v3_closed.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/fortifications/siege_gate_v3_open.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/fortifications/siege_gate_v3_broken.png" id="5"]
+
+[node name="SiegeV3Gate" type="Node2D" node_paths=PackedStringArray("appearance")]
+script = ExtResource("1")
+passable_size = Vector2(195, 225)
+passage_direction = Vector2(1, 0)
+appearance = NodePath("Appearance")
+open_texture = ExtResource("4")
+closed_texture = ExtResource("3")
+broken_texture = ExtResource("5")
+interaction_area = Rect2(-120, -145, 240, 290)
+start_closed = true
+obstacle_size = Vector2(195, 225)
+
+[node name="StaticMasonry" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2")
+
+[node name="Appearance" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("3")
+
+[node name="NorthPier" type="Sprite2D" parent="." groups=["map_obstacle"]]
+position = Vector2(0, -417.75)
+metadata/footprint = Vector2(198, 610.5)
+
+[node name="SouthPier" type="Sprite2D" parent="." groups=["map_obstacle"]]
+position = Vector2(0, 417.75)
+metadata/footprint = Vector2(198, 610.5)

@@ -24,11 +24,21 @@ func atlas(path: String) -> TileSetAtlasSource:
         for y: int in range(8):result.create_tile(Vector2i(x,y))
     return result
 
+const WORLD_CATEGORIES: PackedStringArray = ["tiles", "nature", "buildings", "props", "shadows", "particles"]
+
+func world_texture(asset_name: String) -> Texture2D:
+    for category: String in WORLD_CATEGORIES:
+        var candidate: String = "res://assets/world/%s/%s.png" % [category, asset_name]
+        if ResourceLoader.exists(candidate):
+            return load(candidate)
+    push_error("缺少世界素材纹理：" + asset_name)
+    return null
+
 func prop(name: String, point: Vector2, size: float, obstacle: Vector2 = Vector2.ZERO, parent: Node = null, texture_path: String = "") -> Sprite2D:
     var sprite: Sprite2D = Sprite2D.new()
     sprite.name = name + "_%d" % serial
     serial += 1
-    sprite.texture = load("res://assets/world/"+name+".png" if texture_path.is_empty() else texture_path)
+    sprite.texture = world_texture(name) if texture_path.is_empty() else load(texture_path)
     sprite.position = point
     sprite.offset.y = -float(sprite.texture.get_height()) * 0.42
     sprite.scale = Vector2.ONE * size / float(sprite.texture.get_height())
@@ -79,7 +89,7 @@ func _house_point(unity_point: Vector2) -> Vector2:
 func _house_part(parent: Node2D, source: String, local_point: Vector2, pivot: Vector2) -> void:
     var sprite: Sprite2D = Sprite2D.new()
     sprite.name = source
-    sprite.texture = load("res://assets/world/"+source+".png")
+    sprite.texture = world_texture(source)
     sprite.position = _house_point(local_point)
     sprite.scale = Vector2.ONE * (HOUSE_UNIT / HOUSE_SPRITE_PPU)
     # Unity's sprite pivot is normalized from the bottom left.
@@ -89,7 +99,7 @@ func _house_part(parent: Node2D, source: String, local_point: Vector2, pivot: Ve
 func _house_shadow(parent: Node2D, local_point: Vector2, world_size: Vector2) -> void:
     var shadow: NinePatchRect = NinePatchRect.new()
     shadow.name = "HouseShadow"
-    shadow.texture = load("res://assets/world/HouseShadow.png")
+    shadow.texture = load("res://assets/world/shadows/HouseShadow.png")
     shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
     # Opacity from Forest Village's Shadow.mat.
     shadow.modulate = Color(1,1,1,0.26666668)
@@ -127,7 +137,7 @@ func arrow_tower() -> void:
 
     var art: Sprite2D = Sprite2D.new()
     art.name = "OriginalTowerArt"
-    art.texture = load("res://assets/world/Tower_01.png")
+    art.texture = load("res://assets/world/props/Tower_01.png")
     art.centered = false
     var art_scale: float = 1.62
     art.scale = Vector2.ONE * art_scale
@@ -259,7 +269,7 @@ func ground_routes(tiles: TileSet, layout: BattlefieldLayout) -> void:
 
 func fence_run(node_name: String, point: Vector2, count: int) -> void:
     var board_texture: AtlasTexture = AtlasTexture.new()
-    board_texture.atlas = load("res://assets/world/Woodfence.png")
+    board_texture.atlas = load("res://assets/world/tiles/Woodfence.png")
     board_texture.region = Rect2(1024,128,256,92)
     for index: int in count:
         var segment: Sprite2D = Sprite2D.new()
@@ -278,7 +288,7 @@ func paving_patch(node_name: String, center: Vector2, patch_scale: Vector2, opac
     var paving: Sprite2D = Sprite2D.new()
     paving.name = node_name
     var paving_texture: AtlasTexture = AtlasTexture.new()
-    paving_texture.atlas = load("res://assets/world/Cobblestone.png")
+    paving_texture.atlas = load("res://assets/world/tiles/Cobblestone.png")
     paving_texture.region = Rect2(0,0,768,768)
     paving.texture = paving_texture
     paving.position = center
@@ -479,7 +489,7 @@ func bridge_piece(parent: Node2D, node_name: String, region: Rect2, world_bounds
     var piece: Sprite2D = Sprite2D.new()
     piece.name = node_name
     var texture: AtlasTexture = AtlasTexture.new()
-    texture.atlas = load("res://assets/world/Forest_Road.png")
+    texture.atlas = load("res://assets/world/tiles/Forest_Road.png")
     texture.region = region
     texture.filter_clip = true
     piece.texture = texture
@@ -526,9 +536,9 @@ func build() -> void:
     map_root.set(&"layout",layout)
     var tiles: TileSet = TileSet.new()
     tiles.tile_size = Vector2i(256,256)
-    tiles.add_source(atlas("res://assets/world/Forest_Field.png"),0)
-    tiles.add_source(atlas("res://assets/world/Forest_Road.png"),1)
-    dirt_texture = load("res://assets/world/RoadSurface.png")
+    tiles.add_source(atlas("res://assets/world/tiles/Forest_Field.png"),0)
+    tiles.add_source(atlas("res://assets/world/tiles/Forest_Road.png"),1)
+    dirt_texture = load("res://assets/world/tiles/RoadSurface.png")
     if dirt_texture == null:
         push_error("缺少本地道路纹理，请先运行 tools/setup_local_assets.py")
         map_root.free()

@@ -1,14 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/world/HouseShadow.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/world/Shadow2.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/world/Ork_01_Close.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/world/Straw_03.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/world/Box_01.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/world/Down_Width_02_Brown.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/world/Down_Width_03_Brown.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/world/Roof_Width_01_End_DarkGray.png" id="8"]
-[ext_resource type="Texture2D" path="res://assets/world/Roof_Width_01_DarkGray.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/world/shadows/HouseShadow.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/world/shadows/Shadow2.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/world/props/Ork_01_Close.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/world/props/Straw_03.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/world/props/Box_01.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Down_Width_02_Brown.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Down_Width_03_Brown.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Roof_Width_01_End_DarkGray.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Roof_Width_01_DarkGray.png" id="9"]
 
 [node name="House_Width_DarkGray_Open_3" type="Node2D"]
 

@@ -1,7 +1,7 @@
 extends SceneTree
 
-const SOURCE: String = "res://assets/world/Forest_Road.png"
-const DESTINATION: String = "res://assets/world/RoadSurface.png"
+const SOURCE: String = "res://assets/world/tiles/Forest_Road.png"
+const DESTINATION: String = "res://assets/world/tiles/RoadSurface.png"
 
 func _initialize() -> void:
     var atlas: Image = Image.load_from_file(ProjectSettings.globalize_path(SOURCE))

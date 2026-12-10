@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BattleEncounterConfig" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle_encounter_config.gd" id="config"]
+[ext_resource type="PackedScene" path="res://scenes/siege_battlefield.tscn" id="map"]
+
+[resource]
+script = ExtResource("config")
+battlefield_scene = ExtResource("map")
+player_team = 1
+has_siege_ram = true

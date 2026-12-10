@@ -32,6 +32,7 @@ metadata:
 | [`features/project/game-design.md`](features/project/game-design.md) | 设计总纲：多身份沙盒定位、广度优先路线、会战基线、双攻击假人测试和候选用户故事 |
 | [`features/project/2d-source-reference-review.md`](features/project/2d-source-reference-review.md) | 纯2D源码对照：单向素材、接敌、盾面、已复现问题及参考边界 |
 | [`features/project/character-preview.md`](features/project/character-preview.md) | 统一动作预览、项目新Hit与原Stun分离、单假人试斩及实际特效 |
+| [`features/project/siege-handoff.md`](features/project/siege-handoff.md) | 攻城战场当前进度、已锁定需求、已否决视觉方案与新会话续接要点 |
 
 ## skills/（项目流程 · 需要执行时读取）
 

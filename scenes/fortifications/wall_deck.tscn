@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/arrow_tower.gd" id="1_ado3j"]
-[ext_resource type="Texture2D" path="res://assets/world/Forest_Road.png" id="2_jril0"]
+[ext_resource type="Texture2D" path="res://assets/world/tiles/Forest_Road.png" id="2_jril0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_va410"]
 resource_name = "Facing"

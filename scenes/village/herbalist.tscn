@@ -1,14 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/world/HouseShadow.png" id="1"]
-[ext_resource type="Texture2D" path="res://assets/world/Garden_01.png" id="2"]
-[ext_resource type="Texture2D" path="res://assets/world/Window_In.png" id="3"]
-[ext_resource type="Texture2D" path="res://assets/world/Window_03_Brown.png" id="4"]
-[ext_resource type="Texture2D" path="res://assets/world/Window_05_Ivory.png" id="5"]
-[ext_resource type="Texture2D" path="res://assets/world/Module_Apothecary_01.png" id="6"]
-[ext_resource type="Texture2D" path="res://assets/world/Door_02.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/world/Windmill_Wing_01.png" id="8"]
-[ext_resource type="Texture2D" path="res://assets/world/Signboard_04_Brown.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/world/shadows/HouseShadow.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Garden_01.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Window_In.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Window_03_Brown.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Window_05_Ivory.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Module_Apothecary_01.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Door_02.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Windmill_Wing_01.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/world/buildings/Signboard_04_Brown.png" id="9"]
 
 [sub_resource type="Animation" id="Animation_windmill"]
 resource_name = "windmill"

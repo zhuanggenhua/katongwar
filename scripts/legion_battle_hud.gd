@@ -54,7 +54,7 @@ func refresh(battle: LegionBattle) -> void:
             fleeing[regiment.team] += living
         else:
             active[regiment.team] += living
-    _strength.text = "蓝方  %02d    /    %02d  敌方" % [active[0], active[1]]
+    _strength.text = "我方  %02d    /    %02d  敌方" % [active[battle.player_team], active[1 - battle.player_team]]
     _objective.text = battle.village_objective_text()
     _objective.modulate = Color("ffc0a4") if battle.village_capture_elapsed > 0.0 else Color.WHITE
 
@@ -74,8 +74,13 @@ func refresh(battle: LegionBattle) -> void:
     _pause.text = "继续 [Space]" if battle.tactical_pause else "暂停 [Space]"
     _spell.text = "震慑 %.0fs" % battle.spell_ready if battle.spell_ready > 0.0 else "震慑冲击 [Q]"
 
+    var owned: Array[LegionRegiment] = []
+    for regiment: LegionRegiment in battle.regiments:
+        if regiment.controller_id == 0: owned.append(regiment)
     for index: int in _cards.size():
-        var regiment: LegionRegiment = battle.regiments[index]
+        _cards[index].visible = index < owned.size()
+        if index >= owned.size(): continue
+        var regiment: LegionRegiment = owned[index]
         _cards[index].text = "%d   %s\n%d / %d    士气 %d\n%s" % [
             index + 1, regiment.stats.title, regiment.living_count(), regiment.initial_count,
             int(regiment.morale), "已撤离" if regiment.withdrawn else regiment.order_text,
@@ -99,7 +104,7 @@ func _update_context(battle: LegionBattle) -> void:
         _context.text = "树林：减速 / 降低箭伤"
     elif battle.field.in_ford(point):
         _context.text = "上游浅滩：窄道 / 涉水减速"
-    elif not battle.started and battle.field.layout.deployment_zones[0].has_point(point):
+    elif not battle.started and battle.field.layout.deployment_zones[battle.player_team].has_point(point):
         _context.text = "本方部署区"
     else:
         _context.text = ""

@@ -18,8 +18,8 @@ func build() -> void:
     village.y_sort_enabled = true
     var tiles: TileSet = TileSet.new()
     tiles.tile_size = Vector2i(256,256)
-    tiles.add_source(atlas("res://assets/world/Forest_Field.png"),0)
-    tiles.add_source(atlas("res://assets/world/Forest_Road.png"),1)
+    tiles.add_source(atlas("res://assets/world/tiles/Forest_Field.png"),0)
+    tiles.add_source(atlas("res://assets/world/tiles/Forest_Road.png"),1)
     var bounds: Rect2 = village.layout.bounds.grow(96.0)
     ground_tiles(tiles,bounds)
     var meadow: TileMapLayer = village.get_node("MeadowTiles") as TileMapLayer
@@ -38,8 +38,8 @@ func build() -> void:
     _village_lots()
     _stone_gate_approach()
     _stone_city_gate()
-    own(earth.layer(load("res://assets/world/Forest_Road.png"),false,"ConnectedVillageStreets",-103),village)
-    own(paving.layer(load("res://assets/world/Cobblestone.png"),true,"CobbledThresholds",-99),village)
+    own(earth.layer(load("res://assets/world/tiles/Forest_Road.png"),false,"ConnectedVillageStreets",-103),village)
+    own(paving.layer(load("res://assets/world/tiles/Cobblestone.png"),true,"CobbledThresholds",-99),village)
     _river_verge(village.layout)
     _grassy_margins(village.layout)
     _visit_markers(village)
@@ -199,7 +199,7 @@ func _shallow_water(_tiles: TileSet, area: Rect2) -> void:
         Vector2(-77,y+34),Vector2(-111,y+46),
     ])
     surface("FordShoal",soften_outline(shoal,true),Color("6ba9ad"),-101)
-    var rock_texture: Texture2D = load("res://assets/world/Forest_Road.png")
+    var rock_texture: Texture2D = load("res://assets/world/tiles/Forest_Road.png")
     var banks: Array[Vector2] = [Vector2(-84,-7),Vector2(-48,12),Vector2(-8,-6),Vector2(26,3),Vector2(64,-16),Vector2(92,6)]
     for index: int in banks.size():
         var stone: Sprite2D = Sprite2D.new()
@@ -255,7 +255,7 @@ func _chimney_smoke(point: Vector2) -> void:
     var smoke: CPUParticles2D = CPUParticles2D.new()
     smoke.name = "HearthSmoke"
     smoke.position = point
-    smoke.texture = load("res://assets/world/HearthSmoke.png")
+    smoke.texture = load("res://assets/world/particles/HearthSmoke.png")
     smoke.z_index = 2
     smoke.amount = 11
     smoke.lifetime = 3.7
@@ -409,7 +409,7 @@ func _premises(scene_name: String, origin: Vector2, factor: float, center: Vecto
 func _shade_tree(species: String, point: Vector2, height: float) -> void:
     var shadow: Sprite2D = Sprite2D.new()
     shadow.name = species+"Shade"
-    shadow.texture = load("res://assets/world/Shadow.png")
+    shadow.texture = load("res://assets/world/shadows/Shadow.png")
     shadow.position = point+Vector2(height*0.09,-height*0.016)
     shadow.scale = Vector2(height*0.58,height*0.19)/shadow.texture.get_size()
     shadow.modulate = Color(0.23,0.31,0.17,0.27)
@@ -470,7 +470,7 @@ func _market_stall(feet: Vector2, canopy: String, counter: String, factor: float
     for part: String in [counter,canopy]:
         var art: Sprite2D = Sprite2D.new()
         art.name = part
-        art.texture = load("res://assets/world/"+part+".png")
+        art.texture = world_texture(part)
         art.position.y = -91.0 if part == counter else -177.0
         own(art,stand)
     _house_footprint(feet+Vector2(0,-27)*factor,Vector2(140,53)*factor)

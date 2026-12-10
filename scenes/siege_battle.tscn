@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/battle.tscn" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/siege_battlefield.tscn" id="map"]
+[ext_resource type="Resource" path="res://data/siege_v1.tres" id="config"]
+
+[node name="SiegeBattle" instance=ExtResource("base")]
+battlefield_scene = ExtResource("map")
+encounter_config = ExtResource("config")
+
+[node name="Camera2D" parent="." index="1"]
+position = Vector2(-400, 0)
+zoom = Vector2(0.38, 0.38)
+
+[node name="Subtitle" parent="HUD/Root/Top" index="1"]
+text = "城池攻防战"
+
+[node name="MapHint" parent="HUD/Root" index="2"]
+text = "战场要点
+单面守城 · 双开门巷战 · 墙顶两列弓手"

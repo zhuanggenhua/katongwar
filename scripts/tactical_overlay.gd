@@ -1,7 +1,7 @@
 class_name LegionTacticalOverlay
 extends Node2D
 ## 战场上层只绘制箭矢与命中表现。
-const TOWER_ARROW: Texture2D = preload("res://assets/world/Tower_Top_Arrow_01.png")
+const TOWER_ARROW: Texture2D = preload("res://assets/world/props/Tower_Top_Arrow_01.png")
 const HIT_DURATION: float = 0.16
 const IMPACT_OFFSET: Vector2 = Vector2(0, -23)
 

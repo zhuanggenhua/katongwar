@@ -11,6 +11,9 @@ var _river_x_span: Vector2
 var shot_obstacles: Array[Rect2] = []
 var _movement_cells: Dictionary[Vector2i, bool] = {}
 var _shot_cells: Dictionary[Vector2i, Rect2] = {}
+var _dynamic_obstacles: Dictionary = {}
+var _movement_owners: Dictionary = {}
+var _shot_owners: Dictionary = {}
 var obstruction_revision: int = 0
 var water_time: float = 0.0
 var forests: Array[Rect2] = []
@@ -70,19 +73,54 @@ func _index_movement_footprint(footprint: Rect2) -> void:
             _movement_footprints[cell].append(footprint)
 
 func set_cell_obstruction(cell: Vector2i, blocks_movement: bool, blocks_shots: bool) -> void:
-    if not grid.is_in_boundsv(cell):
-        return
-    if _movement_cells.has(cell) != blocks_movement:
-        if blocks_movement:
-            _movement_cells[cell] = true
-        else:
-            _movement_cells.erase(cell)
-        grid.set_point_solid(cell, not terrain_open(grid.get_point_position(cell)))
-        obstruction_revision += 1
-    if blocks_shots:
-        _shot_cells[cell] = Rect2(Vector2(cell) * CELL, Vector2.ONE * CELL)
+    var id: StringName = StringName("legacy:%d:%d" % [cell.x, cell.y])
+    if blocks_movement or blocks_shots:
+        register_dynamic_obstacle(id, [cell], blocks_movement, blocks_shots)
     else:
-        _shot_cells.erase(cell)
+        unregister_dynamic_obstacle(id)
+
+func register_dynamic_obstacle(id: StringName, cells: Array[Vector2i], blocks_movement: bool, blocks_shots: bool) -> void:
+    assert(not id.is_empty(), "动态障碍 ID 不能为空")
+    unregister_dynamic_obstacle(id)
+    var valid: Array[Vector2i] = []
+    for cell: Vector2i in cells:
+        if not grid.is_in_boundsv(cell) or valid.has(cell):
+            continue
+        valid.append(cell)
+        if blocks_movement:
+            if not _movement_owners.has(cell):
+                _movement_owners[cell] = {}
+            _movement_owners[cell][id] = true
+            _movement_cells[cell] = true
+        if blocks_shots:
+            if not _shot_owners.has(cell):
+                _shot_owners[cell] = {}
+            _shot_owners[cell][id] = true
+            _shot_cells[cell] = Rect2(Vector2(cell) * CELL, Vector2.ONE * CELL)
+        grid.set_point_solid(cell, not terrain_open(grid.get_point_position(cell)))
+    _dynamic_obstacles[id] = {"cells": valid, "movement": blocks_movement, "shots": blocks_shots}
+    if not valid.is_empty() and (blocks_movement or blocks_shots):
+        obstruction_revision += 1
+
+func unregister_dynamic_obstacle(id: StringName) -> void:
+    if not _dynamic_obstacles.has(id):
+        return
+    var obstacle: Dictionary = _dynamic_obstacles[id]
+    for cell: Vector2i in obstacle.cells:
+        if obstacle.movement:
+            _movement_owners[cell].erase(id)
+            if _movement_owners[cell].is_empty():
+                _movement_owners.erase(cell)
+                _movement_cells.erase(cell)
+        if obstacle.shots:
+            _shot_owners[cell].erase(id)
+            if _shot_owners[cell].is_empty():
+                _shot_owners.erase(cell)
+                _shot_cells.erase(cell)
+        grid.set_point_solid(cell, not terrain_open(grid.get_point_position(cell)))
+    _dynamic_obstacles.erase(id)
+    if not obstacle.cells.is_empty() and (obstacle.movement or obstacle.shots):
+        obstruction_revision += 1
 
 func cell_at(point: Vector2) -> Vector2i:
     return Vector2i(floori(point.x / CELL), floori(point.y / CELL))
@@ -179,13 +217,42 @@ func path_to(from: Vector2, to: Vector2) -> PackedVector2Array:
 
 func clear_shot(from: Vector2, to: Vector2, origin_cover: Rect2 = Rect2(), target_cover: Rect2 = Rect2()) -> bool:
     var bounds: Rect2 = Rect2(from,to-from).abs().grow(0.001)
+    var origin_owner: StringName = _cover_owner(origin_cover)
+    var target_owner: StringName = _cover_owner(target_cover)
     for obstacle: Rect2 in shot_obstacles:
-        if obstacle != origin_cover and obstacle != target_cover and _blocks_segment(obstacle, bounds, from, to):
+        var origin_support: bool = origin_cover.has_area() and obstacle.has_point(from) and obstacle.intersects(origin_cover)
+        var target_support: bool = target_cover.has_area() and obstacle.has_point(to) and obstacle.intersects(target_cover)
+        if obstacle != origin_cover and obstacle != target_cover and not origin_support and not target_support and _blocks_segment(obstacle, bounds, from, to):
             return false
-    for obstacle: Rect2 in _shot_cells.values():
+    for cell: Vector2i in _shot_cells:
+        var obstacle: Rect2 = _shot_cells[cell]
+        var owners: Dictionary = _shot_owners[cell]
+        if owners.size() == 1 and (owners.has(origin_owner) or owners.has(target_owner)):
+            continue
         if _blocks_segment(obstacle, bounds, from, to):
             return false
     return true
+
+func _cover_owner(cover: Rect2) -> StringName:
+    if not cover.has_area():
+        return &""
+    var chosen: StringName = &""
+    var score: float = INF
+    for id: StringName in _dynamic_obstacles:
+        var obstacle: Dictionary = _dynamic_obstacles[id]
+        if not obstacle.shots or obstacle.cells.is_empty():
+            continue
+        var first: Vector2i = obstacle.cells[0]
+        var area: Rect2 = Rect2(Vector2(first) * CELL, Vector2.ONE * CELL)
+        for cell: Vector2i in obstacle.cells:
+            area = area.merge(Rect2(Vector2(cell) * CELL, Vector2.ONE * CELL))
+        if not cover.grow(CELL).encloses(area) or not area.grow(CELL).encloses(cover):
+            continue
+        var candidate: float = cover.position.distance_squared_to(area.position) + cover.end.distance_squared_to(area.end)
+        if candidate < score:
+            chosen = id
+            score = candidate
+    return chosen
 
 func _blocks_segment(obstacle: Rect2, bounds: Rect2, from: Vector2, to: Vector2) -> bool:
     if not obstacle.intersects(bounds,true):

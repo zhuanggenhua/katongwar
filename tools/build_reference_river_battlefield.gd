@@ -14,9 +14,9 @@ func build() -> void:
     map.layout = layout
     var tiles: TileSet = TileSet.new()
     tiles.tile_size = Vector2i(256,256)
-    tiles.add_source(atlas("res://assets/world/Forest_Field.png"),0)
-    tiles.add_source(atlas("res://assets/world/Forest_Road.png"),1)
-    dirt_texture = load("res://assets/world/RoadSurface.png")
+    tiles.add_source(atlas("res://assets/world/tiles/Forest_Field.png"),0)
+    tiles.add_source(atlas("res://assets/world/tiles/Forest_Road.png"),1)
+    dirt_texture = load("res://assets/world/tiles/RoadSurface.png")
     if dirt_texture == null:
         push_error("缺少本地道路纹理，请先运行 tools/setup_local_assets.py")
         map_root.free()

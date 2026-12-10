@@ -156,8 +156,8 @@ func _terrain() -> void:
     terrain.mesh = surface.commit()
     var material: ShaderMaterial = ShaderMaterial.new()
     material.shader = load(DEST+"ground.gdshader")
-    material.set_shader_parameter("field_atlas",load("res://assets/world/Forest_Field.png"))
-    material.set_shader_parameter("road_atlas",load("res://assets/world/Forest_Road.png"))
+    material.set_shader_parameter("field_atlas",load("res://assets/world/tiles/Forest_Field.png"))
+    material.set_shader_parameter("road_atlas",load("res://assets/world/tiles/Forest_Road.png"))
     material.set_shader_parameter("layout_mask",ImageTexture.create_from_image(Image.load_from_file(DEST+"layout_mask.png")))
     terrain.material_override = material
     terrain.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -227,7 +227,7 @@ func _river() -> void:
     water.mesh = surface.commit()
     var material: ShaderMaterial = ShaderMaterial.new()
     material.shader = load(DEST+"water.gdshader")
-    material.set_shader_parameter("field_atlas",load("res://assets/world/Forest_Field.png"))
+    material.set_shader_parameter("field_atlas",load("res://assets/world/tiles/Forest_Field.png"))
     water.material_override = material
     water.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     var obstacle: NavigationObstacle3D = NavigationObstacle3D.new()
@@ -285,7 +285,7 @@ func _props() -> void:
         _billboard("Stone","Stone_01_Gray",uv,1.6,.65)
     # 上部短横障碍：从原Woodfence atlas截取已有水平段，不含大门。
     var fence_texture: AtlasTexture = AtlasTexture.new()
-    fence_texture.atlas = load("res://assets/world/Woodfence.png")
+    fence_texture.atlas = load("res://assets/world/tiles/Woodfence.png")
     fence_texture.region = Rect2(512,128,256,96)
     for index: int in 5:
         var point: Vector3 = _point(Vector2(.455+float(index)*.019,.462-float(index)*.001))
@@ -338,7 +338,7 @@ func _billboard(label: String,source: String,uv: Vector2,height: float,radius: f
 func _ruins() -> void:
     stone_material = ShaderMaterial.new()
     stone_material.shader = load(DEST+"stone.gdshader")
-    stone_material.set_shader_parameter("source_stone",load("res://assets/world/Stone_01_Gray.png"))
+    stone_material.set_shader_parameter("source_stone",load("res://assets/world/nature/Stone_01_Gray.png"))
     var pieces: Array[PackedVector2Array] = [
         PackedVector2Array([Vector2(.482,.603),Vector2(.482,.659),Vector2(.511,.659)]),
         PackedVector2Array([Vector2(.502,.599),Vector2(.524,.599),Vector2(.524,.65)]),

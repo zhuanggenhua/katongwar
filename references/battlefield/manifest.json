@@ -1,5 +1,5 @@
 {
-  "recorded_on": "2026-12-05",
+  "recorded_on": "2026-12-10",
   "files": [
     {
       "path": "references/battlefield/legatus_4.png",
@@ -12,7 +12,7 @@
       "sha256": "ab1c13dcc83b29ab8280d368d343435fb0e31dde1ed9fcd16ff1cc837cfb7516"
     },
     {
-      "path": "assets/world/Tree_03_Green.png",
+      "path": "assets/world/nature/Tree_03_Green.png",
       "role": "原厂画风参考",
       "size": [
         197,
@@ -20,6 +20,26 @@
       ],
       "bytes": 19638,
       "sha256": "4e7eb211774527bbb71bd8a2154ae12db3959a83853a6c6db5b2f5b63d2629d3"
+    },
+    {
+      "path": "references/battlefield/siege_ortho_approved_v1.jpg",
+      "role": "纯2D正交攻城第一版空间与城内外一致地形依据（用户选定方案A）",
+      "size": [
+        1376,
+        768
+      ],
+      "bytes": 679629,
+      "sha256": "ab65d1df1f0e3e5e7edc0de4cf364129a951013f98336292c09d23e2d50f9df9"
+    },
+    {
+      "path": "references/battlefield/siege_v3_totalwar_concept.jpg",
+      "role": "纯2D正交全战地形重构版攻城关卡蓝图（单面石墙、唯一双开木门、两列墙顶驻兵、Tower_01比例小箭塔、阿尔道夫式斜曲街巷与双据点、南皋式城外坡地磨损地表）",
+      "size": [
+        1344,
+        756
+      ],
+      "bytes": 1053823,
+      "sha256": "45e67bcaaad7af123f1f849f518b4deb86e426c554ba94f2d2bc813c6eadeccf"
     }
   ]
 }

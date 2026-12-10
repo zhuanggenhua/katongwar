@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BattlefieldLayout" format=3]
+
+[ext_resource type="Script" path="res://scripts/battlefield_layout.gd" id="1_fq520"]
+
+[resource]
+script = ExtResource("1_fq520")
+bounds = Rect2(-2800, -1600, 6400, 3200)
+ford_index = -1
+deployment_zones = Array[Rect2]([Rect2(-2150, -1100, 1550, 2200), Rect2(860, -1150, 1550, 2300)])
+spawn_points = PackedVector2Array(-760, -240, -760, 240, -1320, -760, -1320, 760, 1040, -240, 1040, 240, 1560, -560, 1560, 560)
+retreat_zones = Array[Rect2]([Rect2(-2800, -900, 200, 1800), Rect2(3400, -900, 200, 1800)])
+village_square = Rect2(-1900, -360, 380, 380)
+objective_name = "内城旗台"
+capture_seconds = 20.0

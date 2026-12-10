@@ -16,6 +16,7 @@ func fortification_name() -> String:
 
 var group: LegionRegiment
 var departing: bool = false
+var destroyed: bool = false
 
 var _crew: Array[LegionSoldier] = []
 var _seated: Array[LegionSoldier] = []
@@ -37,7 +38,38 @@ func hit_test(point: Vector2) -> bool:
     return interaction_area.has_point(to_local(point))
 
 func begin_occupation(regiment: LegionRegiment) -> void:
+    if destroyed:
+        return
     group = regiment
+    departing = false
+
+func force_evacuate(field: LegionBattlefield, fall_damage: float = 25.0) -> void:
+    destroyed = true
+    var occupants: Array[LegionSoldier] = _crew.duplicate()
+    for soldier: LegionSoldier in _seated:
+        if not occupants.has(soldier):
+            occupants.append(soldier)
+    if is_instance_valid(_inside) and not occupants.has(_inside):
+        occupants.append(_inside)
+    for soldier: LegionSoldier in occupants:
+        if not is_instance_valid(soldier):
+            continue
+        if soldier.alive and soldier.tower_height > 0.0:
+            var landing: Vector2 = field.closest_open(field.to_local(soldier.global_position) + Vector2(-80.0, 0.0))
+            soldier.global_position = field.to_global(landing)
+            soldier.simulation_position = soldier.position
+            # 从背侧受击以绕开盾牌；抵消普通战斗的背击加成，使跌落伤保持固定值。
+            soldier.receive_hit(fall_damage / 1.25, soldier.position - soldier.regiment.facing * 20.0)
+        soldier.set_tower_height(0.0)
+        soldier.visible = true
+        soldier.velocity = Vector2.ZERO
+    _inside = null
+    _door_timer = 0.0
+    _crew.clear()
+    _seated.clear()
+    _next_at_door = null
+    _leaving_door = null
+    group = null
     departing = false
 
 func leave() -> void:

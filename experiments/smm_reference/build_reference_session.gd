@@ -95,7 +95,7 @@ func _native_arrow() -> PackedScene:
     arrow.name = "NativeArrow"
     var sprite: Sprite3D = Sprite3D.new()
     sprite.name = "OriginalArrowTexture"
-    sprite.texture = load("res://assets/world/Tower_Top_Arrow_01.png") as Texture2D
+    sprite.texture = load("res://assets/world/props/Tower_Top_Arrow_01.png") as Texture2D
     sprite.pixel_size = 0.009
     sprite.rotation.z = PI
     sprite.shaded = false

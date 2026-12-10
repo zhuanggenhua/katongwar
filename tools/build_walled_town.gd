@@ -34,7 +34,7 @@ func build() -> void:
     map_root = town
     var tiles: TileSet = TileSet.new()
     tiles.tile_size = Vector2i(256,256)
-    tiles.add_source(atlas("res://assets/world/Forest_Field.png"),0)
+    tiles.add_source(atlas("res://assets/world/tiles/Forest_Field.png"),0)
     ground_tiles(tiles,LAYOUT.bounds.grow(128.0))
     scenery = _container("Scenery",town,true)
     _streets()
@@ -139,8 +139,8 @@ func _streets() -> void:
     dirt.court(PackedVector2Array([Vector2(-780,-190),Vector2(-370,-200),Vector2(-230,200),Vector2(-760,230)]))
     stone.lane(PackedVector2Array([Vector2(-1170,0),GATE_POINT,Vector2(-650,0)]),155.0)
     stone.court(PackedVector2Array([Vector2(-2450,-193),Vector2(-2110,-193),Vector2(-2090,-118),Vector2(-2470,-118)]))
-    own(dirt.layer(load("res://assets/world/Forest_Road.png"),false,"TownAndCountryRoad",-101),map_root)
-    var paving: MeshInstance2D = stone.layer(load("res://assets/world/Cobblestone.png"),true,"GatePaving",-99)
+    own(dirt.layer(load("res://assets/world/tiles/Forest_Road.png"),false,"TownAndCountryRoad",-101),map_root)
+    var paving: MeshInstance2D = stone.layer(load("res://assets/world/tiles/Cobblestone.png"),true,"GatePaving",-99)
     (paving.material as ShaderMaterial).set_shader_parameter("paved_opacity",0.78)
     own(paving,map_root)
 
@@ -170,11 +170,11 @@ func _town_edge() -> void:
     _building(Vector2(-2520,-870),HERBALIST,1.0)
     _building(Vector2(-2070,-870),HOUSE,1.0)
     _building(Vector2(-1710,460),SHED,1.0)
-    prop("TownWell",Vector2(-2155,-166),71.0,Vector2(54,40),scenery,"res://assets/world/Well_01.png")
-    prop("MerchantCanopy",Vector2(-2340,-166),85.0,Vector2(66,42),scenery,"res://assets/world/PopUpTent_04.png")
-    prop("SmithCasks",Vector2(-1455,-215),39.0,Vector2(27,19),scenery,"res://assets/world/Ork_01_Close.png")
-    prop("YardCart",Vector2(-1830,453),58.0,Vector2(40,24),scenery,"res://assets/world/Carriage_01.png")
-    prop("YardCrates",Vector2(-1640,495),43.0,Vector2(34,26),scenery,"res://assets/world/Box_03.png")
+    prop("TownWell",Vector2(-2155,-166),71.0,Vector2(54,40),scenery,"res://assets/world/props/Well_01.png")
+    prop("MerchantCanopy",Vector2(-2340,-166),85.0,Vector2(66,42),scenery,"res://assets/world/buildings/PopUpTent_04.png")
+    prop("SmithCasks",Vector2(-1455,-215),39.0,Vector2(27,19),scenery,"res://assets/world/props/Ork_01_Close.png")
+    prop("YardCart",Vector2(-1830,453),58.0,Vector2(40,24),scenery,"res://assets/world/props/Carriage_01.png")
+    prop("YardCrates",Vector2(-1640,495),43.0,Vector2(34,26),scenery,"res://assets/world/props/Box_03.png")
     field_rows("TownGarden",Vector2(-2350,540),Vector2(280,116),0.0,Color("887654"),Color("a89d67"))
     fence_run("GardenBack",Vector2(-2350,423),5)
     for point: Vector2 in [Vector2(-3010,-1020),Vector2(-1250,-1100),Vector2(-2940,1090),Vector2(-1440,1030)]:
@@ -185,10 +185,10 @@ func _approach_country() -> void:
         place_woods(point,"CountryGrove"+str(serial),Vector2(300,200))
     place_woods(Vector2(2700,610),"FieldCopse",Vector2(280,190))
     field_rows("OuterCrops",Vector2(3430,-780),Vector2(520,180),0.0,Color("96815d"),Color("b8a868"))
-    prop("WaysideTent",Vector2(4140,-510),140.0,Vector2(106,68),scenery,"res://assets/world/PopUpTent_04.png")
-    prop("WaysideCart",Vector2(4350,-480),65.0,Vector2(44,27),scenery,"res://assets/world/Carriage_01.png")
+    prop("WaysideTent",Vector2(4140,-510),140.0,Vector2(106,68),scenery,"res://assets/world/buildings/PopUpTent_04.png")
+    prop("WaysideCart",Vector2(4350,-480),65.0,Vector2(44,27),scenery,"res://assets/world/props/Carriage_01.png")
     for point: Vector2 in [Vector2(760,730),Vector2(1940,-790),Vector2(3740,660),Vector2(4670,-700)]:
-        prop("FieldStone",point,29.0,Vector2(24,16),scenery,"res://assets/world/Stone_02_Gray.png")
+        prop("FieldStone",point,29.0,Vector2(24,16),scenery,"res://assets/world/nature/Stone_02_Gray.png")
 
 func _building(point: Vector2, scene: PackedScene, size: float) -> void:
     var lot: Node2D = scene.instantiate() as Node2D

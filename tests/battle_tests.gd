@@ -167,7 +167,7 @@ func _verify_tower_garrison() -> void:
     verify(tower.capacity() == 9 and battle.field.shot_obstacles.has(tower_footprint),
         "the nine-seat tower is present and its own footprint participates in sight checks")
     var original_art: Sprite2D = tower.get_node_or_null("OriginalTowerArt") as Sprite2D
-    verify(original_art != null and original_art.texture == preload("res://assets/world/Tower_01.png")
+    verify(original_art != null and original_art.texture == preload("res://assets/world/props/Tower_01.png")
         and original_art.scale.x > 1.0 and is_equal_approx(original_art.scale.x, original_art.scale.y),
         "the tower uses the original texture enlarged by the same factor on both axes")
     verify(battle.field.terrain_open(tower.entrance_point()), "the tower's approach opens onto traversable ground")

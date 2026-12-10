@@ -18,7 +18,7 @@
 
 渡溪村石城门为项目新制透明贴图 `assets/village/stone_city_gate.png`。内置 ImageGen 使用上一轮渡溪村门内首街实机截图作为画风参考，提示词指定 2D 斜俯视卡通、透明门洞、暖灰石墙、两侧不同轮廓的塔楼和短城墙，局部墙段由 Godot 图集区域重复组装。阿克塞尔城门官方背景用于目视核对门墙与道路的关系。 [城门背景原图](https://pbs.twimg.com/media/EVitL3cUMAYl0hM.jpg?name=orig)
 
-多屏战场的道路纹理由本地素材恢复流程从原道路图集裁出，保存在忽略的 `assets/world/RoadSurface.png`。正式场景以外部纹理引用使用它。
+多屏战场的道路纹理由本地素材恢复流程从原道路图集裁出，保存在忽略的 `assets/world/tiles/RoadSurface.png`。正式场景以外部纹理引用使用它。
 
 ## 新增素材与当前使用
 
