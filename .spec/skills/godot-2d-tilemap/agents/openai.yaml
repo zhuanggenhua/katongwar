@@ -1,0 +1,3 @@
+interface:
+  display_name: "正交战区瓦片搭建"
+  short_description: "核对原包 PSD 图层与瓦片格位，统一世界网格，验证斜坡过渡和分层。"

@@ -35,6 +35,7 @@
 - 运行工程回归测试或动作视觉逐帧验收前，先读 [`knowledge/standards/godot-testing-and-visual.md`](knowledge/standards/godot-testing-and-visual.md)。
 - 只做当前目标要求的改动，不顺手重构、不夹带玩法、不引入任务外新依赖。
 - 游戏美术、换皮和特效先读[素材模式与特效入口](knowledge/standards/art-asset-mode-and-vfx.md)，按原分件／骨骼模式调用宿主美术技能；特效走 `game-vfx` 与库试跑入口。
+- 2D 地形、坡口、城防与瓦片分层按 [godot-2d-tilemap](skills/godot-2d-tilemap/SKILL.md) 执行。
 - 关卡、城防、建筑及世界内信息的视觉改造按[关卡改造阶段门禁](knowledge/standards/level-design-gates.md)执行。
 - 角色动作参考的检索、委派与选用按[2D 角色动作参考流程](knowledge/standards/workflow.md#2d-角色动作参考)执行。
 

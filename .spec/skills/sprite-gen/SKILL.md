@@ -1,7 +1,14 @@
 ---
 name: sprite-gen
-version: 4.3.0
 description: "Generates images and game sprites, including animation atlases, transparent loops and standalone image-to-video clips. Defaults to Muse for video generation and sprite-gen for video extraction, review and export. Also handles GPT/Grok image generation, logos, chroma keying, curation, recolor, engine exports, repeating backgrounds, projected shadows, talking face layers, motion/contact inspection and scene composition. Grok video and connected video MCP routes are available when explicitly requested."
+---
+
+# Sprite Gen
+
+本项目将上游版本、许可、依赖与模式原样保存于此，宿主发现字段仅保留名称和说明。
+
+```yaml
+version: 4.3.0
 license: Apache-2.0
 depends_on:
   required_bins:
@@ -41,9 +48,7 @@ depends_on:
     - scripts/recolor.py
 modes:
   default: component-row
----
-
-# Sprite Gen
+```
 
 Generation entry points: **make sprites**, **make an image**, or **animate a still into a video**. Existing generation, extraction and export tools do the work; the user chooses the result and provider. For **repeat a background**, **project a shadow**, **inspect motion** or **compose a scene**, use the independent routes below directly with existing assets.
 

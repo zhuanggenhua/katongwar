@@ -72,3 +72,6 @@ Desktop.ini
 # 交接参考放 references/，实验源码放 experiments/，两者应正常纳入 Git。
 # 项目素材源文件全部纳入 Git；Godot 自动生成的 .import 缓存继续忽略。
 /scenes/units/character_*.tscn
+
+# Codex 本机目录链接，技能正文只跟踪 .spec/skills。
+/.agents/skills/

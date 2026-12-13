@@ -39,6 +39,10 @@ metadata:
 | Skill | 一句话 |
 |-------|--------|
 | [`before-you-code`](../skills/before-you-code/SKILL.md) | 动手前锁定四项前提（对象、真相来源、目标环境、验收口径）与多参考源裁决标准 |
+| [`imagegen`](../skills/imagegen/SKILL.md) | 项目位图生成、编辑与参考素材处理 |
+| [`sprite-gen`](../skills/sprite-gen/SKILL.md) | 精灵图集、视频帧提取与动画素材，版本和依赖见正文 |
+| [`godot-2d-tilemap`](../skills/godot-2d-tilemap/SKILL.md) | 正交战区原包 PSD、原子格位、统一世界网格、分层与坡口收边 |
+| [`godot-tilemap`](../skills/godot-tilemap/SKILL.md) | Godot 瓦片图集、多层铺图、Terrain 自动连接与 Y-Sort；采用上游技能，来源见技能目录内 SOURCE.md |
 | [`brainstorming`](../skills/brainstorming/SKILL.md) | 需求或方案未收敛时先探索意图、比较候选、经用户确认后再实施 |
 | [`task-breakdown`](../skills/task-breakdown/SKILL.md) | 把多模块、多文件集或需要交接的任务拆成互不重叠、可独立验收的任务卡 |
 | [`subagent-driven-development`](../skills/subagent-driven-development/SKILL.md) | 子代理边界、Terry High参考搜集筛选排序、其他例行任务派发与主代理验收 |

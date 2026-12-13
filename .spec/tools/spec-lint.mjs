@@ -361,6 +361,20 @@ function assertPlainTextAdapter(relativePath, expectedTarget) {
 
 function assertGitSymlinkAdapter(relativePath, expectedTarget) {
   const entry = gitIndexEntry(relativePath);
+  const absoluteAdapter = path.join(root, relativePath);
+  // Windows 目录联接使用绝对路径。只认本工程的真实技能目录，仍检查已登记的指针。
+  if (relativePath === ".agents/skills" && fs.existsSync(absoluteAdapter)
+      && fs.lstatSync(absoluteAdapter).isSymbolicLink()) {
+    const destination = path.resolve(path.dirname(absoluteAdapter), expectedTarget);
+    if (!fs.existsSync(destination) || !fs.statSync(absoluteAdapter).isDirectory()
+        || fs.realpathSync(absoluteAdapter) !== fs.realpathSync(destination)) {
+      fail("Codex 技能链接必须指向本工程的 .spec/skills");
+    }
+    if (entry && (!["120000", "100644"].includes(entry.mode) || gitBlobText(entry.object).trim() !== expectedTarget)) {
+      fail("Codex 技能的 Git 指针不匹配");
+    }
+    return;
+  }
   if (!entry) {
     if (!isGitRepository()) {
       assertPlainTextAdapter(relativePath, expectedTarget);

@@ -94,3 +94,161 @@ Create ONE isolated game sprite on transparent alpha: the CLOSED WOODEN GATE BAR
 ## fortress_terrain_demo 实验素材（2026-12-10）
 
 `lb_fortress/` 中的墙段、角墩、双门两态、石阶与草台斜坡由内置 image_gen 生成，依据用户提供的 CraftPix 免费要塞包 `fortress/Tiled/Tiled_map.png`、`fortress/Tileset/Tiled_Map.png`、`fortress/Tileset/Gate.png` 的相应结构，风格参考项目原厂 `assets/world/props/Tower_01.png` 与 `assets/world/tiles/Forest_Field.png`。生成后清理透明边；草台草色按实机草地采样校准。该组为独立视觉样件，不代表已获得正式场景验收。
+
+
+## fortress_terrain_demo v2 参考输入与生成记录（2026-12-10）
+
+独立视觉demo；内置 image_gen，逐件实际传入结构参考与LayerLab锚点，未使用SVG。旧宽棱堡及两张草顶透明缺陷角件均排除。当前11项单件总览第三次自审PASS，实机验收记录另存本次外部证据目录。
+
+构图实际读取：`C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\rts_showcase\images\pack_tiny_swords\01.jpg`，只采用两级连续高地/小队尺度，不采用其房屋。
+
+### 实际裁块与原始来源
+
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\tiny_terrain_parts.png` ← `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\rts_showcase\images\pack_tiny_swords\03.jpg`；像素裁剪 `[100, 570, 840, 850]`，放大×2。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\tiny_plateau.png` ← `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\rts_showcase\images\pack_tiny_swords\03.jpg`；像素裁剪 `[80, 0, 890, 550]`，放大×1。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\tiny_ramp.png` ← `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\rts_showcase\images\pack_tiny_swords\03.jpg`；像素裁剪 `[530, 580, 725, 755]`，放大×4。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\wall_ns_structure.png` ← `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\craftpix_extracted\fortress\Tiled\Tiled_map.png`；像素裁剪 `[205, 70, 285, 455]`，放大×3。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\wall_bastion_structure.png` ← `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\craftpix_extracted\fortress\Tiled\Tiled_map.png`；像素裁剪 `[210, 20, 350, 140]`，放大×4。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\tiles_stairs.png` ← `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\craftpix_extracted\fortress\Tileset\Tiled_Map.png`；像素裁剪 `[0, 205, 70, 254]`，放大×6。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\field_anchor.png` ← `D:\Gamedev\GodotProject\katongwar\assets\world\tiles\Forest_Field.png`；像素裁剪 `[0, 768, 256, 1024]`，放大×2。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\road_anchor.png` ← `D:\Gamedev\GodotProject\katongwar\assets\world\tiles\Forest_Road.png`；像素裁剪 `[0, 0, 256, 256]`，放大×2。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\cobble_anchor.png` ← `D:\Gamedev\GodotProject\katongwar\assets\world\tiles\Cobblestone.png`；像素裁剪 `[0, 0, 256, 256]`，放大×2。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\gate_structure.png` ← `D:\Gamedev\GodotProject\katongwar\assets\fortifications\siege_gate_v3_masonry.png`；像素裁剪 `[100, 850, 800, 1510]`，放大×1。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\door_closed_structure.png` ← `D:\Gamedev\GodotProject\katongwar\assets\fortifications\v4_gate_closed.png`；像素裁剪 `[200, 950, 850, 1500]`，放大×1。
+- `C:\Users\zhuagenbao\.gemini\antigravity\brain\098aef10-69f4-4fbe-8a6f-8a3d2a619c68\scratch\fortress_terrain_demo_v2\door_open_structure.png` ← `D:\Gamedev\GodotProject\katongwar\assets\fortifications\v4_gate_open.png`；像素裁剪 `[200, 800, 850, 1650]`，放大×1。
+
+### 逐件实际输入、输出与处理
+
+- **`lb_terrain_v2/plateau_cliff_front.png`**
+  - 生成输出：`D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-98c7eca9-9ec1-485c-a392-b2147e1ba112.png`。
+  - 实际传入：
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiny_terrain_parts.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiny_plateau.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/field_anchor.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`
+  - 处理：alpha<48清零；可见轮廓向#3b2c22收敛；草色按Forest_Field实际众数RGB(97,134,78)±5对齐；裁透明边。
+  - 左右截面像素一致，用于横接。
+- **`lb_terrain_v2/wall_ns_segment.png`**
+  - 生成输出：`D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-83982d54-50c8-4ce4-950d-4823fcf9eeae.png`。
+  - 实际传入：
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/wall_ns_structure.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/wall_bastion_structure.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/field_anchor.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/cobble_anchor.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`
+  - 处理：alpha<48清零；可见轮廓向#3b2c22收敛；草色按Forest_Field实际众数RGB(97,134,78)±5对齐；裁透明边。
+  - 上下截面像素一致，用于南北拼接。
+- **`lb_terrain_v2/plateau_ramp_right.png`**
+  - 生成输出：`D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-b38436aa-9708-47e7-a998-5f852391e05e.png`。
+  - 实际传入：
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiny_ramp.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiny_plateau.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/field_anchor.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`
+    - `D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-98c7eca9-9ec1-485c-a392-b2147e1ba112.png`
+  - 处理：alpha<48清零；可见轮廓向#3b2c22收敛；草色按Forest_Field实际众数RGB(97,134,78)±5对齐；裁透明边。
+- **`lb_terrain_v2/plateau_cliff_corner_l.png`**
+  - 生成输出：`D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-d45b5c25-c2b6-4fdd-aa15-a018004b2df4.png`。
+  - 实际传入：
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiny_terrain_parts.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiny_plateau.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/field_anchor.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`
+    - `D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-98c7eca9-9ec1-485c-a392-b2147e1ba112.png`
+  - 处理：alpha<48清零；可见轮廓向#3b2c22收敛；草色按Forest_Field实际众数RGB(97,134,78)±5对齐；裁透明边。
+- **`lb_terrain_v2/plateau_cliff_corner_r.png`**
+  - 生成输出：`D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-cd160594-bc65-4248-839e-b5a9cd200b2d.png`。
+  - 实际传入：
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiny_terrain_parts.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiny_plateau.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/field_anchor.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`
+    - `D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-98c7eca9-9ec1-485c-a392-b2147e1ba112.png`
+  - 处理：alpha<48清零；可见轮廓向#3b2c22收敛；草色按Forest_Field实际众数RGB(97,134,78)±5对齐；裁透明边。
+- **`lb_terrain_v2/wall_ns_bastion.png`**
+  - 生成输出：`D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-3aa73a21-a26b-48e7-8029-eee4dc4bc818.png`。
+  - 生成输出裁块：`[0, 225, 1254, 1028]`；最终553×553，与墙同宽。
+  - 实际传入：
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/wall_bastion_structure.png`
+    - `D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-83982d54-50c8-4ce4-950d-4823fcf9eeae.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/field_anchor.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/cobble_anchor.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`
+  - 处理：alpha<48清零；可见轮廓向#3b2c22收敛；草色按Forest_Field实际众数RGB(97,134,78)±5对齐；裁透明边。
+- **`lb_terrain_v2/wall_ns_gate_masonry.png`**
+  - 生成输出：`D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-8d908ead-4336-43ce-b166-d1fca9872a4f.png`。
+  - 实际传入：
+    - `D:/Gamedev/GodotProject/katongwar/assets/fortifications/siege_gate_v3_masonry.png`
+    - `D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-83982d54-50c8-4ce4-950d-4823fcf9eeae.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/field_anchor.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/wall_ns_structure.png`
+  - 处理：alpha<48清零；可见轮廓向#3b2c22收敛；草色按Forest_Field实际众数RGB(97,134,78)±5对齐；裁透明边。
+  - 门石体/木门同553×2172透明画布；木门与唯一左右贯通通道对齐，上下两扇闭合，无朝下门。
+- **`lb_terrain_v2/wall_ns_gate_closed.png`**
+  - 生成输出：`D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-5fab1223-0ef6-4285-95d2-aa4a8286a9da.png`。
+  - 实际传入：
+    - `D:/Gamedev/GodotProject/katongwar/assets/fortifications/v4_gate_closed.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/fortifications/v4_gate_open.png`
+    - `D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-8d908ead-4336-43ce-b166-d1fca9872a4f.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/field_anchor.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`
+  - 处理：alpha<48清零；可见轮廓向#3b2c22收敛；草色按Forest_Field实际众数RGB(97,134,78)±5对齐；裁透明边。
+  - 门石体/木门同553×2172透明画布；木门与唯一左右贯通通道对齐，上下两扇闭合，无朝下门。
+- **`lb_terrain_v2/wall_ns_stairs_west.png`**
+  - 生成输出：`D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-a74be205-6a5c-48ad-aaf0-d3f6399f8aad.png`。
+  - 实际传入：
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiles_stairs.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/wall_ns_structure.png`
+    - `D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-83982d54-50c8-4ce4-950d-4823fcf9eeae.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/field_anchor.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`
+  - 处理：alpha<48清零；可见轮廓向#3b2c22收敛；草色按Forest_Field实际众数RGB(97,134,78)±5对齐；裁透明边。
+- **`lb_terrain_v2/plateau_ramp_left.png`**
+  - 由右坡最终图水平镜像，继承以下同一实际输入；不是另一次生成。
+  - 实际传入：
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiny_ramp.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/tiny_plateau.png`
+    - `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/fortress_terrain_demo_v2/field_anchor.png`
+    - `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`
+    - `D:\codex-home\generated_images\01a25fe5-c973-74a2-95b7-08f07e3d9f07\exec-98c7eca9-9ec1-485c-a392-b2147e1ba112.png`
+  - 处理：alpha<48清零；可见轮廓向#3b2c22收敛；草色按Forest_Field实际众数RGB(97,134,78)±5对齐；裁透明边。
+
+地面实际复用Forest_Field+creek_meadow.gdshader，唯一道路复用Forest_Road+creek_street_tiles.gd，门前Cobblestone；新墙/棱堡生成也实际传入Cobblestone裁块。旗面/杆复用siege_banner_plaza.png的Atlas区域[590,0,600,560]，不带石台。角色读取data/shield_guard.tres、data/archers.tres的原分件场景及Idle/Walk原生动画。
+
+辅助原厂填充：`lb_terrain_v2/plateau_grass_fill.png`是`D:\Gamedev\GodotProject\katongwar\assets\world\tiles\Forest_Field.png`的纯草原厂图块(4,3)，精确裁剪[1024,768,1280,1024]，256×256，无重绘；众数RGB97,134,78，与正式ground_tiles的mask=0来源相同。已与10核心件一起列入00_assets_sheet。输入锚点field_anchor.png曾真实取(0,3)转接草块用于图生图，不回写历史输入；最终草色以此正式纯草块校准。
+
+
+## 2026-12-10：两套128原子TileSet图集（tileset_v1）
+
+生成方式：内置image_gen，两批5×4独立原子模块图集；不是完整场景切片。最终两套均640×512 RGBA，每格128×128：
+
+- `assets/tilesets/lb_fortress_tileset.png` 与同名 `.tres`。
+- `assets/tilesets/lb_cliff_plateau_tileset.png` 与同名 `.tres`。
+
+本轮逐项实际核验并经保真联系图传入的原始来源：
+
+- `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/craftpix_extracted/fortress/Tileset/Tiled_Map.png`：16像素原始城墙原子结构；原尺寸[288, 300]。
+- `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/craftpix_extracted/village/3 Animated Objects/DoubleDoor2.png`：双开木门，6帧，每帧64×96；原尺寸[384, 96]。
+- `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/craftpix_extracted/fortress/Tileset/Gate.png`：石门框，6帧，每帧80×80；原尺寸[480, 80]。
+- `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/.user_uploaded/media_1796910072025_dc172b86.jpg`：红框高地缺口坡道；原尺寸[1024, 682]。
+- `D:/Gamedev/GodotProject/katongwar/assets/world/tiles/Forest_Field.png`：原厂草色；原尺寸[2048, 2048]。
+- `D:/Gamedev/GodotProject/katongwar/assets/world/tiles/Forest_Road.png`：原厂土路平涂色；原尺寸[2048, 2048]。
+- `D:/Gamedev/GodotProject/katongwar/assets/world/tiles/Cobblestone.png`：原厂石板色；原尺寸[2048, 2048]。
+- `D:/Gamedev/GodotProject/katongwar/assets/world/props/Tower_01.png`：粗描边与卡通平涂风格；原尺寸[181, 278]。
+
+每次实际传入4个路径（来源含义与裁剪矩形详见inputs.json）：
+
+- `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/tileset_v1_review/input_architecture.png`
+- `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/.user_uploaded/media_1796910072025_dc172b86.jpg`
+- `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/tileset_v1_review/input_layerlab_style.png`
+- `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/tileset_v1_review/grid_guide_5x4.png`
+
+原始生成输出：
+
+- fortress：`D:/codex-home/generated_images/01a26031-993c-7081-ab1f-a6150efa7f32/exec-26445799-710c-42e9-8d7d-9c95d2136816.png`；实际提示词 `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/tileset_v1_review/prompt_fortress.txt`。
+- cliff：`D:/codex-home/generated_images/01a26031-993c-7081-ab1f-a6150efa7f32/exec-87f36119-f82a-451c-9341-fb86d71a9345.png`；实际提示词 `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/tileset_v1_review/prompt_cliff.txt`。
+
+加工：依真实5×4格边裁剪归一到128；清除检查底和alpha<48；实体alpha统一255。草色按Forest_Field[1024,768,1280,1024]实测众数RGB(97,134,78)校准；四角及东西坡口14/15端角以本批生成岩石边带按真实草像素mask重组，崖壁没有旋转/镜像。门叶按已确认的东西通行语义重构。最终3张图只用最终原子格直接拼，未作预览补缝。
+
+主控已亲自审完01/02/03并放行本次组合。技术验收仅覆盖50对指定像素接口和Godot4.6.1隔离加载/TileMapLayer放20格，不证明任意组合、4.7.2工程启动或现有场景交互。所有提示词、加工脚本、逐格映射、对照图、哈希与验证日志均在 `C:/Users/zhuagenbao/.gemini/antigravity/brain/098aef10-69f4-4fbe-8a6f-8a3d2a619c68/scratch/tileset_v1_review`，以 `TECHNICAL_REPORT.md` 和 `generation_ledger.json` 为本次技术证据。
