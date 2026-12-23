@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/atlas/atlas.gd" id="atlas"]
+[ext_resource type="Script" path="res://scripts/atlas/region.gd" id="region"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/guild.res" id="guild_cast"]
+[ext_resource type="Script" path="res://scripts/atlas/party.gd" id="party"]
+[ext_resource type="Script" path="res://scripts/atlas/settlements.gd" id="settlements"]
+[ext_resource type="Script" path="res://scripts/atlas/square.gd" id="square"]
+[ext_resource type="Script" path="res://scripts/atlas/guild.gd" id="guild"]
+[ext_resource type="Script" path="res://scripts/atlas/hud.gd" id="hud"]
+[ext_resource type="Shader" path="res://scripts/march_contour.gdshader" id="ink"]
+[ext_resource type="Resource" path="res://data/smm_reference/shield_guard.tres" id="shield_guard"]
+[ext_resource type="Resource" path="res://data/smm_reference/archers.tres" id="archers"]
+[ext_resource type="Resource" path="res://data/smm_reference/spears.tres" id="spears"]
+[ext_resource type="Resource" path="res://data/smm_reference/raiders.tres" id="raiders"]
+
+[sub_resource type="ShaderMaterial" id="Ink"]
+shader = ExtResource("ink")
+render_priority = 50
+
+[sub_resource type="QuadMesh" id="Quad"]
+material = SubResource("Ink")
+size = Vector2(2, 2)
+
+[sub_resource type="Environment" id="Air"]
+background_mode = 1
+background_color = Color(0.67, 0.821, 0.9, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.89, 0.91, 1, 1)
+ambient_light_energy = 0.51
+reflected_light_source = 1
+fog_enabled = true
+fog_mode = 1
+fog_depth_begin = 56.0
+fog_depth_end = 138.0
+fog_light_color = Color(0.63, 0.83, 0.92, 1)
+fog_density = 0.73
+
+[node name="Atlas" type="Node3D" node_paths=PackedStringArray("camera", "region", "town", "travelers", "residents", "indoor_cast", "hud")]
+script = ExtResource("atlas")
+camera = NodePath("Camera")
+region = NodePath("Region")
+town = NodePath("Square")
+travelers = NodePath("Region/Travelers")
+residents = NodePath("Square/Residents")
+indoor_cast = NodePath("IndoorCast")
+hud = NodePath("Overlay/HUD")
+
+[node name="Air" type="WorldEnvironment" parent="."]
+environment = SubResource("Air")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-54, 62, 0)
+light_color = Color(1, 0.963, 0.913, 1)
+light_energy = 0.367
+shadow_enabled = true
+shadow_bias = 0.025
+shadow_normal_bias = 1.02
+directional_shadow_max_distance = 105.0
+directional_shadow_blend_splits = true
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+fov = 44.0
+near = 0.22
+far = 280.0
+
+[node name="Outline" type="MeshInstance3D" parent="Camera"]
+position = Vector3(0, 0, -1)
+mesh = SubResource("Quad")
+cast_shadow = 0
+extra_cull_margin = 1.0
+
+[node name="Region" type="Node3D" parent="."]
+script = ExtResource("region")
+
+[node name="Places" type="Node3D" parent="Region"]
+script = ExtResource("settlements")
+
+[node name="Travelers" type="Node3D" parent="Region"]
+script = ExtResource("party")
+guard = ExtResource("shield_guard")
+archer = ExtResource("archers")
+spear = ExtResource("spears")
+raider = ExtResource("raiders")
+
+[node name="Square" type="Node3D" parent="."]
+visible = false
+script = ExtResource("square")
+
+[node name="Guild" type="Node3D" parent="Square"]
+script = ExtResource("guild")
+
+[node name="Residents" type="Node3D" parent="Square"]
+script = ExtResource("party")
+guard = ExtResource("shield_guard")
+archer = ExtResource("archers")
+spear = ExtResource("spears")
+raider = ExtResource("raiders")
+
+[node name="IndoorCast" type="Node3D" parent="."]
+visible = false
+script = ExtResource("party")
+guild_sheet = ExtResource("guild_cast")
+guard = ExtResource("shield_guard")
+archer = ExtResource("archers")
+spear = ExtResource("spears")
+raider = ExtResource("raiders")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="Overlay"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("hud")

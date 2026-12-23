@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏动效时序"
+  short_description: "拆解参考镜头与节拍，按帧采样跳字和界面动画，核对停帧与切点"
+  default_prompt: "使用 $game-motion 拆解游戏动效，输出逐帧时序表并核验关键姿态和切点。"

@@ -134,10 +134,8 @@ func _spawn_armies() -> void:
                 units.add_child(soldier)
                 r.soldiers.append(soldier)
                 # Complete population before querying slot rows.
-                soldier.initialize(r, r.center, i)
                 var healths: Array = entry.get("health", [])
-                if i < healths.size():
-                    soldier.health = clampf(float(healths[i]), 0.0, r.stats.health)
+                soldier.initialize(r, r.center, i, float(healths[i]) if i < healths.size() else r.stats.health)
                 soldier.strike_ready.connect(combat.queue_strike)
                 soldiers.append(soldier)
             for i: int in r.soldiers.size():
@@ -326,11 +324,11 @@ func _advance_soldiers(r: LegionRegiment, dt: float) -> void:
     for member: LegionSoldier in r.soldiers:member.simulation_position=member.position
     for soldier: LegionSoldier in r.soldiers:
         if not soldier.alive or r.withdrawn:
-            if not r.withdrawn:soldier.step_visual(dt)
+            if not r.withdrawn:soldier.step_battle(dt)
             continue
         if soldier.tower_height > 0.0:
             soldier.moving = false
-            soldier.step_visual(dt)
+            soldier.step_battle(dt)
             continue
         var slot: Vector2 = r.slot(soldier.slot_index)
         var goal: Vector2 = field.closest_formation_slot(tower.approach(soldier,slot) if tower != null else slot)
@@ -374,7 +372,7 @@ func _advance_soldiers(r: LegionRegiment, dt: float) -> void:
             soldier.repath_time=0.0
         var actual_speed: float = soldier.position.distance_to(previous)/maxf(dt,0.0001)
         soldier.moving=actual_speed>(5.0 if soldier.moving else 15.0)
-        soldier.step_visual(dt)
+        soldier.step_battle(dt)
     r.settled=unsettled<=1
 
 func _local_melee(soldier: LegionSoldier, regiment: LegionRegiment, slot: Vector2, dt: float) -> Vector2:
@@ -604,10 +602,9 @@ func _advance_structure_attacks(_dt: float) -> void:
             var nearest: Vector2 = center + (soldier.position - center).clamp(-half, half)
             if soldier.position.distance_to(nearest) > regiment.stats.reach + 10.0:
                 continue
+            if not soldier.begin_structure_attack(false):
+                continue
             combat.damage_structure(structure, regiment.stats.damage * multiplier, regiment.team)
-            soldier._play_native(&"Attack")
-            soldier.attack_time = soldier.animation.current_animation_length
-            soldier.cooldown = maxf(soldier.attack_time + lerpf(0.08, 0.36, soldier.rhythm), 1.15)
             if structure.destroyed: break
 
 func issue_order(point: Vector2, front: Vector2, width: int = 0, attack: LegionRegiment = null, append: bool = false, run: bool = false) -> void:

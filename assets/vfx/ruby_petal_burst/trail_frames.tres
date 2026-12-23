@@ -1,0 +1,65 @@
+[gd_resource type="SpriteFrames" load_steps=28 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_00.png" id="tex1"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_01.png" id="tex2"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_02.png" id="tex3"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_03.png" id="tex4"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_04.png" id="tex5"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_05.png" id="tex6"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_06.png" id="tex7"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_07.png" id="tex8"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_08.png" id="tex9"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_09.png" id="tex10"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_10.png" id="tex11"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_11.png" id="tex12"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_12.png" id="tex13"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_13.png" id="tex14"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_14.png" id="tex15"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_15.png" id="tex16"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_16.png" id="tex17"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_17.png" id="tex18"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_18.png" id="tex19"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_19.png" id="tex20"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_20.png" id="tex21"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_21.png" id="tex22"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_22.png" id="tex23"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_23.png" id="tex24"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_24.png" id="tex25"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_25.png" id="tex26"]
+[ext_resource type="Texture2D" path="res://assets/vfx/ruby_petal_burst/trail_26.png" id="tex27"]
+
+[resource]
+animations = [{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("tex1")},
+{"duration": 1.0, "texture": ExtResource("tex2")},
+{"duration": 1.0, "texture": ExtResource("tex3")},
+{"duration": 1.0, "texture": ExtResource("tex4")},
+{"duration": 1.0, "texture": ExtResource("tex5")},
+{"duration": 1.0, "texture": ExtResource("tex6")},
+{"duration": 1.0, "texture": ExtResource("tex7")},
+{"duration": 1.0, "texture": ExtResource("tex8")},
+{"duration": 1.0, "texture": ExtResource("tex9")},
+{"duration": 1.0, "texture": ExtResource("tex10")},
+{"duration": 1.0, "texture": ExtResource("tex11")},
+{"duration": 1.0, "texture": ExtResource("tex12")},
+{"duration": 1.0, "texture": ExtResource("tex13")},
+{"duration": 1.0, "texture": ExtResource("tex14")},
+{"duration": 1.0, "texture": ExtResource("tex15")},
+{"duration": 1.0, "texture": ExtResource("tex16")},
+{"duration": 1.0, "texture": ExtResource("tex17")},
+{"duration": 1.0, "texture": ExtResource("tex18")},
+{"duration": 1.0, "texture": ExtResource("tex19")},
+{"duration": 1.0, "texture": ExtResource("tex20")},
+{"duration": 1.0, "texture": ExtResource("tex21")},
+{"duration": 1.0, "texture": ExtResource("tex22")},
+{"duration": 1.0, "texture": ExtResource("tex23")},
+{"duration": 1.0, "texture": ExtResource("tex24")},
+{"duration": 1.0, "texture": ExtResource("tex25")},
+{"duration": 1.0, "texture": ExtResource("tex26")},
+{"duration": 1.0, "texture": ExtResource("tex27")}
+],
+"loop": false,
+"name": &"default",
+"speed": 60.0
+}]

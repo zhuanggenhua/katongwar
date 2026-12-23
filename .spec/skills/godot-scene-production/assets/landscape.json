@@ -1,0 +1,15 @@
+{
+  "scene":"res://.spec/skills/godot-scene-production/assets/landscape-probe.tscn", "seed":473, "bounds":[-22,-25,22,-9],
+  "blocked":[[-6,-13,6,-9]],
+  "roads":[{"width":5,"path":[[0,-9],[0,-17],[3,-25]]}],
+  "groups":[
+    {"id":"trees","count":14,"height":[3.5,5.2],"radius":1.45,"max_slope":17,
+     "clusters":[[-16,-19,4],[14,-18,4]],
+     "textures":["res://assets/world/nature/Tree_17_Green.png","res://assets/world/nature/Tree_07_YellowGreen.png","res://assets/world/nature/Tree_02_Green.png"]},
+    {"id":"rock","count":8,"height":[0.4,0.8],"radius":0.46,"max_slope":35,
+     "textures":["res://assets/world/nature/Stone_02_Gray.png","res://assets/world/nature/Stone_05_Gray.png"]},
+    {"id":"brush","count":22,"height":[0.55,1.15],"radius":0.55,"max_slope":24,
+     "clusters":[[-12,-16,3],[16,-16,4]],
+     "textures":["res://assets/world/nature/Bush_01_Green.png","res://assets/world/nature/Bush_03_YellowGreen.png"]}
+  ]
+}

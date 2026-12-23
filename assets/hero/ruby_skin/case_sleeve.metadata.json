@@ -1,0 +1,68 @@
+{
+  "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-a1510a1d-5c32-426f-baf5-0fa7c4f1783a.png",
+  "method": "原尺寸PNG按字节复制；Polygon2D固定UV水平镜像，A孔对齐，非动作中flip",
+  "sourceSize": [
+    1043,
+    1508
+  ],
+  "alphaThreshold": 15,
+  "sourceBBox": [
+    38,
+    40,
+    938,
+    1390
+  ],
+  "sourceAHoleCenter": [
+    182.5436567,
+    245.1130597
+  ],
+  "uniformLogicalUnitsPerPixel": 0.022222222222222223,
+  "geometryRelativeToA": [
+    [
+      -16.78791874,
+      -4.558067993333333
+    ],
+    [
+      3.21208126,
+      -4.558067993333333
+    ],
+    [
+      3.21208126,
+      25.441932006666665
+    ],
+    [
+      -16.78791874,
+      25.441932006666665
+    ]
+  ],
+  "uvPixels": [
+    [
+      938,
+      40
+    ],
+    [
+      38,
+      40
+    ],
+    [
+      38,
+      1390
+    ],
+    [
+      938,
+      1390
+    ]
+  ],
+  "targetLogicalA": [
+    174,
+    19
+  ],
+  "targetLogicalBounds": [
+    157.21208126,
+    14.441932006666667,
+    177.21208126,
+    44.44193200666666
+  ],
+  "status": "单壳静态已通过继续整段审阅；全动作视觉验收中",
+  "assemblyRole": "authoring时替换原upper_outer_armor，非双壳叠加；纹理与部件全程恒定"
+}

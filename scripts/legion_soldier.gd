@@ -6,26 +6,47 @@ signal strike_ready(strike: LegionStrike)
 ## 项目新作独立Hit，原20动作库和Stun曲线不改；时长以Animation资源为准。
 const HIT_REACTION_CLIP: StringName = &"reactions/Hit"
 
-class HitResult:
-    var blocked: bool = false
-    var broken: bool = false
-    var killed: bool = false
-    var flank: bool = false
+@export_group("Directional attack presentation")
+@export var directional_attack_weapon: Node2D
+## 可选功能轴挂点；组合武器用实际箭轴/枪管，省略时使用整件贴图的+X轴。
+@export var directional_attack_axis: Node2D
+@export var directional_attack_event: StringName = &"OnAttackHit"
+## 原贴图的既有握点，使用Sprite2D局部坐标；长枪原枢轴即握点。
+@export var directional_attack_grip: Vector2 = Vector2.ZERO
+## Visual坐标中的纵向架枪偏移，不继承原HandRight准备动作的转动。
+@export var directional_attack_vertical_offset: Vector2 = Vector2.ZERO
+
+const CombatState := preload("res://scripts/soldier_combat.gd")
+const HitResult := CombatDamage.Resolution
 
 var regiment: LegionRegiment
-var health: float = 100.0
-var shield: float = 0.0
-var alive: bool = true
-var cooldown: float = 0.0
-var attack_time: float = 0.0
-var hit_time: float = 0.0
+var combat_state := CombatState.new()
+# 共享的 2D、东门和角色预览入口都读取同一份状态。
+var health: float:
+    get: return combat_state.health
+    set(value): combat_state.health = value
+var shield: float:
+    get: return combat_state.shield
+    set(value): combat_state.shield = value
+var alive: bool:
+    get: return combat_state.alive
+var cooldown: float:
+    get: return combat_state.cooldown
+    set(value): combat_state.cooldown = value
+var attack_time: float:
+    get: return combat_state.attack_time
+    set(value): combat_state.attack_time = value
+var hit_time: float:
+    get: return combat_state.hit_time
+var phase: float:
+    get: return combat_state.phase
+var rhythm: float:
+    get: return combat_state.rhythm
 var moving: bool = false
 var slot_index: int = 0
 var velocity: Vector2 = Vector2.ZERO
 var simulation_position: Vector2 = Vector2.ZERO
-var phase: float = 0.0
 var tower_height: float = 0.0
-var rhythm: float = 0.0
 var stride_phase: float = 0.0
 var melee_focus: LegionSoldier
 var melee_scan_delay: float = 0.0
@@ -37,26 +58,34 @@ var path: PackedVector2Array = PackedVector2Array()
 var path_goal: Vector2 = Vector2.INF
 var repath_time: float = 0.0
 var attack_target: LegionSoldier
-var _pending_strike: LegionStrike
 var _state: StringName = &""
 var _death_finished: bool = false
 var _outcome_clip: StringName = &""
+var _weapon_direction: WeaponDirection2D = WeaponDirection2D.new()
+var _directional_rest_grip: Vector2:
+    get: return _weapon_direction.rest_grip
+var _directional_applied: bool:
+    get: return _weapon_direction.applied
 @onready var visual: Node2D = $Visual
 @onready var animation: AnimationPlayer = $AnimationPlayer
 @onready var hit_reaction: Animation = animation.get_animation(HIT_REACTION_CLIP)
 @onready var shield_sprite: Sprite2D = $Visual/HandLeft/Shield
 @onready var cape: Sprite2D = $Visual/Body/Chest
 
-func initialize(owner_regiment: LegionRegiment, point: Vector2, index: int) -> void:
+func initialize(owner_regiment: LegionRegiment, point: Vector2, index: int, initial_health := INF) -> void:
     slot_index = index
     regiment = owner_regiment
-    health = regiment.stats.health
-    shield = regiment.stats.shield
+    var hp := clampf(initial_health, 0.0, regiment.stats.health)
+    combat_state.reset(hp, regiment.stats.shield, regiment.id, index)
     position = point
-    phase = float(index) * 0.41
-    rhythm = fposmod(float(index + 1) * 0.618034 + float(owner_regiment.id + 1) * 0.414214,1.0)
+    attack_target = null
+    _death_finished = not alive
+    _outcome_clip = &""
     stride_phase = rhythm
-    cooldown = fmod(phase, 1.3)
+    visible = alive
+    if not alive:
+        return
+    _configure_attack_directions()
     _play_native(&"Idle")
     animation.advance(rhythm * animation.current_animation_length)
 
@@ -74,12 +103,41 @@ func _apply_appearance() -> void:
     cape.modulate = Color("a9dfff") if regiment.team == 0 else Color("ffa590")
 
 func _play_native(clip: StringName) -> void:
+    restore_attack_direction()
     animation.play(&"RESET")
     animation.advance(0.0)
     _apply_appearance()
     animation.play(clip)
     animation.advance(0.0)
     _state = clip
+
+func _configure_attack_directions() -> void:
+    if directional_attack_weapon == null:
+        return
+    _weapon_direction.bind(directional_attack_weapon, visual, directional_attack_grip)
+    for clip_name: StringName in animation.get_animation_list():
+        var clip: Animation = animation.get_animation(clip_name)
+        # 原普通攻击以OnAttackHit结算箭矢，跳跃源动作另有OnProjectileRelease。
+        var contact: float = WeaponDirection2D.contact_time(clip, directional_attack_event, &"OnAttackHit")
+        if contact < 0.0:
+            continue # 没有实际结算事件的源动作，不伪造接触相位。
+        _play_native(clip_name)
+        animation.seek(contact, true)
+        var axis: Vector2 = Vector2.RIGHT if directional_attack_axis == null else directional_attack_weapon.global_transform.affine_inverse().basis_xform(directional_attack_axis.global_transform.x)
+        _weapon_direction.register_pose(clip_name, axis)
+
+func supports_attack_direction(clip_name: StringName) -> bool:
+    return _weapon_direction.supports(clip_name)
+
+func restore_attack_direction() -> void:
+    _weapon_direction.restore()
+
+## 在原动画求值之后调用；再次seek原动画前先restore，保持可逆且不叠加旋转。
+func apply_attack_direction(world_direction: Vector2) -> void:
+    restore_attack_direction()
+    if alive:
+        _weapon_direction.vertical_offset = directional_attack_vertical_offset
+        _weapon_direction.apply(world_direction, _state)
 
 func set_melee_focus(target: LegionSoldier) -> void:
     if melee_focus == target:
@@ -94,10 +152,9 @@ func set_melee_focus(target: LegionSoldier) -> void:
         melee_focus.incoming_melee += 1
 
 func cancel_attack() -> void:
-    attack_time = 0.0
+    restore_attack_direction()
+    combat_state.stop_attack(true)
     attack_target = null
-    _pending_strike = null
-    cooldown = minf(cooldown,0.3)
 
 func set_tower_height(height: float) -> void:
     tower_height = height
@@ -109,34 +166,49 @@ func torso_position() -> Vector2:
     return position + Vector2(0,-23-tower_height)
 
 func begin_attack(target: LegionSoldier, amount: float, ranged: bool, charge: bool = false) -> void:
-    if not alive or attack_time > 0.0:
+    var clip: StringName = &"Jump Attack" if charge and not ranged else &"Attack"
+    if not combat_state.start_attack(animation.get_animation(clip).length, ranged, true, amount, charge):
         return
     attack_target = target
-    _pending_strike = LegionStrike.new(self, target, amount, ranged, charge)
-    var clip: StringName = &"Jump Attack" if charge and not ranged else &"Attack"
     _play_native(clip)
-    attack_time = animation.current_animation_length
-    cooldown = maxf(attack_time + lerpf(0.08,0.36,rhythm), 1.8 if ranged else 1.15)
+    if is_instance_valid(target):
+        apply_attack_direction(global_position.direction_to(target.global_position))
+
+func begin_structure_attack(ranged: bool) -> bool:
+    if not combat_state.start_attack(animation.get_animation(&"Attack").length, ranged, false):
+        return false
+    attack_target = null
+    _play_native(&"Attack")
+    return true
 
 func on_native_event(event_name: String) -> void:
-    if not alive or _pending_strike == null:
+    if event_name not in ["OnProjectileRelease", "OnAttackHit"]:
         return
-    if (event_name == "OnProjectileRelease" and _pending_strike.ranged) or event_name == "OnAttackHit":
-        var strike: LegionStrike = _pending_strike
-        _pending_strike = null
-        strike_ready.emit(strike)
+    if combat_state.take_contact(event_name == "OnProjectileRelease"):
+        strike_ready.emit(LegionStrike.new(self, attack_target, combat_state.damage, combat_state.ranged, combat_state.charge))
 
 func finish_battle(won: bool) -> void:
     if not alive:return
-    attack_time = 0.0
-    _pending_strike = null
+    combat_state.stop_attack()
     attack_target = null
     _outcome_clip = &"Victory" if won and not regiment.routing else &"Defeat"
     _play_native(_outcome_clip)
 
+func step_battle(delta: float) -> void:
+    if regiment.routing:
+        combat_state.stop_attack()
+        attack_target = null
+        set_melee_focus(null)
+    combat_state.tick(delta)
+    _present(delta, minf(delta, attack_time))
+    combat_state.finish_step(delta)
+
+## 预览、村民和终局只更新姿势，不能推进攻击或触发结算。
 func step_visual(delta: float) -> void:
-    cooldown = maxf(0.0, cooldown - delta)
-    hit_time = maxf(0.0, hit_time - delta)
+    _present(delta, 0.0)
+
+func _present(delta: float, attack_step: float) -> void:
+    restore_attack_direction()
     if not alive:
         if not _death_finished:
             var remaining: float = animation.current_animation_length - animation.current_animation_position
@@ -146,11 +218,6 @@ func step_visual(delta: float) -> void:
     if _outcome_clip != &"":
         animation.advance(delta)
         return
-    if regiment.routing:
-        attack_time = 0.0
-        attack_target = null
-        _pending_strike = null
-        set_melee_focus(null)
     var facing_x: float = regiment.facing.x
     var look_target: LegionSoldier = attack_target if attack_time > 0.0 else melee_focus
     if is_instance_valid(look_target):
@@ -163,11 +230,10 @@ func step_visual(delta: float) -> void:
         shield_sprite.visible = shield > 0.0
     var state: StringName = &"Idle"
     if attack_time > 0.0:
-        var step: float = minf(delta, attack_time)
-        animation.advance(minf(step, maxf(0.0, animation.current_animation_length - animation.current_animation_position - 0.00001)))
-        attack_time = maxf(0.0, attack_time - delta)
-        if attack_time <= 0.0:
-            _pending_strike = null
+        if attack_step > 0.0:
+            animation.advance(minf(attack_step, maxf(0.0, animation.current_animation_length - animation.current_animation_position - 0.00001)))
+        if attack_time > attack_step and is_instance_valid(attack_target):
+            apply_attack_direction(global_position.direction_to(attack_target.global_position))
         queue_redraw()
         return
     elif hit_time > 0.0:
@@ -191,30 +257,19 @@ func step_visual(delta: float) -> void:
     queue_redraw()
 
 func receive_hit(amount: float, source: Vector2, ranged: bool = false) -> HitResult:
-    var result: HitResult = HitResult.new()
-    if not alive:
+    var result := combat_state.receive_hit(amount, regiment.facing, position.direction_to(source), ranged,
+            hit_reaction.length, regiment.initial_count)
+    if not alive and not result.killed:
         return result
-    var front: bool = regiment.facing.dot(position.direction_to(source)) > 0.45
-    var resolved: CombatDamage.Resolution = CombatDamage.resolve(health, shield, amount, front, ranged)
-    health = resolved.health
-    shield = resolved.shield
-    result.flank = resolved.flank
-    result.blocked = resolved.blocked
-    result.broken = resolved.broken
-    if resolved.impact_morale_loss > 0.0:
-        regiment.lose_morale(resolved.impact_morale_loss)
-    hit_time = hit_reaction.length
-    if health <= 0.0:
-        alive = false
+    if result.impact_morale_loss > 0.0:
+        regiment.lose_morale(result.impact_morale_loss)
+    if result.killed:
         set_melee_focus(null)
         attack_target = null
-        _pending_strike = null
         _play_native(&"Dead2" if regiment.stats.role == TroopStats.Role.RAIDER else &"Dead1")
-        regiment.lose_morale(90.0 / float(regiment.initial_count))
     elif _state == HIT_REACTION_CLIP and attack_time <= 0.0:
         _play_native(HIT_REACTION_CLIP)
     queue_redraw()
-    result.killed = not alive
     return result
 
 func _draw() -> void:

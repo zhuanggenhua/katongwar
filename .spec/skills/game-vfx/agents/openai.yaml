@@ -1,4 +1,4 @@
 interface:
   display_name: "游戏特效制作"
-  short_description: "查找并验证特效来源，制作和对比可交付的独立游戏特效"
-  default_prompt: "使用 $game-vfx 搜索可用素材和工具，制作或评估这项 2D 游戏特效。"
+  short_description: "制作与验证 2D 和 3D 特效、空间刀光与纹理拖尾，比较实时和烘焙开销"
+  default_prompt: "使用 $game-vfx 搜索可用素材和工具，制作或评估这项 2D 或 3D 游戏特效。"

@@ -1,0 +1,98 @@
+{
+  "sourceLabel": "用户已选c0r_vo / Patu 原始SNvLja.gif八帧",
+  "role": "动作参考，非角色造型或角色换皮基底",
+  "durationMs": 800,
+  "method": "按原序字节复制全幅源帧，无裁切、无缩放；运行/构建只依赖本目录文件",
+  "frames": [
+    {
+      "index": 0,
+      "file": "source-00.png",
+      "startMs": 0,
+      "durationMs": 100,
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "b9ad023249f7de7061bd788fdb506e0b424a6b69f5f0ce473710bba33a7332be"
+    },
+    {
+      "index": 1,
+      "file": "source-01.png",
+      "startMs": 100,
+      "durationMs": 100,
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "24a279b281f94f1051b4340c23991db3d380fd27f2f871a4cf14b872aec45b2b"
+    },
+    {
+      "index": 2,
+      "file": "source-02.png",
+      "startMs": 200,
+      "durationMs": 100,
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "8eb961ea8716be9daae7dcab40bd59812e253bdde3bedf86a016739f242b80ee"
+    },
+    {
+      "index": 3,
+      "file": "source-03.png",
+      "startMs": 300,
+      "durationMs": 100,
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "f2ecd4bd44e9c1484cda732090236da226c0ab7cd81096110bd88355f6bdcd5d"
+    },
+    {
+      "index": 4,
+      "file": "source-04.png",
+      "startMs": 400,
+      "durationMs": 100,
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "ae2200d200cb765b53def86cdb77b62854eb1177b8d57c09ab3d6ea4d96c254a"
+    },
+    {
+      "index": 5,
+      "file": "source-05.png",
+      "startMs": 500,
+      "durationMs": 100,
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "fc2a5f8b4e0098ad28da9b588bbb30fb38375d2026030b755cb7828fbc2f5972"
+    },
+    {
+      "index": 6,
+      "file": "source-06.png",
+      "startMs": 600,
+      "durationMs": 100,
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "ff3bd550d8d5e43030dfb71e7ea8a0851936691884577f4ca1176b8cdf0d15d8"
+    },
+    {
+      "index": 7,
+      "file": "source-07.png",
+      "startMs": 700,
+      "durationMs": 100,
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "b09f8c306aaa5f0652026f4cb30566d3b70eff6fca3614cf0de7c14f19cf47c5"
+    }
+  ],
+  "orientation": "本目录保持原始源帧方向；动作分析按整体水平镜像理解，骨骼成品保持现有朝右，不宣称逐帧复刻。",
+  "sampling": "源GIF8帧各100ms；骨骼预览60Hz、含非循环末样本，实际采样数由动作资源时长计算并显示。"
+}

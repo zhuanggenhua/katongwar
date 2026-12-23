@@ -1,5 +1,9 @@
 # 本机 MCP
 
+当前共享入口为 [godot_projects](tools/godot-mcp/README.md)。显式指定 `forest`，通过 `health` 确认工程。编辑器桥版本 0.17.0，按工程路径推导端口，和下面的 9090 运行时桥相互独立。
+
+## 保留的旧入口
+
 - Codex 配置：`E:\zhanggenhua\codex\config.toml`。
 - Godot MCP：`E:\zhanggenhua\codex\tools\godot-mcp\build\index.js`，本机 npm 包 3.1.0；提供工程 / 场景 / 脚本检查及运行时工具。
 - 已把 GODOT_PATH 更新到 `D:/GodotEngine/Godot_v4.7.2-stable_win64_console.exe`。

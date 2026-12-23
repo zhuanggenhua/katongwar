@@ -1,0 +1,51 @@
+{
+  "mode": "已确认第一版自制武器的套筒局部分件补绘",
+  "sourceTexture": "res://assets/hero/ruby_skin/weapon_mechanical_source.png",
+  "structureReference": {
+    "video": "C:/Users/Administrator/Documents/Codex/2026-11-18/e-zhanggenhua-temp-2/work/ruby/reference/red-bili-480.mp4",
+    "fps": 29.97002997002997,
+    "frame": 2517,
+    "seconds": 83.9839,
+    "image": "C:/Users/Administrator/AppData/Local/Temp/ruby_mechanical_analysis/native_2517.png"
+  },
+  "requests": [
+    {
+      "editTarget": "C:/Users/Administrator/AppData/Local/Temp/ruby-mechanical-outer-armor-input/outer_armor_current.png",
+      "prompt": "补齐图1装甲套筒的壳面与下端收纳口，结构照图2，沿用图1画风。只出竖直套筒，轴帽和刃片不画，透明底。",
+      "output": "exec-b95c110f-7fdb-42cd-b286-ce985a87cdef.png",
+      "status": "未采用，夹带独立轴帽和银刃，比例偏长"
+    },
+    {
+      "editTarget": "C:/Users/Administrator/AppData/Local/Temp/ruby-mechanical-outer-armor-input/outer_red_shell_clean.png",
+      "prompt": "以图1为底向左补齐套筒壳面与内侧，保持原高度、画风和独立轴帽空位，收纳口照图2，透明底。",
+      "output": "exec-a1510a1d-5c32-426f-baf5-0fa7c4f1783a.png",
+      "status": "采用；同一套筒贯穿待机、行走和收纳，已检查49个机械与人物采样"
+    }
+  ],
+  "transparentBackground": true,
+  "registration": {
+    "rawSize": [
+      1043,
+      1508
+    ],
+    "alphaThreshold": 15,
+    "crop": [
+      38,
+      40,
+      938,
+      1390
+    ],
+    "socketRaw": [
+      182.5436567164179,
+      245.11305970149255
+    ],
+    "fixedHorizontalUVMirror": true,
+    "logicalHeight": 30,
+    "scale": 0.022222222222222223,
+    "attachA": [
+      174,
+      19
+    ]
+  },
+  "animationMode": "同一组机械部件和固定贴图，转轴与滑轨连续运动，无整武器贴图切换"
+}

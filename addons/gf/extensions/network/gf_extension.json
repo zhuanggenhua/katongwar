@@ -1,0 +1,14 @@
+{
+  "id": "gf.network",
+  "display_name": "GF Network",
+  "version": "12.0.2",
+  "extension_version": "7.1.0",
+  "kind": "extension",
+  "description": "Pluggable transports, typed lobby operations, snapshots, fixed tick helpers, and bounded authoritative synchronization.",
+  "dependencies": ["gf.kernel", "gf.standard"],
+  "installer_paths": [
+    "res://addons/gf/extensions/network/extension.gd"
+  ],
+  "enabled_by_default": false,
+  "tags": ["network", "transport", "snapshot", "sync"]
+}

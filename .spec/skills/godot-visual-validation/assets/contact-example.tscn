@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world/nature/Tree_17_Green.png" id="1_tree"]
+
+[node name="Contact" type="Node3D"]
+
+[node name="Planted" type="Sprite3D" parent="."]
+position = Vector3(-4, 1.21, 0)
+pixel_size = 0.01
+texture = ExtResource("1_tree")
+
+[node name="Floating" type="Sprite3D" parent="."]
+position = Vector3(0, 1.71, 0)
+pixel_size = 0.01
+texture = ExtResource("1_tree")
+
+[node name="Buried" type="Sprite3D" parent="."]
+position = Vector3(4, 0.91, 0)
+pixel_size = 0.01
+texture = ExtResource("1_tree")

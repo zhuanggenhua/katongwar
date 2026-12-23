@@ -1,0 +1,113 @@
+[gd_resource type="Animation" format=3]
+
+[resource]
+resource_name = "ScytheDoubleAttack"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Hips:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.4, 0.5, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.75, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.59800166, -15.017665), Vector2(-2, -14), Vector2(-4, -12.5), Vector2(-3.36, -12.796), Vector2(-1.2, -13.795), Vector2(1.6, -15.09), Vector2(3.6, -16.015), Vector2(4, -16.2), Vector2(2, -16.2), Vector2(0, -15.2), Vector2(-3, -13.8), Vector2(-2.55, -13.715), Vector2(-0.75, -13.375), Vector2(2.85, -12.695), Vector2(5.55, -12.185), Vector2(6, -12.1), Vector2(3.29900083, -13.5588325), Vector2(0.59800166, -15.017665)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Hips:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.4, 0.5, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.75, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.00077196, -0.03, -0.08, -0.0688, -0.031, 0.018, 0.053, 0.06, 0.03, -0.05, -0.08, -0.07, -0.03, 0.05, 0.11, 0.12, 0.06038598, 0.00077196]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Hips/Chest:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.4, 0.5, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.75, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, -0.06, -0.1, -0.084, -0.03, 0.04, 0.09, 0.1, -0.03, -0.1, -0.12, -0.105, -0.045, 0.075, 0.165, 0.18, 0.09, 0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Hips/Chest/Head:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = false
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.4, 0.5, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.75, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.00004615, 0.063, 0.126, 0.10696, 0.0427, -0.0406, -0.1001, -0.112, 0, 0.105, 0.14, 0.1225, 0.0525, -0.0875, -0.1925, -0.21, -0.104976925, 0.00004615]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Hips/Chest/Head:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = false
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-3.0122468, -31.514694), Vector2(-3.0122468, -31.514694)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Hips/Chest/Cape:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = false
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.4, 0.5, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.75, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0, 0.04, 0.08, 0.0648, 0.0135, -0.053, -0.1005, -0.11, -0.02, 0.08, 0.11, 0.0955, 0.0375, -0.0785, -0.1655, -0.18, -0.09, 0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Sword:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = false
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.4, 0.5, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.75, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-27.29773, -11.047867), Vector2(-29, -9), Vector2(-30, -8), Vector2(-28.96, -9.76), Vector2(-25.45, -15.7), Vector2(-20.9, -23.4), Vector2(-17.65, -28.9), Vector2(-17, -30), Vector2(-14, -32), Vector2(-13, -30), Vector2(-15, -26), Vector2(-15.25, -25.1), Vector2(-16.25, -21.5), Vector2(-18.25, -14.3), Vector2(-19.75, -8.9), Vector2(-20, -8), Vector2(-23.648865, -9.5239335), Vector2(-27.29773, -11.047867)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Sword:rotation")
+tracks/7/interp = 1
+tracks/7/loop_wrap = false
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.4, 0.5, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.75, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.270642, 0.43, 0.55, 0.302, -0.535, -1.62, -2.395, -2.55, -2.1, -1.05, -1.18, -1.101, -0.785, -0.153, 0.321, 0.4, 0.335321, 0.270642]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = false
+tracks/8/path = NodePath("Hips:z_index")
+tracks/8/interp = 0
+tracks/8/loop_wrap = false
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.22, 0.69, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 128, 0, 0]
+}

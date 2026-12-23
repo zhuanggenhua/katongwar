@@ -1,0 +1,77 @@
+{
+  "method": "Built-in ImageGen, independent transparent Head and Body edits",
+  "referenceMaster": "mannequin_approved_master_v14.png",
+  "referenceMasterSource": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-717d78c2-3b9b-4112-b779-76fd6d1dfa50.png",
+  "parts": {
+    "head": {
+      "file": "mannequin_head_straw_v14.png",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_head.png",
+        "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-717d78c2-3b9b-4112-b779-76fd6d1dfa50.png"
+      ],
+      "inputRoles": [
+        "actual stock Head slot",
+        "approved full character concept"
+      ],
+      "prompt": "编辑图1的 Head 部件，按图2确认的造型只画稻草头。三分之四朝右，圆头由几束宽稻草组成，顶端两截短草尖，黑眼和缝线嘴，下颌有一圈细绑绳。沿用图1的粗描边和头部占位。少线条、干净平涂、透明底；只出头，不画人耳、身体、剑盾。",
+      "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-8f7431e8-330b-43bb-9b6d-3a18236ce593.png",
+      "crop": [
+        337,
+        99,
+        1085,
+        997
+      ],
+      "uniformScale": 0.0556792873051225,
+      "size": [
+        42,
+        50
+      ],
+      "offset": [
+        12,
+        1
+      ],
+      "canvas": [
+        67,
+        52
+      ],
+      "sha256": "09aecb330b0488764d651c36252e33c61245a88c4f2aae5d029097eaa5f467f8"
+    },
+    "body": {
+      "file": "mannequin_body_straw_v14.png",
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_body.png",
+        "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-717d78c2-3b9b-4112-b779-76fd6d1dfa50.png"
+      ],
+      "inputRoles": [
+        "actual stock Body slot",
+        "approved full character concept"
+      ],
+      "prompt": "编辑图1的 Body 部件，按图2只画短胖的稻草躯干。几片宽草束、窄棕色腰绳、三四个钝草尖下摆，保持图1的占位和粗描边。干净平涂、透明底；只出身体，不画头、胳膊、手、腿、衣服或剑盾。",
+      "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-9907c72b-7f1c-4819-bb2a-3a84d53b227f.png",
+      "crop": [
+        388,
+        567,
+        870,
+        1086
+      ],
+      "uniformScale": 0.07053941908713693,
+      "size": [
+        34,
+        37
+      ],
+      "offset": [
+        5,
+        10
+      ],
+      "canvas": [
+        44,
+        48
+      ],
+      "sha256": "519d75664f8d8235c9210ed8bb3e945daf4b612289d39a639bed1878efc97469"
+    }
+  },
+  "retainedEquipment": [
+    "mannequin_sword_straw_v8.png",
+    "mannequin_shield_straw_v7.png"
+  ]
+}

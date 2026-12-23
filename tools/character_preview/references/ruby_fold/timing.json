@@ -1,0 +1,119 @@
+{
+  "source_game": "BlazBlue Cross Tag Battle",
+  "source_archive": "RubyRose/bbtag_alpha/asset, char_rrb_scr.pac: scr_rrb.bin, plus char_rrb_img/col/pal/vri",
+  "sequence": "Shot[0] / longshot",
+  "fps": 60,
+  "duration_ticks": 54,
+  "duration_ms": 900.0,
+  "canvas": [
+    531,
+    610
+  ],
+  "render": "MOD Source.frame(strip=True), palette 00_00, mirrored to face right and registered at common root; effects omitted. GIF timing rounded to 10ms.",
+  "frames": [
+    {
+      "index": 0,
+      "sprite": "rrb407_00",
+      "start_tick": 0,
+      "hold_ticks": 3,
+      "start_ms": 0.0,
+      "file": "rrb407_00.png"
+    },
+    {
+      "index": 1,
+      "sprite": "rrb407_01",
+      "start_tick": 3,
+      "hold_ticks": 3,
+      "start_ms": 50.0,
+      "file": "rrb407_01.png"
+    },
+    {
+      "index": 2,
+      "sprite": "rrb407_02",
+      "start_tick": 6,
+      "hold_ticks": 4,
+      "start_ms": 100.0,
+      "file": "rrb407_02.png"
+    },
+    {
+      "index": 3,
+      "sprite": "rrb407_03",
+      "start_tick": 10,
+      "hold_ticks": 4,
+      "start_ms": 166.66666666666666,
+      "file": "rrb407_03.png"
+    },
+    {
+      "index": 4,
+      "sprite": "rrb407_04",
+      "start_tick": 14,
+      "hold_ticks": 4,
+      "start_ms": 233.33333333333334,
+      "file": "rrb407_04.png"
+    },
+    {
+      "index": 5,
+      "sprite": "rrb407_05",
+      "start_tick": 18,
+      "hold_ticks": 8,
+      "start_ms": 300.0,
+      "file": "rrb407_05.png"
+    },
+    {
+      "index": 6,
+      "sprite": "rrb407_06",
+      "start_tick": 26,
+      "hold_ticks": 4,
+      "start_ms": 433.3333333333333,
+      "file": "rrb407_06.png"
+    },
+    {
+      "index": 7,
+      "sprite": "rrb601_03",
+      "start_tick": 30,
+      "hold_ticks": 4,
+      "start_ms": 500.0,
+      "file": "rrb601_03.png"
+    },
+    {
+      "index": 8,
+      "sprite": "rrb601_04",
+      "start_tick": 34,
+      "hold_ticks": 4,
+      "start_ms": 566.6666666666666,
+      "file": "rrb601_04.png"
+    },
+    {
+      "index": 9,
+      "sprite": "rrb601_05",
+      "start_tick": 38,
+      "hold_ticks": 4,
+      "start_ms": 633.3333333333334,
+      "file": "rrb601_05.png"
+    },
+    {
+      "index": 10,
+      "sprite": "rrb601_06",
+      "start_tick": 42,
+      "hold_ticks": 4,
+      "start_ms": 700.0,
+      "file": "rrb601_06.png"
+    },
+    {
+      "index": 11,
+      "sprite": "rrb601_07",
+      "start_tick": 46,
+      "hold_ticks": 4,
+      "start_ms": 766.6666666666666,
+      "file": "rrb601_07.png"
+    },
+    {
+      "index": 12,
+      "sprite": "rrb601_08",
+      "start_tick": 50,
+      "hold_ticks": 4,
+      "start_ms": 833.3333333333334,
+      "file": "rrb601_08.png"
+    }
+  ]
+}

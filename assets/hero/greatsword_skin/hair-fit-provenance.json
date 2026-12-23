@@ -1,0 +1,74 @@
+{
+  "intent": "明示修复大剑英雄发片贴合与暖色胸衣",
+  "method": "Built-in ImageGen, transparent_background=true",
+  "inputs": [
+    {
+      "role": "原版头发部件及画布",
+      "archive": "2D Minimal - Character Maker 1.1.0.unitypackage",
+      "source": "Assets/Layer Lab/2D Minimal-CharacterMaker/Extenstions/Parts Pack Base/Character/Hair/Body_Hair_002.png"
+    },
+    {
+      "role": "用户提供的动画帧，限黑色短刺发的造型参考",
+      "file": "codex-clipboard-0fe8cec4-2f58-47c1-8334-653219fc5f96.png",
+      "crop": [
+        230,
+        32,
+        116,
+        112
+      ]
+    }
+  ],
+  "attempts": [
+    {
+      "prompt": "只重画图1的发片。用图2的黑色短刺发，沿用图1的三分之四视角和发际线占位，鬓角贴住耳上方。粗黑线、深灰平涂，透明底，只出头发。",
+      "output": "exec-f1d23f3a-16b9-48f0-9d2d-2128bb3e8397.png",
+      "status": "淘汰：碎发线过密，外侧发际线与脸型贴合不足"
+    },
+    {
+      "prompt": "只改图1发片。按图2做贴头的黑短刺发，约六束宽发尖、短锯齿刘海，两鬓连贯。沿用图1的三分之四占位和粗黑线，深灰平涂，透明底。",
+      "output": "exec-55de8b93-8486-432c-8d1a-edd6dccf3f14.png",
+      "status": "选用：按原头型等比落入原发片画布"
+    }
+  ],
+  "result": {
+    "file": "black_hair_fitted.png",
+    "slot": "Skeleton2D/Hips/Chest/Head/Hair",
+    "fit": {
+      "canvas": [
+        98,
+        100
+      ],
+      "offset": [
+        23,
+        8
+      ],
+      "size": [
+        56,
+        46
+      ],
+      "sourceCrop": [
+        49,
+        108,
+        1049,
+        923
+      ]
+    },
+    "sha256": "5e17c5d85b82d3fb0479a16cf6000ddf1f93b2f5bfa501af2c8cb936a085565b"
+  },
+  "clothes": {
+    "slot": "Skeleton2D/Hips/Chest/Clothes",
+    "texture": "res://assets/character_maker/atlas/14b019a6e9dbe79e0887d3040ae43e09.tres",
+    "before": [
+      0.85,
+      0.59,
+      0.31,
+      1
+    ],
+    "after": [
+      0.35,
+      0.4,
+      0.23,
+      1
+    ]
+  }
+}

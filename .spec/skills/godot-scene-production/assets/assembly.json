@@ -1,0 +1,16 @@
+{
+  "assembly": {
+    "tolerance": 0.01,
+    "angle_degrees": 1,
+    "expected": [
+      {"id":"entrance.hinge","position":[1,0.5,3],"forward":[0,0,1],"role":"door","collider":"gate"},
+      {"id":"entrance.latch","position":[3,0.5,3]},
+      {"id":"counter.light","position":[4,3,-2],"role":"lantern"}
+    ],
+    "actual": [
+      {"id":"counter.light","position":[4,3,-2],"role":"lantern"},
+      {"id":"entrance.latch","position":[3.003,0.5,3]},
+      {"id":"entrance.hinge","position":[1,0.5,3],"forward":[0,0,2],"role":"door","collider":"gate"}
+    ]
+  }
+}

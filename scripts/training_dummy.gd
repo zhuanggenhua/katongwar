@@ -4,6 +4,13 @@ extends Node2D
 
 const IMPACT_DURATION: float = 0.18
 
+@export var directional_attack_weapon: Node2D
+@export var directional_attack_axis: Node2D
+@export var directional_attack_grip: Vector2 = Vector2.ZERO
+@export var directional_attack_vertical_offset: Vector2 = Vector2.ZERO
+@export var directional_attack_event: StringName = &"OnAttackHit"
+var _weapon_direction: WeaponDirection2D = WeaponDirection2D.new()
+
 var hits: int = 0
 var total_damage: float = 0.0
 var hit_elapsed: float = 0.0
@@ -19,8 +26,29 @@ func _ready() -> void:
     hit_elapsed = hit_reaction.length
     animation.play(&"RESET")
     animation.advance(0.0)
+    if directional_attack_weapon != null:
+        _weapon_direction.bind(directional_attack_weapon, visual, directional_attack_grip)
+        for clip: StringName in animation.get_animation_list():
+            var contact: float = WeaponDirection2D.contact_time(animation.get_animation(clip), directional_attack_event)
+            if contact >= 0.0:
+                animation.play(clip)
+                animation.seek(contact, true)
+                var axis: Vector2 = Vector2.RIGHT if directional_attack_axis == null else directional_attack_weapon.global_transform.affine_inverse().basis_xform(directional_attack_axis.global_transform.x)
+                _weapon_direction.register_pose(clip, axis)
+        animation.play(&"RESET")
+        animation.advance(0.0)
     animation.play(&"Idle")
     animation.advance(0.0)
+
+func supports_attack_direction(clip: StringName) -> bool:
+    return _weapon_direction.supports(clip)
+
+func restore_attack_direction() -> void:
+    _weapon_direction.restore()
+
+func apply_attack_direction(direction: Vector2) -> void:
+    _weapon_direction.vertical_offset = directional_attack_vertical_offset
+    _weapon_direction.apply(direction, StringName(animation.current_animation))
 
 func face_toward(point: Vector2) -> void:
     # 只翻转原Visual层，不旋转角色，也不改变剑盾、受击特效的挂点。
@@ -29,6 +57,7 @@ func face_toward(point: Vector2) -> void:
         visual.scale.x = absf(visual.scale.x) * signf(direction)
 
 func receive_hit(amount: float, source: Vector2) -> void:
+    restore_attack_direction()
     face_toward(source)
     hits += 1
     total_damage += amount
@@ -45,6 +74,7 @@ func receive_hit(amount: float, source: Vector2) -> void:
     _show_hit()
 
 func step_visual(delta: float) -> void:
+    restore_attack_direction()
     if hit_elapsed >= hit_reaction.length:
         animation.advance(delta)
         return

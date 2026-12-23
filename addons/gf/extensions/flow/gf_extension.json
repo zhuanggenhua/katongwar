@@ -1,0 +1,14 @@
+{
+  "id": "gf.flow",
+  "display_name": "GF Flow",
+  "version": "12.0.2",
+  "extension_version": "5.0.0",
+  "kind": "extension",
+  "description": "Resourceized flow graph primitives with ports, runners, diagnostics, and editor view models.",
+  "dependencies": ["gf.kernel", "gf.standard"],
+  "installer_paths": [],
+  "editor_dock_order": 40,
+  "editor_dock_short_label": "流程",
+  "enabled_by_default": false,
+  "tags": ["flow", "graph", "editor"]
+}

@@ -1,0 +1,74 @@
+{
+  "recorded_on": "2026-12-05",
+  "service": "Muse，Codex 内置 Browser",
+  "thread_url": "https://muse.ai/thread/844600ee-1d80-41f8-a0d9-e1c26bdae9e0",
+  "prompt": "基于这些游戏素材，生成一段2D战场玩法视频，返回原生MP4。",
+  "purpose": "仅用用户自有素材和最少提示，观察模型自然生成的战场视频；不预先规定场地布局、镜头或演出",
+  "inputs_in_upload_order": [
+    {
+      "path": "inputs/Man_01_package_preview.png",
+      "source_package": "2D Characters - Minimal Characters.unitypackage",
+      "source_asset": "Assets/Layer Lab/2D Characters-MinimalCharacters/Prefabs/Man_01.prefab",
+      "source_member": "./b816e3319c47f450c83b9ce7a57a3348/preview.png",
+      "processing": "从用户本地已购包只读提取原生128×128预览PNG，未重绘",
+      "sha256": "981b37022efdb84e19d373e49fef7177392500a74850e49c252fc2c0f03655eb"
+    },
+    {
+      "path": "inputs/Man_06_package_preview.png",
+      "source_package": "2D Characters - Minimal Characters.unitypackage",
+      "source_asset": "Assets/Layer Lab/2D Characters-MinimalCharacters/Prefabs/Man_06.prefab",
+      "source_member": "./67ef0e037937f494baad8c828a0a9734/preview.png",
+      "processing": "从用户本地已购包只读提取原生128×128预览PNG，未重绘",
+      "sha256": "cc669123a13ab5c26af75b2982ebe3e07d69fa1c42f446902e17895e56965d5e"
+    },
+    {
+      "path": "inputs/Module_Apothecary_01.png",
+      "source": "assets/world/Module_Apothecary_01.png",
+      "processing": "未处理的原图",
+      "sha256": "6f06836fd49bf55677c71e8dd460964bfef813df68f75313f7165304e9bb49e6"
+    },
+    {
+      "path": "inputs/Tower_01.png",
+      "source": "assets/world/Tower_01.png",
+      "processing": "未处理的原图",
+      "sha256": "e320dd5bb66dd939c8c63640518d63be4354b74e146840c8d4c071e313472e1a"
+    },
+    {
+      "path": "inputs/Tree_03_Green.png",
+      "source": "assets/world/Tree_03_Green.png",
+      "processing": "未处理的原图",
+      "sha256": "4e7eb211774527bbb71bd8a2154ae12db3959a83853a6c6db5b2f5b63d2629d3"
+    },
+    {
+      "path": "inputs/Stone_05_Gray.png",
+      "source": "assets/world/Stone_05_Gray.png",
+      "processing": "未处理的原图",
+      "sha256": "2f9c7cd65fd8da672b99f5eb2067865414efef45a7ebd79298ef766e575e2390"
+    }
+  ],
+  "world_assets_source_package": "2D Minimal World - Forest Village.unitypackage",
+  "external_game_media_uploaded": false,
+  "previous_generated_media_uploaded": false,
+  "layout_research_only": {
+    "url": "https://www.bilibili.com/video/BV1VW4y1t789/",
+    "title": "[开发像素游戏(花絮)] 城门开关效果, 进出城门效果",
+    "game": "罗德里",
+    "uploaded_to_muse": false,
+    "used_in_generation_prompt": false
+  },
+  "output": {
+    "path": "original.mp4",
+    "original_filename": "media-generation-2d-mp4-0-cfb99c97-3b9b-431c-8f5b-4cb518b86b60.mp4",
+    "sha256": "660c1064e498cb48e3b69d369e4e846d9944b0a8725dc31f6336d44442d604bc",
+    "bytes": 6722678,
+    "width": 752,
+    "height": 1088,
+    "fps": 24,
+    "frames": 240,
+    "duration_seconds": 10,
+    "audio": "AAC",
+    "processing": "原生MP4，未转码、未裁切、未剪接",
+    "observed_content": "竖幅村庄街边双人战斗，出现黄顶建筑、木制平台、树、箱桶；人物带血条，后半段近身交战",
+    "godot_scene_implemented": false
+  }
+}

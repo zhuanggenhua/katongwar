@@ -1,0 +1,27 @@
+{
+  "id": "forest",
+  "main": "res://scenes/walled_town_session.tscn",
+  "actions": [
+    {
+      "name": "east_march.flank",
+      "description": "载入东门，按 F3 进入侧翼增援，验证双方接敌、协同命中、暂停和结束会话。",
+      "scene": "res://scenes/east_march.tscn",
+      "script": "forest.gd",
+      "dependencies": [
+        "res://scripts/east_march.gd",
+        "res://scripts/march_session.gd",
+        "res://scripts/march_battle.gd",
+        "res://scripts/march_commander.gd",
+        "res://scripts/march_wing.gd",
+        "res://scripts/march_deployment.gd",
+        "res://scripts/troop_stats.gd",
+        "res://scripts/legion_regiment.gd",
+        "res://scripts/legion_soldier.gd",
+        "res://scripts/soldier_combat.gd",
+        "res://scripts/combat_damage.gd",
+        "res://scripts/battle_combat.gd",
+        "res://scripts/march_fighter_view.gd"
+      ]
+    }
+  ]
+}

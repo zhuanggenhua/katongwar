@@ -1,0 +1,255 @@
+{
+  "source": "RubyRose MOD / BBTAG rrb431Tornade + rrb431Trail",
+  "spiral": {
+    "orientation": "mirrored by MOD Source, facing right",
+    "canvas": [
+      793,
+      325
+    ],
+    "origin": [
+      505,
+      305
+    ],
+    "frames": [
+      {
+        "file": "tornado_01_aligned.png",
+        "input": "vrrrbef431_torande01.png",
+        "source_anchor": [
+          485,
+          285
+        ],
+        "paste": [
+          20,
+          20
+        ]
+      },
+      {
+        "file": "tornado_02_aligned.png",
+        "input": "vrrrbef431_torande02.png",
+        "source_anchor": [
+          485,
+          264
+        ],
+        "paste": [
+          20,
+          41
+        ]
+      },
+      {
+        "file": "tornado_03_aligned.png",
+        "input": "vrrrbef431_torande03.png",
+        "source_anchor": [
+          484,
+          274
+        ],
+        "paste": [
+          21,
+          31
+        ]
+      }
+    ],
+    "normal_sequence_ticks": [
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ]
+    ],
+    "normal_after": "null 19 ticks then terminate unless signalled",
+    "exit_sequence_ticks": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "exit_alpha_script": "start 200; -20/tick; final frame changes delta to -21 (interpretation per MOD tool)",
+    "event_note": "effect created at actor tick 32. In linear path actor signal35 tick73 enters parent label10 spawning tornado. Actor signal32 tick100 sends parent label0, does not directly signal tornado. Parent signal33/34 triggers label1/2 and child signal32 after 5 ticks, conditional."
+  },
+  "trail": {
+    "effect_state": "rrb431Trail",
+    "source": "tools/bbtag/bbtag_mua.py render_effect; software approximation, not original game runtime",
+    "tick_range": [
+      0,
+      26
+    ],
+    "fps": 60,
+    "frame_count": 27,
+    "canvas": [
+      969,
+      178
+    ],
+    "root": [
+      629.5,
+      74.2
+    ],
+    "origins_all_equal": true,
+    "ppu": 0.5,
+    "supersample": 2,
+    "flip_facing_right": true,
+    "unhandled_ops": [
+      29,
+      2054,
+      4022,
+      23015
+    ],
+    "notes": "transparent renderer frames without markers; no particle 4045; actor tick mapping assumes no event branch; full trail has own time track and parent offset is not included"
+  },
+  "window": {
+    "start_tick": 73,
+    "end_exclusive_tick": 100,
+    "mode": "按源直线执行信号35的固定适配窗口，条件命中可改变原流程"
+  },
+  "project_layout": {
+    "spiral_scale": 0.18,
+    "spiral_position": [
+      20,
+      -5
+    ],
+    "trail_scale": 0.14,
+    "trail_position": [
+      0,
+      -30
+    ],
+    "note": "父子对象最终坐标未完整解析；此为适合本角色比例的项目摆放，不宣称原机位像素复现",
+    "spiral_modulate": [
+      0.94,
+      0.25,
+      0.4,
+      0.82
+    ],
+    "trail_modulate": [
+      1,
+      0.18,
+      0.3,
+      0.5
+    ],
+    "tint_note": "源PNG不改；实例乘色适配项目红色，尾迹半透明降低软件渲染光团强度"
+  },
+  "missing": [
+    "未取得BBTAG原4045花瓣粒子数据包",
+    "MOD花瓣prefab的外部nature材质纹理缺失，散落花瓣未实现"
+  ],
+  "known_limits": [
+    "红尾迹为原模型软件渲染近似，有少量细线采样痕迹",
+    "未加入原游戏实机条件分支、命中演出、花瓣云或完全隐身"
+  ],
+  "hashes": {
+    "spiral_01.png": "a5dfce1cf646eb9676fd33b6a6df2ce6e85466ec2bb807f156ff63a668a30dff",
+    "spiral_02.png": "c36d7dad29b2cf800644bcb9182e14a79004556eb1a271ab139263ee1b7af4ea",
+    "spiral_03.png": "b552c189a2053d3ba32a5bb427187f1295887cde8c6e1b6beca91a539f2e15a2",
+    "trail_00.png": "31432a8bac65f57e80b2e4de72bfd01d893a023e40451ae1fabc97448f5d8b2f",
+    "trail_01.png": "d031d5a0aa3eff06437cf6cbc4ae9c985e1e4da07fece226052ecb2f4f6dbc5e",
+    "trail_02.png": "11714759d126f8e7290e2724e721adb0a2836b16df2540c0de8ba1fb0393da9e",
+    "trail_03.png": "9936171d8dec6f51c4682a4afb6f1a7402301ee3b24302726875f8373733d38a",
+    "trail_04.png": "2ccd8e0f0f68033b655557781bd4389796313cd5cd79009a5c07395340cd311d",
+    "trail_05.png": "3371396e3d49ada8341bc05f7e0f09689485f3f918b1bada430cffdf38c2c4c3",
+    "trail_06.png": "b73610c6e5ac6e74238cbd27cbef42e0f45494e83cf4098abef6299547376b44",
+    "trail_07.png": "3c2cf083c623ae7d916ef7d1464722b70a287853f22453a317fa023b3707e959",
+    "trail_08.png": "fc6cdaec897c76e81b40460b23a0b306861102034e7d71b87948897553b41ad1",
+    "trail_09.png": "11f3e2fda6f2e92ad815cd20e919ca61a93e65f5c0116b8ba6e97e7a8acc8da9",
+    "trail_10.png": "29775d58cbbe53541e2ff7a82e22004971c502ece4e3d9271972d91389a93bd6",
+    "trail_11.png": "2e8af991973b8a9d4f65c3cd0f58c1531418bb7ab03dd8466c7782e9242d97b6",
+    "trail_12.png": "53f2baea6280c488625140edbd9ce080e45e2fdf104066109773e7feef171a4a",
+    "trail_13.png": "7558ce042cbd03a19c57d09204965474818adbe152f30f4255eb0e532e734f77",
+    "trail_14.png": "7124ff5e613750c022ff56cee16b6f24ea93ed2267771cc4160b73a183e14a16",
+    "trail_15.png": "e6cb5c3f71d741598e82eb8e7a27fdced478b03b49ec4445d3644a1736dbd17b",
+    "trail_16.png": "aee5e21d73a4ab159589e67fcace175ebc2a02a0096ce7392dc02ba54607d166",
+    "trail_17.png": "eb2f371c6ddff5c16a9ff2b6b2cd12e4a1340e0d4a9dfd9ce8aa9fb5193ddcc1",
+    "trail_18.png": "bb36e79b815388572f5e3b64f3d348ad012e35c2fba367ebd71bde8e3a4e0dd3",
+    "trail_19.png": "5c0f4b1290afc8c94be0db268a562f1dfdc660e88e9aec34e09d942b579c32a0",
+    "trail_20.png": "a720eee969e26ad7275439707392b9b81927ed6b3b5f4f4f2e09108b2a683185",
+    "trail_21.png": "932435d555bf734b198a543dbbe5681c2d5df778382ae5f0ee1855efbef6ddc1",
+    "trail_22.png": "ff6ef9c185b59c066544d5fefadcac04dd25bf52a4e25d339f89d0fe67ce1967",
+    "trail_23.png": "6aa47a4e9897882cce9ea975696acef1920a2ee2c87da0c8d6f985fed854b8be",
+    "trail_24.png": "ae5e39ef2cd3a451dba499b7a54a943b7db70ee2c7a17cc4186ea8156f3c3827",
+    "trail_25.png": "c5f2de9f0420a95acca2d29bdf7ace6f74c2902e45b7ebf14e04a47824c68557",
+    "trail_26.png": "6be63f0b484d7ce93e258ac984bec51e82e8912ab196fd23fcec8e968827946a"
+  }
+}

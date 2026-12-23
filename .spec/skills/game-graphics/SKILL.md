@@ -12,6 +12,12 @@ description: >
 
 # Game Graphics & Visual Art Reference
 
+## 已有游戏的换皮边界
+
+只要求换皮、换图标或改样式时，默认保留原有布局、功能名称、信息层级、交互和解锁关系。仅对用户明确指定重排的页面或组件移动位置。主页入口的位置要求不延伸到子页面。先核对实机模型与用途，再绘制对应的图标，避免主题词取代功能名称。修改后在原画面比例下核对位置、触控区域与状态。
+
+角色换模时，先核对游戏引用的模型、关节、动作和各成长阶段。3D 角色按 Blender 建模与资产检查流程验收，基础体搭建只用于验证比例。检查轮廓、面部、衣物接缝和活动部件，再用实际引擎检查远近视角、动作和成长阶段，记录三角面及材质数量。遵守用户明确指定的建模分工。
+
 ## 游戏 UI 位置
 
 固定界面元素的移动直接修改正式场景或实际引用的预制体，让编辑器和成品共用同一布局。不要为了固定坐标引入逐帧更新、运行时补挂或第二套位置来源；检查并清除会覆盖用户已确认布局的旧定位逻辑，保留控件的既有状态和交互。确有屏幕尺寸或安全区适配需求时，优先使用锚点和布局组件，必要时由变化事件驱动。
@@ -37,6 +43,23 @@ Every game art project follows this flow — scale steps to your scope:
 
 ### Visual references and review
 
+#### 火柴人和模块化角色先查原包部件
+
+做换装、修接缝、加槽位或找装扮案例时，先读项目交接里的原包部件索引。按部位、覆盖范围和运动职责检索全包，打开同组素体与带装扮原装，优先看同骨架或同关节链实例。抽查单个基础角色、凭名称猜贴图、只看正面静图都不足以判断原包缺件。没有索引时由 Terry High 先盘点实际原包并核图，建立可复查的部件表；工具或来源不足的条目标待核。
+
+记录候选的原包版本、角色编号、贴图与图集框、实际节点、父骨或蒙皮目标、图层和动画曲线。通过单件显示及开关对照确认职责，检查同相位弯曲、转动、遮挡和接缝。区分整张贴图内的细节、刚性挂件和蒙皮件。不能把可见部位直接推定为独立槽位。
+
+先判断能否直接复用、仅换材质或沿用原挂法重绘，再列出缺项；外搜和生图只补缺项或执行用户明确要求。指定角色原图决定造型，原包决定风格和装配，原动作决定运动。显式指定生成时仍先查原件；缺关键姿态继续遵守停工条件。交付记录用到的原件及未覆盖项，试装不自动升级为全局槽位。
+
+#### 多项目共用原始参考
+
+先锁定制作范围，再追溯原始参考。跨项目复做已选动作时，按用户取舍、源项目实际采用的动作与版本、目标项目进度确定下一项。先记录动作标识、选用依据和对应原始片段。源项目的清单用于查选项，原片用于查表现。源项目未做、用户排除、只供参考或仅留作历史对比的招式均不加入复做队列，除非用户明确重新选用。不得按素材包顺序、参考清晰度或同类招式名称另选动作。
+
+1. 先确定一份共同的原始参考清单。按造型、动作和特效分别列出原文件或原片、版本、帧号或时码、可见细节与缺项。逐项核验后共用这次分析，变更时只复查受影响的原帧。清单存放在哪个工程都不改变来源。
+2. 从同一批原始参考分别制作各项目版本。各自的原包决定画风、比例、骨架和蒙皮。任何一个项目的成品、生成候选、导出帧、预览截图、重渲染图及反推线稿都不能充当另一项目或自身的原始参考。重渲染须标注数据来源与用途，只能辅助排查。明确授权复用的部件或动画数据归入实现资源，不能据此认定动作已有依据。
+3. 只有完全没有所选动作的可用原始参考时，才停止该动作并报告缺项。有原始动作但局部遮挡、缺少中间帧或刻意跳帧时，继续制作。先按阶段标明可见姿态、接触、重心与遮挡。双手持物时记录能辨认的左右手、前后握点与肩肘腕关系。看不清的部分依据相邻姿态、原骨架和接触约束做最小适配，在线稿和验收记录里区分原帧事实与补足设计。保留有依据的跳变和停帧，不为补齐过程擅自增加动作。
+4. 各项目分别画关键姿态线稿，和同相位原始参考并排核对，通过后再绑定、上色、制作特效。各自在实际入口原速、慢放与逐帧验收，分别记录结果。技术测试不能替代视觉核验，项目间不传递通过状态。
+
 用户要求以参考图生成完整战场、再据图搭建关卡时，按[参考图主导的战场地形流程](references/reference-led-battlefield.md)执行：短提示词明确图片职责与全图范围；大形或透视偏离时重新生成，不能在错误底稿上持续微调。
 
 先区分本轮是找形象参考、图生图探索长相，还是为实际素材换皮。前两者可以交完整角色候选；正式换皮才按原素材消费者交付部件／整图／帧。图片在生成调用中分别标为编辑目标、形象参考、画风基准或姿势参考，不能把“传了参考图”称为“已编辑原部件”。具体阶段分流见 [pixel-game-reskin](../pixel-game-reskin/SKILL.md#先区分形象参考与正式换皮)，不因以后需要复用骨架就把当前形象探索自动升级为分件制作。
@@ -58,7 +81,7 @@ For this user's game UI or art redesigns, compare references matching the actual
 
 Open the specific reference images before designing. For each image you use, record the original image link or file, its source, and the elements it informed, such as camera, layout, silhouette, or palette. Record whether the generator received the image or a text prompt derived from it.
 
-When this user asks for references or rejects the current direction, use [game-art-reference-search](../game-art-reference-search/SKILL.md). It owns background-only tool selection, source-image research, and Terry High's screening and ranking before handoff. The main agent audits the shortlist and shows actual references. Do not immediately redraw from the same single rejected reference.
+When this user asks for references or rejects the current direction, follow the [reference search procedure](references/reference-research.md). It owns background-only tool selection, source-image research, and Terry High's screening and ranking before handoff. The main agent audits the shortlist and shows actual references. Do not immediately redraw from the same single rejected reference.
 
 Show the actual reference images in the review, with links to open them at full size. For a background replacement, also provide separate before and after shots of the full gameplay viewport at the same camera and game state.
 
@@ -72,7 +95,7 @@ For every new or substantially reworked character action, start with [2D action 
 
 For an animation review, use the [animation acceptance workflow](animation-reference.md#animation-acceptance). A frame-for-frame redraw preserves source poses and holds. Independently generated video keeps its native time and is reviewed for approved design, intended action, internal continuity and a usable loop when required.
 
-For Xubodang character animation, follow [generate, edit, and review each pose](animation-reference.md#xubodang-generate-and-edit-workflow). Use [direct drawing](animation-reference.md#stick-figure-drawing) when the user requests that production route.
+For Xubodang, default to [rigged stick figure costumes](animation-reference.md#rigged-stick-figure-costumes). Follow the project's current handoff. Only use the [whole-character generation workflow](animation-reference.md#xubodang-generate-and-edit-workflow) or direct drawing when explicitly requested.
 If independently generated Xubodang sprite frames drift during playback, see the [pending hand touch-up trial](animation-reference.md#xubodang-hand-touch-up-of-ai-sprite-sequences-pending).
 For Xubodang stick figures using an existing rig, follow [reuse the original rig](animation-reference.md#reuse-the-original-rig) before posing, dressing, or exporting a preview.
 

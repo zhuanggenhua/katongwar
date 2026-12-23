@@ -1,0 +1,64 @@
+{
+  "sourceFbx": {
+    "file": "Crescent Rose.fbx",
+    "owner": "sombraxyz",
+    "size": 766704,
+    "sha256": "420cc4577909b362437171c981f65a87cbf7e1174a0c2a59bd7e7e9f6138e2cf",
+    "animation": "Take 001",
+    "sourceIntervalSeconds": [
+      4,
+      10
+    ],
+    "sourceAnimationTracks": 52,
+    "sampledPropertyTracks": 42,
+    "retiming": "source 4..10s maps linearly to project 0..0.65s, then hold to0.8s",
+    "originalKeyPreservation": "裁切边界与各源属性原有关键帧保留；二维旋转/投影分解、源几何深度转层序；49只是60Hz输出样本，不是作者关键帧",
+    "authorVideoUrl": "https://www.youtube.com/watch?v=87AhKcvYFg4",
+    "fileUrl": "https://drive.google.com/file/d/0B6m9woC0upA4NmFnRmkwUVUzU2s/view?resourcekey=0-3TqICmLjgCE8gyWWd3ymew",
+    "downloadedFile": "C:/Users/Administrator/Downloads/Crescent Rose.fbx",
+    "downloadMatchesInspectedCopy": true
+  },
+  "runtime": {
+    "driver": "Godot Node2D + AnimationPlayer + MeshInstance2D/ArrayMesh, not Spine runtime",
+    "sourceNodes": 62,
+    "meshSurfaces": 45,
+    "derived2dTracks": 58,
+    "edgeEndVertices": 214,
+    "edgeEndShapeNames": [
+      "part2.EdgeEnd1",
+      "Part1.EdgeEnd1"
+    ],
+    "projection": "screenX=-sourceX, screenY=+sourceZ; fixed grip; source display root/camera excluded",
+    "meshOutlines": "black stroke ArrayMesh with alpha fringe; local AA only",
+    "renderMaterialGroups": 46
+  },
+  "materials": {
+    "body": "res://assets/hero/ruby_skin/weapon_mechanical_source.png",
+    "mapping": "原2D图中连续不透明红面、灰金属、钢面内材质映射源网格；不重复旧外轮廓/轴帽纹样",
+    "edgeEnd": "原尖尾钢内面，全程同一纹理；原箭眼不属于此闭合帽，不重复映射",
+    "trigger": "res://assets/hero/ruby_skin/trigger.png",
+    "triggerGenerationSource": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-ad9b58ca-6cc7-436b-a3a2-e9d29bf2a0f4.png",
+    "stockPlateGenerated": false,
+    "stockPlateNote": "枪托板生成被审核拒绝，无返回图；当前为原尖尾浅钢灰内面材质映射真实BackHandle/EdgeEnd轮廓，没有新生成枪托图。",
+    "readabilityAdjustment": {
+      "BackHandle": "源浅钢灰材质(4,18)，几何不变，原黑外沿保留",
+      "Barrel": "源浅钢灰管面＋深灰前口，原轮廓/顶点/索引不变",
+      "Trigger": "原64个三角面分为56个黑主体与8个真实倒角面；倒角用原深灰金属材质(43,18)，原顶点与三角集合不变"
+    }
+  },
+  "knownLimits": [
+    "源切片瞄具尚未展开；不含源12.875秒后的瞄具操作",
+    "未制作射击、装填；二维服装/身体/原Idle/Walk不改"
+  ],
+  "status": "正式工作台已验收：正常API重建，17:56版本无过期和构建错误；0.25倍播放连续，49/49末帧保持枪态，统一武器隐藏与镜像正常。未制作射击或装填。",
+  "maintenance": {
+    "persistentTruth": [
+      "res://scenes/units/ruby_weapon_transform.tscn",
+      "res://data/animations/ruby_weapon_fold.tres",
+      "res://scripts/ruby_weapon_transform.gd",
+      "res://assets/hero/ruby_skin/weapon_mechanical_source.png",
+      "res://assets/hero/ruby_skin/trigger.png"
+    ],
+    "conversion": "临时脚本只用于本次把外部FBX转写为正式Godot资源，不是运行或缓存构建依赖；后续以正式场景、Animation资源和脚本为维护真相，不要求TEMP重新生成，不维护第二套工程。"
+  }
+}

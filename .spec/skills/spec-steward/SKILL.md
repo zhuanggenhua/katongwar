@@ -28,6 +28,8 @@ description: 维护 .spec 规范结构、知识落点、skill 合并和反复错
 
 ## 同步与校验
 
+- 更新已有技能时执行[同名技能同步](../README.md#同名技能同步)，在同一任务内核对项目版与全局版。
+
 - 新增/移动 `.spec/knowledge/` 下任何文档后，同步 `.spec/knowledge/README.md` 路由表。
 - 新增 skill 后确认 frontmatter 只有 `name` 和 `description`，且 `name` 与目录名一致。
 - 同一规范口径只能有一个权威文档；禁止把会漂移的命令参数、清单或规则同时抄进多个文件。

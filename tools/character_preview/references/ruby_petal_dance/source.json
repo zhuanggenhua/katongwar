@@ -1,0 +1,282 @@
+{
+  "fps": 60,
+  "total_ticks": 281,
+  "sequence": [
+    {
+      "sprite": "rrb430_00",
+      "start_tick": 0,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_01",
+      "start_tick": 4,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_02",
+      "start_tick": 8,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_03",
+      "start_tick": 12,
+      "ticks": 50
+    },
+    {
+      "sprite": "rrb430_04",
+      "start_tick": 62,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_05",
+      "start_tick": 66,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_06",
+      "start_tick": 70,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_07",
+      "start_tick": 74,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_08",
+      "start_tick": 78,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_09",
+      "start_tick": 82,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_10",
+      "start_tick": 86,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_11",
+      "start_tick": 90,
+      "ticks": 3
+    },
+    {
+      "sprite": "rrb430_12",
+      "start_tick": 93,
+      "ticks": 3
+    },
+    {
+      "sprite": "rrb430_13",
+      "start_tick": 96,
+      "ticks": 2
+    },
+    {
+      "sprite": "rrb430_14",
+      "start_tick": 98,
+      "ticks": 2
+    },
+    {
+      "sprite": "rrb430_15",
+      "start_tick": 100,
+      "ticks": 3
+    },
+    {
+      "sprite": "rrb430_16",
+      "start_tick": 103,
+      "ticks": 2
+    },
+    {
+      "sprite": "rrb430_17",
+      "start_tick": 105,
+      "ticks": 2
+    },
+    {
+      "sprite": "rrb430_19",
+      "start_tick": 107,
+      "ticks": 3
+    },
+    {
+      "sprite": "rrb430_13",
+      "start_tick": 110,
+      "ticks": 2
+    },
+    {
+      "sprite": "rrb430_14",
+      "start_tick": 112,
+      "ticks": 2
+    },
+    {
+      "sprite": "rrb430_15",
+      "start_tick": 114,
+      "ticks": 3
+    },
+    {
+      "sprite": "rrb430_16",
+      "start_tick": 117,
+      "ticks": 2
+    },
+    {
+      "sprite": "rrb430_17",
+      "start_tick": 119,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb430_18",
+      "start_tick": 124,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb430_33",
+      "start_tick": 129,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb430_34",
+      "start_tick": 134,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb312_02",
+      "start_tick": 139,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb312_03",
+      "start_tick": 144,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb312_04",
+      "start_tick": 149,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb312_05",
+      "start_tick": 154,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb312_06",
+      "start_tick": 159,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb312_07",
+      "start_tick": 164,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb312_08",
+      "start_tick": 169,
+      "ticks": 7
+    },
+    {
+      "sprite": "rrb430_17",
+      "start_tick": 176,
+      "ticks": 3
+    },
+    {
+      "sprite": "rrb430_18",
+      "start_tick": 179,
+      "ticks": 3
+    },
+    {
+      "sprite": "rrb430_20",
+      "start_tick": 182,
+      "ticks": 3
+    },
+    {
+      "sprite": "rrb430_21",
+      "start_tick": 185,
+      "ticks": 3
+    },
+    {
+      "sprite": "rrb430_22",
+      "start_tick": 188,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb430_23",
+      "start_tick": 193,
+      "ticks": 5
+    },
+    {
+      "sprite": "rrb430_24",
+      "start_tick": 198,
+      "ticks": 6
+    },
+    {
+      "sprite": "rrb430_25",
+      "start_tick": 204,
+      "ticks": 6
+    },
+    {
+      "sprite": "rrb430_26",
+      "start_tick": 210,
+      "ticks": 6
+    },
+    {
+      "sprite": "rrb430_27",
+      "start_tick": 216,
+      "ticks": 6
+    },
+    {
+      "sprite": "rrb430_28",
+      "start_tick": 222,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb430_29",
+      "start_tick": 226,
+      "ticks": 7
+    },
+    {
+      "sprite": "rrb430_30",
+      "start_tick": 233,
+      "ticks": 8
+    },
+    {
+      "sprite": "rrb430_31",
+      "start_tick": 241,
+      "ticks": 12
+    },
+    {
+      "sprite": "rrb430_32",
+      "start_tick": 253,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb404_14",
+      "start_tick": 257,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb404_15",
+      "start_tick": 261,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb404_16",
+      "start_tick": 265,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb404_17",
+      "start_tick": 269,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb404_18",
+      "start_tick": 273,
+      "ticks": 4
+    },
+    {
+      "sprite": "rrb404_19",
+      "start_tick": 277,
+      "ticks": 4
+    }
+  ],
+  "source": "UltimateDance segments 0+1, aligned MOD reference frames from alliance-gallery/picked/petaldance/refs; 174 tick branch, keep merged"
+}

@@ -2,6 +2,9 @@ class_name GreatswordTrail
 extends Node2D
 ## 采样实际剑刃，仅表现过去的刀路；不参与命中或改变骨骼姿势。
 
+## 正式前后景分层界线，连续预览导出读取同一来源。
+const SPLIT_DEPTH: float = -24.0
+
 @export_range(0.02, 0.2) var lifetime: float = 0.12
 
 var _ages: PackedFloat32Array = PackedFloat32Array()
@@ -35,7 +38,7 @@ func advance(delta: float, inner_world: Vector2, outer_world: Vector2, cutting: 
         # 世界坐标保留已走过的轨迹，收招后移动不会拖走旧刀光。
         _inside.append(inner_world)
         _outside.append(outer_world)
-        _behind.append(int((inner.y + outer.y) * 0.5 < -24.0))
+        _behind.append(int((inner.y + outer.y) * 0.5 < SPLIT_DEPTH))
     rear.mesh = _build_mesh(true)
     front.mesh = _build_mesh(false)
 

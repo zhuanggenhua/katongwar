@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/units/character_6.tscn" id="native"]
+
+[node name="Soldier" node_paths=PackedStringArray("directional_attack_weapon", "directional_attack_axis") instance=ExtResource("native")]
+directional_attack_weapon = NodePath("Visual/HandRight/Bow")
+directional_attack_axis = NodePath("Visual/HandRight/Bow/Arrow")
+directional_attack_grip = Vector2(-2, 10.5)
+directional_attack_vertical_offset = Vector2(0, -50.93)
+directional_attack_event = &"OnProjectileRelease"

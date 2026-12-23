@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "files": {
+    ".gitignore": "ca879323a25cb2e907ddf3b3410d18d410c87627ed96032cc8d0ddd69926f553",
+    "package.json": "eaca49a7ad312d5cab85757523602ebca1ae24440c52a8eb18d8c2dcf734d772",
+    "package-lock.json": "767b7dae201f531e3ec32b113ca779971ff6818c739522e1d3951b47e38421ad",
+    "server.cjs": "206a8bd6a5eb3e2fb230f962f4c0ec498ad22177acd8e13fc03e2b1d84fcf19f",
+    "project.cjs": "5981eefa3cda795f293b93fa98e77312ee104cc5fef627aec1d7ea3123ac50e2",
+    "jobs.cjs": "8c95af9dafbbacb9f0b9664d753447bca0c5410c2db73d3ca3e5bb41c767c528",
+    "backends.cjs": "ac4259b15bca0e7e5ee6202142f2eede8580814686c80b533f3e5f88b5e26bdb",
+    "inspect.cjs": "24831f1f929b5d5d6e09b59281ed7bf917293601302479d7afaf15d1e401272c",
+    "test.cjs": "bfd0169deb237ebf33699a67deaf1d0519f59ef29a8ec3908eb1044e25aab914",
+    "verify-projects.cjs": "5a3cfe76cf59de968742a6515208bea073107b30434e152205e10d41aa923c81",
+    "README.md": "6f2a13c840ea044d60b2eaf663795d7e0bf5d66d521822df47be634721e1f02c",
+    "release.cjs": "63c8a094674d3154e10db8e68e901cb36d5765a573a2f4cc9fad47f73fcc168f"
+  }
+}

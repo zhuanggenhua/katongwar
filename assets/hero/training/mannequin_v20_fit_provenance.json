@@ -1,0 +1,44 @@
+{
+  "shapeReference": "mannequin_approved_master_v14.png",
+  "sourceHead": "mannequin_head_straw_v14.png",
+  "sourceBody": "mannequin_body_straw_v17.png",
+  "headCanvas": [
+    67,
+    52
+  ],
+  "headSilhouetteTranslation": [
+    6,
+    0
+  ],
+  "mouthAndRopePixelRegions": "Rows 37–51 retain every source pixel after the rigid translation.",
+  "eyeCanvas": [
+    55,
+    32
+  ],
+  "eyeSlot": "Visual/Body/Head/Eye",
+  "slotPlacement": [
+    13.5,
+    5.5
+  ],
+  "stockEyeCenters": [
+    [
+      19.21,
+      17.51
+    ],
+    [
+      35.93,
+      17.53
+    ]
+  ],
+  "finalEyeCenters": [
+    [
+      18.94,
+      17.67
+    ],
+    [
+      36.32,
+      17.18
+    ]
+  ],
+  "method": "LibreSprite local eye separation and unscaled sprite translation"
+}

@@ -1,0 +1,81 @@
+{
+  "tool": "Built-in ImageGen, one independent edit per part",
+  "designReference": "mannequin_approved_master_v14.png",
+  "referenceInputOrder": [
+    "Actual stock part crop",
+    "Approved full character design"
+  ],
+  "generatedDirectory": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0",
+  "method": "Godot Image alpha crop (16/255 bounds), uniform scale to slot occupancy, original canvas and sprite transform",
+  "retainedEye": "mannequin_eye_straw_v20.png",
+  "rejectedHead": "exec-44aaa0d4-1362-4ff3-b44c-b9f698984a1b.png",
+  "rejectedReason": "The narrower head left the far eye on or beyond the outline with the original eye slot.",
+  "parts": {
+    "head": {
+      "output": "mannequin_head_straw_v21.png",
+      "originalSource": "res://assets/character_maker/atlas/a3c60b394d099132f99cf9a5d2fffdc0.tres",
+      "originalAtlasRegion": [
+        114,
+        292,
+        67,
+        52
+      ],
+      "inputAtlasCrop": "original_head.png",
+      "prompt": "Edit the Head in image 1, using the straw head on image 2 as the exact design. One right-facing 3/4 transparent sprite, smooth rounded compact silhouette close to image 2. From the crown to the broad curved chin it is round, almost as wide as it is high. Two SHORT, low straw tips sit on the crown, together adding at most one sixth of the head's total height. Clean, sparse straw bands, small stitched smile on the right half, slim tan lower tie just below the smile. Keep the original stock black contour weight and golden straw palette of image 2. Leave the eye area golden and blank for the original eye attachment. Head only, on a transparent background. No ears, eyes, neck, torso or gear.",
+      "generated": "exec-9bbcaade-35a9-4358-a14d-4735765f2187.png",
+      "sourceBounds": [
+        186,
+        100,
+        1101,
+        1083
+      ],
+      "finalCanvas": [
+        67,
+        52
+      ],
+      "finalVisibleSize": [
+        42,
+        45
+      ],
+      "finalOffset": [
+        20,
+        5
+      ],
+      "sha256": "656f086368f6a8d0240f32a968fcc0ecc45eb04cf51e193a5ac2d1f42cf4b9a1"
+    },
+    "body": {
+      "output": "mannequin_body_straw_v21.png",
+      "originalSource": "res://assets/character_maker/atlas/c60d8c7670bd94516400646cdfac1020.tres",
+      "originalAtlasRegion": [
+        185,
+        292,
+        44,
+        48
+      ],
+      "inputAtlasCrop": "original_body.png",
+      "prompt": "Edit the Body sprite in image 1 into the straw torso shown in the approved design in image 2. Keep the compact, almost straight-sided golden bundle: the torso stays full just above the waist tie, and the waist tie is nearly as wide as the widest point above it. No pinched waist, hourglass, puffed shoulders or bell flare. A slim brown neck loop, two or three broad golden panels, simple flat brown waist tie, four short straw tips underneath. Match the bold near-black OUTER silhouette stroke of image 1, approximately one tenth of the body width, with thinner interior lines. Keep the stock sprite squat and narrow. Make one detached torso on transparent background, with no limbs, weapons, clothing or head.",
+      "generated": "exec-9751e9b2-5ebb-4406-8280-c422c1f26215.png",
+      "sourceBounds": [
+        342,
+        352,
+        848,
+        1041
+      ],
+      "finalCanvas": [
+        44,
+        48
+      ],
+      "finalVisibleSize": [
+        29,
+        40
+      ],
+      "finalOffset": [
+        7,
+        7
+      ],
+      "sha256": "ab020f13221d38f7a92857dedc33b2154428dff18c8f0b8e4dd02f33a4b2065a",
+      "rejectedDraft": "exec-0f6b48e6-1380-4e12-a317-5ab0b551cd72.png",
+      "rejectedDraftReason": "Pinched waist and light outer edge at the actual project scale."
+    }
+  }
+}

@@ -40,6 +40,10 @@
 *.avi
 *.mov
 *.mp4
+# Muse 原生场景参考用于跨电脑继续；测试录屏仍按上面规则忽略。
+!/references/battlefield/muse/20261205_terrain_pass_01.mp4
+!/references/battlefield/muse/20261205_terrain_pass_02.mp4
+!/references/battlefield/muse/own_assets_01/original.mp4
 *.webm
 *.mkv
 *.pck

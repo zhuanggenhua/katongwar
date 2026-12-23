@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot 场景制作"
+  short_description: "搭建可步行建筑、室内与林地，复核模块锚点、灯光和镜头遮挡"
+  default_prompt: "使用 $godot-scene-production 完成Godot 场景制作并用实测验证。"

@@ -1,0 +1,29 @@
+{
+  "method": "Built-in ImageGen, isolated Chest edit",
+  "inputs": [
+    "Original Chest, actual native atlas Rect2(2,218,78,70), exported unchanged to original_chest.png",
+    "mannequin_approved_master_v7.png"
+  ],
+  "prompt": "Precise object edit, for an existing 2D chibi part animation. INPUT 1 is the actual original Chest sprite whose single-part role, medium black outline, flat blocks and compact game scale to reuse; INPUT 2 is the exact approved assembled straw-dummy identity/pose reference. Return ONLY the isolated CREAM CLOTH SACK TORSO component underneath the head in IMAGE 2 with its bands and sparse straw. Transparent background. Reconstruct the plain cloth hidden behind the shield and sword so this part is a solid compact closed sack. Match the visible construction from image 2 very closely: rounded gently asymmetric stuffed sack tilted slightly towards screen-right as in the angled reference, warm cream block in front and a single slightly darker beige side plane on screen right. The cream sack is the large continuous shape and the yellow is a SMALL accent. At the very top the simple thin ochre yellow neck cord curves round the sack neck with one narrow loose tail going toward upper left. A small low-profile knot and two short tails lie on the upper chest, keep them small so the cream chest stays visibly uninterrupted and broad. Single ochre yellow waist tie near lower third, following the tilt, top of tie must not sit on upper chest. ONLY three small muted ochre irregular blunt straw ends near centre below a rounded hem (different lengths, grouped), no row of identical bright triangles. It should clearly look like a tied fabric bag, not a dress, shirt, cape, armor bib or human anatomy. No shoulders, sleeves, hip-cutout, extra ribbons, weapons, straps across the chest, shield, sword, head, arms, hands, legs, shadow, floor, text or other assets. Smooth 2D original game outline, controlled flat cream, ochre yellow, beige fills, crisp boundaries, no gradient, noisy fabric, highlights or realistic shading. Reference 2 determines cord, sack, side and straw placement; reference 1 is the real project attachment being replaced. Slightly taller than wide, compact opaque silhouette approximately 0.86 width/height, almost all cream cloth in the middle. Center only the single part in a transparent canvas.",
+  "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-48d952ad-8d3e-434b-80d3-0ece9bfd277e.png",
+  "crop": [
+    341,
+    352,
+    906,
+    1065
+  ],
+  "uniformScale": 0.06451612903225806,
+  "contentSize": [
+    36,
+    46
+  ],
+  "offset": [
+    16,
+    23
+  ],
+  "canvas": [
+    78,
+    70
+  ],
+  "sha256": "33f9c530c5931336846093787b6e2ae3b86648fba6390de1590f65c3d71c6975"
+}

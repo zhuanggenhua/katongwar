@@ -1,0 +1,12 @@
+{
+  "camera": {"origin":[0,10,22], "pitch":18.334649444, "yaw":0, "fov":52, "size":[1600,1000]},
+  "target":[0,0,0],
+  "end":{"pitch":75,"fov":38,"span_scale":1.65},
+  "seconds":1.2, "samples":13, "min_px":24, "margin_px":20,
+  "units":[
+    {"id":"near","foot":[-7,0,3],"height":1.15,"width":1.15},
+    {"id":"center","foot":[0,0,0],"height":1.15,"width":1.15},
+    {"id":"far","foot":[7,0,-9],"height":1.15,"width":1.15}
+  ],
+  "obstacles":[]
+}

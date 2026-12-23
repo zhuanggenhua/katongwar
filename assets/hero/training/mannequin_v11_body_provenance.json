@@ -1,0 +1,33 @@
+{
+  "method": "Built-in ImageGen; isolated Body attachment",
+  "inputs": [
+    "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_body.png",
+    "E:/zhanggenhua/temp/project/ForestLegions/assets/hero/training/mannequin_approved_master_v7.png"
+  ],
+  "inputRoles": [
+    "actual original Body; editable canvas silhouette and dimensions",
+    "approved character; palette and identity, earlier wrapper replaced by bound straw"
+  ],
+  "prompt": "Precisely edit IMAGE 1, the actual isolated original game BODY sprite, into an unclothed straw training-dummy BODY attachment. IMAGE 2 is the approved dummy face and equipment style reference only, retain the simple manga cartoon warm palette and broad outlines, follow the new request that this body is made of straw itself. Single tiny squat compact upright oval BODY sprite, like the silhouette and front three-quarter orientation of IMAGE 1. At small game size clearly read as a cohesive bundle of golden beige straw stalks, not cloth, dress, bag, wooden log, hair, or yellow costume. Body has a broad warm golden wheat front fill and one darker ochre shade on its right side. Use only three broad interior strand separations as simple sparse slanted strokes and a few irregular blunt stalk ends integrated into the outer body contour at the bottom. Thick dark outline around the compact oval, clear flat colors like this game's original layer. A thin muted brown binding cord around the middle is optional if needed to sell the straw bundle, no yellow ribbon, no bow, no separate clothing layer. Top rises to the original head joint, bottom occupies same foot/shadow space as the oval in Image 1. Preserve original squat oval proportions, about 40 wide by 45 high actual silhouette. All artwork is a single compact contiguous body part. No head, face, arms, hands, feet, legs, clothes, chest armor, sword, shield, stand, floor, shadows, text, mockup or background. Transparent PNG with the body as the lone object.",
+  "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-4cf8f053-9617-455a-a1dc-b8e6aef83585.png",
+  "crop": [
+    305,
+    444,
+    846,
+    1169
+  ],
+  "uniformScale": 0.06206896551724138,
+  "contentSize": [
+    34,
+    45
+  ],
+  "offset": [
+    5,
+    2
+  ],
+  "canvas": [
+    44,
+    48
+  ],
+  "sha256": "f695d368858a192d745f688093a987cadc833cc2443bcdb994a45f2cd0ae4068"
+}

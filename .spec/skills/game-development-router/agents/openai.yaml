@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏开发技能导航"
+  short_description: "按游戏任务选择自有技能与项目规范，核实可用工具和实际验收路径"
+  default_prompt: "用 $game-development-router 为当前游戏开发任务选择需要的技能与验证入口。"

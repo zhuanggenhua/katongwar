@@ -1,0 +1,23 @@
+{
+  "method": "image_gen.imagegen (built-in)",
+  "inputs": {
+    "sword1": [
+      "original_sword.png",
+      "mannequin_approved_master_v7.png"
+    ],
+    "sword2": [
+      "Sword_002_Wood.png (native same-pack wooden weapon)",
+      "mannequin_approved_master_v7.png"
+    ],
+    "wrap": [
+      "original_chest.png",
+      "mannequin_approved_master_v7.png"
+    ]
+  },
+  "prompts": {
+    "sword1": "Use case: precise-object-edit. Image 1 is the ACTUAL original single sword sprite being edited; image 2 is the user-approved dummy IDENTITY reference, not a new style or size template. Return ONE isolated transparent wooden practice sword only, horizontal pointing RIGHT, no character, hand, arm, sleeve, background, text or sheet. Edit image 1 into the warm wooden short sword from image 2, retaining the actual image 1 compact weapon proportions, thick smooth black outline, flat limited color shapes and original placement of grip and short crossguard. The grip must stay small and separated clearly from blade, not become a human hand. Wooden blade should be short, straight and blunt pointed, with no silver, giant cleaver mass, fabric, wrapped arm or additional protrusions. Preserve image 1 blade reach, thickness, and grip-to-tip proportions; DO NOT enlarge sword to fill the canvas. Keep same horizontal orientation as image 1; no baked rotation. Original transparent part canvas120x61 pixels, actual original occupied area x15..89 and y15..44, so retain that relative occupancy and grip near x36 y30. Image2 only supplies wooden material / blunt tip identity. Transparent component only. Preserve smooth non-pixel original art, no gradients, texture, grain, gloss, tiny detail or painterly shading.",
+    "sword2": "Edit IMAGE1 actual original wooden sword component. IMAGE2 is approved dummy identity, only confirming simple wooden weapon. Output ONE isolated transparent horizontal short wooden sword pointing right. Keep IMAGE1 straight top edge and angular blunt pointed tip, short grip on left, small vertical crossguard and thick smooth BLACK OUTLINE. Do not change it into the curved metal sword. Same flat colors as image1: one uniform warm brown blade fill, slightly darker grip; NO gradients, texture, grain, shadows, highlights, bevel or 3D. No hand, arm, wrap, cloth, person, shield, text, full character or additional parts. Preserve the original grip and guard shape. The blade must look compact, simple, light enough for a small chibi swordsman, not a cleaver. Respect the visible proportions of image1, no lengthening or thickening, no artificial action effects. Image1 is edit target and final style source; image2 identity only. Transparent single sprite.",
+    "wrap": "Use case: precise-object-edit. IMAGE 1 is the actual Chest/clothing sprite edit target for an existing chibi component rig; IMAGE2 is approved straw dummy identity only. Return a SINGLE transparent CHEST GARMENT component, no head, face, arms, hands, legs, sword, shield or full character. Repaint image1 cloth into image2's cream cloth stuffed training dummy tunic, simple yellow neck string with a small two-tail knot at upper front, yellow waist tie at lower front, and three short triangular straw tufts at the hem. Preserve image1 smooth bold black outline and flat color blocks with at most one hard-edged beige side plane. No gradients or texture. IMPORTANT: not a cape, not spread-out wings or a flattened bib, not just a ribbon over empty transparency. It must have a recognizable compact cream torso between the neck tie and waist tie. Maintain the original squat game-body proportions but use the identity of IMAGE2: remove original cape side wings, create narrow short cream torso, proportion visible garment width to height roughly 1:1 including straw hem, shoulders gently rounded and taper at waist. All cloth, neck tie and waist tie form one connected part. Short neck ribbon at upper quarter, waist tie at lower third, three short distinct yellow straw tips at bottom. Keep margins and component framing of Image1, no body length extension, no collar neck hole. This is the original garment sprite being edited to carry the approved identity, NOT another character design. Transparent background."
+  },
+  "rejected": "First sword output uses a curved tip; not installed."
+}

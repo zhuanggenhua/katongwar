@@ -97,8 +97,9 @@ func _resolve_sweep(origin: Vector2, facing: Vector2) -> void:
         var bearing: Vector2 = origin.direction_to(target.position)
         if facing.dot(bearing) < SWEEP_DOT:
             continue
-        # 骨骼刀刃从画面近侧扫向远侧，镜像挥砍时纵深顺序相同。
-        var blade_phase: float = lerpf(FAR_EDGE_PHASE, NEAR_EDGE_PHASE, smoothstep(-0.38, 0.38, bearing.y))
+        # 在该次朝向的源画面纵深排序；左右镜像仍保留原worldDOWN顺序。
+        var source_depth_axis: Vector2 = Vector2(-facing.y, facing.x) * signf(hero.bone_sweep.skeleton.global_transform.determinant())
+        var blade_phase: float = lerpf(FAR_EDGE_PHASE, NEAR_EDGE_PHASE, smoothstep(-0.38, 0.38, bearing.dot(source_depth_axis)))
         _pending_hits[target] = maxf(strike_phase, blade_phase)
     _refresh_result()
 

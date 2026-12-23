@@ -4,6 +4,7 @@ extends RefCounted
 
 signal arrow_released(origin: Vector2, target: Vector2, flight_time: float, from_tower: bool, ground_origin: Vector2)
 signal hit_resolved(source: Vector2, impact: Vector2, ranged: bool, result: LegionSoldier.HitResult)
+signal strike_resolved(strike: LegionStrike, result: LegionSoldier.HitResult)
 signal charge_resolved(defender_title: String, flank: bool)
 
 const ARROW_FLIGHT_TIME: float = 0.3
@@ -64,6 +65,8 @@ func attack_ram(attacker: LegionSoldier, target: SiegeRam, ranged: bool, origin_
         return false
     if ranged and not _field.clear_shot(ground_origin, ram_position, origin_cover):
         return false
+    if not attacker.begin_structure_attack(ranged):
+        return false
     var damage: float = regiment.stats.damage
     if ranged:
         if not from_tower and ground_origin.distance_to(ram_position) < 65.0:
@@ -74,9 +77,6 @@ func attack_ram(attacker: LegionSoldier, target: SiegeRam, ranged: bool, origin_
         arrow_released.emit(attacker.torso_position(), ram_position, flight_time, from_tower, ground_origin)
     else:
         damage_ram(target, damage, regiment.team, false)
-    attacker._play_native(&"Attack")
-    attacker.attack_time = attacker.animation.current_animation_length
-    attacker.cooldown = maxf(attacker.attack_time + lerpf(0.08, 0.36, attacker.rhythm), 1.8 if ranged else 1.15)
     return true
 
 func queue_strike(strike: LegionStrike) -> void:
@@ -124,6 +124,7 @@ func apply_ready_strikes() -> void:
             damage = _apply_charge(attacker.regiment, defender, source, damage)
 
         var result: LegionSoldier.HitResult = defender.receive_hit(damage, source, strike.ranged)
+        strike_resolved.emit(strike, result)
         hit_resolved.emit(source, defender.position, strike.ranged, result)
 
 func _apply_charge(attacking_regiment: LegionRegiment, defender: LegionSoldier, source: Vector2, damage: float) -> float:

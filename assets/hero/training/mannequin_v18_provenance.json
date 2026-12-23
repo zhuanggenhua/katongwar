@@ -1,0 +1,101 @@
+{
+  "method": "Built-in ImageGen, separate stock attachment edits",
+  "referenceMaster": "mannequin_approved_master_v14.png",
+  "baseline": {
+    "actor": "shield_guard",
+    "action": "Idle",
+    "sample": 54,
+    "total": 111,
+    "fps": 60,
+    "facing": "right",
+    "hidden": [
+      "weapons",
+      "clothes",
+      "helmet"
+    ]
+  },
+  "parts": {
+    "head": {
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_head.png",
+        "E:/zhanggenhua/temp/project/ForestLegions/assets/hero/training/mannequin_approved_master_v14.png"
+      ],
+      "prompt": "把图1的白色头部贴图改成图2的稻草头。整颗头包括草尖宽比高约1.1，压低额头并画两截极短的草尖。头壳左右都平滑，没有耳朵、侧边凸块或下垂草尖。两只黑眼、缝线嘴、下颌细绳。外缘用图1的粗纯黑线，内部少线，平涂。透明底，只画一个头。",
+      "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-df2b6c51-107f-4087-bb9f-19e669518ef1.png",
+      "crop": [
+        264,
+        311,
+        1042,
+        1002
+      ],
+      "uniformScale": 0.07197943444730077,
+      "size": [
+        56,
+        50
+      ],
+      "offset": [
+        7,
+        1
+      ],
+      "canvas": [
+        67,
+        52
+      ],
+      "sha256": "da7585d56f934d3eea9eb9b5da14a728508fdc09f5e22fc64e38c3b111d70f90",
+      "outlinePass": {
+        "method": "LibreSprite RGB-only softening toward the stock outline weight, retaining the alpha silhouette",
+        "changedPixels": 249,
+        "generatedSpriteSha256": "da7585d56f934d3eea9eb9b5da14a728508fdc09f5e22fc64e38c3b111d70f90",
+        "finalSha256": "2b037c65103c4a682d400e24e0f26fc034f119834ab834814793fd7bfd0a9d67"
+      }
+    },
+    "body": {
+      "inputs": [
+        "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_body.png",
+        "E:/zhanggenhua/temp/project/ForestLegions/assets/hero/training/mannequin_approved_master_v14.png"
+      ],
+      "prompt": "编辑图1的躯干零件。沿用图1近圆的上身、粗黑外线和底缘占位，画成图2的短身稻草捆。两三条短草束分线，下部一圈棕色细腰绳，底端四个短而清楚的草尖。头下接点窄，胸腹连成单块。平涂，透明底，只有身体，无头、手和剑盾。",
+      "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-c8021de0-8ede-4e37-86fd-ee3f64b6581a.png",
+      "crop": [
+        314,
+        400,
+        867,
+        1046
+      ],
+      "uniformScale": 0.0696594427244582,
+      "size": [
+        39,
+        45
+      ],
+      "offset": [
+        3,
+        2
+      ],
+      "canvas": [
+        44,
+        48
+      ],
+      "sha256": "a7595e30a665efb3d948e8a10d7e4b17dcc70148ba862ced851cadec2d6668cb",
+      "outlinePass": {
+        "method": "LibreSprite RGB-only softening toward the stock outline weight, retaining the alpha silhouette",
+        "changedPixels": 290,
+        "generatedSpriteSha256": "a7595e30a665efb3d948e8a10d7e4b17dcc70148ba862ced851cadec2d6668cb",
+        "finalSha256": "f0aae73aed0aef2095795fab865162c50ef2ff25a2a0266b82cb00f683d4bcfc"
+      }
+    }
+  },
+  "rejected": [
+    {
+      "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-fb33c323-6566-46cb-a791-9e45226240ca.png",
+      "reason": "Narrower profile and thin stroke in same-camera comparison"
+    },
+    {
+      "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-91343224-b65c-4d5f-897e-cd87fa1b9953.png",
+      "reason": "Added petal points below the chin"
+    },
+    {
+      "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-054a3c26-49b4-45a7-8ec6-a757b0b94fd6.png",
+      "reason": "Copied the original human ear"
+    }
+  ]
+}

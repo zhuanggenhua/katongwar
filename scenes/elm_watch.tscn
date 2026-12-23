@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/battle.tscn" id="base"]
+[ext_resource type="Script" path="res://scripts/elm_watch.gd" id="watch"]
+[ext_resource type="PackedScene" path="res://scenes/elm_field.tscn" id="field"]
+
+[node name="ElmWatch" instance=ExtResource("base")]
+script = ExtResource("watch")
+battlefield_scene = ExtResource("field")
+
+[node name="Camera2D" parent="." index="1"]
+position = Vector2(84, 0)
+zoom = Vector2(0.92, 0.92)
+
+[node name="Subtitle" parent="HUD/Root/Top" index="1"]
+text = "榆林关 · 东门守卫战"
+
+[node name="MapHint" parent="HUD/Root" index="2"]
+theme_override_colors/font_shadow_color = Color(0.09,0.13,0.1,1)
+theme_override_constants/shadow_outline_size = 3
+text = "守住风车广场
+G 开关城门 · F1 隐藏界面
+F2 至 F6 切换战场视角"

@@ -1,0 +1,40 @@
+{
+  "method": "Built-in ImageGen edited actual Head only",
+  "inputs": [
+    "E:/zhanggenhua/temp/project/ForestLegions/assets/hero/training/mannequin_head_straw_v12.png",
+    "E:/zhanggenhua/temp/project/ForestLegions/assets/hero/training/mannequin_body_straw_v11.png"
+  ],
+  "inputRoles": [
+    "existing 67×52 Head, facial features and shape reference",
+    "existing Body, straw tone and construction reference"
+  ],
+  "prompt": "Edit image 1's actual small circular cartoon game HEAD attachment, using image 2's tied straw torso as the straw material reference. Preserve approximate 3/4 right face, 2 black eyes, stitched mouth, bold dark outline, and about the same circle diameter and pivot. The head itself must visibly be made of packed straw, with its bundle structure spread over the entire round surface: small groups of SHORT straight dry ochre flattened strips on the upper left, upper right, left cheek and under the cheek, some on the bottom as well. Sparse 2-3 strips per group, deliberately staggered in height, they do not connect. Show a few squared-off stalk tips in the outer head contour at both top and side, no separate hairstyle. This must resemble a straw bunched ball, NOT skin with hairs drawn onto it, NOT draped hair, NOT bangs or wave sweeping across forehead. No long curved stripe, no branching crack or segmented pumpkin pattern, no bright stripe horizontally dividing the face. Block colors, ochre base of actual body asset, short darker golden flat stroke blocks with rounded ends, simple at 50 pixels wide. Face remains clear and easily read. No headband, ears, clothing, headgear, neck, body, accessories, background or shadow. Single isolated head with true transparency for game sprite.",
+  "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-e2d11d07-5469-488f-8749-675f2d535066.png",
+  "crop": [
+    318,
+    148,
+    1062,
+    896
+  ],
+  "uniformScale": 0.06684491978609626,
+  "contentSize": [
+    50,
+    50
+  ],
+  "offset": [
+    8,
+    1
+  ],
+  "canvas": [
+    67,
+    52
+  ],
+  "sha256": "087848e76db56d22c7528cbba1f6be5d251c0cdd605e28e124868f754e59e7f3",
+  "rejected": [
+    {
+      "path": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-baeaaba5-0b94-4220-9558-e1c8645d34a9.png",
+      "prompt": "Precise local edit of IMAGE 1, the actual drawable round head of an existing fantasy straw-training dummy. IMAGE 2 is the already installed BODY straw bundle, use it for construction and palette only. Return ONLY a single transparent HEAD component. Current problem: the smooth forehead with three widely separated lines looks like a human who is balding. Make the head look like a solid rounded cluster of compressed hay bundles, like the straw of image 2. Use 4-5 broad adjoining flattened golden straw clumps defined by slim short ochre separations. Distribute asymmetric interlocking clumps along the entire upper contour, growing directions at the upper right AND upper left and two sides, blending them into the face surface so there is no isolated \"hairline\" or a painted forehead. Three tiny uneven flattened straw ends subtly break the outline on the crown and one side; major outline stays round and unchanged in width and height to fit the original game helmet. No spikes or moving hair. Use wide graphic straw fills rather than long parallel lines. Preserve IMAGE 1's bold dark outline, flat areas, 3/4 view facing right, and the same placement and simple silhouettes of the two solid dark oval eyes and sewn smiling mouth, with good clean legibility. Warm wheat golden and dark ochre match IMAGE 2, use no human skin, white area, hair, scalp, separate hairpiece, bangs, grain noise, realistic straw fibers, neck, body, rope on the head, clothes, weapon, shadow or environment. Smooth flat stylized nonpixel game asset with real transparency. Keep the head squat/rounded close to the same almost-square shape, original packing area, head joint and bottom contact edge.",
+      "reason": "Connected wavy crown lines read as bangs."
+    }
+  ]
+}

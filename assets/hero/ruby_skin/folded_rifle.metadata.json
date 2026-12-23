@@ -1,0 +1,45 @@
+{
+  "status": "节奏核对候选，形象未完成",
+  "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-f08f64e0-0a2f-470f-9a74-e22336ce9ef3.png",
+  "method": "已返回的第一版枪镰图生图厚枪候选；原PNG按字节复制，不重采样、不移轴，不绕过工具拒绝",
+  "sourceImageSize": [
+    2172,
+    724
+  ],
+  "engineFit": {
+    "atlasRegion": [
+      288,
+      138,
+      1517,
+      474
+    ],
+    "logicalVisibleWidth": 130,
+    "uniformSpriteScale": 0.08569545154911008,
+    "logicalVisibleHeight": 40.61964403427818,
+    "method": "只用Atlas裁实色描边包络，原图文件不编辑；剔除alpha<15的孤立杂点对边界的影响。"
+  },
+  "animation": {
+    "method": "现有骨骼＋武器插槽可见性离散切换",
+    "changeTicks": 6,
+    "fps": 60,
+    "changeDuration": 0.1,
+    "reviewHoldUntil": 0.25
+  },
+  "knownLimits": [
+    "候选大圆轴在左下，原始rrb407_02圆轴在右下；本候选仅供节奏核对，形象待修。",
+    "微修生成入口返回400 safety illicit，已停止；未重试、未通过图像编辑或API移轴绕过。"
+  ],
+  "rawAlphaBBox": [
+    65,
+    27,
+    2027,
+    724
+  ],
+  "effectiveAlphaBBox": [
+    288,
+    138,
+    1805,
+    612
+  ],
+  "bboxAlphaThreshold": 15
+}

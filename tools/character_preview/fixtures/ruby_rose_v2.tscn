@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://tools/character_preview/fixtures/ruby_rose.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://assets/hero/ruby_skin_v2/hair.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/hero/ruby_skin_v2/clothes.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/hero/ruby_skin_v2/cape.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/hero/ruby_skin_v2/weapon.png" id="5"]
+
+[node name="RubyRosePreviewV2" instance=ExtResource("1")]
+
+[node name="Clothes" parent="Actors/Hero/BoneSweep/Skeleton2D/Hips/Chest"]
+texture = ExtResource("3")
+
+[node name="Mantle" parent="Actors/Hero/BoneSweep/Skeleton2D/Hips/Chest/Cape"]
+texture = ExtResource("4")
+
+[node name="Hair" parent="Actors/Hero/BoneSweep/Skeleton2D/Hips/Chest/Head"]
+position = Vector2(2.5, -2.5)
+texture = ExtResource("2")
+
+[node name="SlabSword" parent="Actors/Hero/BoneSweep/Skeleton2D/Sword/Projection"]
+visible = true
+position = Vector2(59.5, 12)
+texture = ExtResource("5")
+
+[node name="RubyWeaponTransform" parent="Actors/Hero/BoneSweep/Skeleton2D/Sword/Projection"]
+visible = false
+
+[editable path="Actors/Hero/BoneSweep"]

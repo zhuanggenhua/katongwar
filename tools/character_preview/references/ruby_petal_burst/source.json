@@ -1,0 +1,1195 @@
+{
+  "fps": 60,
+  "total_ticks": 292,
+  "note": "MOD concatenates UltimateAssault segment 0+1; source original branch is conditional. Fixed origin; no movement or effects.",
+  "segments": [
+    {
+      "frames": [
+        [
+          "rrb431_00",
+          4
+        ],
+        [
+          "rrb431_01",
+          20
+        ],
+        [
+          "rrb431_02",
+          8
+        ],
+        [
+          "rrb431_03",
+          24
+        ],
+        [
+          "rrb431_04",
+          8
+        ],
+        [
+          "rrb431_05",
+          3
+        ],
+        [
+          "rrb431_06",
+          3
+        ],
+        [
+          "rrb431_07",
+          3
+        ],
+        [
+          "rrb431_08",
+          3
+        ],
+        [
+          "rrb431_09",
+          3
+        ],
+        [
+          "rrb431_10",
+          3
+        ],
+        [
+          "rrb431_08",
+          2
+        ],
+        [
+          "rrb431_09",
+          2
+        ],
+        [
+          "rrb431_10",
+          2
+        ],
+        [
+          "rrb431_08",
+          2
+        ],
+        [
+          "rrb431_09",
+          2
+        ],
+        [
+          "rrb431_10",
+          2
+        ],
+        [
+          "rrb431_08",
+          2
+        ],
+        [
+          "rrb431_09",
+          2
+        ],
+        [
+          "rrb431_10",
+          2
+        ],
+        [
+          "rrb431_11",
+          4
+        ],
+        [
+          "rrb431_12",
+          4
+        ],
+        [
+          "rrb431_13",
+          4
+        ],
+        [
+          "rrb431_14",
+          3
+        ],
+        [
+          "rrb431_15",
+          3
+        ],
+        [
+          "rrb431_16",
+          3
+        ],
+        [
+          "rrb431_14",
+          3
+        ],
+        [
+          "rrb431_15",
+          3
+        ],
+        [
+          "rrb431_16",
+          3
+        ],
+        [
+          "rrb431_14",
+          3
+        ],
+        [
+          "rrb431_15",
+          3
+        ],
+        [
+          "rrb431_16",
+          3
+        ],
+        [
+          "rrb431_17",
+          4
+        ],
+        [
+          "rrb431_18",
+          3
+        ]
+      ],
+      "hold": false,
+      "loop": false,
+      "label": null
+    },
+    {
+      "frames": [
+        [
+          "rrb431_08",
+          2
+        ],
+        [
+          "rrb431_09",
+          2
+        ],
+        [
+          "rrb431_10",
+          2
+        ],
+        [
+          "rrb431_08",
+          2
+        ],
+        [
+          "rrb431_09",
+          2
+        ],
+        [
+          "rrb431_10",
+          2
+        ],
+        [
+          "rrb431_08",
+          1
+        ],
+        [
+          "rrb431_09",
+          1
+        ],
+        [
+          "rrb431_10",
+          1
+        ],
+        [
+          "rrb431_08",
+          1
+        ],
+        [
+          "rrb431_09",
+          1
+        ],
+        [
+          "rrb431_10",
+          1
+        ],
+        [
+          "rrb431_11",
+          4
+        ],
+        [
+          "rrb431_12",
+          4
+        ],
+        [
+          "rrb431_13",
+          4
+        ],
+        [
+          "rrb431_14",
+          2
+        ],
+        [
+          "rrb431_15",
+          2
+        ],
+        [
+          "rrb431_16",
+          2
+        ],
+        [
+          "rrb431_14",
+          2
+        ],
+        [
+          "rrb431_15",
+          2
+        ],
+        [
+          "rrb431_16",
+          2
+        ],
+        [
+          "rrb431_14",
+          2
+        ],
+        [
+          "rrb431_15",
+          2
+        ],
+        [
+          "rrb431_16",
+          2
+        ],
+        [
+          "rrb431_14",
+          2
+        ],
+        [
+          "rrb431_15",
+          2
+        ],
+        [
+          "rrb431_16",
+          2
+        ],
+        [
+          "rrb431_14",
+          2
+        ],
+        [
+          "rrb431_15",
+          2
+        ],
+        [
+          "rrb431_16",
+          2
+        ],
+        [
+          "rrb431_14",
+          2
+        ],
+        [
+          "rrb431_15",
+          2
+        ],
+        [
+          "rrb431_16",
+          2
+        ],
+        [
+          "rrb431_14",
+          2
+        ],
+        [
+          "rrb431_15",
+          2
+        ],
+        [
+          "rrb431_16",
+          2
+        ],
+        [
+          "rrb431_14",
+          2
+        ],
+        [
+          "rrb431_15",
+          2
+        ],
+        [
+          "rrb431_16",
+          2
+        ],
+        [
+          "rrb431_14",
+          4
+        ],
+        [
+          "rrb431_15",
+          4
+        ],
+        [
+          "rrb431_16",
+          4
+        ],
+        [
+          "rrb431_14",
+          4
+        ],
+        [
+          "rrb431_15",
+          4
+        ],
+        [
+          "rrb431_16",
+          4
+        ],
+        [
+          "rrb431_17",
+          4
+        ],
+        [
+          "rrb431_18",
+          4
+        ],
+        [
+          "rrb003_00",
+          3
+        ],
+        [
+          "rrb003_01",
+          3
+        ],
+        [
+          "rrb601_04",
+          6
+        ],
+        [
+          "rrb601_05",
+          6
+        ],
+        [
+          "rrb601_06",
+          6
+        ],
+        [
+          "rrb601_07",
+          6
+        ],
+        [
+          "rrb601_08",
+          6
+        ]
+      ],
+      "hold": false,
+      "loop": false,
+      "label": 0
+    }
+  ],
+  "sequence": [
+    {
+      "start_tick": 0,
+      "sprite": "rrb431_00",
+      "ticks": 4,
+      "segment": 0
+    },
+    {
+      "start_tick": 4,
+      "sprite": "rrb431_01",
+      "ticks": 20,
+      "segment": 0
+    },
+    {
+      "start_tick": 24,
+      "sprite": "rrb431_02",
+      "ticks": 8,
+      "segment": 0
+    },
+    {
+      "start_tick": 32,
+      "sprite": "rrb431_03",
+      "ticks": 24,
+      "segment": 0
+    },
+    {
+      "start_tick": 56,
+      "sprite": "rrb431_04",
+      "ticks": 8,
+      "segment": 0
+    },
+    {
+      "start_tick": 64,
+      "sprite": "rrb431_05",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 67,
+      "sprite": "rrb431_06",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 70,
+      "sprite": "rrb431_07",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 73,
+      "sprite": "rrb431_08",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 76,
+      "sprite": "rrb431_09",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 79,
+      "sprite": "rrb431_10",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 82,
+      "sprite": "rrb431_08",
+      "ticks": 2,
+      "segment": 0
+    },
+    {
+      "start_tick": 84,
+      "sprite": "rrb431_09",
+      "ticks": 2,
+      "segment": 0
+    },
+    {
+      "start_tick": 86,
+      "sprite": "rrb431_10",
+      "ticks": 2,
+      "segment": 0
+    },
+    {
+      "start_tick": 88,
+      "sprite": "rrb431_08",
+      "ticks": 2,
+      "segment": 0
+    },
+    {
+      "start_tick": 90,
+      "sprite": "rrb431_09",
+      "ticks": 2,
+      "segment": 0
+    },
+    {
+      "start_tick": 92,
+      "sprite": "rrb431_10",
+      "ticks": 2,
+      "segment": 0
+    },
+    {
+      "start_tick": 94,
+      "sprite": "rrb431_08",
+      "ticks": 2,
+      "segment": 0
+    },
+    {
+      "start_tick": 96,
+      "sprite": "rrb431_09",
+      "ticks": 2,
+      "segment": 0
+    },
+    {
+      "start_tick": 98,
+      "sprite": "rrb431_10",
+      "ticks": 2,
+      "segment": 0
+    },
+    {
+      "start_tick": 100,
+      "sprite": "rrb431_11",
+      "ticks": 4,
+      "segment": 0
+    },
+    {
+      "start_tick": 104,
+      "sprite": "rrb431_12",
+      "ticks": 4,
+      "segment": 0
+    },
+    {
+      "start_tick": 108,
+      "sprite": "rrb431_13",
+      "ticks": 4,
+      "segment": 0
+    },
+    {
+      "start_tick": 112,
+      "sprite": "rrb431_14",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 115,
+      "sprite": "rrb431_15",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 118,
+      "sprite": "rrb431_16",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 121,
+      "sprite": "rrb431_14",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 124,
+      "sprite": "rrb431_15",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 127,
+      "sprite": "rrb431_16",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 130,
+      "sprite": "rrb431_14",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 133,
+      "sprite": "rrb431_15",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 136,
+      "sprite": "rrb431_16",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 139,
+      "sprite": "rrb431_17",
+      "ticks": 4,
+      "segment": 0
+    },
+    {
+      "start_tick": 143,
+      "sprite": "rrb431_18",
+      "ticks": 3,
+      "segment": 0
+    },
+    {
+      "start_tick": 146,
+      "sprite": "rrb431_08",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 148,
+      "sprite": "rrb431_09",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 150,
+      "sprite": "rrb431_10",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 152,
+      "sprite": "rrb431_08",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 154,
+      "sprite": "rrb431_09",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 156,
+      "sprite": "rrb431_10",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 158,
+      "sprite": "rrb431_08",
+      "ticks": 1,
+      "segment": 1
+    },
+    {
+      "start_tick": 159,
+      "sprite": "rrb431_09",
+      "ticks": 1,
+      "segment": 1
+    },
+    {
+      "start_tick": 160,
+      "sprite": "rrb431_10",
+      "ticks": 1,
+      "segment": 1
+    },
+    {
+      "start_tick": 161,
+      "sprite": "rrb431_08",
+      "ticks": 1,
+      "segment": 1
+    },
+    {
+      "start_tick": 162,
+      "sprite": "rrb431_09",
+      "ticks": 1,
+      "segment": 1
+    },
+    {
+      "start_tick": 163,
+      "sprite": "rrb431_10",
+      "ticks": 1,
+      "segment": 1
+    },
+    {
+      "start_tick": 164,
+      "sprite": "rrb431_11",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 168,
+      "sprite": "rrb431_12",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 172,
+      "sprite": "rrb431_13",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 176,
+      "sprite": "rrb431_14",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 178,
+      "sprite": "rrb431_15",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 180,
+      "sprite": "rrb431_16",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 182,
+      "sprite": "rrb431_14",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 184,
+      "sprite": "rrb431_15",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 186,
+      "sprite": "rrb431_16",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 188,
+      "sprite": "rrb431_14",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 190,
+      "sprite": "rrb431_15",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 192,
+      "sprite": "rrb431_16",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 194,
+      "sprite": "rrb431_14",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 196,
+      "sprite": "rrb431_15",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 198,
+      "sprite": "rrb431_16",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 200,
+      "sprite": "rrb431_14",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 202,
+      "sprite": "rrb431_15",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 204,
+      "sprite": "rrb431_16",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 206,
+      "sprite": "rrb431_14",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 208,
+      "sprite": "rrb431_15",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 210,
+      "sprite": "rrb431_16",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 212,
+      "sprite": "rrb431_14",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 214,
+      "sprite": "rrb431_15",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 216,
+      "sprite": "rrb431_16",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 218,
+      "sprite": "rrb431_14",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 220,
+      "sprite": "rrb431_15",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 222,
+      "sprite": "rrb431_16",
+      "ticks": 2,
+      "segment": 1
+    },
+    {
+      "start_tick": 224,
+      "sprite": "rrb431_14",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 228,
+      "sprite": "rrb431_15",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 232,
+      "sprite": "rrb431_16",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 236,
+      "sprite": "rrb431_14",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 240,
+      "sprite": "rrb431_15",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 244,
+      "sprite": "rrb431_16",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 248,
+      "sprite": "rrb431_17",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 252,
+      "sprite": "rrb431_18",
+      "ticks": 4,
+      "segment": 1
+    },
+    {
+      "start_tick": 256,
+      "sprite": "rrb003_00",
+      "ticks": 3,
+      "segment": 1
+    },
+    {
+      "start_tick": 259,
+      "sprite": "rrb003_01",
+      "ticks": 3,
+      "segment": 1
+    },
+    {
+      "start_tick": 262,
+      "sprite": "rrb601_04",
+      "ticks": 6,
+      "segment": 1
+    },
+    {
+      "start_tick": 268,
+      "sprite": "rrb601_05",
+      "ticks": 6,
+      "segment": 1
+    },
+    {
+      "start_tick": 274,
+      "sprite": "rrb601_06",
+      "ticks": 6,
+      "segment": 1
+    },
+    {
+      "start_tick": 280,
+      "sprite": "rrb601_07",
+      "ticks": 6,
+      "segment": 1
+    },
+    {
+      "start_tick": 286,
+      "sprite": "rrb601_08",
+      "ticks": 6,
+      "segment": 1
+    }
+  ],
+  "anchors": {
+    "rrb431_00": {
+      "anchor": [
+        244,
+        326
+      ],
+      "size": [
+        415,
+        337
+      ]
+    },
+    "rrb431_01": {
+      "anchor": [
+        243,
+        329
+      ],
+      "size": [
+        415,
+        340
+      ]
+    },
+    "rrb431_02": {
+      "anchor": [
+        249,
+        278
+      ],
+      "size": [
+        463,
+        288
+      ]
+    },
+    "rrb431_03": {
+      "anchor": [
+        125,
+        270
+      ],
+      "size": [
+        393,
+        283
+      ]
+    },
+    "rrb431_04": {
+      "anchor": [
+        126,
+        267
+      ],
+      "size": [
+        392,
+        282
+      ]
+    },
+    "rrb431_05": {
+      "anchor": [
+        168,
+        293
+      ],
+      "size": [
+        412,
+        294
+      ]
+    },
+    "rrb431_06": {
+      "anchor": [
+        216,
+        265
+      ],
+      "size": [
+        481,
+        234
+      ]
+    },
+    "rrb431_07": {
+      "anchor": [
+        264,
+        267
+      ],
+      "size": [
+        543,
+        216
+      ]
+    },
+    "rrb431_08": {
+      "anchor": [
+        291,
+        289
+      ],
+      "size": [
+        545,
+        240
+      ]
+    },
+    "rrb431_09": {
+      "anchor": [
+        274,
+        275
+      ],
+      "size": [
+        530,
+        176
+      ]
+    },
+    "rrb431_10": {
+      "anchor": [
+        299,
+        267
+      ],
+      "size": [
+        543,
+        216
+      ]
+    },
+    "rrb431_11": {
+      "anchor": [
+        231,
+        381
+      ],
+      "size": [
+        447,
+        264
+      ]
+    },
+    "rrb431_12": {
+      "anchor": [
+        241,
+        332
+      ],
+      "size": [
+        514,
+        300
+      ]
+    },
+    "rrb431_13": {
+      "anchor": [
+        250,
+        308
+      ],
+      "size": [
+        527,
+        329
+      ]
+    },
+    "rrb431_14": {
+      "anchor": [
+        229,
+        282
+      ],
+      "size": [
+        526,
+        305
+      ]
+    },
+    "rrb431_15": {
+      "anchor": [
+        244,
+        282
+      ],
+      "size": [
+        541,
+        305
+      ]
+    },
+    "rrb431_16": {
+      "anchor": [
+        219,
+        286
+      ],
+      "size": [
+        516,
+        309
+      ]
+    },
+    "rrb431_17": {
+      "anchor": [
+        187,
+        253
+      ],
+      "size": [
+        444,
+        272
+      ]
+    },
+    "rrb431_18": {
+      "anchor": [
+        175,
+        270
+      ],
+      "size": [
+        424,
+        283
+      ]
+    },
+    "rrb003_00": {
+      "anchor": [
+        197,
+        384
+      ],
+      "size": [
+        310,
+        395
+      ]
+    },
+    "rrb003_01": {
+      "anchor": [
+        135,
+        433
+      ],
+      "size": [
+        226,
+        444
+      ]
+    },
+    "rrb601_04": {
+      "anchor": [
+        306,
+        421
+      ],
+      "size": [
+        369,
+        430
+      ]
+    },
+    "rrb601_05": {
+      "anchor": [
+        130,
+        468
+      ],
+      "size": [
+        319,
+        477
+      ]
+    },
+    "rrb601_06": {
+      "anchor": [
+        242,
+        433
+      ],
+      "size": [
+        443,
+        441
+      ]
+    },
+    "rrb601_07": {
+      "anchor": [
+        208,
+        443
+      ],
+      "size": [
+        348,
+        451
+      ]
+    },
+    "rrb601_08": {
+      "anchor": [
+        276,
+        318
+      ],
+      "size": [
+        455,
+        328
+      ]
+    }
+  },
+  "source_state": "MOD petalburst = UltimateAssault segment0+1",
+  "role": "人物姿势和MOD静态编排时序；原图不含位移/透明度/特效，不代表原游戏条件分支实机",
+  "root": [
+    306,
+    468
+  ],
+  "canvas": [
+    603,
+    491
+  ],
+  "unique_source_frames": 26,
+  "source_exposures": 88,
+  "missing": [
+    "BBTAG 4045粒子包及MOD外部nature花瓣材质纹理"
+  ],
+  "source_motion_mapping": {
+    "pixel_per_mod_unit": 20,
+    "motions": [
+      {
+        "start_tick": 90,
+        "duration_ticks": 24,
+        "units": 11
+      },
+      {
+        "start_tick": 168,
+        "duration_ticks": 12,
+        "units": 2
+      }
+    ]
+  }
+}

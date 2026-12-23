@@ -1,0 +1,14 @@
+{
+  "id": "gf.turn_based",
+  "display_name": "GF Turn Based",
+  "version": "12.0.2",
+  "extension_version": "3.0.1",
+  "kind": "extension",
+  "description": "Turn phases, turn actions, contexts, and turn flow system primitives.",
+  "dependencies": ["gf.kernel", "gf.standard"],
+  "installer_paths": [
+    "res://addons/gf/extensions/turn_based/extension.gd"
+  ],
+  "enabled_by_default": false,
+  "tags": ["turn-based", "flow"]
+}

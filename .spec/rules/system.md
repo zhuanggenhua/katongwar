@@ -38,6 +38,8 @@
 
 ## Godot 与架构边界
 
+- 用户要求不在前台打开 Godot；实机截图和动作渲染只能走 `game_player_background` MCP。先确认工具可用及目标工程，入口不可用时说明缺口并停止图像验收，不以直接 CLI、有窗口渲染或屏幕外窗口替代。找参考、修改 skill／文档不启动引擎；不把未操作键鼠当作已证明后台无焦点。
+
 - 项目使用明确类型的 GDScript 承载场景与玩法。语言与分层边界见[架构规范](../knowledge/standards/godot-architecture-and-language.md)和[项目决策](../decisions/0001-gdscript-battle-runtime.md)。
 - 必须严格分离三类对象：内容定义（`Resource` / 配置）、运行时状态、表现节点（Scene / UI / VFX）；运行时状态不得回写作者数据，表现层不得拥有规则真相。
 - 同一玩法职责或配置真相只能有一个权威 owner；不得在 `.gd` 和 `.cs` 各写一套规则，不得在“正常链路 + 临时桥接层 + 影子缓存”间同时保留并行链路。

@@ -1,0 +1,13 @@
+{
+  "source": "mannequin_body_straw_v14.png",
+  "reference": "mannequin_approved_master_v14.png",
+  "method": "LibreSprite local texel edit of the protruding collar edge",
+  "boxInclusive": [
+    29,
+    10,
+    36,
+    16
+  ],
+  "changedTexels": 52,
+  "sha256": "a8b4ba0fb35811b94e5c16af9673842359659466d2e3d0e974947e5291299521"
+}

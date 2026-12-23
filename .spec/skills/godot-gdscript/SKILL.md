@@ -1,186 +1,146 @@
 ---
 name: godot-gdscript
-description: >-
-  Godot 4 GDScript code quality: static typing, signal architecture, coroutines,
-  design patterns, performance optimization, and GDScript-specific idioms. Use when
-  writing or reviewing .gd files in Godot 4 projects for: (1) Enforcing static typing
-  standards, (2) Designing signal and node communication patterns, (3) Implementing
-  state machines/command/observer patterns in GDScript, (4) Optimizing GDScript
-  performance, (5) Reviewing GDScript code for anti-patterns.
+description: >
+  GDScript 2.0 for Godot 4.7: static typing, @export and @onready, await and coroutines, and
+  porting 3.x code. Use for .gd parse errors ("Cannot infer the type"), a coroutine that never
+  resumes, a null @onready variable or upgrade breakage. Not for signals (`godot-signals-groups`),
+  scenes (`godot-nodes-scenes`), C# (`godot-csharp`) or CI tests
+  (`godot-gdscript-headless-testing`).
 ---
 
-# Godot GDScript Specialist
+# Godot GDScript (4.x)
 
-GDScript 2.0 code quality, patterns, and optimization for Godot 4.6 projects.
+Write typed GDScript that parses on the project's Godot version and behaves the way the
+engine schedules it, then prove every script compiles. Targets **Godot 4.7**; read
+`config/features` in `project.godot` and keep an older project on its own version.
 
-## Static Typing (Mandatory)
+## Workflow
 
-ALL variables, parameters, and return types must have explicit type annotations:
+1. **Match the project's version and settings.** Check `config/features` and any
+   `debug/gdscript/warnings/*` entries in `project.godot`: a warning set to Error (2) fails the
+   parse, and `inference_on_variant` is an error by default.
+2. **Type by default.** Annotate members, parameters and returns; use `:=` only when the
+   right side has a static type (see Gotchas). Typed code catches mistakes at parse time and
+   runs faster.
+3. **Put code in the right callback.** `_init()`: no tree, no children. `_ready()`: after
+   the children, only the first time the node enters the tree (`request_ready()` re-arms
+   it). `_physics_process()`: movement and physics. `_process()`: visuals and UI.
+4. **Write coroutines defensively.** Anything after `await` may run frames later, or never.
+5. **Verify before you finish** (paths are relative to this skill's folder):
+   - On a fresh checkout, import first: `godot --headless --path <project> --import`.
+   - Run `godot --headless --path <project> --script <this skill>/assets/check_scripts_compile.gd`.
+     It loads every `.gd` with autoloads and `class_name` types registered; exit 1 lists each
+     `BROKEN` file under the engine's parse error and line. Fix the first error in a file
+     first; later ones are often follow-ons.
+   - Run the main scene briefly and read the log, because Godot exits 0 after runtime errors:
+     `godot --headless --path <project> --quit-after 300 > run.log 2>&1`, then
+     `grep -nE "SCRIPT ERROR|^ERROR:" run.log`.
+   - For behaviour, write a test with `godot-gdscript-headless-testing`. If
+     `godot-nodes-scenes` is installed,
+     `python3 ../godot-nodes-scenes/scripts/check_godot_project.py <project>` catches broken
+     `preload()`/`load()` paths.
 
-```gdscript
-# YES — typed
-var health: float = 100.0
-var inventory: Array[Item] = []
-func take_damage(amount: float, source: Node3D) -> void:
-func get_items() -> Array[Item]:
+## Patterns
 
-# NO — untyped
-var health = 100.0
-func take_damage(amount, source):
-```
-
-Use `@onready` for typed node references:
-
-```gdscript
-@onready var health_bar: ProgressBar = %HealthBar
-@onready var sprite: Sprite2D = $Visuals/Sprite2D
-```
-
-Enable `unsafe_*` warnings in project settings to catch untyped code.
-
-## Cached node lifetimes
-
-When a longer-lived node keeps other nodes in arrays or dictionaries for later
-updates, account for the referenced nodes being freed independently (including
-after `await`, pickup, despawn, or scene changes). Remove records when their
-owner exits, or check the stored value with `is_instance_valid()` and discard
-dead records before using it. In Godot 4, assigning a previously freed value
-from a `Variant` container to a typed object variable can itself raise an
-error: validate `record[0]` before the typed assignment, not afterwards.
-Keep live records and visibility/interaction behavior intact.
-
-For changes to such caches or periodic batch updates, verify both live and
-freed entries: free a referenced node, run the update after the freeing frame,
-and check that no script error occurs and the stale entry is removed. Also
-exercise the relevant real lifecycle, such as pickup/despawn followed by the
-next update and scene transition; static parsing alone cannot catch this.
-
-## File Organization
-
-- One `class_name` per file — file name matches class in `snake_case`
-  - `player_character.gd` → `class_name PlayerCharacter`
-- Scripts extend the node type they're attached to
-- Use `@export_group` and `@export_subgroup` for inspector organization
-
-## Signal Architecture
+### 1. A typed node script
 
 ```gdscript
-signal health_changed(new_health: float, old_health: float)
-signal died(source: Node)
+class_name Spinner
+extends Node2D
 
-# Modern emit syntax (Godot 4)
-health_changed.emit(_current_health, _previous_health)
-died.emit(killer)
-
-# Typed connections
-health_changed.connect(_on_health_changed)
-# One-shot
-health_changed.connect(_on_damaged_once, CONNECT_ONE_SHOT)
-```
-
-- Prefer signals for decoupled communication between nodes
-- Never connect signals in `_process()` — connects every frame
-- Always disconnect in `_exit_tree()` if node may outlive the connection
-- Use `EventBus` autoload for global events, direct signals for parent-child
-
-## Coroutines and Async
-
-```gdscript
-# Await a signal
-await get_tree().create_timer(0.5).timeout
-
-# Await a tween
-var tween := create_tween()
-tween.tween_property(sprite, "modulate:a", 0.0, 0.3)
-await tween.finished
-
-# Await parallel operations
-var timer := get_tree().create_timer(1.0)
-var tween := create_tween().tween_property(self, "position", target, 1.0)
-await timer.timeout  # or await tween.finished
-```
-
-Never use `yield()` — that's Godot 3 syntax. Use `await` exclusively.
-
-## Design Patterns
-
-### State Machine
-
-```gdscript
-enum State { IDLE, RUNNING, JUMPING, FALLING, ATTACKING }
-var _current_state: State = State.IDLE
-
-func _physics_process(delta: float) -> void:
-    match _current_state:
-        State.IDLE:
-            _process_idle(delta)
-        State.RUNNING:
-            _process_running(delta)
-```
-
-For complex states, use node-based state machines (each state is a child Node).
-
-### Resource Pattern
-
-```gdscript
-class_name WeaponData extends Resource
-@export var damage: float = 10.0
-@export var attack_speed: float = 1.0
-@export var weapon_type: WeaponType
-```
-
-Resources are shared by default — use `resource.duplicate()` for per-instance data.
-Use `duplicate_deep()` for nested resources (Godot 4.5+).
-
-### Composition Over Inheritance
-
-```gdscript
-@onready var health_component: HealthComponent = %HealthComponent
-@onready var hitbox_component: HitboxComponent = %HitboxComponent
+@export var speed_deg: float = 90.0
+@export_range(0.0, 10.0, 0.5) var wobble := 2.0
+@onready var sprite: Sprite2D = $Sprite2D   # resolved just before _ready()
 
 func _ready() -> void:
-    health_component.died.connect(_on_died)
-    hitbox_component.hit_received.connect(_on_hit_received)
+    sprite.modulate = Color.AQUA
+
+func _process(delta: float) -> void:
+    rotation_degrees += speed_deg * delta
 ```
 
-Maximum inheritance depth: 3 levels after `Node` base.
+### 2. Typing values that come back as Variant
 
-## Post-4.3 GDScript Features
+```gdscript
+var scores: Dictionary[String, int] = {}      # typed dictionary, 4.4+
 
-From `references/current-best-practices.md` in the `godot` skill:
+func best(name: String) -> int:
+    var s: int = scores.get(name, 0)          # get() returns Variant: annotate, don't :=
+    return s
 
-- **Variadic arguments** (4.5+): `func log(prefix: String, values: Variant...) -> void:`
-- **Abstract classes** (4.5+): `@abstract class_name BaseEnemy` and `@abstract func get_pattern()`
-- **Script backtracing**: Call stacks available even in Release builds (4.5+)
+func label_text() -> String:
+    var label := get_node_or_null("UI/Score") as Label   # returns Node: cast to type it
+    return label.text if label else ""
+```
 
-## Performance
+### 3. A coroutine that survives its node being freed
 
-- Disable `_process` and `_physics_process` when not needed:
-  ```gdscript
-  set_process(false)
-  set_physics_process(false)
-  ```
-- Use `_physics_process` for movement/physics, `_process` for visuals/UI
-- Cache node references in `@onready` — never `get_node()` in `_process`
-- Use `StringName` for frequently compared strings: `&"animation_name"`
-- Avoid `Array.find()` in hot paths — use `Dictionary` lookups
-- Object pooling for frequently spawned objects (projectiles, particles)
-- Typed arrays (`Array[Type]`) are faster than untyped arrays
-- Threshold for GDScript → GDExtension: if a function runs >1000 times per frame
+```gdscript
+func flash() -> void:
+    modulate = Color.RED
+    await get_tree().create_timer(0.2).timeout
+    if not is_inside_tree():
+        return          # removed while we waited (a freed node never gets here at all)
+    modulate = Color.WHITE
+```
 
-## Common GDScript Anti-Patterns
+## Gotchas
 
-- Untyped variables and functions — disables compiler optimizations
-- Using `$NodePath` in `_process` instead of caching with `@onready`
-- Deep inheritance trees instead of composition
-- Signals for synchronous communication — use direct method calls
-- String comparisons instead of enums or `StringName`
-- Dictionaries for structured data instead of typed Resources
-- God-class Autoloads that manage everything
-- Editor signal connections — invisible in code, hard to track
-- Using `yield()` instead of `await`
+- **`Cannot infer the type of "x" variable because the value doesn't have a set type`** →
+  `:=` got a Variant: an untyped function's return, an untyped `Dictionary`/`Array`
+  subscript, or a member of a value typed as a base class (`get_node("X").position`, since
+  `get_node()` returns `Node`). Write the type (`var p: Vector2 = ...`) or cast with `as`.
+- **`The variable type is being inferred from a Variant value`** → `max()`, `min()`,
+  `clamp()` and `abs()` return Variant, and this warning is an error by default. Use `maxi`,
+  `maxf`, `clampf`, `absf` and friends.
+- **Code after `await` never runs, with no error** → the object that emits the signal was
+  freed first (a `Timer` node, an enemy), or the awaiting node itself was freed. The
+  coroutine is dropped silently, so cleanup and `quit()` after it never happen. Await
+  `SceneTreeTimer`s for delays and check validity after waking (Pattern 3).
+- **`Identifier "X" not declared in the current scope` on a fresh clone or in CI** → the
+  `class_name` cache in `.godot/` does not exist yet. Run `--import` once.
+- **`--check-only` reports `Identifier not found: SomeAutoload`** → `--check-only` parses one
+  file without registering autoloads, so any script that names an autoload fails. Use the
+  bundled compile check instead.
+- **`Not all code paths return a value` after upgrading to 4.7** → an override now inherits
+  the parent method's return type even when it does not declare one. Return on every path.
+- **A setter stopped running after upgrading to 4.7** → assigning one element of a packed
+  array property (`points[0] = v`) no longer calls that property's setter. Reassign the
+  whole array.
+- **`@onready` variable is null** → the node path is wrong, or code ran before `_ready()`
+  (for example from `_init()` or a setter during scene load). Use `%UniqueName` for deep
+  nodes.
+- **`5 / 2 == 2`** → integer division truncates; write `5 / 2.0` or `float(a) / b`.
+- **3.x scripts do not parse** → `export`, `onready`, `tool` and `yield(obj, "sig")` became
+  `@export`, `@onready`, `@tool` and `await obj.sig`; `setget` became `set`/`get` blocks.
+  Signal `connect()` changes are in `godot-signals-groups`.
 
-## Tooling
+## References
 
-**ripgrep for GDScript**: No `gdscript` type exists. Always use `--glob "*.gd"`
-or `glob: "*.gd"`. Using `--type gdscript` produces a hard error.
+- Read `references/annotations-and-typing.md` for the common `@export_*` variants, the
+  other annotations (`@tool`, `@icon`, `@rpc`, `@warning_ignore`, `@export_tool_button`,
+  `@export_storage`, `@abstract`), typed collections, and the full lifecycle order.
+- `assets/check_scripts_compile.gd` is the compile check used in step 5.
+
+## Related skills
+
+- `godot-signals-groups`: signals, Callables and groups.
+- `godot-nodes-scenes`: scene trees, instancing, autoloads and node paths.
+- `godot-resources`: custom `Resource` classes with `class_name`.
+- `godot-gdscript-headless-testing`: test runners and CI.
+- `godot-csharp`: the same engine through C#.
+
+## Version notes
+
+Last verified: 2026-11-30 against the Godot 4.7.2 class reference, the 4.7 migration guide
+and a 4.7.2 headless run.
+
+- Godot 4.7.2 (August 2026) is the current stable release; 4.8 is at release candidate
+  (RC 1, 2026-11-27).
+- Typed dictionaries exist since 4.4; `@abstract` classes and methods since 4.5.
+- 4.7 behaviour changes: override return-type inheritance, and packed-array element writes
+  no longer calling the property setter.
+- Sources: [Godot releases](https://github.com/godotengine/godot/releases),
+  [Upgrading to Godot 4.7](https://docs.godotengine.org/en/stable/tutorials/migrating/upgrading_to_godot_4.7.html),
+  [Static typing in GDScript](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/static_typing.html),
+  [GDScript warning settings](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/warning_system.html).

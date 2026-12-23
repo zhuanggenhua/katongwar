@@ -1,0 +1,31 @@
+{
+  "source": "RubyRose MOD / rrbMuzzleEff2 / rrbef_muzzle01.DIG + DDS",
+  "method": "MOD自带bbtag_mua.render_effect软件近似渲染，flip=True,ppu=1,ss=2；复用返回的8张透明PNG，不生图、不手绘",
+  "fps": 60,
+  "frames": 8,
+  "origin": [
+    30.44,
+    187.69
+  ],
+  "canvas": [
+    295,
+    375
+  ],
+  "displayScale": 0.16,
+  "knownLimits": [
+    "部分原指令未解释，非源游戏GPU像素级复现",
+    "只作开火表现，不含弹道命中或伤害",
+    "源软件渲染alpha仍有少量薄边/细孔，不能称高质量像素还原"
+  ],
+  "hashes": {
+    "muzzle_00.png": "b497fdac33cca563c0fa84ca637062eee8c178d3267ab555cefb00dda942c55c",
+    "muzzle_01.png": "4cf7099ec4dc07423b80b5d9908c69884493421e284bc68c4872dedac5e9d37c",
+    "muzzle_02.png": "3610cd4810cd2644cc0773979397491e9c9d8c19b6f9d159e40dd82f8c53458e",
+    "muzzle_03.png": "6bccce3ee446c69a566220c71accab3c2261e80bd334b338dabb68f78440f9b4",
+    "muzzle_04.png": "c5938a1cbaf0c4e9df5ef68349e3b7a6c1557b83810e9d5394d0cf6194d6496a",
+    "muzzle_05.png": "c63a5a8cc91a00da51d8da5c98601adf4c59781b1d4db3592f7d433be4455dce",
+    "muzzle_06.png": "56d5fd712cfffd1fb68c868a4e9fd6d447c114fadee3bad6bed09d6e3c4ee138",
+    "muzzle_07.png": "a486b942445a1e01aacaf6ab714dfcc09219de744dae63af94c2182b67a5563d"
+  },
+  "normalization": "去除软件渲染彩边，RGB统一白色，alpha逐像素保持源图；未修轮廓/UV细线"
+}

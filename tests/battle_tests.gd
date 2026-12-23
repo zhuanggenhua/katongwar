@@ -67,7 +67,7 @@ func _verify_enemy_tactics() -> void:
     var behind_cover: LegionSoldier = first.soldiers[0]
     var exposed: LegionSoldier = threat.soldiers[0]
     for soldier: LegionSoldier in battle.soldiers:
-        soldier.alive = soldier in [bow,behind_cover,exposed]
+        if soldier not in [bow, behind_cover, exposed]: soldier.health = 0.0
     battle.field.shot_obstacles = [Rect2(-378,91,40,31)]
     bow.position = Vector2(-417,105)
     behind_cover.position = Vector2(-290,105)
@@ -202,11 +202,15 @@ func _verify_tower_garrison() -> void:
             break
     var hostile_shooter: LegionSoldier = enemy.soldiers[0]
     # Isolate the deck slot as a target and use an otherwise open line from across the apron.
-    for soldier: LegionSoldier in archers.soldiers:soldier.alive = soldier == defender
+    var original_hp: Array[float] = []
+    for soldier: LegionSoldier in archers.soldiers:
+        original_hp.append(soldier.health)
+        if soldier != defender: soldier.health = 0.0
     hostile_shooter.position = Vector2(216,68)
     verify(battle._nearest_enemy(hostile_shooter,390.0,true) == defender,
         "ground fire can target a deck occupant past the tower's own footprint")
-    for soldier: LegionSoldier in archers.soldiers:soldier.alive = true
+    for i: int in archers.soldiers.size():
+        archers.soldiers[i].health = original_hp[i]
 
     var withdrawal: Vector2 = Vector2(610,106)
     _right_click(battle, withdrawal)
@@ -321,7 +325,7 @@ func _verify_depleted_ford_contact() -> void:
         regiment.target = second if on_west else first
         regiment.layout_count = 2
         for index: int in regiment.soldiers.size():
-            regiment.soldiers[index].alive = index < 2
+            if index >= 2: regiment.soldiers[index].health = 0.0
         for index: int in 2:
             regiment.soldiers[index].position = regiment.slot(index)
     for frame: int in range(1200):
@@ -329,7 +333,42 @@ func _verify_depleted_ford_contact() -> void:
     verify(battle.statistics["attacks"] > 0,"depleted short-reach ranks close and attack")
     battle.free()
 
+func _verify_soldier_state() -> void:
+    # 纯规则不需要实例化角色或 AnimationPlayer。
+    var state := LegionSoldier.CombatState.new()
+    state.reset(42.0, 0.0, 0, 0)
+    verify(state.start_attack(0.5, false, true, 10.0), "attack opens a contact window")
+    var recovery := state.cooldown
+    verify(not state.start_attack(2.0, true, false) and state.cooldown == recovery, "active action cannot be overwritten")
+    verify(not state.take_contact(true) and state.take_contact(false) and not state.take_contact(false), "one valid contact only")
+    state.finish_step(0.6)
+    state.tick(2.0)
+    verify(state.start_attack(0.5, false, false) and state.cooldown == recovery and not state.take_contact(false), "structure uses same clock without a second hit")
+    state.stop_attack(true)
+    verify(is_equal_approx(state.cooldown, 0.3), "active interruption")
+    state.reset(20.0, 0.0, 0, 0)
+    state.start_attack(1.0, true, true, 9.0)
+    var hit := state.receive_hit(50.0, Vector2.RIGHT, Vector2.RIGHT, false, 0.3, 5)
+    verify(hit.killed and not state.alive and not state.take_contact(true) and hit.impact_morale_loss == 18.0, "death cancels release")
+    verify(not state.receive_hit(50.0, Vector2.RIGHT, Vector2.RIGHT, false, 0.3, 5).killed, "no second death")
+    state.reset(10.0, 4.0, 0, 0)
+    verify(state.alive and state.shield == 4.0 and state.hit_time == 0.0 and not state.take_contact(true), "reset clears stale actions")
+
+func _verify_wounded_roster() -> void:
+    var battle: LegionBattle = load("res://scenes/battle.tscn").instantiate()
+    var config := BattleEncounterConfig.new()
+    config.defender_roster = [{"count": 3, "health": [0.0, 42.0]}]
+    battle.encounter_config = config
+    root.add_child(battle)
+    battle.set_physics_process(false)
+    var line := battle.regiments[0]
+    verify(line.living_count() == 2 and not line.soldiers[0].visible, "zero health member excluded from play")
+    verify(line.soldiers[1].health == 42.0 and line.soldiers[2].health == line.stats.health, "wounded and default health")
+    battle.free()
+
 func run() -> void:
+    _verify_soldier_state()
+    _verify_wounded_roster()
     _verify_arrow_flight()
     _verify_tower_garrison()
     _verify_enemy_tactics()

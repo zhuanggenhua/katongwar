@@ -1,0 +1,33 @@
+{
+  "method": "Built-in ImageGen, material edit of existing Head attachment",
+  "inputs": [
+    "E:/zhanggenhua/temp/project/ForestLegions/assets/hero/training/mannequin_head_straw_v7.png",
+    "E:/zhanggenhua/temp/project/ForestLegions/assets/hero/training/mannequin_body_straw_v11.png"
+  ],
+  "inputRoles": [
+    "installed 67x52 dummy head; shape, expression and slot",
+    "installed straw Body; color and fiber material"
+  ],
+  "prompt": "Exact local material edit of IMAGE 1, the installed round head attachment of this existing cartoon straw dummy. IMAGE 2 shows the installed straw torso and supplies only material and palette. Output HEAD ONLY, one transparent isolated game sprite. Preserve the circle's complete silhouette, simple bold dark outline, contour curvature, front 3/4 orientation, both existing black eye shapes and existing little sewn-mouth shape and their positions from image 1. Do not add ears, hair, a hat, a straw hairstyle or any outer protrusions. Replace the cream cloth fill inside the outline with warm golden straw like image 2, front wheat gold, one ochre side plane on right, and two or three simple long strands angled bottom-left to top-right in the left/upper half. Strands stay outside both eyes and mouth and are muted dark ochre, so it reads as a smooth round bundle of straw with the same face. Keep flat distinct colors and small clean shape at actual 67x52 game scale; no noisy fiber texture, realistic lighting, glow, shading clouds or shading outside the outline. No body, rope, neck, clothes, weapons, shield, captions, backdrop or other parts. Transparency. Color/material edit within the original shape.",
+  "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-c325ba0b-3d8c-4f72-be7c-47586076d6d1.png",
+  "crop": [
+    265,
+    107,
+    1125,
+    965
+  ],
+  "uniformScale": 0.05827505827505827,
+  "contentSize": [
+    50,
+    50
+  ],
+  "offset": [
+    8,
+    1
+  ],
+  "canvas": [
+    67,
+    52
+  ],
+  "sha256": "3b4cd5c3ef47d700e92df02aee85e0a6edc6611507ec194003f2e383b69fd7c1"
+}

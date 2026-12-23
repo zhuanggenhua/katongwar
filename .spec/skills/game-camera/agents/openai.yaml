@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏镜头与战场构图"
+  short_description: "验证固定透视到高俯角指挥的目标锁定、构图、角色可读性和遮挡风险"
+  default_prompt: "使用 $game-camera 读取相机报告，检查变焦过程中的目标漂移、人物大小和遮挡。"

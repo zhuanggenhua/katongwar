@@ -1,0 +1,12 @@
+{
+  "id": "gf.dialogue",
+  "display_name": "GF Dialogue",
+  "version": "12.0.2",
+  "extension_version": "4.0.0",
+  "kind": "extension",
+  "description": "Generic dialogue resources, contexts, responses, and runners.",
+  "dependencies": ["gf.kernel", "gf.standard"],
+  "installer_paths": [],
+  "enabled_by_default": false,
+  "tags": ["dialogue", "narrative", "resource", "runner"]
+}

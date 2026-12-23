@@ -1,0 +1,36 @@
+{
+  "method": "Built-in ImageGen, one isolated Chest attachment",
+  "inputs": [
+    "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_chest.png",
+    "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_body.png",
+    "E:/zhanggenhua/temp/project/ForestLegions/assets/hero/training/mannequin_approved_master_v7.png"
+  ],
+  "inputRoles": [
+    "actual original Chest, edit target",
+    "actual original Body, geometry and fit only",
+    "approved assembled dummy, identity"
+  ],
+  "prompt": "Image edit for a game sprite. Image 1 is the real original CHEST attachment being replaced, use its black contour, two flat tones and smooth simple scale; output the replacement image for THIS ONE attachment. Image 2 is the real BODY beneath Chest, a wide white short egg, useful as a fitting form. Fit the chest cover on the EXACT CENTER AXIS of this egg: collar midpoint predicably centered over the belly and hem, edge upright, no leaning, no rotated or offset torso in the image. The original Body is not an additional image to output. Image 3 is the approved cloth practice dummy and defines the design of the costume under the head. Paint a short puffed light cream BAG, opaque, entirely connected, simple right-side tan plane, rounded stuffed oval close to Image 2. Cover the breadth of the bare torso, avoid pinched shirt or long tube silhouette. Width ~ equal to height, including straw. Small upper yellow neck cord wraps around and follows centered shoulders with a compact knot and a short loose strap tail toward left as on Image 3. Just above mid-body put a simple narrow yellow waist band following a slight 3/4 curve as on image 3, so there is a contiguous cream chest between the bands and the belt will sit ABOVE the forearm and sword in assembly. Continue the outline immediately into the compact hem with two or three small irregular ochre straw tips protruding in the middle. Short space under the belt. No separated thick food-like ring, fluttery skirt, white cushion underneath, large collar bow or clothing sleeves. Same flat smooth warm-colored shapes and line weight as references. Vector-like sharp flat fills, no gradients or grain. Isolated transparent background, no head, face, hand, limbs, sword, shield, shadow, ground, lettering or other sprites. Output a single centered piece ready for native Chest canvas. Image 2 supplies the fit, and Image 3 supplies the identity.",
+  "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-40932592-2172-4f32-81d1-fb0e1f751b29.png",
+  "crop": [
+    306,
+    288,
+    1016,
+    1024
+  ],
+  "uniformScale": 0.057065217391304345,
+  "contentSize": [
+    41,
+    42
+  ],
+  "offset": [
+    19,
+    22
+  ],
+  "canvas": [
+    78,
+    70
+  ],
+  "bellyCenter": 39.25815217391305,
+  "sha256": "5322085316d12d5a0ab586a9e4bb6c409b9e46baec6bfc841343ccca554e7aa3"
+}

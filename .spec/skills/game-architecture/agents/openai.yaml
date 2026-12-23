@@ -1,0 +1,3 @@
+interface:
+  display_name: "游戏建筑与空间检查"
+  short_description: "从同一份布局核对建筑平面与剖面，检查门洞、梯前净空与角色通行路线"

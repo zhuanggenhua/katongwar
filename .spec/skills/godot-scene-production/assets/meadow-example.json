@@ -1,0 +1,8 @@
+{
+  "scene": "res://.spec/skills/godot-scene-production/assets/landscape-probe.tscn", "parent": ".", "seed": 473,
+  "camera": {"path":"Camera3D", "position":[0,10,22], "rotation_degrees":[-18.334649444,0,0], "fov":52},
+  "layers": [
+    {"id":"trees", "texture":"res://assets/world/nature/Tree_17_Green.png", "count":12, "bounds":[-20,-20,20,-10], "min_distance":3, "height":4, "exclusions":[[-3,-18,3,-10]]},
+    {"id":"bushes", "texture":"res://assets/world/nature/Bush_01_Green.png", "count":20, "bounds":[-20,-20,20,-10], "min_distance":1, "avoid_layers":["trees"], "avoid_distance":2, "height":1, "exclusions":[[-3,-18,3,-10]]}
+  ]
+}

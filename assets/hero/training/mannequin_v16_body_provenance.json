@@ -1,0 +1,39 @@
+{
+  "method": "Built-in ImageGen, stock Body edit",
+  "inputs": [
+    "C:/Users/Administrator/AppData/Local/Temp/codex-dummy-parts-20261204/original_body.png",
+    "E:/zhanggenhua/temp/project/ForestLegions/assets/hero/training/mannequin_approved_master_v14.png"
+  ],
+  "inputRoles": [
+    "actual stock Body slot",
+    "approved full character concept"
+  ],
+  "prompt": "编辑图1的原 Body，按图2做一个宽圆、短胖的稻草躯干分件。几片宽草束，肩腹明显向两侧鼓出，窄腰绳，底下三四个短草尖。最上端只延伸一小截同色草束给头盖住，无领口、无长脖颈。剪影宽高约 2:3，粗描边、透明底；只画身体。",
+  "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-7f2c2757-2353-44b4-b4fa-b4b703c92246.png",
+  "crop": [
+    70,
+    193,
+    942,
+    1411
+  ],
+  "uniformScale": 0.03694581280788178,
+  "size": [
+    32,
+    45
+  ],
+  "offset": [
+    6,
+    2
+  ],
+  "canvas": [
+    44,
+    48
+  ],
+  "sha256": "cafb409c16f7437f031b14d385a45e44fc5f4dcd746ccd4753b9323caa955741",
+  "rejected": [
+    {
+      "generation": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-59dacbae-e5c8-4e47-b868-ef01e1a9fe3c.png",
+      "reason": "24px torso read as too thin with equipment hidden"
+    }
+  ]
+}

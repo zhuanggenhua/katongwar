@@ -1,0 +1,26 @@
+{
+  "mode": "已认可第一版武器直接编辑，原MOD枪形作为结构参考",
+  "appearanceReference": "C:/Users/Administrator/AppData/Local/Temp/ruby-shot-complete-original/rrb407_02.png",
+  "requests": [
+    {
+      "prompt": "把图1的枪镰画成图2收拢后的红黑短枪，厚实的折叠机匣、圆轴和短枪口照图2，沿用图1描边与配色。独立武器，水平朝右，透明底。",
+      "target": "assets/hero/ruby_skin/weapon.png",
+      "output": "exec-bccaedad-b75a-4b16-80eb-0b553bc4fa7b.png",
+      "status": "未采用，外露矛尖及镰刃"
+    },
+    {
+      "prompt": "将图1右端矛尖收入方形枪口，下面银色长刃完全收入红机匣，收拢结构照图2。其余保持，透明底。",
+      "target": "exec-bccaedad-b75a-4b16-80eb-0b553bc4fa7b.png",
+      "output": "exec-f08f64e0-0a2f-470f-9a74-e22336ce9ef3.png",
+      "status": "节奏核对候选，圆轴位置尚未符合原帧"
+    },
+    {
+      "prompt": "把图1的大圆轴移到机匣右下，枪托在左，方形枪口在右，结构照图2。保留图1画风和配色，透明底。",
+      "target": "exec-f08f64e0-0a2f-470f-9a74-e22336ce9ef3.png",
+      "status": "工具输出审核拒绝，illicit，无产物，停止入口",
+      "requestId": "0aa21426-62e3-4102-bf21-74a197a8a723"
+    }
+  ],
+  "transparentBackground": true,
+  "knownLimit": "候选大圆轴在左下，原帧在右下。动画只作为节奏核对候选，未完成造型验收。"
+}

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ruby_scythe_shot.gd" id="1"]
+[ext_resource type="Animation" path="res://data/animations/ruby_scythe_shot.tres" id="2"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_shot"]
+_data = {
+&"ScytheShot": ExtResource("2")
+}
+
+[node name="RubyScytheShot" type="Node"]
+script = ExtResource("1")
+muzzle_local_offset = Vector2(4.35591, -1.286705)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+callback_mode_process = 2
+libraries/ = SubResource("AnimationLibrary_shot")

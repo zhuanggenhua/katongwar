@@ -1,0 +1,131 @@
+{
+  "fps": 60,
+  "total_ticks": 36,
+  "source_full_duration_ticks": 70,
+  "source_segment": [
+    6,
+    42
+  ],
+  "sequence": [
+    {
+      "start_tick": 0,
+      "sprite": "rrb407_02",
+      "ticks": 4,
+      "original_tick": 6,
+      "label": "rrb407_02 · 源6tick"
+    },
+    {
+      "start_tick": 4,
+      "sprite": "rrb407_03",
+      "ticks": 4,
+      "original_tick": 10,
+      "label": "rrb407_03 · 源10tick"
+    },
+    {
+      "start_tick": 8,
+      "sprite": "rrb407_04",
+      "ticks": 4,
+      "original_tick": 14,
+      "label": "rrb407_04 · 源14tick"
+    },
+    {
+      "start_tick": 12,
+      "sprite": "rrb407_03",
+      "ticks": 4,
+      "original_tick": 18,
+      "label": "rrb407_03 · 源18tick"
+    },
+    {
+      "start_tick": 16,
+      "sprite": "rrb407_04",
+      "ticks": 4,
+      "original_tick": 22,
+      "label": "rrb407_04 · 源22tick"
+    },
+    {
+      "start_tick": 20,
+      "sprite": "rrb407_03",
+      "ticks": 4,
+      "original_tick": 26,
+      "label": "rrb407_03 · 源26tick"
+    },
+    {
+      "start_tick": 24,
+      "sprite": "rrb407_04",
+      "ticks": 4,
+      "original_tick": 30,
+      "label": "rrb407_04 · 源30tick"
+    },
+    {
+      "start_tick": 28,
+      "sprite": "rrb407_05",
+      "ticks": 8,
+      "original_tick": 34,
+      "label": "rrb407_05 · 源34tick"
+    }
+  ],
+  "anchors": {
+    "rrb407_02": {
+      "anchor": [
+        201,
+        321
+      ],
+      "size": [
+        357,
+        332
+      ]
+    },
+    "rrb407_03": {
+      "anchor": [
+        260,
+        319
+      ],
+      "size": [
+        410,
+        330
+      ]
+    },
+    "rrb407_04": {
+      "anchor": [
+        246,
+        320
+      ],
+      "size": [
+        398,
+        331
+      ]
+    },
+    "rrb407_05": {
+      "anchor": [
+        235,
+        321
+      ],
+      "size": [
+        390,
+        332
+      ]
+    }
+  },
+  "canvas": [
+    416,
+    332
+  ],
+  "root": [
+    260,
+    321
+  ],
+  "shot_ticks": [
+    4,
+    12,
+    20
+  ],
+  "source_shot_ticks": [
+    10,
+    18,
+    26
+  ],
+  "source_state": "MOD rifle_burst: Shot[0:5]+Shot[3:5]+Shot[3:5]+Shot[5:]",
+  "source_mapping": "mods/char-ruby/ruby_clips.py:149; mods/char-ruby/rrb_power.py:685–691",
+  "role": "只参考闭合持枪的三次开火/后坐，枪态由项目现有机械收镰末态提供；起末保持枪态，非原流程开闭复刻",
+  "processing": "全幅源图按原根点平移对齐，未缩放、未重绘"
+}

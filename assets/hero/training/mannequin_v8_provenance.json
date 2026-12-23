@@ -1,0 +1,74 @@
+{
+  "master": "mannequin_approved_master_v7.png",
+  "method": "Built-in ImageGen per-part edits; alpha crop, uniform scale and translation for native slots. No bone, curve or gameplay changes.",
+  "parts": [
+    {
+      "part": "sword",
+      "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-06b17b15-f043-4f20-a8b8-6a9347f66801.png",
+      "crop": [
+        325,
+        261,
+        1383,
+        680
+      ],
+      "scale": 0.057655954631379965,
+      "size": [
+        61,
+        24
+      ],
+      "offset": [
+        21,
+        18
+      ],
+      "canvas": [
+        120,
+        61
+      ],
+      "alpha": [
+        21,
+        18,
+        82,
+        42
+      ],
+      "output": "mannequin_sword_straw_v8.png",
+      "sha256": "8ad7fd84ab1f9037192449a12c174e8986769dbe7bffa64d46d6ea21079b8f70"
+    },
+    {
+      "part": "wrap",
+      "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-fafab182-8ade-4384-a1da-385da446aab2.png",
+      "crop": [
+        329,
+        389,
+        911,
+        990
+      ],
+      "scale": 0.07216494845360824,
+      "size": [
+        42,
+        43
+      ],
+      "offset": [
+        15,
+        26
+      ],
+      "canvas": [
+        78,
+        70
+      ],
+      "alpha": [
+        15,
+        26,
+        57,
+        69
+      ],
+      "output": "mannequin_wrap_straw_v8.png",
+      "sha256": "6446bf90d2534c24564aa1c25e1fab7c026c10cd591d8aa51f7ae5fcd09788c5"
+    }
+  ],
+  "rejected": [
+    {
+      "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-4ad2de09-27cd-461d-b9df-183b540bd7c5.png",
+      "reason": "Blade curve does not retain the approved straight wooden sword."
+    }
+  ]
+}

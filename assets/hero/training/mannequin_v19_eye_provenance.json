@@ -1,0 +1,35 @@
+{
+  "sourceHead": "mannequin_head_straw_v18.png",
+  "method": "LibreSprite: move the two existing eye marks into the stock Eye slot; local face and rope adjustment",
+  "stockEye": "res://assets/character_maker/atlas/09cf39682f8d3eec07fd4665226355a5.tres",
+  "eyeSlot": "Visual/Body/Head/Eye",
+  "stockOffset": [
+    13.5,
+    5.5
+  ],
+  "stockEyeCenters": [
+    [
+      19.21,
+      17.51
+    ],
+    [
+      35.93,
+      17.53
+    ]
+  ],
+  "finalEyeCenters": [
+    [
+      19.44,
+      17.97
+    ],
+    [
+      35.96,
+      17.52
+    ]
+  ],
+  "baseHeadSilhouettePreserved": true,
+  "assets": {
+    "mannequin_head_straw_v19.png": "805dc5731ae960da08a628a5ae135d1c3ce99499d1e1996ec2a19243d34fb065",
+    "mannequin_eye_straw_v19.png": "f746f1b51e65261074ae0c9aa813a4411a062c3502376d78310019ca4b48aa8b"
+  }
+}

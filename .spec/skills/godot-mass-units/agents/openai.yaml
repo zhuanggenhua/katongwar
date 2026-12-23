@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot 大规模单位"
+  short_description: "批量渲染二维角色图集并验证三维场景中的动画、资源共享和负载"
+  default_prompt: "使用 $godot-mass-units 完成Godot 大规模单位并用实测验证。"

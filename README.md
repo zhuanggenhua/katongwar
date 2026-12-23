@@ -1,6 +1,6 @@
 # 异世界生活
 
-《异世界生活》面向可经商、探窟与带兵的奇幻小队沙盒，采用纯2D场景、原LayerLab分件角色与画风。正式源码为本目录，Godot 4.7.2 stable、Compatibility渲染。`Run.cmd`进入`scenes/walled_town_session.tscn`的2D城镇/同图守卫战。2026-12-05用户已放弃全部3D方向，旧实验保留历史文件，3D试玩启动器已停用。当前先完成[2D源码对照与问题核查](.spec/knowledge/features/project/2d-source-reference-review.md)，再修改战斗与扩建场景；现有能运行的版本不等于视觉方案已经过关。阶段设计见[游戏设计](.spec/knowledge/features/project/game-design.md)。
+《异世界生活》面向可经商、探窟与带兵的奇幻小队沙盒，保留原 LayerLab 分件角色与画风。正式源码为本目录，Godot 4.7.2 stable、Compatibility渲染。`Run.cmd`进入`scenes/walled_town_session.tscn`的2D城镇/同图守卫战。独立的[东门城防原型](.spec/decisions/0015-east-march-3d-environment.md)按卡通 3D 环境与 2D 士兵的方向推进，入口见下文。原 2D 版本先完成[2D源码对照与问题核查](.spec/knowledge/features/project/2d-source-reference-review.md)，再修改战斗与扩建场景；现有能运行的版本不等于视觉方案已经过关。阶段设计见[游戏设计](.spec/knowledge/features/project/game-design.md)。
 
 开发规范见 [工程规范中心](.spec/AGENTS.md)，引擎、入口和目录现状见 [项目事实](.spec/knowledge/features/project/README.md)。
 
@@ -22,10 +22,14 @@ Godot 安装位置不同时，给脚本传入 `--godot "D:/路径/Godot_console.
 
 ## 运行与编辑
 
-- `Run3DPrototype.cmd` 已停用，不再启动3D场景。`experiments/hybrid`、`experiments/full3d`、`experiments/smm_reference`及对应数据/测试仅作为历史实验保留；`Run3DTests.ps1`为历史专项，不作为当前验收入口。
+- [RunAtlas.cmd](RunAtlas.cmd) 从区域地图开始自由行军。左键按地形耗时选路，Shift + 左键按距离选路。`RunAtlas.cmd --mill` 固定从开局抄近路去磨坊，比较直行、等待和绕行。按 V 查看足迹，鼠标悬停足迹可查看经过时间。只有玩家在林中时才显示可见劫匪的警戒扇区和近身圈。`RunAtlas.cmd --scout` 在磨坊东南林缘暂停，按 P 观察隐蔽和贴近暴露。运行 `RunAtlas.cmd --pursuit` 从被追击时暂停开始。按 P 沿预选路线过南桥，观察劫匪失去目标后搜索并返回。先按空格再按 P 可留在原地测试接触。P 暂停或恢复，空格取消路线，顶部切换一倍或两倍速度。[RunTown.cmd](RunTown.cmd) 直接进入晴钟城，按 1 前往[冒险者公会](.spec/knowledge/features/project/guild.md)。`RunAtlas.cmd --check` 在后台检查地图与室内交互。两个入口共用旅程逻辑，战场仍单独运行。
+
+- [Run2DPrototype.cmd](Run2DPrototype.cmd) 独立启动[榆林关](scenes/elm_watch.tscn)，用原分件角色体验纯 2D 的 36 对 36 守城战。开局隐藏面板，F1 切换指挥界面，F2 至 F6 依次看东门、风车广场、林地、全局和门楼近景。WASD 或中键平移，滚轮缩放。1 至 4 或左键选队，右键下令，G 开关城门，Enter 开战，空格暂停，R 重开。守军要保住风车广场。改动后可用 `Run2DPrototype.cmd --check` 启动短测，另用 Godot 4.7.2 在项目根目录运行 `--headless --script res://tests/elm_watch_tests.gd -- --no-mcp` 验证驻军、通行、指挥与破门。
+- [Run3DPrototype.cmd](Run3DPrototype.cmd) 启动[东门城防场景](scenes/east_march.tscn)。按 1 至 5 查看城门、墙道、城内、俯视和城外。按 6 看东侧木桥，7 看街市，8 看从城门到河岸的全景，9 俯瞰两岸林地、岩坡和桥头空地。滚轮连续缩放，左键或中键拖动平移，右键拖动转向，WASD 或方向键移动，Shift 加速，Home 返回城门。G 控制双扇城门，巡逻队通过时会延迟关门。当前供观察地形、角色和镜头，未接入正式战斗或编队指挥。地图运行时生成，在编辑器内请运行该场景查看。
+- [东门测试](tests/east_march_tests.gd) 使用 Godot 4.7.2 的 `--headless --script res://tests/east_march_tests.gd -- --no-mcp`。旧的 Run3DTests.ps1 仅适用于历史实验。
 
 - 双击 `StartCharacterPreview.cmd` 启动后台角色工作台，再打开 [预览网页](http://127.0.0.1:8767/)。全部角色、角色动画墙、独立特效和技能组合共用播放控制，支持慢放、逐帧、镜像与分层；修改正式素材后点击“刷新素材”，无需打开编辑器。范围与数据来源见 [预览说明](tools/character_preview/README.md)。
-- 双击 `RunHeroPrototype.cmd` 打开独立假人试斩：左键横扫、Q 旧版旋风斩、WASD 移动、Tab 慢放、R 重置。一个v7假人面向玩家，沿用原分件和形象；命中播放项目新作独立Hit，0.30秒非循环，与普通士兵共用同一资源并回待机。原包仍只有Stun，没有原生Hit。新动作与参考见[Hit说明](data/animations/README.md)，部件来源见[素材记录](assets/hero/training/SOURCES.md)。
+- 双击 `RunHeroPrototype.cmd` 打开独立假人试斩：左键横扫、Q 旧版旋风斩、WASD 移动、Tab 慢放、R 重置。一个假人面向玩家，沿用原分件，胸衣与木剑的当前版本见[素材记录](assets/hero/training/SOURCES.md)。命中播放项目新作独立Hit，0.30秒非循环，与普通士兵共用同一资源并回待机。原包仍只有Stun，没有原生Hit。动作与参考见[Hit说明](data/animations/README.md)。
 
 - 双击 `Run.cmd` 从渡溪镇东门外开始游览。左键移动，靠近城门按 G 开关，与入口守卫按 E 交谈，进入同一张地图的守卫战部署。按 Enter 开战。
 - 双击 `OpenEditor.cmd`，在 Godot 4.7.2 编辑器中按 F6/F5 运行。
@@ -93,7 +97,7 @@ Godot 安装位置不同时，给脚本传入 `--godot "D:/路径/Godot_console.
 
 ## 当前边界
 
-新增包已有坐骑部件，本版仍未配置骑兵；怪物、Boss、真正的破损装备贴图切换也未接入。未实现生产、供给、训练养成、大地图、工会、千人增援、联机、可摧毁建筑或栅栏。栅栏当前不可摧毁。弓箭为轻量结算与飞行表现，地图碰撞按地面轮廓简化。战斗参数与地图均为原型探索值。
+新增包已有坐骑部件，本版仍未配置骑兵；怪物、Boss、真正的破损装备贴图切换也未接入。原会战入口未接入区域地图与公会。未实现生产、供给、训练养成、千人增援、联机、可摧毁建筑或栅栏。栅栏当前不可摧毁。弓箭为轻量结算与飞行表现，地图碰撞按地面轮廓简化。战斗参数与地图均为原型探索值。
 
 ## 结构
 

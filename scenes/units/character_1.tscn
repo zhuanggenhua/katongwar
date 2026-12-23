@@ -1,0 +1,397 @@
+[gd_scene load_steps=31 format=3]
+[ext_resource type="Script" path="res://scripts/legion_soldier.gd" id="script"]
+[ext_resource type="AnimationLibrary" path="res://assets/character_maker/animations/native_library.tres" id="library"]
+[ext_resource type="AnimationLibrary" path="res://data/animations/humanoid_reactions.tres" id="reactions"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/845a38c5d0779e12ebe54419ec2839f5.tres" id="tex0"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/07fefde70e5dee028e1829b5e5623c10.tres" id="tex1"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/ca04e532dbb0fcff3f768ecf24fd5a36.tres" id="tex2"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/58982d095ddba52a6dda4dec0fc74849.tres" id="tex3"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/140693ca500a72c040fd0295e36c4146.tres" id="tex4"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/a3c60b394d099132f99cf9a5d2fffdc0.tres" id="tex5"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/09cf39682f8d3eec07fd4665226355a5.tres" id="tex6"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/fafc52ad58cad33980d5b302755a1f5a.tres" id="tex7"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/58982d095ddba52a6dda4dec0fc74849.tres" id="tex8"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/c60d8c7670bd94516400646cdfac1020.tres" id="tex9"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/7cbd58903b922f7f6bd722899e9d502e.tres" id="tex10"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/065e9b91d694c14e8222ad2e3ddfc862.tres" id="tex11"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/58982d095ddba52a6dda4dec0fc74849.tres" id="tex12"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/58982d095ddba52a6dda4dec0fc74849.tres" id="tex13"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/ee60004dbb49faa1b557c6e5e0b1de14.tres" id="tex14"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/7cbd58903b922f7f6bd722899e9d502e.tres" id="tex15"]
+[ext_resource type="Texture2D" path="res://assets/character_maker/atlas/ee60004dbb49faa1b557c6e5e0b1de14.tres" id="tex16"]
+[node name="Soldier" type="Node2D"]
+script = ExtResource("script")
+metadata/native_role = 1
+[node name="Visual" type="Node2D" parent="."]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(0.6,0.6)
+[node name="Tool_Fishing_Point" type="Node2D" parent="Visual"]
+position = Vector2(230.8,18.3)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+[node name="Dead" type="Node2D" parent="Visual"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+[node name="Bone" type="Sprite2D" parent="Visual/Dead"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 1
+self_modulate = Color(1.0,1.0,1.0,0.0)
+texture = ExtResource("tex12")
+offset = Vector2(0.0,0.0)
+[node name="Bone2" type="Sprite2D" parent="Visual/Dead"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 1
+self_modulate = Color(1.0,1.0,1.0,0.0)
+texture = ExtResource("tex8")
+offset = Vector2(0.0,0.0)
+[node name="Bone3" type="Sprite2D" parent="Visual/Dead"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 1
+self_modulate = Color(1.0,1.0,1.0,0.0)
+texture = ExtResource("tex13")
+offset = Vector2(0.0,0.0)
+[node name="Bone4" type="Sprite2D" parent="Visual/Dead"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 1
+self_modulate = Color(1.0,1.0,1.0,0.0)
+texture = ExtResource("tex3")
+offset = Vector2(0.0,0.0)
+[node name="Ghost" type="Sprite2D" parent="Visual/Dead"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(0.3,0.3)
+visible = true
+metadata/unity_sorting_order = 1
+self_modulate = Color(1.0,1.0,1.0,0.0)
+texture = ExtResource("tex7")
+offset = Vector2(0.0,0.0)
+[node name="Gravestone" type="Sprite2D" parent="Visual/Dead"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,0.12)
+visible = true
+metadata/unity_sorting_order = 1
+self_modulate = Color(1.0,1.0,1.0,0.0)
+texture = ExtResource("tex11")
+offset = Vector2(0.0,-32.5)
+[node name="Mount" type="Node2D" parent="Visual"]
+position = Vector2(-0.5,17.4)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+[node name="Mount_Down" type="Sprite2D" parent="Visual/Mount"]
+position = Vector2(3.1,-13.4)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 1
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Mount_Down2" type="Sprite2D" parent="Visual/Mount"]
+position = Vector2(3.1,-13.4)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 8
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Mount" type="Sprite2D" parent="Visual/Mount"]
+position = Vector2(25.4,-21.9)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 9
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Shadow" type="Sprite2D" parent="Visual"]
+position = Vector2(0.10001063,-0.1)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 1
+self_modulate = Color(1.0,1.0,1.0,0.33333334)
+texture = ExtResource("tex4")
+offset = Vector2(0.0,0.0)
+[node name="Body" type="Sprite2D" parent="Visual"]
+position = Vector2(0.6000102,-17.59999)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 2
+self_modulate = Color(1.0,1.0,1.0,1.0)
+texture = ExtResource("tex9")
+offset = Vector2(0.0,0.0)
+self_modulate = Color(1,0.81,0.61,1)
+[node name="Chest" type="Sprite2D" parent="Visual/Body"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 3
+self_modulate = Color(1.0,1.0,1.0,1.0)
+texture = ExtResource("tex0")
+offset = Vector2(0.0,0.0)
+[node name="Head" type="Sprite2D" parent="Visual/Body"]
+position = Vector2(-3.000003,-31.5)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 4
+self_modulate = Color(1.0,1.0,1.0,1.0)
+texture = ExtResource("tex5")
+offset = Vector2(0.0,0.0)
+self_modulate = Color(1,0.81,0.61,1)
+[node name="Ani_Eye" type="Node2D" parent="Visual/Body/Head"]
+position = Vector2(13.399993,5.8999896)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+[node name="Eye_Defeat" type="Sprite2D" parent="Visual/Body/Head/Ani_Eye"]
+position = Vector2(-6.5,-1.2)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 5
+self_modulate = Color(1.0,1.0,1.0,0.0)
+texture = ExtResource("tex16")
+offset = Vector2(0.0,0.0)
+[node name="Eye_Defeat2" type="Sprite2D" parent="Visual/Body/Head/Ani_Eye"]
+position = Vector2(7.9,-0.6)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 5
+self_modulate = Color(1.0,1.0,1.0,0.0)
+texture = ExtResource("tex14")
+offset = Vector2(0.0,0.0)
+[node name="Eye_Stun" type="Sprite2D" parent="Visual/Body/Head/Ani_Eye"]
+position = Vector2(-8.2,-1.0999978)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 5
+self_modulate = Color(1.0,1.0,1.0,0.0)
+texture = ExtResource("tex10")
+offset = Vector2(0.0,0.0)
+[node name="Eye_Stun2" type="Sprite2D" parent="Visual/Body/Head/Ani_Eye"]
+position = Vector2(9.200001,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 5
+self_modulate = Color(1.0,1.0,1.0,0.0)
+texture = ExtResource("tex15")
+offset = Vector2(0.0,0.0)
+[node name="Eye" type="Sprite2D" parent="Visual/Body/Head"]
+position = Vector2(13.499999,5.4999948)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 5
+self_modulate = Color(1.0,1.0,1.0,1.0)
+texture = ExtResource("tex6")
+offset = Vector2(0.0,0.0)
+[node name="Hair" type="Sprite2D" parent="Visual/Body/Head"]
+position = Vector2(2.5000036,-2.4999976)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 6
+self_modulate = Color(1.0,1.0,1.0,1.0)
+texture = ExtResource("tex1")
+offset = Vector2(0.0,0.0)
+self_modulate = Color(0.46,0.24,0.09,1)
+[node name="Hair_Helmet" type="Sprite2D" parent="Visual/Body/Head"]
+position = Vector2(2.5000036,-2.4999976)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 6
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Beard" type="Sprite2D" parent="Visual/Body/Head"]
+position = Vector2(13.499999,20.499998)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 7
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Helmet" type="Sprite2D" parent="Visual/Body/Head"]
+position = Vector2(4.000002,-6.500006)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 8
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="HandLeft" type="Node2D" parent="Visual"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+[node name="Shield" type="Sprite2D" parent="Visual/HandLeft"]
+position = Vector2(29.100013,-13.100004)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 9
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Sub_Item" type="Sprite2D" parent="Visual/HandLeft"]
+position = Vector2(31.10001,-18.1)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 9
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="HandRight" type="Node2D" parent="Visual"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+[node name="Axe" type="Sprite2D" parent="Visual/HandRight"]
+position = Vector2(-5.89999,-8.599997)
+rotation = 0.261799472
+scale = Vector2(1.0,1.0)
+visible = true
+metadata/unity_sorting_order = 10
+self_modulate = Color(1.0,1.0,1.0,1.0)
+texture = ExtResource("tex2")
+offset = Vector2(0.0,0.0)
+[node name="Blunt" type="Sprite2D" parent="Visual/HandRight"]
+position = Vector2(-2.399993,-7.5999975)
+rotation = 0.261799472
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 10
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Crossbow" type="Node2D" parent="Visual/HandRight"]
+position = Vector2(6.100002,-5.5999994)
+rotation = 0.52359865
+scale = Vector2(1.0,1.0)
+[node name="Crossbow_Down" type="Sprite2D" parent="Visual/HandRight/Crossbow"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 10
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Crossbow_Line_Down" type="Sprite2D" parent="Visual/HandRight/Crossbow"]
+position = Vector2(4.000005,5.0000012)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 11
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Crossbow_Line_Up" type="Sprite2D" parent="Visual/HandRight/Crossbow"]
+position = Vector2(8.500001,-12.5)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 11
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Crossbow" type="Sprite2D" parent="Visual/HandRight/Crossbow"]
+position = Vector2(16.000006,-2.4999976)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 12
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Bolt" type="Sprite2D" parent="Visual/HandRight/Crossbow"]
+position = Vector2(34.8,-1.7)
+rotation = 0.0754599114
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 13
+self_modulate = Color(1.0,1.0,1.0,0.0)
+[node name="Gun" type="Sprite2D" parent="Visual/HandRight"]
+position = Vector2(7.5,-7.7)
+rotation = 0.423855337
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 10
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Spear" type="Sprite2D" parent="Visual/HandRight"]
+position = Vector2(5.600005,-8.599997)
+rotation = 0.261799472
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 10
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Staff" type="Sprite2D" parent="Visual/HandRight"]
+position = Vector2(-16.5,-50.99999)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 10
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Sword" type="Sprite2D" parent="Visual/HandRight"]
+position = Vector2(4.100007,-2.599996)
+rotation = 0.261799472
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 10
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Tool_Fishing" type="Sprite2D" parent="Visual/HandRight"]
+position = Vector2(-35.1,-54.9)
+rotation = -2.46697622
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 10
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Tool_Pick" type="Sprite2D" parent="Visual/HandRight"]
+position = Vector2(-16.9,-31.8)
+rotation = -2.49007233
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 10
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Wand" type="Sprite2D" parent="Visual/HandRight"]
+position = Vector2(-3.0000031,-6.5)
+rotation = 0.52359865
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 10
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Bow" type="Node2D" parent="Visual/HandRight"]
+position = Vector2(-4.399988,-8.099997)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+[node name="Bow_Line_Down" type="Sprite2D" parent="Visual/HandRight/Bow"]
+position = Vector2(-16.500005,-10.0000024)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 11
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Bow_Line_Up" type="Sprite2D" parent="Visual/HandRight/Bow"]
+position = Vector2(13.999996,-10.0000024)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 11
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Bow" type="Sprite2D" parent="Visual/HandRight/Bow"]
+position = Vector2(0.0,0.0)
+rotation = -0.0
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 12
+self_modulate = Color(1.0,1.0,1.0,1.0)
+[node name="Arrow" type="Sprite2D" parent="Visual/HandRight/Bow"]
+position = Vector2(0.5,21.1)
+rotation = 1.57079633
+scale = Vector2(1.0,1.0)
+visible = false
+metadata/unity_sorting_order = 13
+self_modulate = Color(1.0,1.0,1.0,0.0)
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+callback_mode_process = 2
+callback_mode_method = 1
+libraries = {&"": ExtResource("library"), &"reactions": ExtResource("reactions")}

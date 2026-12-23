@@ -103,7 +103,7 @@ func run() -> void:
             for s: LegionSoldier in r.soldiers:
                 if s.slot_index%2==1:targets[s.get_instance_id()]=r.slot(s.slot_index)
             for s: LegionSoldier in r.soldiers:
-                if s.slot_index in [0,2,6]:s.alive=false
+                if s.slot_index in [0,2,6]:s.health=0.0
             r.assign_slots()
             var stable: bool = true
             for s: LegionSoldier in r.soldiers:
@@ -157,7 +157,7 @@ func run() -> void:
     for frame: int in range(2400):
         if not depleted and absf(r.center.x)<20.0:
             for s: LegionSoldier in r.soldiers:
-                if s.slot_index>=2:s.alive=false
+                if s.slot_index>=2:s.health=0.0
             r.assign_slots()
             r.submit(LegionCommand.create(Vector2(-400,ford_y),Vector2.LEFT,4))
             depleted=true
@@ -175,7 +175,7 @@ func run() -> void:
     for frame: int in range(2100):
         if not losses and absf(r.center.x)<20.0:
             for s: LegionSoldier in r.soldiers:
-                if s.slot_index in [1,5,2,6]:s.alive=false
+                if s.slot_index in [1,5,2,6]:s.health=0.0
             r.assign_slots()
             losses=true
         tick(b,[r])

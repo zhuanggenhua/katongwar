@@ -17,6 +17,7 @@ func _run() -> void:
     assert(trial._targets.size() == 1, "正式试斩默认只显示一个假人")
     var preview_target: TrainingDummy = trial._targets[0]
     _verify_authored_hit(preview_target)
+    _verify_original_walk(trial)
     assert(preview_target.visual.scale.x < 0.0, "右侧假人须面对左侧玩家")
     trial.hero.reset_at(trial.START + Vector2(150, 0))
     trial._physics_process(1.0 / 60.0)
@@ -35,6 +36,15 @@ func _run() -> void:
     trial._reset_drill()
     var hero: GreatswordHero = trial.hero
     var rig: Node2D = hero.bone_sweep
+    var body: Sprite2D = rig.get_node("Skeleton2D/Hips/Chest/Body")
+    var stock_body: Sprite2D = hero.source_body as Sprite2D
+    assert(body.texture == stock_body.texture and body.self_modulate.is_equal_approx(stock_body.self_modulate), "英雄复用原身体与肤色")
+    var clothes: Sprite2D = rig.get_node("Skeleton2D/Hips/Chest/Clothes")
+    assert(clothes.texture != null and clothes.texture != body.texture, "独立衣物槽承担服装配色")
+    var helmet: Sprite2D = rig.get_node("Skeleton2D/Hips/Chest/Head/Helmet")
+    var stock_helmet: Sprite2D = hero.rig.get_node("Visual/Body/Head/Helmet")
+    assert(helmet.position.is_equal_approx(stock_helmet.position) and helmet.texture == null, "头盔槽沿用原挂点，默认不装备")
+    assert(rig.find_children("*", "Polygon2D", true, false).is_empty(), "英雄骨架不绘制额外的肢体多边形")
     var sword_texture: Texture2D = rig.blade.texture
     var sword_length: float = rig.blade.to_global(Vector2(72, 0)).distance_to(rig.blade.global_position)
     var expected_duration: float = hero.SPIN_DURATION
@@ -209,6 +219,27 @@ func _verify_authored_hit(target: TrainingDummy) -> void:
     target.animation.advance(0.0)
     target.face_toward(target.position + Vector2.LEFT * 100.0)
 
+func _verify_original_walk(trial: Node2D) -> void:
+    var hero: GreatswordHero = trial.hero
+    var bone_rig = hero.bone_sweep
+    for key: Key in [KEY_D, KEY_A]:
+        var movement: InputEventKey = InputEventKey.new()
+        movement.device = 99
+        movement.physical_keycode = key
+        movement.pressed = true
+        trial._unhandled_input(movement)
+        var start: Vector2 = hero.position
+        for sample: int in range(12):
+            trial._physics_process(1.0 / 60.0)
+            assert(hero.rig.animation.current_animation == &"Walk", "持续移动必须播放原Walk")
+            assert((bone_rig.hips.transform * bone_rig.chest.transform).is_equal_approx(hero.source_body.transform), "英雄躯干继承原Walk的完整变换")
+            assert(bone_rig.head.transform.is_equal_approx(hero.source_head.transform), "英雄头部继承原Walk的完整变换")
+        assert(hero.position.distance_to(start) > 5.0, "正式试斩移动需要实际改变位置")
+        movement.pressed = false
+        trial._unhandled_input(movement)
+    hero.reset_at(trial.START)
+    assert(hero.rig.animation.current_animation == &"Idle", "重置后应回原待机")
+
 func _verify_shared_hit_response(trial: Node2D) -> void:
     var target: TrainingDummy = trial._targets[0]
     var native: LegionSoldier = STOCK_UNIT.instantiate()
@@ -221,14 +252,14 @@ func _verify_shared_hit_response(trial: Node2D) -> void:
     native.receive_hit(1.0, native.position + Vector2.LEFT * 100.0)
     target.receive_hit(1.0, target.position + Vector2.LEFT * 100.0)
     for delta: float in [0.04, 0.06, 0.1]:
-        native.step_visual(delta)
+        native.step_battle(delta)
         target.step_visual(delta)
         assert(target.animation.current_animation == native.animation.current_animation, "假人与正式兵受击须使用同一动作")
         for path: NodePath in [^"Visual/Body", ^"Visual/Body/Head", ^"Visual/HandRight"]:
             var actual: Node2D = target.get_node(path)
             var expected: Node2D = native.get_node(path)
             assert(actual.transform.is_equal_approx(expected.transform), "同时间点的原部件受击姿势必须一致：%s" % path)
-    native.step_visual(0.15)
+    native.step_battle(0.15)
     target.step_visual(0.15)
     assert(target.animation.current_animation == &"Idle" and native.animation.current_animation == &"Idle", "Hit结束后两者都回待机，不播放Stun")
     target.receive_hit(1.0, target.position + Vector2.LEFT * 100.0)
@@ -242,6 +273,8 @@ func _verify_shared_hit_response(trial: Node2D) -> void:
 func _verify_target_rig(target: TrainingDummy) -> void:
     var scene: PackedScene = load(target.scene_file_path)
     var base: SceneState = scene.get_state().get_base_scene_state()
+    while base != null and base.get_path() != STOCK_UNIT.resource_path:
+        base = base.get_base_scene_state()
     assert(base != null and base.get_path() == STOCK_UNIT.resource_path, "训练假人须继承实际士兵原场景")
     assert(target.animation.get_animation_library(&"") == NATIVE_ANIMATIONS, "训练假人须共享原动作资源")
     assert(target.animation.get_animation_library(&"reactions") == REACTIONS and target.hit_reaction == REACTIONS.get_animation(&"Hit"), "假人与原兵共享一份新Hit资源，时长不另写")
@@ -253,16 +286,19 @@ func _verify_target_rig(target: TrainingDummy) -> void:
 
 func _assert_target_textures(target: TrainingDummy) -> void:
     var wrap: Sprite2D = target.get_node("Visual/Body/Chest")
-    assert(target.body.texture.resource_path.ends_with("/mannequin_body_straw_v7.png") and target.body.texture.get_size() == Vector2(44, 48), "躯干使用自己的贴图和原槽位尺寸")
-    assert(target.head.texture.resource_path.ends_with("/mannequin_head_straw_v7.png") and target.head.texture.get_size() == Vector2(67, 52), "头部使用自己的贴图和原槽位尺寸")
-    assert(wrap.texture.resource_path.ends_with("/mannequin_wrap_straw_v7.png") and wrap.texture.get_size() == Vector2(78, 70), "身体包布使用自己的贴图和原槽位尺寸")
+    assert(target.body.texture.resource_path.ends_with("/mannequin_body_straw_v22.png") and target.body.texture.get_size() == Vector2(44, 48), "稻草躯干使用原身体槽位")
+    assert(target.head.texture.resource_path.ends_with("/mannequin_head_straw_v22.png") and target.head.texture.get_size() == Vector2(67, 52), "稻草头部使用原槽位尺寸")
+    assert(wrap.texture == null, "稻草身体本身承担外观，保留空的胸衣节点供原动画使用")
+    var eye: Sprite2D = target.get_node("Visual/Body/Head/Eye")
+    assert(eye.texture != null and eye.texture.resource_path.ends_with("/mannequin_eye_straw_v22.png") and eye.texture.get_size() == Vector2(55, 32), "眼睛沿用原分件画布")
+    assert(eye.position.is_equal_approx(Vector2(13.5, 5.5)) and eye.visible, "眼睛沿用原配装挂点并参与待机和受击")
     var shield: Sprite2D = target.get_node("Visual/HandLeft/Shield")
     var sword: Sprite2D = target.get_node("Visual/HandRight/Sword")
     assert(shield.texture != null and shield.texture.resource_path.ends_with("/mannequin_shield_straw_v7.png") and shield.texture.get_size() == Vector2(52, 58), "木板盾沿用原盾牌槽位和画布")
-    assert(sword.texture != null and sword.texture.resource_path.ends_with("/mannequin_sword_straw_v7.png") and sword.texture.get_size() == Vector2(120, 61), "木剑分件沿用原剑槽位和画布")
+    assert(sword.texture != null and sword.texture.resource_path.ends_with("/mannequin_sword_straw_v8.png") and sword.texture.get_size() == Vector2(120, 61), "木剑分件沿用原剑槽位和画布")
     var shadow: Sprite2D = target.get_node("Visual/Shadow")
     assert(shadow.texture != null and shadow.texture.resource_path.begins_with("res://assets/character_maker/atlas/"), "复用原角色阴影")
-    var textured: Array[Sprite2D] = [target.body, target.head, wrap, shield, sword, shadow, target.impact]
+    var textured: Array[Sprite2D] = [target.body, target.head, eye, shield, sword, shadow, target.impact]
     for part: Sprite2D in target.find_children("*", "Sprite2D", true, false):
         if part.texture != null:
             assert(textured.has(part), "不用的原件必须清空，受击和重置也不能出现：%s" % part.name)

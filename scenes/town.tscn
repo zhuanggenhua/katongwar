@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/atlas.tscn" id="base"]
+
+[node name="Town" instance=ExtResource("base")]
+start_in_town = true

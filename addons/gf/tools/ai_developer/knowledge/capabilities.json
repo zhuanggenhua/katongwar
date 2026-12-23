@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "catalog_version": "1.12.0",
+  "capabilities": [
+    {
+      "id": "architecture",
+      "title": "Architecture and composition",
+      "summary": "Lifecycle-aware Model, System, Utility, Controller, installer, command, query, and event composition.",
+      "keywords": ["architecture", "model", "system", "utility", "controller", "installer", "lifecycle", "dependency injection"],
+      "packages": ["gf.kernel"],
+      "primary_classes": ["GFArchitecture", "GFInstaller", "GFModel", "GFSystem", "GFUtility", "GFController"],
+      "recipes": ["project-feature", "composition-root"],
+      "boundary": "Use roles for ownership and lifecycle, not as mandatory wrappers for every class."
+    },
+    {
+      "id": "async-lifecycle",
+      "title": "Async lifecycle and cancellation",
+      "summary": "Owned completion, cancellation scopes, signal waits, retries, progress, gates, and bounded aggregation.",
+      "keywords": ["async", "await", "cancel", "timeout", "retry", "progress", "concurrency", "signal"],
+      "packages": ["gf.kernel", "gf.standard.base"],
+      "primary_classes": ["GFAsyncCompletion", "GFAsyncScope", "GFAsyncWaitUtility", "GFAsyncFlowTools", "GFAsyncKeyedGate"],
+      "recipes": ["owned-async-operation"],
+      "boundary": "The caller owns business retries and rollback; GF owns reusable terminal-state and cancellation mechanics."
+    },
+    {
+      "id": "assets-content",
+      "title": "Assets, resource identity, and content",
+      "summary": "Async resource handles, stable resource keys, catalogs, preload plans, optional content packages, and auditable generated-artifact export plans.",
+      "keywords": ["asset", "resource", "load", "cache", "preload", "catalog", "content package", "dlc", "artifact export", "thumbnail", "screenshot", "atlas"],
+      "packages": ["gf.standard.assets", "gf.extension.content_package"],
+      "primary_classes": ["GFAssetUtility", "GFAssetScope", "GFAssetLoadOperation", "GFAssetLoadResult", "GFAssetHandle", "GFResourceResolverUtility", "GFAssetCatalogRuntime", "GFAssetCatalogMount", "GFContentPackageQuery", "GFContentPackageAssetCatalogProvider", "GFContentPackageExportPlan"],
+      "recipes": ["owned-resource-load", "content-package", "external-artifact-export", "asset-catalog-spatial-placement"],
+      "boundary": "Projects define content taxonomy, materialization, target adapters, and distribution policy; GF provides identity, lifecycle, plans, and diagnostics."
+    },
+    {
+      "id": "config-data",
+      "title": "Configuration and data pipelines",
+      "summary": "Validated atomic configuration snapshots and explicit loading, plus consumer projections, stable identities, structural diffs, and transactional table compilation.",
+      "keywords": ["config", "table", "csv", "xlsx", "json", "schema", "data", "generator", "pipeline"],
+      "packages": ["gf.standard.config", "gf.tool.config_pipeline"],
+      "primary_classes": ["GFConfigDatabaseResource", "GFConfigSnapshot", "GFResourceConfigProvider", "GFConfigProviderAdapter", "GFConfigPipeline", "GFConfigPipelineIR", "GFConfigPipelineValidationStage"],
+      "recipes": ["config-pipeline", "config-runtime-publication"],
+      "boundary": "Business columns and schemas belong to project inputs; reusable reading, validation, target, and commit mechanics belong to the tool."
+    },
+    {
+      "id": "analytics-events",
+      "title": "Versioned analytics events and durable handoff",
+      "summary": "Exact event-name and schema-version validation, structured tracking reports, and provider-neutral handoff to a dedicated persistent request outbox.",
+      "keywords": ["analytics", "event", "schema", "version", "registry", "outbox", "offline", "idempotency", "telemetry", "consent"],
+      "packages": ["gf.standard.base", "gf.standard.assets"],
+      "primary_classes": ["GFAnalyticsEventSchema", "GFAnalyticsSchemaRegistry", "GFAnalyticsUtility", "GFAnalyticsOutboxAdapter", "GFRequestOutboxUtility"],
+      "recipes": ["analytics-schema-outbox"],
+      "boundary": "GF validates the declared properties contract and coordinates an at-least-once queue handoff. Projects own event taxonomy, explicit version migration, PII and consent policy, authentication, replay authorization, retention, and server-side idempotency."
+    },
+    {
+      "id": "storage-save",
+      "title": "Storage, save graphs, and migration",
+      "summary": "Local storage, conditional revision synchronization, ordinary backend transfer, transactional save profiles, explicit data retention, rollback, and recovery.",
+      "keywords": ["save", "load", "storage", "slot", "profile", "transactional", "rollback", "recovery", "migration", "cloud save", "persistence", "serialize"],
+      "packages": ["gf.standard.storage", "gf.extension.save"],
+      "primary_classes": ["GFStorageUtility", "GFStorageBackend", "GFStorageSyncUtility", "GFStorageTransfer", "GFSaveGraphUtility", "GFSaveProfileUtility", "GFSavePayloadPolicy", "GFSaveSyncUtility"],
+      "recipes": ["save-boundary", "save-profile", "platform-storage-adapter", "save-profile-sync"],
+      "boundary": "Projects own save fields, compatibility guarantees, conflict policy, and cloud provider adapters."
+    },
+    {
+      "id": "input",
+      "title": "Input mapping and rebinding",
+      "summary": "Abstract actions, contexts, modifiers, triggers, recording, conflict analysis, rebinding, touch, and drag/drop mechanisms.",
+      "keywords": ["input", "action", "rebind", "controller", "touch", "drag", "drop", "gesture", "buffer"],
+      "packages": ["gf.standard.input"],
+      "primary_classes": ["GFInputMappingUtility", "GFInputContext", "GFInputAction", "GFInputDetector", "GFInputConflictAnalyzer", "GFDragDropUtility"],
+      "recipes": ["input-context", "asset-catalog-spatial-placement"],
+      "boundary": "GF maps intent; projects define action names, UI, accessibility policy, and gameplay meaning."
+    },
+    {
+      "id": "ui-navigation",
+      "title": "UI state, binding, and navigation",
+      "summary": "Layered UI navigation with optional content readiness and semantic targets, owned loading feedback, tree badge aggregation, and reactive screen state.",
+      "keywords": ["ui", "screen", "navigation", "binding", "reactive", "modal", "layer", "view"],
+      "packages": ["gf.standard.ui", "gf.standard.ui.navigation", "gf.standard.ui.state"],
+      "primary_classes": ["GFUIUtility", "GFUIRouterUtility", "GFUIRouteOperation", "GFUIRouteResult", "GFUINavigationTarget", "GFUILoadingUtility", "GFUIBadgeUtility", "GFReactiveStateStore"],
+      "recipes": ["ui-screen-flow", "ui-route-operation"],
+      "boundary": "GF owns navigation and binding mechanics; projects own visual hierarchy, copy, and product flows."
+    },
+    {
+      "id": "ui-scalability",
+      "title": "Scalable and virtualized UI collections",
+      "summary": "Bounded virtual-list materialization, stable item identity and focus, transactional table predicates, repeater binding, and large collection presentation.",
+      "keywords": ["virtual list", "virtualized list", "large list", "recycled rows", "recycler", "table predicate", "structured filter", "repeater", "repeater binding", "focus model", "focus projection", "windowed ui", "scroll performance"],
+      "packages": ["gf.standard.ui", "gf.standard.ui.state"],
+      "primary_classes": ["GFVirtualListModel", "GFVirtualListBinder", "GFVirtualListFocusModel", "GFTableDataView", "GFTableRowPredicate", "GFRepeaterBinder"],
+      "required_api_members": [
+        {
+          "class_name": "GFVirtualListBinder",
+          "members": ["bind", "sync_now", "invalidate_items"]
+        }
+      ],
+      "recipes": ["scalable-ui-collection"],
+      "boundary": "GF owns bounded visible windows, recycler lifecycle, focus projection, and transactional predicate execution; projects own authoritative data and identity, domain predicate construction, row visuals, input, accessibility, and product semantics."
+    },
+    {
+      "id": "audio",
+      "title": "Audio playback and backend adaptation",
+      "summary": "Audio clips, typed playback regions and loop points, banks, events, pooled emitters, buses, beat clocks, and optional middleware backends.",
+      "keywords": ["audio", "music", "sfx", "playback region", "loop point", "bank", "event", "mixer", "middleware", "beat"],
+      "packages": ["gf.standard.audio"],
+      "primary_classes": ["GFAudioUtility", "GFAudioPlaybackRegion", "GFAudioPlaybackRegionResult", "GFAudioBackend", "GFAudioEvent", "GFAudioBank", "GFAudioEmitterHandle"],
+      "recipes": ["provider-backend"],
+      "boundary": "GF accepts only playback regions that the selected stream or backend can express exactly and never simulates bounded ends by polling. Middleware SDK calls belong in a backend adapter; projects own event naming and mix policy."
+    },
+    {
+      "id": "render-feedback",
+      "title": "Render preparation and multimodal feedback",
+      "summary": "Shader parameters, render warmup, screen transitions, haptics, and shake mechanisms for project-owned visual and tactile feedback.",
+      "keywords": ["shader", "shader parameter", "render warmup", "transition", "screen transition", "visual feedback", "haptic", "haptic feedback", "vibration", "shake", "camera shake", "reduced motion"],
+      "packages": ["gf.standard.display", "gf.standard.assets", "gf.extension.feedback"],
+      "primary_classes": ["GFShaderParameterUtility", "GFRenderWarmupUtility", "GFScreenTransitionUtility", "GFHapticUtility", "GFShakeUtility"],
+      "recipes": ["render-feedback-orchestration", "periodic-environment-presentation"],
+      "boundary": "GF owns reusable parameter application, warmup, transition, haptic, and shake lifecycles; projects own effect meaning, timing, budgets, art direction, accessibility policy, and static fallbacks."
+    },
+    {
+      "id": "state-flow",
+      "title": "State machines and flow orchestration",
+      "summary": "Node and resource state machines, flow graphs, action queues, behavior trees, and decision mechanisms.",
+      "keywords": ["state", "fsm", "flow", "graph", "action queue", "behavior tree", "sequence", "orchestration", "decision", "environment query", "candidate scoring"],
+      "packages": ["gf.standard.state_machine", "gf.extension.flow", "gf.extension.action_queue", "gf.extension.behavior_tree", "gf.extension.decision"],
+      "primary_classes": ["GFNodeStateMachine", "GFFlowRunner", "GFFlowGraph", "GFActionQueueSystem", "GFBehaviorTree", "GFDecisionSet"],
+      "recipes": ["state-or-flow", "environment-query-composition"],
+      "boundary": "Select one mechanism by state ownership and observability; do not layer several orchestrators without a distinct responsibility."
+    },
+    {
+      "id": "command-history",
+      "title": "Undo, redo, and command history",
+      "summary": "Undoable commands, bounded undo and redo stacks, snapshots, serialization, restoration, and failure-aware synchronous or asynchronous history transitions.",
+      "keywords": ["command history", "undo", "redo", "undoable command", "history stack", "snapshot", "serialize history", "reversible operation", "failed undo", "failed redo", "terminal result", "failure-aware transition"],
+      "packages": ["gf.standard.base", "gf.standard.storage"],
+      "primary_classes": ["GFUndoableCommand", "GFCommandHistoryUtility"],
+      "required_api_members": [
+        {
+          "class_name": "GFUndoableCommand",
+          "members": ["is_undo_successful", "is_redo_successful"]
+        }
+      ],
+      "recipes": ["undoable-command-history"],
+      "boundary": "GF owns bounded history stacks, invocation ordering, signal-completion waits, terminal-success hooks, and atomic cursor preservation when a transition fails; projects own command semantics, terminal-success policy, snapshot schemas, domain preconditions, restore atomicity, persistence policy, and business validation."
+    },
+    {
+      "id": "runtime-performance",
+      "title": "Bounded runtime work and object reuse",
+      "summary": "Explicit execution budgets and reusable object pools for keeping analysis, effects, and other bursty runtime work bounded.",
+      "keywords": ["execution budget", "time budget", "node budget", "object pool", "pooling", "object reuse", "performance", "frame budget", "bounded work", "incremental work"],
+      "packages": ["gf.standard.base"],
+      "primary_classes": ["GFExecutionBudget", "GFObjectPoolUtility"],
+      "recipes": ["bounded-runtime-work"],
+      "boundary": "GF supplies explicit budget checks and reusable pool lifecycle mechanics; projects must profile first and own capacity, frame priority, exhaustion behavior, reset semantics, and authoritative domain identity."
+    },
+    {
+      "id": "data-batch",
+      "title": "Typed numeric batch publication",
+      "summary": "Bounded Int32 and Int64 column schemas, explicit copy or cooperative transfer publication, gathered subsets, and retained read snapshots.",
+      "keywords": ["data batch", "typed batch", "column", "packed array", "snapshot", "publication", "gather", "numeric", "structure of arrays", "soa"],
+      "packages": ["gf.extension.data_batch"],
+      "primary_classes": ["GFDataBatchSchema", "GFDataBatchPublication", "GFDataBatchSnapshot"],
+      "recipes": ["typed-batch-publication"],
+      "boundary": "GF owns typed column validation and atomic publication under a bounded current-plus-pending PackedArray payload budget. Projects own field meaning, producer generations, revisions, threading, historical snapshot retention, and every alias retired after successful transfer. Borrowed columns are cooperative read-only views, not enforced immutable arrays; there is no ECS, global World, native move guarantee, pool, or lease."
+    },
+    {
+      "id": "diagnostics",
+      "title": "Diagnostics, logs, support, and operations",
+      "summary": "Structured logs, bounded lazy diagnostic providers, headless health evidence, operation timelines, session traces, debug surfaces, support reports, and build metadata.",
+      "keywords": ["diagnostics", "lazy", "provider", "headless", "health probe", "liveness", "readiness", "session trace", "log", "debug", "support report", "operation", "metrics", "build info", "console", "environment query", "physics backend"],
+      "packages": ["gf.standard.diagnostics", "gf.standard.debug"],
+      "primary_classes": ["GFDiagnosticsUtility", "GFDiagnosticSnapshotProvider", "GFDiagnosticProviderResult", "GFSessionTraceUtility", "GFSessionTraceRecipe", "GFOperationDiagnosticsUtility", "GFSupportReportUtility"],
+      "recipes": ["diagnostic-contribution", "headless-health-probe", "session-trace", "feedback-candidate", "physics-backend-adapter", "environment-query-composition"],
+      "boundary": "Collect the minimum needed data, bound all histories, and require explicit consent for precise or private diagnostics."
+    },
+    {
+      "id": "runtime-agent-environment",
+      "title": "Runtime Agent endpoint environment",
+      "summary": "Default-closed, transport-neutral runtime endpoints with strict JSON schemas, exact short-lived grants, replay and rate controls, policy checks, bounded responses, and payload-free audit.",
+      "keywords": ["runtime agent", "automation", "endpoint", "session", "grant", "bearer token", "replay", "rate limit", "policy", "audit"],
+      "packages": ["gf.standard.agent_environment"],
+      "primary_classes": ["GFRuntimeAgentEnvironment"],
+      "recipes": ["runtime-agent-endpoint"],
+      "boundary": "GF protects untrusted request data entering trusted synchronous handlers. Create the environment on its long-lived owner thread, marshal every transport call back to that thread, and call invalidate_policy_context before mutating registry, provider, or external policy state. Projects still own pre-decode body limits, transport authentication and throttling, user approval, business authorization, side-effect rollback, and process isolation."
+    },
+    {
+      "id": "determinism",
+      "title": "Deterministic data and simulation primitives",
+      "summary": "Fixed random sequences, canonical Variant serialization, seeds, tick histories, and explicit deterministic scopes.",
+      "keywords": ["deterministic", "lockstep", "replay", "seed", "random", "canonical", "tick", "rollback"],
+      "packages": ["gf.standard.deterministic"],
+      "primary_classes": ["GFDeterministicRandom", "GFDeterministicVariantSerializer", "GFSeedUtility"],
+      "recipes": ["deterministic-scope"],
+      "boundary": "Declare the deterministic scope and numeric contract; do not assume all Godot values or physics are cross-platform deterministic."
+    },
+    {
+      "id": "network",
+      "title": "Network transport and contracts",
+      "summary": "Replaceable byte transports, adoptable MultiplayerPeer bridges, typed lobby operations, transport metrics, snapshots, histories, and bounded authoritative synchronization with optional prediction correction.",
+      "keywords": ["network", "multiplayer", "transport", "rpc", "snapshot", "authority", "prediction", "rollback", "synchronization", "lobby", "steam", "server", "physics backend"],
+      "packages": ["gf.extension.network"],
+      "primary_classes": ["GFNetworkBackend", "GFMultiplayerPeerNetworkBackend", "GFENetNetworkBackend", "GFNetworkLobbyService", "GFNetworkTransportMetrics", "GFNetworkContract", "GFNetworkUtility", "GFNetworkHistoryBuffer", "GFNetworkSyncCoordinator", "GFNetworkSimulationAdapter", "GFNetworkInputFrame"],
+      "recipes": ["network-backend-adapter", "network-sync-coordinator", "headless-health-probe", "platform-lobby-adapter", "physics-backend-adapter"],
+      "boundary": "GF can coordinate a bounded full-snapshot authority flow, but the project chooses trusted authority identity, entity control, state and input schemas, business conflict policy, matchmaking, lobby policy, and provider identity."
+    },
+    {
+      "id": "platform-adapters",
+      "title": "Platform and SDK adapters",
+      "summary": "Contract-described project-owned translation boundaries for identity, lobby, activation intents, storage, achievements, social, lifecycle, payment, and other provider capabilities.",
+      "keywords": ["steam", "wechat", "epic", "console", "sdk", "adapter", "identity", "achievement", "leaderboard", "payment", "offline sync"],
+      "packages": ["gf.kernel", "gf.standard.platform", "gf.standard.storage", "gf.extension.network"],
+      "primary_classes": ["GFPlatformAdapter", "GFPlatformContractDescriptor", "GFPlatformAdapterConformance", "GFStorageBackend", "GFNetworkLobbyBackend"],
+      "recipes": ["platform-lobby-adapter", "platform-storage-adapter", "provider-backend", "achievement-composition"],
+      "boundary": "Provider code is a separate adapter. Only stable provider-neutral contracts are candidates for GF."
+    },
+    {
+      "id": "domain-components",
+      "title": "Reusable domain components",
+      "summary": "Generic domain primitives, including versioned quest definitions, explicit metric and completion policies, and atomic event-free quest state restoration.",
+      "keywords": ["inventory", "attributes", "equipment", "quest", "achievement", "progress", "level", "combat", "turn based", "interaction", "rpg"],
+      "packages": ["gf.extension.domain", "gf.extension.interaction", "gf.extension.combat", "gf.extension.turn_based"],
+      "primary_classes": ["GFInventoryModel", "GFAttributeSet", "GFQuestDefinition", "GFQuestState", "GFQuestUtility", "GFInteractionFlow", "GFTurnFlowSystem"],
+      "recipes": ["domain-component", "achievement-composition"],
+      "boundary": "GF components store generic state and mechanisms; game economy, rewards, balance, and content semantics remain project code."
+    },
+    {
+      "id": "dialogue",
+      "title": "Dialogue resources and execution",
+      "summary": "Provider-neutral dialogue resources, conditions, mutations, responses, runners, and strict text compilation.",
+      "keywords": ["dialogue", "conversation", "choice", "narrative", "text compiler", "localization"],
+      "packages": ["gf.extension.dialogue", "gf.tool.dialogue_text"],
+      "primary_classes": ["GFDialogueResource", "GFDialogueRunner", "GFDialogueContext", "GFDialogueTextCompiler"],
+      "recipes": ["dialogue-pipeline"],
+      "boundary": "GF does not define character databases, quest side effects, localization storage, UI, or a project-specific script language."
+    },
+    {
+      "id": "spatial-physics",
+      "title": "Spatial math and physics mechanisms",
+      "summary": "Grid/path math, bounded grid visibility, spatial queries, policy-driven bounded 2D canvas orchestration, camera mechanisms, hit detection, buoyancy sampling, and physics-independent policies.",
+      "keywords": ["spatial", "grid", "path", "grid path", "path preview", "grid path preview", "pathfinding", "field of view", "fov", "visibility", "canvas", "input policy", "gesture arbitration", "parent scroll", "selection", "placement", "physics", "physics backend", "determinism", "environment query", "candidate scoring", "camera", "hitbox", "buoyancy", "2d", "3d"],
+      "packages": ["gf.standard.spatial", "gf.standard.spatial.canvas", "gf.extension.physics", "gf.extension.camera", "gf.extension.combat"],
+      "primary_classes": ["GFSpatialQueryIndex2D", "GFSpatialQueryIndex3D", "GFPhysicsQueryUtility", "GFGridPathMath2D", "GFGridVisibilityMath2D", "GFGraphPathSearchState", "GFSpatialCanvas2D", "GFSpatialCanvasInputPolicy", "GFBuoyancyField3D", "GFCameraOrbitRig3D", "GFHitBox2D"],
+      "required_api_members": [
+        {
+          "class_name": "GFGridVisibilityMath2D",
+          "members": ["compute_fov"]
+        },
+        {
+          "class_name": "GFSpatialCanvasInputPolicy",
+          "members": ["validate_policy", "duplicate_policy"]
+        }
+      ],
+      "recipes": ["spatial-policy", "asset-catalog-spatial-placement", "physics-backend-adapter", "environment-query-composition"],
+      "boundary": "GFSpatialCanvas2D orchestrates view, validated input routing, selection, and placement operation records only; projects own action naming, TileMap or scene mutation, business legality, persistence, UGC, collision layers, world semantics, authority, and force application policy."
+    },
+    {
+      "id": "project-tooling",
+      "title": "Project layout and authoring tools",
+      "summary": "Optional read-only project layout analysis, explanation, impact simulation, planning, bounded portable-safe profile evaluation, data compilers, editor contributions, and CI validation.",
+      "keywords": ["project layout", "analyzer", "planner", "impact", "read-only", "editor", "tool", "validation", "ci", "authoring"],
+      "packages": ["gf.tool.project_layout", "gf.tool.config_pipeline", "gf.tool.dialogue_text"],
+      "primary_classes": ["GFProjectLayoutAnalyzer", "GFProjectLayoutPlanner", "GFProjectLayoutDock", "GFConfigPipeline", "GFDialogueTextCompiler"],
+      "recipes": ["project-feature", "config-pipeline"],
+      "boundary": "Tools are optional and profile-driven; Project Layout only scans, explains, simulates impact, and produces reviewable plans, never applies project changes or turns one game's directory into a GF runtime requirement. Project profile inventories, audit work, diagnostics, and portable_safe_v1 regexes have non-configurable fail-closed limits shared by their canonical contract."
+    }
+  ]
+}

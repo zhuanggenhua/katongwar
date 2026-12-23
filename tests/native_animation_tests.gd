@@ -77,11 +77,15 @@ func run() -> void:
     actor._play_native(&"Idle")
     actor.strike_ready.connect(observe_strike)
     actor.begin_attack(battle.regiments[4].soldiers[0],10,false)
-    actor.step_visual(0.9)
+    var remaining := actor.attack_time
+    var recovery := actor.cooldown
+    actor.step_visual(2.0)
+    verify(actor.attack_time == remaining and actor.cooldown == recovery and event_count == 0, "visual-only refresh cannot advance combat")
+    actor.step_battle(0.9)
     verify(event_count==0,"no damage during anticipation")
-    actor.step_visual(0.15)
+    actor.step_battle(0.15)
     verify(event_count==1,"source hit event delivered at contact")
-    actor.step_visual(0.8)
+    actor.step_battle(0.8)
     verify(event_count==1,"one hit event per attack cycle")
     var pose_time: float = actor.animation.current_animation_position
     for i: int in range(3):await process_frame

@@ -1,0 +1,240 @@
+{
+  "requests": [
+    {
+      "part": "hair",
+      "input": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-fan-parts-20261210/original-hair-023.png",
+      "prompt": "用图1的画风画图2的独立发片，发型和刘海方向照图2，保留图1头部占位，透明底。",
+      "pass": 1,
+      "ref": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-native-reference-20261210/rrb450_00-native.png",
+      "output": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-670bf957-f0c0-4c6a-93ce-7abc3e529910.png"
+    },
+    {
+      "part": "clothes",
+      "input": "C:/Users/Administrator/AppData/Local/Temp/forest-clothes-redo-20261210/015_GrayBlack.png",
+      "prompt": "用图1的画风和矮宽衣片比例，画图2的独立胸衣，领口、三道红系带、红边短裙照图2。不含身体、手臂和披风，透明底。",
+      "pass": 1,
+      "ref": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-native-reference-20261210/rrb450_00-native.png",
+      "output": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-f77b4f2b-2e8f-46a8-b859-aa203bdd5a6d.png"
+    },
+    {
+      "part": "cape",
+      "input": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-parts-r3-20261210/clothes-original-white-8x.png",
+      "prompt": "用图1的画风画图2的红披风，只出独立后披风，粗黑描边，不含身体和前襟，透明底。",
+      "pass": 1,
+      "ref": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-native-reference-20261210/rrb450_00-native.png",
+      "output": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-21afb51b-16ec-4efe-88c2-493e86c3afd7.png"
+    },
+    {
+      "part": "weapon",
+      "input": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-parts-r3-20261210/weapon-original-white-8x.png",
+      "prompt": "用图1的画风画图2的独立枪镰，完整水平放置，镰头在右向下，不含手掌，透明底。",
+      "pass": 1,
+      "ref": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-native-reference-20261210/rrb450_00-native.png",
+      "output": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-55b3fe93-5468-433f-a9d3-8603a8400749.png"
+    },
+    {
+      "part": "hair",
+      "input": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-fan-parts-20261210/original-hair-023.png",
+      "prompt": "用图1的画风画图2的黑棕短发与红色发尾，偏侧刘海照图2，透明底。",
+      "pass": 2,
+      "ref": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-native-reference-20261210/rrb450_00-native.png",
+      "output": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-326b77df-b0a6-48fc-924c-1fb408253dbf.png"
+    },
+    {
+      "part": "clothes",
+      "input": "C:/Users/Administrator/AppData/Local/Temp/forest-clothes-redo-20261210/015_GrayBlack.png",
+      "prompt": "以图1的矮宽衣片为底，换成图2的黑色红系带上衣和红边裙摆。躯干段等宽，裙摆向外展开，不含手臂、披风和人体，透明底。",
+      "pass": 2,
+      "ref": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-native-reference-20261210/rrb450_00-native.png",
+      "output": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-6fdb91e1-c725-4947-9dcc-9b9be8ae9fd9.png"
+    },
+    {
+      "part": "cape",
+      "input": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-parts-r3-20261210/clothes-original-white-8x.png",
+      "prompt": "用图1的画风画图2的独立红披风。实色红布、清晰黑描边，透明底，无光晕、投影和雾。",
+      "pass": 2,
+      "ref": "C:/Users/Administrator/AppData/Local/Temp/forest-ruby-native-reference-20261210/rrb450_00-native.png",
+      "output": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-f0e68cd1-46ed-439f-8f9b-478d3592046d.png"
+    }
+  ],
+  "selected": {
+    "hair": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-326b77df-b0a6-48fc-924c-1fb408253dbf.png",
+    "clothes": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-6fdb91e1-c725-4947-9dcc-9b9be8ae9fd9.png",
+    "cape": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-f0e68cd1-46ed-439f-8f9b-478d3592046d.png",
+    "weapon": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-55b3fe93-5468-433f-a9d3-8603a8400749.png"
+  },
+  "fit": {
+    "hair": {
+      "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-326b77df-b0a6-48fc-924c-1fb408253dbf.png",
+      "sourceAlphaBox": [
+        133,
+        149,
+        1077,
+        1040
+      ],
+      "uniformScale": 0.0847457627118644,
+      "logicalSize": [
+        80,
+        76
+      ],
+      "canvas": [
+        120,
+        120
+      ],
+      "translation": [
+        20,
+        20
+      ]
+    },
+    "clothes": {
+      "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-6fdb91e1-c725-4947-9dcc-9b9be8ae9fd9.png",
+      "sourceAlphaBox": [
+        172,
+        149,
+        1118,
+        1035
+      ],
+      "uniformScale": 0.06765327695560254,
+      "logicalSize": [
+        64,
+        60
+      ],
+      "canvas": [
+        128,
+        100
+      ],
+      "translation": [
+        32,
+        13
+      ]
+    },
+    "cape": {
+      "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-f0e68cd1-46ed-439f-8f9b-478d3592046d.png",
+      "sourceAlphaBox": [
+        133,
+        124,
+        1403,
+        904
+      ],
+      "uniformScale": 0.06666666666666667,
+      "logicalSize": [
+        85,
+        52
+      ],
+      "canvas": [
+        160,
+        100
+      ],
+      "translation": [
+        26,
+        19
+      ]
+    },
+    "weapon": {
+      "source": "E:\\zhanggenhua\\codex\\generated_images\\01a239b0-b967-7fe0-b973-e1e1e00dd0a0\\exec-55b3fe93-5468-433f-a9d3-8603a8400749.png",
+      "sourceAlphaBox": [
+        69,
+        10,
+        2105,
+        714
+      ],
+      "uniformScale": 0.09086444007858546,
+      "logicalSize": [
+        185,
+        64
+      ],
+      "canvas": [
+        185,
+        64
+      ],
+      "translation": [
+        0,
+        0
+      ]
+    }
+  },
+  "status": "角色工作台同人分件试装",
+  "method": "内置image_gen图生图；每次原版对应部件定画风，rrb450_00定露比形象",
+  "previewAdjustment": {
+    "prompt": "只把图1的三道红系带集中下移到腰带正上方，三道都清楚可见。其余轮廓、腰带、裙摆、配色和描边保持原样，透明底。",
+    "input": "用户已选clothes-raw.png生成成品，直接微调",
+    "output": "exec-23300058-5ed0-45e4-ba75-6ae4c2b65186.png",
+    "clothesFit": {
+      "bounds": [
+        175,
+        148,
+        1115,
+        1034
+      ],
+      "scale": 0.06808510638297872,
+      "size": [
+        64,
+        60
+      ],
+      "position": [
+        32,
+        13
+      ]
+    },
+    "hairFitDelta": [
+      -2,
+      0
+    ]
+  },
+  "initialStaticReview": {
+    "knownLimits": [
+      "静态回装，尚未在Godot工作台接入与检查动画",
+      "头发覆盖上方衣领及一部分红系带",
+      "武器保留为独立部件，握点尚未验证"
+    ],
+    "independentReview": {
+      "status": "静态形象候选可交付",
+      "identity": "单侧斜刘海、黑棕红尾、三系带源件、红边褶裙、红披风、完整独立枪镰",
+      "issues": [
+        "右额内侧细发际缝",
+        "回装后上方两道系带被头部遮住",
+        "配准画布与原模板不同，需要配置映射，不能直接覆盖原图",
+        "武器握点和动作遮挡未验证"
+      ]
+    }
+  },
+  "approvedBaseline": "用户选定第一版，第二版未采用",
+  "currentAdjustment": {
+    "node": "Clothes",
+    "position": [
+      0,
+      2
+    ],
+    "purpose": "头下红系带间距微调",
+    "textureChanges": false
+  },
+  "currentScope": {
+    "idle": "原Idle骨骼采样",
+    "move": "原Walk骨骼采样",
+    "fold_to_rifle": "实际Crescent Rose.fbx / Take 001源4–10秒切片：真实父子层级与关键帧转为2D投影网格，后杆平移/后柄旋转/EdgeEnd双连续形变；适配为0.65秒动作＋0.15秒末停。正式场景与Animation为持久真相，详细来源和材质继承见mechanism_from_fbx.json；等待正式预览入口验收。",
+    "combatIntegrated": false
+  },
+  "hairRegistrationFix": {
+    "node": "Actors/Hero/BoneSweep/Skeleton2D/Hips/Chest/Head/Hair",
+    "before": [
+      2.5,
+      -2.5
+    ],
+    "after": [
+      1.5,
+      -1.5
+    ],
+    "purpose": "闭合右额发际线与原Face之间漏背景的接缝",
+    "textureChanges": false,
+    "fixedParts": [
+      "Face",
+      "Eyes",
+      "Body"
+    ],
+    "v2ComparisonPosition": [
+      2.5,
+      -2.5
+    ],
+    "verification": "实际Godot完整帧同相位核对：待机111、移动41、收纳49；纹理、原Face/Eyes/Body与原动作未改。正式工作台17:56版本实际复查待机56/111与移动15/41：右额接缝无背景漏出，眉眼可读；第二版对照保持原安装位置。"
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godot 视觉验收"
+  short_description: "后台采集完整游戏视口，对比相同机位并核验精灵落脚和画面变化"
+  default_prompt: "使用 $godot-visual-validation 完成Godot 视觉验收并用实测验证。"

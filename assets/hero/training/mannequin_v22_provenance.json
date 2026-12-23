@@ -1,0 +1,144 @@
+{
+  "method": "Built-in ImageGen, independent sprite generation for each original slot",
+  "reference": {
+    "file": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0/exec-778f91b1-b303-4109-8463-fdf811dbef6b.png",
+    "role": "User selected concept 1 for straw structure and silhouette"
+  },
+  "inputOrder": [
+    "Actual original texture from its atlas region",
+    "User selected concept 1"
+  ],
+  "exportMethod": "Godot Image alpha crop, uniform resize, original slot canvas; the two eye islands each align to the corresponding original alpha center.",
+  "parts": {
+    "head": {
+      "source": "res://assets/character_maker/atlas/a3c60b394d099132f99cf9a5d2fffdc0.tres",
+      "atlasRegion": [
+        114,
+        292,
+        67,
+        52
+      ],
+      "prompt": "图1只改头。按图2画少量宽稻草束，外描边贴着草尖和侧边起伏走。保留原占位，脸留空，透明底。",
+      "generated": "exec-b8988876-5d4b-46df-b5af-4896a985843d.png",
+      "fit": {
+        "canvas": [
+          67,
+          52
+        ],
+        "offset": [
+          2,
+          2
+        ],
+        "size": [
+          63,
+          49
+        ],
+        "sourceCrop": [
+          301,
+          176,
+          1096,
+          794
+        ]
+      },
+      "output": "mannequin_head_straw_v22.png",
+      "sha256": "a4e63ac103be340dbe482c2c44726238dca7adb5f773171e08f09e055806c73c"
+    },
+    "eye": {
+      "source": "res://assets/character_maker/atlas/09cf39682f8d3eec07fd4665226355a5.tres",
+      "atlasRegion": [
+        325,
+        292,
+        55,
+        32
+      ],
+      "prompt": "Transparent EYE ATTACHMENT only. Exactly two isolated flat dark-brown sewn-button eyes, left slightly larger, separated by clear empty space. Image 1 is the eye slot; image 2 supplies the cartoon style. Output only the two small buttons, no head, mask or straw.",
+      "generated": "exec-e8b9246f-8c3a-4a82-8c60-3f20be9d76c0.png",
+      "rejected": "exec-bcd250b2-3287-4882-900f-4f303cc22b54.png: full character, not a separate attachment",
+      "fit": {
+        "canvas": [
+          55,
+          32
+        ],
+        "parts": [
+          {
+            "alphaCenter": [
+              19.029586315155,
+              18.0022344589233
+            ],
+            "offset": [
+              13,
+              12
+            ],
+            "size": [
+              12,
+              12
+            ],
+            "sourceCrop": [
+              489,
+              146,
+              929,
+              594
+            ]
+          },
+          {
+            "alphaCenter": [
+              36.0077700614929,
+              18.0139570236206
+            ],
+            "offset": [
+              31,
+              13
+            ],
+            "size": [
+              10,
+              10
+            ],
+            "sourceCrop": [
+              1294,
+              194,
+              1669,
+              572
+            ]
+          }
+        ]
+      },
+      "output": "mannequin_eye_straw_v22.png",
+      "sha256": "5b450d4db4ba167a85158deb0f07600414049e811a4c3ab330ee1e4a5d199c11"
+    },
+    "body": {
+      "source": "res://assets/character_maker/atlas/c60d8c7670bd94516400646cdfac1020.tres",
+      "atlasRegion": [
+        185,
+        292,
+        44,
+        48
+      ],
+      "prompt": "Transparent BODY ATTACHMENT only: the compact golden straw torso from image 2, with a thin tan neck tie and waist tie. Match the footprint and black line weight of the small body sprite in image 1. One colored isolated torso, no head, arms or equipment.",
+      "generated": "exec-6b82ccc1-512a-44c7-a9c7-37c795631ec4.png",
+      "rejected": "exec-e044edab-1db6-4f55-961f-c6fa5eaf14f2.png: imported the stock body silhouette as a head and output grayscale",
+      "fit": {
+        "canvas": [
+          44,
+          48
+        ],
+        "offset": [
+          4,
+          5
+        ],
+        "size": [
+          37,
+          42
+        ],
+        "sourceCrop": [
+          392,
+          516,
+          803,
+          985
+        ]
+      },
+      "output": "mannequin_body_straw_v22.png",
+      "sha256": "7c55e838f7a877ecf2045ca02fecea2c3ae30265c210875d11a7323d0252a6c6"
+    }
+  },
+  "generatedDirectory": "E:/zhanggenhua/codex/generated_images/01a239b0-b967-7fe0-b973-e1e1e00dd0a0"
+}

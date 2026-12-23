@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-11",
+  "entry": "game-vfx",
+  "internalModules": [
+    "reference-search",
+    "realtime-vfx",
+    "flipbook",
+    "pixelfx",
+    "review"
+  ],
+  "thirdPartyOriginals": {
+    "rng-vfx/LICENSE": "a6f7a467ecb554eb6166682c4c86a49274d1e87a1d959dbbce46bf0c1de631f0",
+    "rng-vfx/ORIGINAL-SKILL.md": "63716406841f0460e940d0a09076aea17bb904a495e6e3020eb42840ba16aa79",
+    "rng-vfx/references/brightness.md": "3e9caec9cbaf065cb7a1375af09b516241bdd66e987d32cfba56cbbfb1395255",
+    "rng-vfx/references/craft.md": "8a9db622f1f0977a8f6d134571798e6e07d983fc11be3c5dfeb02778a38fdc82",
+    "rng-vfx/references/elements.md": "16bca709b345708898c39db909a9aceb6a8b4302c8978a267d0d3322855e8dd4",
+    "rng-vfx/references/motion.md": "3b61f6e4230ddd1148c3acb4bda9ef884fb807980f8c4ea954991de0438ab6dd",
+    "rng-vfx/references/physics.md": "4df6143a6fc821206da278cf31a19a67ef3eb7a33ce142a0cabf0dffed4b21ac",
+    "rng-vfx/scripts/capture_strip.py": "fabb36fe91c2e4c5f6a2bd419f2dbc0dd6186e11bc025ab53f149fa5eda668dc",
+    "rng-vfx/references/engines/threejs.md": "8e3add8009426edd08704e457055188ce615159cb3c4c3aadc9e79f41c51b7f0",
+    "rng-vfx/references/engines/unity.md": "b20a960efea464955e2f04d4a65ff18b72e43dca29459f62584d5cd937984085",
+    "rng-vfx/references/engines/unreal.md": "aa7f1613a81c1f8c199ad7b7d0dbc4e2cc770065fafc15838041179c7297b5cd",
+    "rng-vfx/references/styles/anime.md": "8a2d6b9d8103b4c82d81db5be354dfe7fa422c1d69f5655cd34128cf6f21f2a1",
+    "rng-vfx/references/styles/dark-fantasy.md": "0a3f23154ba34987d177fc1580a37b3a1cff1d59eabc728439f4e409ddb01d1c",
+    "rng-vfx/references/styles/pixel.md": "0171e956d4e2bb7ea624eba8eb992bd6bea017b72a73a075026d001fedbb956d",
+    "rng-vfx/references/styles/realism.md": "7ae2ca74a0bc9f4fcc1018239804f8dda439dc2a5a74ee24963b04b4b408830f",
+    "rng-vfx/references/styles/stylized.md": "7793c2c58a06bc00e7138db7923db96720c276a47271b4c18941d69acbeb866f",
+    "rng-vfx/references/styles/toon.md": "59bf56fe889d5f8c7ddf3638796fe97e99a00579ba024a538eabc00bedfbd578",
+    "pixelfx/LICENSE": "553c30b19cb6dc6f717885e3f1c96ce905085399f82645a2ab14a7671a3eb48f",
+    "pixelfx/NOTICE.md": "2f55a853d19896ca41af3d35a47324ec51c1a07a23d90266b0691f2564d89716",
+    "pixelfx/ORIGINAL-SKILL.md": "73afb532e4a56101fa476b6be7eeff312aedae5bd8616c6db1501babed65bab6"
+  },
+  "ownedImports": {
+    "game-art-reference-search/SKILL.md": "c0ecb46abf45ddd16f4c0e25c15228b3ccef7263ca0b03064193a1790c825e58",
+    "game-art-reference-search/agents/openai.yaml": "ca436bbc2392a8081fbbd4240bf84b5e12d1fa76a599d39bacf0324d4e4e8cc6",
+    "game-art-reference-search/references/browser-connection.md": "acf009cdde3d4e1cf3a1920629ac61347b5ebeba0cb406bc601a3851388e8662",
+    "game-art-reference-search/references/workflow.md": "18e3fc00cd8377bf0195e1f8376bbfe9a4ec96c25e215c4fe84d5fd53a7c1d3e",
+    "game-art-reference-search/scripts/collect_reference_images.py": "e8658bfc16e6f04a4aaec5704701c232ff5f6af1ece78a15f3dde68061e34462",
+    "vfx-flipbook/SKILL.md": "20c8fc04e932260bb38c96727402f112d40cd6fd8022de09207b131d65fd8bd1",
+    "vfx-flipbook/scripts/slice_sheet.py": "e73c7711fba3219b04491092bfdcb759e57cf8b404a5bd2e5e87590217909edd"
+  },
+  "contentOptimization": {
+    "date": "2026-12-11",
+    "ownedWorkflowRewritten": [
+      "SKILL.md",
+      "references/3d-to-2d.md",
+      "references/ability-workflow.md",
+      "references/flipbook-production.md",
+      "references/generated-flipbook.md",
+      "references/optional-workflows.md",
+      "references/pixelfx-production.md",
+      "references/project-profile.md",
+      "references/realtime-production.md",
+      "references/reference-search.md",
+      "references/reference-search/browser-connection.md",
+      "references/reference-search/workflow.md",
+      "references/reference-selection.md",
+      "references/visual-review-gate.md"
+    ],
+    "thirdPartyOriginalsModified": false,
+    "note": "Production flow synthesized and deduplicated; project profile isolated; original upstream snapshots remain reference only."
+  },
+  "cinematicInsert": {
+    "date": "2026-12-11",
+    "module": "references/cinematic-insert.md",
+    "type": "owned synthesis; no external service installed or invoked",
+    "sources": [
+      "https://github.com/cajias/agentic-video-skills/blob/master/plugins/cinematic-director/skills/cinematic-director/SKILL.md",
+      "https://github.com/ChromaBlend/higgsfield-seedance-skills/blob/main/skills/08-anime-action/SKILL.md"
+    ],
+    "validatedCase": "121 whole source chain restored using generated identity textures, optical material motion and exposure; older eyelid-only local pass does not validate source effect coverage",
+    "revision": "Correct missing effect chain before optional eyelid animation; role-specific source coverage and material motion are separate from actor action"
+  }
+}

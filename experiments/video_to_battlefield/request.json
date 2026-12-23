@@ -1,0 +1,97 @@
+{
+  "recorded_on": "2026-12-05",
+  "upstream": "https://github.com/lovisdotio/video-to-game",
+  "upstream_commit": "d1a24fd8a47576ec4b3c36388b30deda0631def9",
+  "service": "Muse，Codex 内置 Browser",
+  "thread_url": "https://muse.ai/thread/fee24601-23e3-44af-8073-51790a5c0f6d",
+  "tool_reported_by_service": "media.generate_video",
+  "actual_model_name": null,
+  "actual_cost": null,
+  "inputs_in_upload_order": [
+    {
+      "path": "references/battlefield/legatus_4.png",
+      "role": "战场空间、纵深、投影",
+      "sha256": "ab1c13dcc83b29ab8280d368d343435fb0e31dde1ed9fcd16ff1cc837cfb7516"
+    },
+    {
+      "path": "assets/world/Tree_03_Green.png",
+      "role": "原厂平涂、配色和轮廓画风",
+      "sha256": "4e7eb211774527bbb71bd8a2154ae12db3959a83853a6c6db5b2f5b63d2629d3"
+    }
+  ],
+  "trials": [
+    {
+      "id": "terrain_pass_01",
+      "prompt": "请实际调用原生视频生成工具，返回一条可下载的「2D战场场景试验」MP4。第一张只参考战场地形、纵深和斜俯视投影，第二张是原厂画风，统一用它的简洁平涂色块与轮廓。展示完整拟建战场，镜头以恒定比例和投影平移浏览，不只展示交战近景；地物在世界中固定，不随镜头变形或增减。去掉参考中的人物、尸体、箭矢和UI。视频用于逐帧分析后在Godot搭建地形。用工具原生时长，直接返回原生视频，不用静图拼接或代码平移替代视频生成。",
+      "original_filename": "media-generation-2d-0-304b965c-93dd-4a18-926b-d972aedf7cd8.mp4",
+      "path": "references/battlefield/muse/20261205_terrain_pass_01.mp4",
+      "sha256": "dc8a36ac99743cf9df975e285233194f4a5fd20bcae5a4ac766aeecadb9d5123",
+      "bytes": 32179877,
+      "width": 1248,
+      "height": 704,
+      "fps": 24,
+      "frames": 240,
+      "duration_seconds": 10,
+      "audio": "AAC",
+      "accepted": false,
+      "reason": "密集林间小路偏离开阔会战；画风偏向细碎手绘纹理；全图范围和固定地形未证实"
+    },
+    {
+      "id": "terrain_pass_02",
+      "prompt": "请重新调用原生视频生成工具，返回一条可下载的MP4。只按本次两张原参考重做，不继承上一条成片：第一张参考开阔草地战场的空间、纵深和投影，保留大片连续空地；第二张是唯一画风基准，使用其简洁平涂、大色块、深色轮廓，不借用第一张的细碎写实纹理。展示整张拟建的2D战场地形，去掉人物、尸体、箭矢和UI。镜头固定，比例与投影不变，地物位置固定，仅草叶有轻微风动。请直接调用视频工具，不用代码或静图拼接代替，保持工具原生时长。",
+      "original_filename": "media-generation-2d-0-a0ac8d24-d40c-40b9-b525-56ae4b5e5b72.mp4",
+      "path": "references/battlefield/muse/20261205_terrain_pass_02.mp4",
+      "sha256": "1f08e1c018edc772693bda263ee9aa162161838c69b479f77d74c52626cc362e",
+      "bytes": 11580900,
+      "width": 1248,
+      "height": 704,
+      "fps": 24,
+      "frames": 240,
+      "duration_seconds": 10,
+      "audio": "AAC",
+      "accepted": false,
+      "reason": "开阔度和固定镜头改善，但原厂平涂画风未通过，原生首帧还残留参考人物，未形成可验证的完整地图"
+    },
+    {
+      "id": "terrain_pass_03",
+      "inputs_in_upload_order": [
+        "assets/world/Tree_03_Green.png",
+        "references/battlefield/legatus_4.png"
+      ],
+      "prompt": "再做一次对照试验：这次图序对调。图1只负责画风，是原厂素材：简洁平涂、大色块、少量层次和深色外轮廓；不要画成它的树木特写。图2只参考开阔战场的空间和斜俯视投影，不取它的细碎纹理、人物、箭矢和UI。按图1画风生成一张完整的2D开阔战场，用固定镜头的原生视频呈现，地物固定，只有草叶轻微风动。不要继承前两条生成画面。请实际调用原生视频工具返回可下载MP4，不用静图或代码代替。",
+      "accepted": false,
+      "file_returned": false,
+      "failure_reported_by_muse": {
+        "kind": "integrity_check_failed",
+        "message": "typed server error: integrity_check_failed",
+        "status": "error",
+        "detail.media_type": "video",
+        "detail.tool": "media_subagent",
+        "detail.next_steps": "You were unable to create the requested video because it would violate a safety policy or content policy."
+      },
+      "specific_trigger": "未知；Muse 结果页未指出具体图片、文字或内容",
+      "followup_prompt": "停止生成，不重试，也不要改参考。请只报告刚才第三次调用未返回视频的具体原因和工具错误原文；若工具没给出原因，请明确说未知，不要推测。",
+      "action_taken": "停止该生成入口；未删改参考绕过，未继续生成"
+    }
+  ],
+  "selected_evidence": [
+    {
+      "path": "references/battlefield/muse/20261205_terrain_pass_02_frame000.png",
+      "source": "terrain_pass_02",
+      "source_frame_zero_based": 0,
+      "time_seconds": 0,
+      "sha256": "66411dca92057065aba7b23212c292be6bbd8273f95f5c47530a3c7da93e5db3",
+      "role": "首帧失败证据，未经修图的完整原尺寸画面"
+    },
+    {
+      "path": "references/battlefield/muse/20261205_terrain_pass_02_frame120.png",
+      "source": "terrain_pass_02",
+      "source_frame_zero_based": 120,
+      "time_seconds": 5,
+      "sha256": "d2fc0706819d4a32e52b7b306093c997277e32f253fe7926529c7616621fd5a7",
+      "role": "中段画风与空间证据，未经修图的完整原尺寸画面"
+    }
+  ],
+  "godot_scene_implemented": false,
+  "godot_visual_comparison_performed": false
+}

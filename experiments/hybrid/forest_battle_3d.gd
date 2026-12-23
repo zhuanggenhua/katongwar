@@ -272,7 +272,7 @@ func _advance_soldiers(dt: float) -> void:
         if regiment.withdrawn:
             continue
         if not actor.alive:
-            actor.step_visual(dt)
+            actor.step_battle(dt)
             continue
         var destination: Vector2 = ground.nearest_walkable(regiment.slot(actor.slot_index))
         var separation: Vector2 = Vector2.ZERO
@@ -313,7 +313,7 @@ func _advance_soldiers(dt: float) -> void:
         else:
             actor.velocity = Vector2.ZERO
         actor.moving = actor.position.distance_to(actor.simulation_position)>6.0*dt
-        actor.step_visual(dt)
+        actor.step_battle(dt)
 
 func _start_attacks() -> void:
     for actor: LegionSoldier in soldiers:

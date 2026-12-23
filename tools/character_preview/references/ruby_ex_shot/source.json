@@ -1,0 +1,403 @@
+{
+  "fps": 60,
+  "total_ticks": 130,
+  "sequence": [
+    {
+      "start_tick": 0,
+      "sprite": "rrb404_00",
+      "ticks": 3
+    },
+    {
+      "start_tick": 3,
+      "sprite": "rrb404_01",
+      "ticks": 3
+    },
+    {
+      "start_tick": 6,
+      "sprite": "rrb404_02",
+      "ticks": 3
+    },
+    {
+      "start_tick": 9,
+      "sprite": "rrb404_03",
+      "ticks": 3
+    },
+    {
+      "start_tick": 12,
+      "sprite": "rrb404_04",
+      "ticks": 4
+    },
+    {
+      "start_tick": 16,
+      "sprite": "rrb404_05",
+      "ticks": 4
+    },
+    {
+      "start_tick": 20,
+      "sprite": "rrb404_06",
+      "ticks": 4
+    },
+    {
+      "start_tick": 24,
+      "sprite": "rrb404_07",
+      "ticks": 4
+    },
+    {
+      "start_tick": 28,
+      "sprite": "rrb404_08",
+      "ticks": 3
+    },
+    {
+      "start_tick": 31,
+      "sprite": "rrb404_09",
+      "ticks": 3
+    },
+    {
+      "start_tick": 34,
+      "sprite": "rrb404_10",
+      "ticks": 3
+    },
+    {
+      "start_tick": 37,
+      "sprite": "rrb404_11",
+      "ticks": 3
+    },
+    {
+      "start_tick": 40,
+      "sprite": "rrb404_12",
+      "ticks": 9
+    },
+    {
+      "start_tick": 49,
+      "sprite": "rrb404_08",
+      "ticks": 3
+    },
+    {
+      "start_tick": 52,
+      "sprite": "rrb404_09",
+      "ticks": 3
+    },
+    {
+      "start_tick": 55,
+      "sprite": "rrb404_10",
+      "ticks": 3
+    },
+    {
+      "start_tick": 58,
+      "sprite": "rrb404_11",
+      "ticks": 3
+    },
+    {
+      "start_tick": 61,
+      "sprite": "rrb404_12",
+      "ticks": 9
+    },
+    {
+      "start_tick": 70,
+      "sprite": "rrb404_08",
+      "ticks": 3
+    },
+    {
+      "start_tick": 73,
+      "sprite": "rrb404_09",
+      "ticks": 3
+    },
+    {
+      "start_tick": 76,
+      "sprite": "rrb404_10",
+      "ticks": 3
+    },
+    {
+      "start_tick": 79,
+      "sprite": "rrb404_11",
+      "ticks": 3
+    },
+    {
+      "start_tick": 82,
+      "sprite": "rrb404_12",
+      "ticks": 9
+    },
+    {
+      "start_tick": 91,
+      "sprite": "rrb404_08",
+      "ticks": 3
+    },
+    {
+      "start_tick": 94,
+      "sprite": "rrb404_09",
+      "ticks": 3
+    },
+    {
+      "start_tick": 97,
+      "sprite": "rrb404_10",
+      "ticks": 3
+    },
+    {
+      "start_tick": 100,
+      "sprite": "rrb404_11",
+      "ticks": 3
+    },
+    {
+      "start_tick": 103,
+      "sprite": "rrb404_12",
+      "ticks": 6
+    },
+    {
+      "start_tick": 109,
+      "sprite": "rrb404_13",
+      "ticks": 3
+    },
+    {
+      "start_tick": 112,
+      "sprite": "rrb404_14",
+      "ticks": 3
+    },
+    {
+      "start_tick": 115,
+      "sprite": "rrb404_15",
+      "ticks": 3
+    },
+    {
+      "start_tick": 118,
+      "sprite": "rrb404_16",
+      "ticks": 3
+    },
+    {
+      "start_tick": 121,
+      "sprite": "rrb404_17",
+      "ticks": 3
+    },
+    {
+      "start_tick": 124,
+      "sprite": "rrb404_18",
+      "ticks": 3
+    },
+    {
+      "start_tick": 127,
+      "sprite": "rrb404_19",
+      "ticks": 3
+    }
+  ],
+  "anchors": {
+    "rrb404_00": {
+      "anchor": [
+        264,
+        320
+      ],
+      "size": [
+        433,
+        333
+      ]
+    },
+    "rrb404_01": {
+      "anchor": [
+        269,
+        363
+      ],
+      "size": [
+        455,
+        376
+      ]
+    },
+    "rrb404_02": {
+      "anchor": [
+        153,
+        486
+      ],
+      "size": [
+        270,
+        499
+      ]
+    },
+    "rrb404_03": {
+      "anchor": [
+        128,
+        461
+      ],
+      "size": [
+        384,
+        473
+      ]
+    },
+    "rrb404_04": {
+      "anchor": [
+        217,
+        285
+      ],
+      "size": [
+        472,
+        298
+      ]
+    },
+    "rrb404_05": {
+      "anchor": [
+        232,
+        289
+      ],
+      "size": [
+        483,
+        302
+      ]
+    },
+    "rrb404_06": {
+      "anchor": [
+        223,
+        288
+      ],
+      "size": [
+        474,
+        301
+      ]
+    },
+    "rrb404_07": {
+      "anchor": [
+        217,
+        288
+      ],
+      "size": [
+        468,
+        301
+      ]
+    },
+    "rrb404_08": {
+      "anchor": [
+        300,
+        295
+      ],
+      "size": [
+        546,
+        308
+      ]
+    },
+    "rrb404_09": {
+      "anchor": [
+        301,
+        291
+      ],
+      "size": [
+        546,
+        304
+      ]
+    },
+    "rrb404_10": {
+      "anchor": [
+        292,
+        293
+      ],
+      "size": [
+        536,
+        306
+      ]
+    },
+    "rrb404_11": {
+      "anchor": [
+        254,
+        288
+      ],
+      "size": [
+        502,
+        301
+      ]
+    },
+    "rrb404_12": {
+      "anchor": [
+        217,
+        285
+      ],
+      "size": [
+        468,
+        298
+      ]
+    },
+    "rrb404_13": {
+      "anchor": [
+        218,
+        322
+      ],
+      "size": [
+        410,
+        345
+      ]
+    },
+    "rrb404_14": {
+      "anchor": [
+        187,
+        415
+      ],
+      "size": [
+        309,
+        430
+      ]
+    },
+    "rrb404_15": {
+      "anchor": [
+        250,
+        486
+      ],
+      "size": [
+        407,
+        499
+      ]
+    },
+    "rrb404_16": {
+      "anchor": [
+        139,
+        517
+      ],
+      "size": [
+        303,
+        527
+      ]
+    },
+    "rrb404_17": {
+      "anchor": [
+        187,
+        377
+      ],
+      "size": [
+        328,
+        390
+      ]
+    },
+    "rrb404_18": {
+      "anchor": [
+        255,
+        334
+      ],
+      "size": [
+        383,
+        347
+      ]
+    },
+    "rrb404_19": {
+      "anchor": [
+        265,
+        318
+      ],
+      "size": [
+        391,
+        330
+      ]
+    }
+  },
+  "sourceState": "AttackAndShotEx",
+  "sourceGame": "BlazBlue Cross Tag Battle / RubyRose MOD",
+  "sourceMode": "源解码人物PNG，按原root等画布平移对齐；未缩放，未重绘",
+  "sourceFPS": 60,
+  "uniqueSourceFrames": 20,
+  "shotTicks": [
+    28,
+    49,
+    70,
+    91
+  ],
+  "alignedCanvas": [
+    557,
+    540
+  ],
+  "root": [
+    301,
+    517
+  ],
+  "role": "EX展开镰刀四连射的时序、持握与后坐参考；造型和骨架沿用项目现成分件，起收衔接项目姿态，非原帧临摹"
+}
