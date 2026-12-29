@@ -35,6 +35,8 @@ class Fighter:
 	var contacts: Dictionary[StringName, float] = {}
 
 var keep_front: Callable
+## 朝向相机的纸片在斜坡上可能穿地。只由有坡度的场景启用，东门保持原深度。
+var relief_bias := 0.0
 var _camera: Camera3D
 var _ground: Terrain
 var _meters_per_pixel: float
@@ -176,6 +178,11 @@ func _upload_pose(f: Fighter, contact_depth: float) -> void:
 			f.vertices[start + j] = Vector3(p.x, -p.y, i * 0.001)
 		if part.sprite == f.actor.directional_attack_weapon and f.actor.attack_time > 0.0:
 			_adjust_depth(f, start, contact_depth)
+	if relief_bias > 0.0:
+		# 以眼位为中心等比收近，屏幕投影、脚点、彼此遮挡顺序均不变。
+		var eye := f.body.to_local(_camera.global_position)
+		for j in f.vertices.size():
+			f.vertices[j] = f.vertices[j].lerp(eye, relief_bias)
 	# 仅装备颜色变化时重建表面。普通帧的顶点流只有位置，UV、颜色、索引不重复提交。
 	if rebuild:
 		f.mesh.clear_surfaces()

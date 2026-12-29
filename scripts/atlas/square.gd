@@ -15,7 +15,7 @@ func _ready() -> void:
     for center: Vector3 in Places.PLANTERS: _planter(center)
     for lamp: Vector2 in Places.LAMPS: _lantern(Vector3(lamp.x,0,lamp.y))
     _canal()
-    _belfry()
+    _belfry(Places.NEIGHBORHOODS.belfry[1])
     for i in Places.STALLS.size():
         var s: Vector2=Places.STALLS[i]
         var base:=Vector3(s.x,0,s.y)
@@ -158,8 +158,7 @@ func _water_gate(a: Vector3, b: Vector3) -> void:
             var shore:=a.lerp(b,(edge-a.x)/(b.x-a.x))
             beam(end+Vector3.UP*1.69,shore+Vector3.UP*1.69,1.75,3.38,STONE)
 
-func _belfry() -> void:
-    var p: Vector3=Places.NEIGHBORHOODS.belfry[1]
+func _belfry(p: Vector3) -> void:
     _house(p,8.9,8.3,5.5,3.9,Color("476494"),3)
     for s: float in [-1,1]:
         turret(p+Vector3(s*3.55,0,3.52),1.32,7.6,BLUE,true)

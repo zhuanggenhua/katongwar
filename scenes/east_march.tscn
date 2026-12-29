@@ -6,9 +6,13 @@
 [ext_resource type="Shader" path="res://scripts/march_contour.gdshader" id="contour"]
 [ext_resource type="Shader" path="res://scripts/march_foliage.gdshader" id="wind"]
 [ext_resource type="Script" path="res://scripts/east_march.gd" id="root"]
-[ext_resource type="Script" path="res://scripts/march_borough.gd" id="city"]
+[ext_resource type="Script" path="res://scripts/march_district.gd" id="city"]
 [ext_resource type="Script" path="res://scripts/march_garrison.gd" id="units"]
 [ext_resource type="Script" path="res://scripts/march_masonry.gd" id="wall"]
+[ext_resource type="Script" path="res://scripts/march_siege_train.gd" id="train"]
+[ext_resource type="Script" path="res://scripts/march_trebuchet.gd" id="trebuchet"]
+[ext_resource type="Shader" path="res://scripts/march_ashlar.gdshader" id="ashlar"]
+[ext_resource type="Shader" path="res://scripts/march_gate_shade.gdshader" id="passage"]
 [ext_resource type="Shader" path="res://scripts/march_silk.gdshader" id="silk"]
 [ext_resource type="Shader" path="res://scripts/march_field.gdshader" id="grass"]
 [ext_resource type="Texture2D" path="res://assets/world/tiles/RoadSurface.png" id="dirt"]
@@ -97,6 +101,7 @@ fog_sky_affect = 0.22
 
 [node name="EastMarch" type="Node3D"]
 script = ExtResource("root")
+passage_shader = ExtResource("passage")
 foliage = ExtResource("wind")
 trees = Array[Texture2D]([ExtResource("Tree_17_Green"), ExtResource("Tree_07_YellowGreen"), ExtResource("Tree_10_Green"), ExtResource("Tree_04_Green"), ExtResource("Tree_02_Green"), ExtResource("Tree_18_Green")])
 bushes = Array[Texture2D]([ExtResource("Bush_03_YellowGreen"), ExtResource("Bush_01_Green")])
@@ -141,6 +146,16 @@ script = ExtResource("city")
 [node name="EastWall" type="Node3D" parent="."]
 script = ExtResource("wall")
 silk = ExtResource("silk")
+stone = ExtResource("ashlar")
+toon = ExtResource("toon")
+
+[node name="Trebuchet" type="MeshInstance3D" parent="EastWall"]
+script = ExtResource("trebuchet")
+toon = ExtResource("toon")
+
+[node name="SiegeTrain" type="Node3D" parent="."]
+script = ExtResource("train")
+toon = ExtResource("toon")
 
 [node name="Garrison" type="Node3D" parent="."]
 script = ExtResource("units")

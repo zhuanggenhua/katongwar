@@ -1,5 +1,6 @@
 extends Node3D
 ## 每场新建一个 GF 容器。东门仍是场景、相机和静态驻军的所有者。
+const ValleyUI := preload("res://scripts/atlas/valley_ui.gd")
 const Battle := preload("res://scripts/march_battle.gd")
 const View := preload("res://scripts/march_fighter_view.gd")
 var runtime := GFArchitecture.new()
@@ -115,8 +116,11 @@ func _impact(source: Vector2, dest: Vector2, _ranged: bool, hit: LegionSoldier.H
 func _strip(y: float, text: String, size: int, ink: Color) -> void:
 	var width := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	var x := (hud.size.x - width) * 0.5
-	hud.draw_rect(Rect2(x-18,y-6,width+36,size+20), Color("14252cde"))
-	hud.draw_line(Vector2(x-18,y-6),Vector2(x+width+18,y-6),Color("ddb777"),2)
+	var top := y < hud.size.y*.5
+	var box := Rect2(x-58,y-9,width+(116 if top else 78),size+26)
+	ValleyUI.panel(hud,box,Color("073e43f5"),ValleyUI.HONEY if top else Color("5a9b91"))
+	ValleyUI.icon(hud,"flag" if top else "info",Rect2(x-46,y-3,32,32))
+	if top: ValleyUI.icon(hud,"axe",Rect2(x+width+14,y-3,32,32))
 	hud.draw_string(_font,Vector2(x,y+size),text,HORIZONTAL_ALIGNMENT_LEFT,-1,size,ink)
 
 func _draw_hud() -> void:

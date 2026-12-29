@@ -1,5 +1,6 @@
 extends Node3D
 ## A continuous frontier. The camera follows a ground anchor across the gate.
+@export var passage_shader: Shader
 @export var trees: Array[Texture2D]
 @export var bushes: Array[Texture2D]
 @export var stones: Array[Texture2D]
@@ -7,24 +8,33 @@ extends Node3D
 @onready var lens: Camera3D = $Camera3D
 @onready var units: Node3D = $Garrison
 @onready var wall: Node3D = $EastWall
+const Streets := preload("res://scripts/march_streets.gd")
 const River := preload("res://scripts/march_river.gd")
+const Approach := preload("res://scripts/march_approach.gd")
 const Woodland := preload("res://scripts/march_woodland.gd")
 var target := Vector3(4.0,0,0)
+const MarchCamera := preload("res://scripts/march_camera.gd")
+const OVERVIEW_ZOOM := MarchCamera.OVERVIEW_ZOOM
 var zoom := .43
 var goal := .43
 var yaw := 60.0
 const Session := preload("res://scripts/march_session.gd")
+const SiegeSession := preload("res://scripts/siege/session.gd")
+var siege: SiegeSession
 var session: Session
 var _saved_view: Array = []
 var grab := Vector3.ZERO
 var dragging := false
 const Garrison := preload("res://scripts/march_garrison.gd")
-const FILES := 8
-const RANKS := 6
+# 同一批 48 名盾卫使用部队的紧密间距，六列通过闸门。
+const FILES := 6
+const RANKS := 8
 const WAIT_AT := 5.00
-const INNER_LIMIT := -13.25
-const OUTER_LIMIT := 13.25
+const INNER_LIMIT := Streets.CENTER_X-5.15
+const PATROL_SPEED := 2.68
+const OUTER_LIMIT := 11.20
 var column: Array[Garrison.Soldier] = []
+var show_attack := true
 var _field_bounds: Array[Rect2] = []
 var lead := OUTER_LIMIT
 var direction := -1.0
@@ -35,37 +45,61 @@ var _walk: Garrison.Poses
 func _ready() -> void:
 	get_viewport().msaa_3d = Viewport.MSAA_4X
 	$Ground.bind_contacts(wall.water_contacts)
-	$Ground.material_override.set_shader_parameter("half_gate",wall.HALF_GATE)
+	wall.bind_ground($Ground.material_override)
+	Streets.bind_ground($Ground.material_override)
 	_camera()
 	_deploy()
 	_landscape()
-	if "--battle" in OS.get_cmdline_user_args():
+	if "--siege" in OS.get_cmdline_user_args():
+		_start_siege()
+	elif "--battle" in OS.get_cmdline_user_args():
 		set_battle(0)
 
 func _deploy() -> void:
+	# 每个登墙口正对一名盾卫。主防段向远端依次布置四、三、两名弓手。
+	for landing: float in wall.curtain_bays:
+		var posts: PackedVector3Array = wall.curtain_bays[landing]
+		var nearest := 0
+		for i in posts.size():
+			if absf(posts[i].z-landing)<absf(posts[nearest].z-landing):
+				nearest = i
+		units.spawn("guard",posts[nearest]+Vector3.UP*.01,1)
+		if posts.size()==1:
+			continue
+		var count := 4 if absf(landing)<50. else (3 if absf(landing)<74. else 2)
+		# 机台侧的弓手靠前一个垛口，守卫身旁留空。
+		var end := maxi(0,nearest-(1 if landing<0. else 0))
+		for i in range(maxi(0,end-count),end):
+			units.spawn("archer",posts[i]+Vector3.UP*.01,1)
+	for post: Vector3 in wall.platform_posts:
+		units.spawn("archer",post+Vector3.UP*.01,1)
 	for s: float in [-1,1]:
-		# Keep the whole silhouette on the open deck between stair landings.
-		for station: float in [16.90,33.6,36.5,39.5,42.4,58.0,65.0]:
-			var role := "guard" if station in [39.5,58.0,65.0] else "archer"
-			units.spawn(role,Vector3(-0.11,4.51,station*s),1)
-		for z in [26,50]:
-			for k in [-1,1]:
-				units.spawn("archer",Vector3(1.25,6.54,z*s+k*1.05),1)
-		var sentry := units.spawn("guard",Vector3(4.48,0,(wall.HALF_GATE+1.13)*s),1) as Garrison.Soldier
+		var sentry := units.spawn("guard",Vector3(4.78,0,(wall.HALF_GATE+1.31)*s),1) as Garrison.Soldier
 		_idle = sentry.poses
-		for z: float in [1.35,3.93,6.51]:
-			units.spawn("archer",Vector3(0,wall.DECK+.01,z*s),1)
 		units.spawn("spear",Vector3(7.08,0,16.88*s),1,Vector3(0,0,7.1*s))
-		units.spawn("guard",Vector3(-6.8,0,(wall.HALF_GATE-.15)*s),1,Vector3(-3.5,0,0))
-	# 混合守军分兵种排成前后一条线。各排自身的横距按兵种取值。
-	var line := Vector2(23.4,-10.2)
-	var depth: float = (units.guard.stats.march_spacing.y+units.spear.stats.march_spacing.y)*.5/Session.Battle.PX
-	_field_group("spear",line-Vector2.RIGHT*depth,1,5,2)
-	_field_group("guard",line,1,5,1)
-	_field_group("raider",Vector2(30.4,-.25),-1,6,3)
+		# 梯背的两处岗哨在门内广场之外，短巡逻也不踏进横街。
+		units.spawn("guard",Vector3(-6.8,0,(Streets.HALF_SQUARE+1.2)*s),1,Vector3(-1.25,0,0))
+	var radius: float = units.archer.stats.march_radius/Session.Battle.PX
+	for post: Vector3 in wall.gate_posts(radius):
+		units.spawn("archer",post+Vector3.UP*.01,1)
+	# 主阵面在北坡以南，四队各有一条正面通道。中间给冲车，两翼给独立的登墙器械。
+	for front: Vector2 in Approach.FRONT:
+		_field_group("raider",front,-1,Approach.FILES,Approach.RANKS)
+	$SiegeTrain.deploy_crew(units)
 	_field_group("guard",Vector2(lead,0),-1,FILES,RANKS,true)
 	_walk = column[0].poses
+	_shade_patrol()
 	_depth = column.back().position.x-lead
+
+# 取当前角色的原图集，只给穿门队伍共用的材质加上门洞阴影。
+func _shade_patrol() -> void:
+	var source := _walk.frames[0].surface_get_material(0) as StandardMaterial3D
+	var shade := ShaderMaterial.new()
+	shade.shader = passage_shader
+	shade.set_shader_parameter("atlas",source.albedo_texture)
+	shade.set_shader_parameter("half_depth",wall.PASSAGE_HALF)
+	for soldier in column:
+		soldier.body.material_override = shade
 
 # 锚点取第一排正中。只在生成时取阵型，巡逻逐帧推进整队，不改角色原始朝向素材。
 func _field_group(kind: String, front: Vector2, facing: int, files: int, ranks: int, patrol := false) -> void:
@@ -83,11 +117,11 @@ func _field_group(kind: String, front: Vector2, facing: int, files: int, ranks: 
 		var foot := Vector3(at.x,terrain.surface_y(at.x,at.y),at.y)
 		var motion := Vector3(6,0,0) if patrol else Vector3.ZERO
 		var soldier := units.spawn(kind,foot,facing,motion) as Garrison.Soldier
-		soldier.add_to_group("march_field_formation")
 		if patrol:
 			soldier.travel_time = 0.0
 			column.append(soldier)
 		else:
+			soldier.add_to_group("march_attack_formation")
 			area = area.expand(at)
 	if not patrol:
 		_field_bounds.append(area.grow(profile.stats.march_radius/Session.Battle.PX))
@@ -98,7 +132,7 @@ func _patrol(delta: float) -> void:
 		direction = 1.0
 	elif lead >= OUTER_LIMIT:
 		direction = -1.0
-	var next := clampf(lead+direction*delta*2.68,INNER_LIMIT,OUTER_LIMIT)
+	var next := clampf(lead+direction*delta*PATROL_SPEED,INNER_LIMIT,OUTER_LIMIT)
 	if not wall.is_clear() and not wall.crossing:
 		if direction<0 and lead>0:
 			next = maxf(next,WAIT_AT)
@@ -115,48 +149,54 @@ func _patrol(delta: float) -> void:
 			guard.frame = -1
 
 func _camera() -> void:
-	var t := smoothstep(0.34,1.0,zoom)
-	var pull := smoothstep(0.14,0.86,zoom)
-	var p := deg_to_rad(31.0+pull*11.0+t*27.0)
-	var a := deg_to_rad(yaw)
-	var aim := target+Vector3.UP*lerpf(4.98,0,t)
-	var dist := 50.0+32.0*pull
-	if session != null:
-		# 密集队列需要足够的地面纵深投影，保持原有远景上限。
-		p = deg_to_rad(48.0 + 23.0 * smoothstep(.10,.42,zoom))
-		aim = target + Vector3.UP * 0.85
-	$Air.environment.fog_depth_begin = dist*0.9
-	$Air.environment.fog_depth_end = dist*0.9+95
-	lens.global_position = aim+Vector3(sin(a)*cos(p),sin(p),cos(a)*cos(p))*dist
-	lens.look_at(aim)
-	lens.fov = lerpf(14.0,21.2,minf(zoom/0.14,1.0))+21.8*pull
+	MarchCamera.frame(lens, $Air.environment, target, yaw, zoom, session != null)
 
 func _point(pixel: Vector2) -> Vector3:
 	var ray := lens.project_ray_normal(pixel)
 	return lens.position + ray * (lens.position.y/maxf(0.025,-ray.y))
 
 func _process(delta: float) -> void:
-	_patrol(minf(delta,0.05))
+	if siege==null: _patrol(minf(delta,0.05))
 	var h := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 	h.x += float(Input.is_key_pressed(KEY_D))-float(Input.is_key_pressed(KEY_A))
 	h.y += float(Input.is_key_pressed(KEY_S))-float(Input.is_key_pressed(KEY_W))
 	var side := lens.global_basis.x
 	target += (side*h.x+side.cross(Vector3.UP)*h.y).limit_length()*delta*(10+zoom*30)*(2 if Input.is_key_pressed(KEY_SHIFT) else 1)
-	target.x = clampf(target.x,-43,River.CROSSING.x+33.)
+	target.x = clampf(target.x,Streets.CENTER_X+Streets.NORTH,River.CROSSING.x+33.)
 	target.z = clampf(target.z,-71,71)
 	zoom = lerpf(zoom,goal,1.0-exp(-delta*9))
 	_camera()
 
 func visit(index: int) -> void:
 	target = [Vector3(4.0,0,0),Vector3(3.5,0,-25),Vector3(-21,0,2),Vector3(13,0,0),Vector3(19,0,18),
-		Vector3(River.CROSSING.x,0,River.CROSSING.y),Vector3(-21,0,-5),Vector3(23,0,-1),
-		Vector3(39,0,River.CROSSING.y)][index]
-	zoom = [.43,0.09,0.23,0.91,0.26,0.34,0.33,0.79,0.92][index]
+		Vector3(River.CROSSING.x,0,River.CROSSING.y),Vector3(Streets.CENTER_X,0,0),Vector3(58,0,0),
+		Vector3(52,0,6)][index]
+	zoom = [.43,0.09,0.23,0.91,0.26,0.34,0.49,0.93,OVERVIEW_ZOOM][index]
 	goal = zoom
-	yaw = [60.,39.,-65.,35.,68.,56.,57.,63.,5.][index]
+	yaw = [60.,39.,-65.,35.,68.,56.,76.,75.,0.][index]
 	_camera()
 
+func _show_train(enabled: bool) -> void:
+	$SiegeTrain.visible = enabled
+	for unit in units.get_children():
+		if unit.is_in_group("march_attack_formation") or unit.is_in_group("march_attack_crew"):
+			unit.visible = enabled
+
+func _close_siege() -> void:
+	if siege==null: return
+	remove_child(siege)
+	siege.free()
+	siege = null
+
+func _start_siege() -> void:
+	if session!=null: set_battle(-1)
+	_close_siege()
+	siege = SiegeSession.new()
+	add_child(siege)
+	siege.start(self)
+
 func set_battle(mode: int) -> void:
+	_close_siege()
 	if session != null:
 		remove_child(session)
 		session.free()
@@ -164,9 +204,9 @@ func set_battle(mode: int) -> void:
 	elif mode >= 0:
 		_saved_view = [target, yaw, zoom, goal]
 	dragging = false
-	for unit in units.get_children():
-		if unit.is_in_group("march_field_formation"):
-			unit.visible = mode < 0
+	_show_train(show_attack and mode<0)
+	for guard in column:
+		guard.visible = mode<0
 	if mode < 0:
 		if not _saved_view.is_empty():
 			target = _saved_view[0]
@@ -179,18 +219,24 @@ func set_battle(mode: int) -> void:
 	session = Session.new()
 	add_child(session)
 	target = Vector3(33.5, 0, Session.Battle.CENTER_Z)
-	yaw = [11.0, 0.0, -14.0][mode]
+	yaw = [11.0, 0.0, MarchCamera.FLANK_YAW][mode]
 	zoom = 0.29
 	if mode == 2:
 		# 为近侧交锋留出快捷键栏的高度，地图和碰撞边界不随镜头平移。
-		target.z += 0.8
-		zoom = 0.34
+		target.z += MarchCamera.FLANK_OFFSET
+		zoom = MarchCamera.FLANK_ZOOM
 	goal = zoom
 	_camera()
 	await session.open(self, mode)
 
 func _battle_key(e: InputEvent) -> bool:
 	if e is InputEventKey and e.pressed and not e.echo:
+		if e.keycode==KEY_F4 or (siege!=null and e.keycode==KEY_R):
+			_start_siege()
+			return true
+		if siege!=null and e.keycode in [KEY_ESCAPE,KEY_B]:
+			_close_siege()
+			return true
 		if e.keycode == KEY_B:
 			set_battle(0 if session == null else -1)
 			return true
@@ -204,6 +250,7 @@ func _battle_key(e: InputEvent) -> bool:
 			if e.keycode == KEY_ESCAPE:
 				set_battle(-1)
 				return true
+	if siege!=null: return siege.input(e)
 	return session != null and session.input(e)
 
 func _unhandled_input(e: InputEvent) -> void:
@@ -216,7 +263,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		elif e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_UP:
 			goal = maxf(0,goal-0.064)
 		elif e.pressed and e.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			goal = minf(1,goal+0.064)
+			goal = minf(OVERVIEW_ZOOM if session==null else 1.,goal+0.064)
 	if e is InputEventMouseMotion:
 		if dragging:
 			target += grab-_point(e.position)
@@ -226,6 +273,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
 		if e.keycode >= KEY_1 and e.keycode <= KEY_9:
 			visit(e.keycode-KEY_1)
+		if e.keycode == KEY_TAB and session==null:
+			show_attack = not show_attack
+			_show_train(show_attack)
 		if e.keycode == KEY_0:
 			target = Vector3(River.CREST.get_center().x,0,River.CREST.end.y)
 			yaw = 22.
@@ -250,18 +300,8 @@ func _rangef(lo: float, hi: float) -> float:
 func _pick(pool: Array[Texture2D]) -> Texture2D:
 	return pool[_rng.randi_range(0,pool.size()-1)]
 
-# Reserve whole fields first. Adjacent rectangles keep both ends of the bridge
-# clear and leave a separate route parallel to the wall beyond the wooded spurs.
-const CLEAR_GROUND := [
-	Rect2(8,-26,42,48), Rect2(8,-56,12,112),
-	Rect2(50,-16,24,24), Rect2(74,-24,25,44),
-	Rect2(87,-48,12,96)]
-
 func _reserved(x: float,z: float,radius: float) -> bool:
-	for area: Rect2 in CLEAR_GROUND:
-		if area.grow(radius).has_point(Vector2(x,z)):
-			return true
-	return false
+	return Approach.reserved(Vector2(x,z),radius)
 
 func _plant(tex: Texture2D,x: float,z: float,h: float, stretch := Vector3.ONE, backdrop := false) -> bool:
 	if not _feet.has(tex):
@@ -277,7 +317,8 @@ func _plant(tex: Texture2D,x: float,z: float,h: float, stretch := Vector3.ONE, b
 		return false
 	if x>9.0 and absf(z-River.road_z(x))<3.0+0.46*w:
 		return false
-	if x < -22.0 and absf(z) <= 5.8:
+	# 城内植栽由街区装配。林带整株退到外圈，避免树冠穿屋顶或截断支路。
+	if x<0. and backdrop and Streets.CITY_BOUNDS.grow(h*.60).has_point(Vector2(x,z)):
 		return false
 	if x>0. and tex not in grasses:
 		# The silhouette and the ground footprint both need to clear the field.
@@ -285,39 +326,30 @@ func _plant(tex: Texture2D,x: float,z: float,h: float, stretch := Vector3.ONE, b
 		if Woodland.in_glade(Vector2(x,z),reach) or _reserved(x,z,reach) or absf(x-River.lane_x(z))<1.65+reach:
 			return false
 	# Keep flat grass cards off the exposed face of the bluff.
-	if tex in grasses and x>20. and x<54. and z>-18. and z< -9.:
+	if tex in grasses and x>20. and x<54. and z>River.RIDGE_Z-18. and z<River.RIDGE_Z-9.:
 		if absf(terrain.surface_y(x,z-.3)-terrain.surface_y(x,z+.3))>.32:
 			return false
 	if tex in grasses and x>9. and absf(z-River.road_z(x))<3.2+2.3*(1.-smoothstep(7.,18.,absf(x-River.CROSSING.x))):
 		return false
-	# Keep the border grove clear of the western row of houses.
-	if tex in trees and x<=-62.0 and absf(z)<65.0 and x+h*.52>-61.65:
-		return false
-	if x<0 and x>-62.0 and tex in trees:
-		# Doorsteps project another 0.82 m beyond the timber facades.
-		var cap := 4.1 if x>-22.0 else 3.25
-		if x < -33.0:
-			cap = 2.42 if x > -43.0 else 2.10
-		h = minf(h,cap)
-		if absf(absf(z)-30.0)<3.9:
-			return false
 	if x>5.4 and x<11.0 and absf(z)<14.0 and absf(x-River.lane_x(z))<1.3+w*.5:
 		return false
 	# Low grass leans toward the camera. Use the same conservative margin at the rampart.
 	# The two offsets are perpendicular. Their swept disc covers every yaw.
 	var radius := Vector2(w*0.512,h*0.8).length()+0.05
-	if x+radius>-11.7 and x-radius<18.0 and absf(z)<wall.HALF_GATE+radius:
+	if x>0. and tex in grasses and Approach.working_ground(Vector2(x,z),radius):
+		return false
+	if x+radius>-11.7 and x-radius<18.0 and absf(z)<wall.ROAD_HALF+radius:
 		return false
 	if x+radius>-6.25 and x<-2.0 and absf(z)<22.0+radius:
 		return false
-	if absf(x)<5.2+radius:
+	if absf(x)<wall.OUTSIDE_LIMIT+radius:
 		var limit: float = wall.planting_limit(z,radius,signf(x))
 		if absf(x)<limit:
 			# Keep the road clear. Only small ground cover can move onto the outer verge.
 			if x<=0 or h>1.5 or limit+radius>River.lane_x(z)-1.35:
 				return false
 			x = limit
-	# Keep the two existing formations and the mouth of the road unobstructed.
+	# 低草也避开列阵脚点和阵间空隙。
 	for area in _field_bounds:
 		if area.grow(radius).has_point(Vector2(x,z)):
 			return false
@@ -356,7 +388,7 @@ func _stamp(map: Image,stamps: Dictionary,at: Vector2i,radius: int) -> void:
 	map.blend_rect(brush,Rect2i(Vector2i.ZERO,brush.get_size()),at-Vector2i.ONE*radius)
 
 func _ground_shade() -> void:
-	const BOUNDS := Rect2(0,-96,120,192)
+	const BOUNDS := Rect2(0,-96,166,192)
 	const RES := 5
 	var map := Image.create(int(BOUNDS.size.x*RES),int(BOUNDS.size.y*RES),false,Image.FORMAT_RGBA8)
 	map.fill(Color.BLACK)
@@ -430,17 +462,13 @@ func _flush() -> void:
 
 func _verge(x: float,z: float) -> bool:
 	var center := River.road_z(x)
-	if absf(z-center)<3.1 or absf(x-River.lane_x(z))<1.7:
-		return false
-	if x<0 and (absf(x+9.4)<2.4 or absf(x+24)<2.8 or absf(x+46)<2.8 or absf(absf(z)-30)<2.4):
-		return false
-	return true
+	return absf(z-center)>=3.1 and absf(x-River.lane_x(z))>=1.7
 
 func _seed_plants() -> void:
 	_rng.seed = 219937
 	# Crown lines around the outer meadows; individual groves leave long clearings.
-	for i in 2450:
-		var x := _rangef(-132,140)
+	for i in 2900:
+		var x := _rangef(-132,176)
 		var z := _rangef(-139,139)
 		if absf(z)<80+cos(x*0.13)*7 and x>-63 and x<70+sin(z*0.089)*8:
 			continue
@@ -459,12 +487,8 @@ func _seed_plants() -> void:
 					var h := _rangef(3.8,7.2)
 					if absf(b)>54.:
 						_plant(tex,a,b,h,Vector3.ONE,true)
-		for z: float in [5.8,12.6,21.5,34.0,40.1,43.8,51.3,58.6,62.6,69.5]:
-			for x: float in [-13.4,-27.7,-36.0,-49.42]:
-				if _rng.randf()<0.8 and (x<-20 or z>15):
-					# A wider crown belongs between the west shop entrances.
-					var row := 49.45 if x < -43.0 and z==51.3 else z
-					_plant(_pick(trees),x,row*s,_rangef(5.3,8.2))
+		# 保留原城外墙脚与草甸的随机序列，城内增删住宅不再改变它们。
+		_rng.state = 3029959388040221912 if s<0. else -4195056403276671256
 		for i in 140:
 			var z := _rangef(6.2,78)*s
 			var x := _rangef(2.24,3.42)
@@ -473,12 +497,9 @@ func _seed_plants() -> void:
 			if absf(z)<16:
 				continue
 			_plant(_pick(bushes) if i%4 else _pick(stones),x,z,_rangef(0.42,1.24))
-	for group: Vector3 in [Vector3(-6,6,-21),Vector3(-5,5,22)]:
-		_plant(_pick(trees),group.x,group.z,group.y)
-		for i in 5:
-			_plant(_pick(bushes) if i!=1 else _pick(stones),group.x+_rangef(-1.6,1.6),group.z+_rangef(-1.5,1.5),_rangef(0.48,1.36))
-	for i in 1150:
-		var x := _rangef(2.6,100.0)
+	_rng.state = 5954316449120311220
+	for i in 1690:
+		var x := _rangef(2.6,143.)
 		var z := _rangef(-70,70)
 		if i<64:
 			x = _rangef(2.3,28.0)
@@ -491,17 +512,11 @@ func _seed_plants() -> void:
 			_plant(tex,x+_rangef(-0.46,0.46),z+_rangef(-0.48,0.48),_rangef(0.13,0.276) if not flower else _rangef(0.26,0.48))
 		if i%18 == 1:
 			_plant(_pick(stones),x,z,_rangef(0.25,0.61))
-	# Garden borders, set back from doors and the two guard patrols.
-	for side: float in [-1,1]:
-		for z: float in [4.83,5.72,6.62,10.75,11.54,12.27,16.74,17.48,22.12,22.91,23.75]:
-			if side>0 or z>=10.0:
-				_plant(_pick(bushes),-12.63,side*z,_rangef(.8,1.16))
-		for z: float in [4.63,5.46,6.12,7.1,8.02]:
-			_plant(_pick(bushes),-5.51,side*z,_rangef(.79,1.15))
-		for z: float in [11.0,11.86,16.41,17.24]:
-			_plant(_pick(bushes),-14.82,side*z,_rangef(.66,1.0))
-
 	_valley()
+	# Partly screen the masonry foot without obscuring the door or the patrol path.
+	for spot: Vector3 in [Vector3(4.1,.88,13.85),Vector3(3.8,.58,14.69),Vector3(4.68,.51,13.40),
+			Vector3(3.71,1.05,-14.50),Vector3(3.59,.81,-15.46),Vector3(4.46,.58,-14.03)]:
+		_plant(bushes[0] if spot.y>.84 else bushes[1],spot.x,spot.z,spot.y)
 
 # Jitter one candidate per world cell. A local edit cannot reshuffle another ridge.
 func _woodland() -> void:
@@ -525,7 +540,7 @@ func _woodland() -> void:
 			if depth<=0. or _rng.randf()>minf(1.,depth/Woodland.FEATHER):
 				continue
 			var h := _rangef(4.7,7.8)*lerpf(.68,1.16,smoothstep(0.,5.,depth))
-			var conifer := _rng.randf()<(.82 if p.y<0. else (.56 if p.x>62. else .12))
+			var conifer := _rng.randf()<(.82 if p.y<0. else (.56 if p.x>River.CROSSING.x else .12))
 			var tree := trees[0 if _rng.randf()<.7 else 5] if conifer else trees[_rng.randi_range(1,4)]
 
 			var blocked := false
@@ -550,8 +565,9 @@ func _woodland() -> void:
 func _valley() -> void:
 	_rng.seed = 17049
 	# Rock runs sit on slope breaks, leaving a clear meadow on the west bank.
-	for bluff: Vector4 in [Vector4(35.,27.8,.27,.83),Vector4(47.,-30.5,-.46,.78),
-			Vector4(77.,-36.,-.58,.72),Vector4(44.,51.,-.3,.96)]:
+	for bluff: Vector4 in [Vector4(30.,47.8,.27,.78),Vector4(54.,-48.,-.46,.68),
+			Vector4(69.,-48.,-.58,.97),Vector4(44.,51.,-.3,.96),
+			Vector4(75.,54.,-.91,.71),Vector4(121.,-34.,-.86,1.09)]:
 		var axis := Vector2.from_angle(bluff.z)
 		for i in 22:
 			var t := _rangef(-4.,4.)
@@ -605,7 +621,7 @@ func _landscape() -> void:
 		for i in 421:
 			var a := TAU*i/420.0
 			var h := 8+6*band+sin(17*a+band)*3.9+cos(9*a+band*3.1)*4.0+sin(43*a)*1.3
-			var foot := Vector3(sin(a),0,cos(a))*(145+band*28)
+			var foot := Vector3(sin(a),0,cos(a))*Vector3(181+band*28,1,151+band*28)
 			strip.surface_add_vertex(foot-Vector3.UP)
 			strip.surface_add_vertex(foot+Vector3.UP*h)
 		strip.surface_end()

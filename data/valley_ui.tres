@@ -1,0 +1,114 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/valley/armor.png" id="armor"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/axe.png" id="axe"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/back.png" id="back"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/badge.png" id="badge"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/bag.png" id="bag"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/bandage.png" id="bandage"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/boot.png" id="boot"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/bread.png" id="bread"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/button.png" id="button"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/castle.png" id="castle"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/chat.png" id="chat"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/clock.png" id="clock"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/close.png" id="close"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/coin.png" id="coin"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/crown.png" id="crown"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/diamond.png" id="diamond"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/edge.png" id="edge"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/enemy.png" id="enemy"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/exit.png" id="exit"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/eye.png" id="eye"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/fight.png" id="fight"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/flag.png" id="flag"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/focus.png" id="focus"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/forest_flag.png" id="forest_flag"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/goal_flag.png" id="goal_flag"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/heart.png" id="heart"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/helmet.png" id="helmet"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/herb.png" id="herb"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/home.png" id="home"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/house.png" id="house"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/info.png" id="info"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/left.png" id="left"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/location.png" id="location"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/map.png" id="map"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/medal.png" id="medal"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/orb.png" id="orb"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/panel.png" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/pause.png" id="pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/person.png" id="person"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/play.png" id="play"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/potion.png" id="potion"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/ribbon.png" id="ribbon"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/right.png" id="right"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/scroll.png" id="scroll"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/search.png" id="search"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/shield.png" id="shield"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/skull.png" id="skull"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/speed.png" id="speed"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/sword.png" id="sword"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/target.png" id="target"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/team.png" id="team"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/tile.png" id="tile"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/timer.png" id="timer"]
+
+[ext_resource type="Texture2D" path="res://assets/ui/valley/card.png" id="card"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/rim.png" id="rim"]
+[resource]
+Valley/icons/rim = ExtResource("rim")
+Valley/icons/card = ExtResource("card")
+Valley/icons/armor = ExtResource("armor")
+Valley/icons/axe = ExtResource("axe")
+Valley/icons/back = ExtResource("back")
+Valley/icons/badge = ExtResource("badge")
+Valley/icons/bag = ExtResource("bag")
+Valley/icons/bandage = ExtResource("bandage")
+Valley/icons/boot = ExtResource("boot")
+Valley/icons/bread = ExtResource("bread")
+Valley/icons/button = ExtResource("button")
+Valley/icons/castle = ExtResource("castle")
+Valley/icons/chat = ExtResource("chat")
+Valley/icons/clock = ExtResource("clock")
+Valley/icons/close = ExtResource("close")
+Valley/icons/coin = ExtResource("coin")
+Valley/icons/crown = ExtResource("crown")
+Valley/icons/diamond = ExtResource("diamond")
+Valley/icons/edge = ExtResource("edge")
+Valley/icons/enemy = ExtResource("enemy")
+Valley/icons/exit = ExtResource("exit")
+Valley/icons/eye = ExtResource("eye")
+Valley/icons/fight = ExtResource("fight")
+Valley/icons/flag = ExtResource("flag")
+Valley/icons/focus = ExtResource("focus")
+Valley/icons/forest_flag = ExtResource("forest_flag")
+Valley/icons/goal_flag = ExtResource("goal_flag")
+Valley/icons/heart = ExtResource("heart")
+Valley/icons/helmet = ExtResource("helmet")
+Valley/icons/herb = ExtResource("herb")
+Valley/icons/home = ExtResource("home")
+Valley/icons/house = ExtResource("house")
+Valley/icons/info = ExtResource("info")
+Valley/icons/left = ExtResource("left")
+Valley/icons/location = ExtResource("location")
+Valley/icons/map = ExtResource("map")
+Valley/icons/medal = ExtResource("medal")
+Valley/icons/orb = ExtResource("orb")
+Valley/icons/panel = ExtResource("panel")
+Valley/icons/pause = ExtResource("pause")
+Valley/icons/person = ExtResource("person")
+Valley/icons/play = ExtResource("play")
+Valley/icons/potion = ExtResource("potion")
+Valley/icons/ribbon = ExtResource("ribbon")
+Valley/icons/right = ExtResource("right")
+Valley/icons/scroll = ExtResource("scroll")
+Valley/icons/search = ExtResource("search")
+Valley/icons/shield = ExtResource("shield")
+Valley/icons/skull = ExtResource("skull")
+Valley/icons/speed = ExtResource("speed")
+Valley/icons/sword = ExtResource("sword")
+Valley/icons/target = ExtResource("target")
+Valley/icons/team = ExtResource("team")
+Valley/icons/tile = ExtResource("tile")
+Valley/icons/timer = ExtResource("timer")

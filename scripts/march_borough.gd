@@ -1,49 +1,13 @@
 extends Node3D
-## Cartoon town meshes are generated in one flat-shaded, vertex-coloured surface.
+## 城镇共用网格构件。大地图与攻城场景各自装配街区。
 const CREAM := Color("ead2a2")
 const TIMBER := Color("795033")
 const DARK := Color("503329")
 const GLASS := Color("399be4")
 const FOUNDATION := Color("788589")
-const TILE_COLORS := [Color("ed4930"), Color("ff5632"), Color("fc4f2f"), Color("cc694b"), Color("5b83a5"), Color("648f82"), Color("777e87")]
 var verts := PackedVector3Array()
 var norms := PackedVector3Array()
 var cols := PackedColorArray()
-
-func _ready() -> void:
-    var xs := [-18.0, -32.0, -40.0, -53.0, -58.5]
-    var zs := [-57.0, -51.5, -46.0, -40.5, -35.0, -25.0, -19.5, -14.0, -8.5, 8.5, 14.0, 19.5, 25.0, 35.0, 40.5, 46.0, 51.5, 57.0]
-    for xi in range(xs.size()):
-        for zi in range(zs.size()):
-            var seed := xi * 31 + zi * 17
-            var center := Vector3(xs[xi], 0, zs[zi])
-            if xi == 3 and (zi == 3 or zi == 14):
-                _landmark(center, zi == 14)
-            else:
-                var w := 3.7 + 0.25 * float(seed % 3)
-                var d := 3.65 + 0.22 * float((seed / 3) % 3)
-                var wall_h := 3.35 + 0.28 * float(seed % 4)
-                var roof_h := 1.65 + 0.18 * float((seed / 7) % 4)
-                var roof: Color = TILE_COLORS[(seed * 7) % 4 if seed % 5 > 0 else 4 + seed % 3]
-                _house(center, w, d, wall_h, roof_h, roof, seed)
-    var arrays := []
-    arrays.resize(Mesh.ARRAY_MAX)
-    arrays[Mesh.ARRAY_VERTEX] = verts
-    arrays[Mesh.ARRAY_NORMAL] = norms
-    arrays[Mesh.ARRAY_COLOR] = cols
-    var mesh := ArrayMesh.new()
-    mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-    verts.clear()
-    norms.clear()
-    cols.clear()
-    var mat := ShaderMaterial.new()
-    mat.shader = preload("res://scripts/march_toon.gdshader")
-    mesh.surface_set_material(0, mat)
-    var instance := MeshInstance3D.new()
-    instance.name = "BoroughMesh"
-    instance.mesh = mesh
-    instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-    add_child(instance)
 
 func _tri(a: Vector3, b: Vector3, c: Vector3, color: Color) -> void:
     var n := (b - a).cross(c - a).normalized()
@@ -226,28 +190,5 @@ func _window_z(pos: Vector3, side := 1.0) -> void:
     _box(pos+Vector3(0,0,side*0.07), Vector3(0.53,0.65,0.04), GLASS)
     _box(pos+Vector3(0,0,side*0.10), Vector3(0.06,0.68,0.04), TIMBER)
     _box(pos+Vector3(0,0,side*0.10), Vector3(0.56,0.06,0.04), TIMBER)
-
-func _landmark(p: Vector3, windmill: bool) -> void:
-    _box(p+Vector3(0,4.9,0), Vector3(3.5,9.8,3.5), CREAM)
-    for y in [0.5,3.2,6.2,9.4]:
-        _box(p+Vector3(1.79,y,0), Vector3(0.12,0.18,3.6), TIMBER)
-        _box(p+Vector3(0,y,1.79), Vector3(3.6,0.18,0.12), TIMBER)
-    for y in [3.9,7.0]:
-        _window_x(p+Vector3(1.83,y,0))
-        _window_z(p+Vector3(0,y,1.83))
-    _box(p+Vector3(0,10.1,0), Vector3(4.0,0.6,4.0), Color("b75c42"))
-    _box(p+Vector3(0,10.8,0), Vector3(3.1,0.9,3.1), Color("c65b3f"))
-    _box(p+Vector3(0,11.45,0), Vector3(2.0,0.5,2.0), Color("d16e49"))
-    if windmill:
-        var hub := p+Vector3(1.92,8.0,0)
-        _box(hub,Vector3(0.34,0.55,0.55),DARK)
-        for s in [-1.0,1.0]:
-            _box(hub+Vector3(0.04,s*1.2,0),Vector3(0.13,2.1,0.17),TIMBER)
-            _box(hub+Vector3(0.09,s*1.45,0.28),Vector3(0.08,1.35,0.65),Color("e6c7a3"))
-            _box(hub+Vector3(0.04,0,s*1.2),Vector3(0.13,0.17,2.1),TIMBER)
-            _box(hub+Vector3(0.09,0.28,s*1.45),Vector3(0.08,0.65,1.35),Color("e6c7a3"))
-    else:
-        _box(p+Vector3(0,12.5,0),Vector3(0.25,1.8,0.25),TIMBER)
-        _box(p+Vector3(0.55,13.15,0),Vector3(1.0,0.45,0.08),Color("d99551"))
 
 

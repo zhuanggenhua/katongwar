@@ -9,7 +9,7 @@ const TILE := Color("cf5137")
 func _ready() -> void:
     pass
 
-func finish() -> void:
+func finish() -> MeshInstance3D:
     var arrays := []
     arrays.resize(Mesh.ARRAY_MAX)
     arrays[Mesh.ARRAY_VERTEX] = verts
@@ -26,6 +26,7 @@ func finish() -> void:
     verts.clear()
     norms.clear()
     cols.clear()
+    return model
 
 func radial(a: float) -> Vector3:
     return Vector3(sin(a), 0, cos(a))

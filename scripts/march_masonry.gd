@@ -6,55 +6,154 @@ const CAP := Color("fff3dd")
 const SLATE := Color("aea1ba")
 const TIMBER := Color("70402b")
 const GOLD := Color("ffbb17")
-const AZURE := Color("123cb8")
 const DARK := Color("46303b")
 
 # Ground footprints of the curtain, towers, stairways and props along the wall.
 # Gather these from mesh dimensions, before geometry is batched into Ramparts.
 var _bases: Array[Rect2] = []
+var _record_bases := true
 # XZ, horizontal radius at water level, octagonal corner cut.
 var water_contacts: Array[Vector4] = []
+# 每个登墙口对应一段前垛墙。生成砌体时记录实际垛口和侧台站位。
+var curtain_bays: Dictionary[float, PackedVector3Array] = {}
+var platform_posts := PackedVector3Array()
 var _mesh := SurfaceTool.new()
 var _rng := RandomNumberGenerator.new()
-# 八列盾卫按作战中心距排列，额外留出两侧净空。建筑尺寸不随当前兵种改变。
-const HALF_GATE := 7.25
-const TOWER_Z := HALF_GATE + 3.18
+# 石墙和门洞采用固定尺度。中心净宽容纳六列，街道在出洞后放宽。
+const HALF_GATE := 4.95
+const ROAD_HALF := preload("res://scripts/march_streets.gd").HALF_STREET
+const SPRING := 2.48
+const CROWN := 6.05
 const DECK := 9.30
-const LIFT := 3.45
-const SPRING := 3.75
-const CROWN := 5.40
+const LIFT := 2.86
+const TOP := 10.56
+const WALK := 6.45
+const TOWER_X := .63
+const FLANK_X := .72
+const GRILLE_X := 1.18
+const RAIL_THICKNESS := .415
+const IMPACT_X := GRILLE_X+RAIL_THICKNESS*.5
+const GateBreak := preload("res://scripts/march_gate_break.gd")
+const GATE_IRON := Color("494257")
+const GATE_BARS := 13
+const GATE_PITCH := (2.*HALF_GATE-.28)/(GATE_BARS-1)
+const PASSAGE_HALF := 2.24
+const TOWER_Z := HALF_GATE + 3.93
+const FOOT_R := 3.65
+const CROWN_R := 3.78
+# 前沿贯通两塔，后侧单列阶梯接塔顶。垛口的中心线也是守军站位。
+const DECK_HALF := TOWER_Z-CROWN_R
+const REAR_STAIR := 3.12
+const INNER_RIM_WIDTH := .56
+const BAYS := 6
+const MERLON := .84
+const BAY_PITCH := (2.*DECK_HALF-MERLON)/BAYS
+const BATTERY_Z := -26.0
+const BATTERY_X := 1.35
+const BATTERY_R := 4.35
+const FLANK_R := 3.65
+const OUTSIDE_LIMIT := BATTERY_X + BATTERY_R
+const STONE := Color("f6dfbc")
+const PLINTH := Color("918798")
+const BELT := Color("4875bc")
+const PAVERS := Color("f6d9b3")
+const RIM := Color("fff0d4")
+const SHADE := Color("ab9190")
 var _grille := Node3D.new()
 var _cloth: ShaderMaterial
 var _hinge := 0.0
+# 两处攻城墙段各有独立表面。游览和未受损时仍提供完整的 Ramparts 地面。
+const BAY_CENTER := preload("res://scripts/march_approach.gd").WALL_GAP
+const BAY_EDGE := 5.80
+var _pieces: Array[SurfaceTool] = []
+var _wall_shapes: Dictionary[int,ArrayMesh] = {}
+var _removed := 0
+var _ramparts: MeshInstance3D
+var _intact: MeshInstance3D
+var _broken: GateBreak
+var _damage := 0.
+var _bar_colors: Array[Color] = []
 
 var open := false
 var crossing := false
 @export var silk: Shader
+@export var stone: Shader
+@export var toon: Shader
 
 func _ready() -> void:
 	_rng.seed = 983
 	_cloth = ShaderMaterial.new()
 	_cloth.shader = silk
 	_mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for side: float in [-1.0, 1.0]:
-		for i in range(1,8):
-			_curtain(side*(14.0+12*i))
+	for side: float in [-1.0,1.0]:
+		_curtain(side)
 		for z: float in [26,50,74,98]:
-			_bastion(z*side)
-		for z: float in [42,66,90]:
-			_stairs(z*side,-side)
+			_flank_platform(z*side)
 		_gate_tower(TOWER_Z*side)
-		_gate_landing(side)
+		_wall_access(side)
 	_arch()
 	_detail()
 	_wildflowers()
-	_finish(self,"Ramparts")
+	_ramparts = _finish(self,"Ramparts")
+	var whole := _ramparts.mesh as ArrayMesh
+	for part in _pieces:
+		part.set_material(whole.surface_get_material(0))
+		part.index()
+		part.commit(whole)
+	_pieces.clear()
+	_wall_shapes[0] = whole
+	$Trebuchet.position = Vector3(BATTERY_X,WALK,BATTERY_Z)
 	_portcullis()
 	_crossing()
 	_finish(self,"RiverBridge")
+	# 破门复用闸条的网格生成逻辑，但不能再登记一次静态占地。
+	_record_bases = false
+
+# 只在发生改变时切换实体网格，碰到两段同时被打穿也不重新生成整座城。
+func detach_bay(index: int) -> void:
+	var mask := _removed | (1<<index)
+	if mask==_removed: return
+	_removed = mask
+	if not _wall_shapes.has(mask):
+		var mesh := ArrayMesh.new()
+		var original := _wall_shapes[0]
+		for j in original.get_surface_count():
+			if j>0 and (mask & (1<<(j-1)))!=0: continue
+			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,original.surface_get_arrays(j))
+			mesh.surface_set_material(mesh.get_surface_count()-1,original.surface_get_material(j))
+		_wall_shapes[mask] = mesh
+	_ramparts.mesh = _wall_shapes[mask]
+
+func restore_bays() -> void:
+	_removed = 0
+	_ramparts.mesh = _wall_shapes[0]
+
+func bind_ground(material: ShaderMaterial) -> void:
+	material.set_shader_parameter("half_gate",HALF_GATE)
+	material.set_shader_parameter("road_half",ROAD_HALF)
+	material.set_shader_parameter("tower",Vector3(TOWER_X,TOWER_Z,FOOT_R))
+	material.set_shader_parameter("battery",Vector3(BATTERY_X,BATTERY_Z,BATTERY_R-.18))
+	material.set_shader_parameter("flank",Vector2(FLANK_X,FLANK_R-.18))
+	material.set_shader_parameter("grille_x",GRILLE_X)
 
 func is_clear() -> bool:
+	if _damage>0.:
+		return _damage>=1.
 	return open and _hinge >= 1.0
+
+# 破门只暂时接管显示与通行；保留原有升降值，交还时不更改开关与过门队伍状态。
+func set_breach(progress: float) -> void:
+	var next := clampf(progress,0.,1.)
+	if _damage==next:
+		return
+	_damage = next
+	if _broken==null:
+		_fracture()
+	_intact.visible = _damage==0.
+	_broken.visible = not _intact.visible
+	_grille.position.y = smoothstep(0.,1.,_hinge)*LIFT if _intact.visible else 0.
+	if _broken.visible:
+		_broken.pose(_damage)
 
 func _process(delta: float) -> void:
 	var desired := 1.0 if open or crossing else 0.0
@@ -63,28 +162,48 @@ func _process(delta: float) -> void:
 	_hinge = move_toward(_hinge,desired,delta*0.74)
 	_grille.position.y = smoothstep(0.0,1.0,_hinge)*LIFT
 
-func _finish(parent: Node3D, label: String) -> void:
+func _finish(parent: Node3D, label: String) -> MeshInstance3D:
 	var item := MeshInstance3D.new()
 	item.name = label
 	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://scripts/march_toon.gdshader")
+	if label=="Ramparts":
+		mat.shader = stone
+		mat.set_shader_parameter("gate",Vector3(TOWER_X,TOWER_Z,TOP))
+		mat.set_shader_parameter("walk",WALK)
+		mat.set_shader_parameter("deck",DECK)
+	else:
+		mat.shader = toon
 	_mesh.set_material(mat)
 	_mesh.index()
 	item.mesh = _mesh.commit()
 	parent.add_child(item)
 	_mesh = SurfaceTool.new()
 	_mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	return item
 
 # Winding is clockwise looking at the outer surface.
-func _quad(a: Vector3,b: Vector3,c: Vector3,d: Vector3,tint: Color) -> void:
+func _quad(a: Vector3,b: Vector3,c: Vector3,d: Vector3,tint: Color,arc := Vector2.ZERO) -> void:
 	var normal := (c-a).cross(b-a).normalized()
 	_mesh.set_normal(normal)
 	_mesh.set_color(tint)
+	# UV stores metres along a course. Avoid stretching the joints around the drums.
+	var paving := tint==PAVERS and normal.y>.95
+	var brick := (tint==STONE or tint==PLINTH or tint==BELT) and absf(normal.y)<.5
+	_mesh.set_uv2(Vector2(1. if brick else 0.,1. if paving else 0.))
 	for v: Vector3 in [a,b,c,a,c,d]:
+		var uv := Vector2.ZERO
+		if paving:
+			uv = Vector2(v.x,v.z)
+		elif brick:
+			var run := v.z if absf(normal.x)>.7 else v.x
+			if arc!=Vector2.ZERO:
+				run = arc.x if v==a or v==d else arc.y
+			uv = Vector2(run,v.y)
+		_mesh.set_uv(uv)
 		_mesh.add_vertex(v)
 
 func _base(p: Vector3, half_size: Vector2) -> void:
-	if absf(p.x)<5.0:
+	if _record_bases and absf(p.x)<5.0:
 		_bases.append(Rect2(Vector2(p.x,p.z)-half_size,2.0*half_size))
 
 func planting_limit(z: float, radius: float, side: float) -> float:
@@ -151,270 +270,379 @@ func _block(p: Vector3, size: Vector3, col: Color, bevel: float, turn := 0.0) ->
 		_quad(u,v,f,e,col.lightened(0.045))
 		_quad(e,f,top,top,col)
 
-func _curtain(z: float) -> void:
-	var p := Vector3(0,0,z)
-	_box(p+Vector3.UP*2.24,Vector3(4.0,4.48,12.0),LIMESTONE)
-	# Include sway clearance over the 2.17 m footing.
-	_base(p,Vector2(2.17+0.26,6.0))
-	for side: float in [1.0,-1.0]:
-		_box(p+Vector3(side*2.0,0.24,0),Vector3(0.34,0.49,12),SLATE)
-		# Cap and shadow course below the wall walk.
-		_box(p+Vector3(side*2.015,4.29,0),Vector3(0.17,0.18,12.0),SLATE)
-		_box(p+Vector3(side*2.054,4.40,0),Vector3(0.22,0.11,12.0),CAP)
-		_box(p+Vector3(side*2.055,0.54,0),Vector3(0.26,0.11,12.0),LIMESTONE)
-		# Occasional exposed ashlar, leaving large plain areas around the silhouettes.
-		for i in 3:
-			var seed := int(absf(z))*7+i*29+int(side*13)
-			var start := p+Vector3(side*2.0,1.01+float(seed%6)*0.48,-4.28+i*3.79+sin(float(seed))*.48)
-			var tint := LIMESTONE.lerp(SLATE,.28 if i%2==0 else .16)
-			_block(start,Vector3(.058,.41,1.02),tint,.018)
-			if i!=1:
-				_block(start+Vector3(0,.44,0.56),Vector3(.055,.40,.88),tint.lightened(.048),.018)
-				_block(start+Vector3(0,0,1.04),Vector3(.054,.41,.95),tint.darkened(.033),.018)
-		_box(p+Vector3(side*1.88,4.57,0),Vector3(0.60,0.28,12),LIMESTONE)
-		for j in 6:
-			var post := p+Vector3(side*1.88,5.02,-5+j*2)
-			if side < 0.0 and absf(post.z)<22.0:
-				continue
-			if side<0 and absf(fposmod(absf(post.z)-6.0,24.0)-12.0)<1.1:
-				continue
-			_block(post,Vector3(0.67,0.71,1.08),CAP,0.088)
+# Straight sections end inside each drum. The walkway stays level through every battery.
+func _stone_span(side: float,last: float,end: float) -> void:
+	var mid := Vector3(0,0,side*(last+end)*.5)
+	var length := end-last
+	_box(mid+Vector3.UP*(WALK*.5-.045),Vector3(4,WALK-.09,length),STONE)
+	_box(mid+Vector3.UP*(WALK-.05),Vector3(4.3,.10,length),PAVERS)
+	_box(mid+Vector3.UP*.44,Vector3(4.42,.88,length),PLINTH)
+	_box(mid+Vector3.UP*1.04,Vector3(4.24,.32,length),BELT)
+	_box(mid+Vector3.UP*1.23,Vector3(4.19,.10,length),LIMESTONE)
+	_box(mid+Vector3.UP*(WALK-.35),Vector3(4.19,.21,length),SHADE)
+	_box(mid+Vector3.UP*(WALK-.19),Vector3(4.36,.17,length),RIM)
+	_base(mid,Vector2(2.49,length*.5))
+
+func _curtain(side: float) -> void:
+	var fixed := _mesh
+	var bay := SurfaceTool.new()
+	bay.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_pieces.append(bay)
+	var last := TOWER_Z+1.55
+	for z: float in [26,50,74,98,106]:
+		var end := z-2.
+		if z==50.:
+			_stone_span(side,last,BAY_CENTER-BAY_EDGE)
+			_mesh = bay
+			_stone_span(side,BAY_CENTER-BAY_EDGE,BAY_CENTER+BAY_EDGE)
+			_mesh = fixed
+			_stone_span(side,BAY_CENTER+BAY_EDGE,end)
+		else:
+			_stone_span(side,last,end)
+		last = z+2.
+	# The parapet is split at landings, not allowed to continue through the stairs.
+	for face: float in [-1,1]:
+		var flank := _rim_end(FLANK_X,FLANK_R,face)
+		var first := _rim_end(BATTERY_X,BATTERY_R,face) if side<0. else flank
+		_parapet(face,side,18.90 if face>0 else 21.1,26.-first,19.94)
+		for z: float in [26,50,74]:
+			var start := z+(first if z==26. else flank)
+			var stop := z+24.-flank
+			if face<0:
+				_parapet(face,side,start,z+14.9,0.,bay if z==26. else null)
+				_parapet(face,side,z+17.1,stop,0.,bay if z==26. else null)
+			else:
+				_parapet(face,side,start,stop,z+16.,bay if z==26. else null)
+		_parapet(face,side,98.+flank,104)
+	for z: float in [20,34,42,58,66,82,90]:
+		_mesh = bay if z in [34.,42.] else fixed
+		_buttress(side*z)
+	for z: float in [19.94,42,66,90]:
+		_mesh = bay if z==42. else fixed
+		_town_stair(side,z)
+	_mesh = fixed
+
+func _parapet(face: float,side: float,start: float,end: float,landing := 0.,bay: SurfaceTool = null) -> void:
+	var x := face*1.88
+	var fixed := _mesh
+	var from := start
+	for edge: float in [BAY_CENTER-BAY_EDGE,BAY_CENTER+BAY_EDGE,end]:
+		var until := minf(edge,end) if bay!=null else end
+		if until<=from: continue
+		var mid := (from+until)*.5
+		_mesh = bay if bay!=null and absf(mid-BAY_CENTER)<BAY_EDGE else fixed
+		_box(Vector3(x,WALK+.135,side*mid),Vector3(.62,.30,until-from),LIMESTONE)
+		from = until
+		if from>=end: break
+	var manned := face>0. and landing>0.
+	var n := maxi(2 if manned else 1,roundi((end-start)/1.94))
+	for i in n:
+		var p := Vector3(x,WALK+.60,side*lerpf(start,end,(i+.5)/n))
+		_mesh = bay if bay!=null and absf(absf(p.z)-BAY_CENTER)<BAY_EDGE else fixed
+		_block(p,Vector3(.68,.70,1.06),RIM,.055)
+	_mesh = fixed
+	if manned:
+		var gaps := PackedVector3Array()
+		for i in range(1,n):
+			gaps.append(Vector3(.77,WALK,side*lerpf(start,end,float(i)/n)))
+		curtain_bays[side*landing] = gaps
+
+func _buttress(z: float) -> void:
+	# Broad splayed foot, sloping face and a single dressed head below the string course.
+	var p := Vector3(2.0,0,z)
+	_base(p,Vector2(.90,.68))
+	_block(p+Vector3(.34,.47,0),Vector3(1.06,.94,1.32),PLINTH,.055)
+	_block(p+Vector3(.34,.995,0),Vector3(1.01,.17,1.29),LIMESTONE,.045)
+	var a := p+Vector3(.73,1.04,-.53)
+	var b := p+Vector3(.28,WALK-.51,-.53)
+	var dz := Vector3.BACK*1.06
+	_quad(a,a+dz,b+dz,b,STONE)
+	for off: Vector3 in [Vector3.ZERO,dz]:
+		_quad(a+off,b+off,b+off-Vector3.RIGHT*.31,a+off-Vector3.RIGHT*.76,STONE)
+	_block(p+Vector3(.12,WALK-.49,0),Vector3(.60,.25,1.28),CAP,.04)
+
+func _town_stair(side: float,landing: float) -> void:
+	var p := Vector3(-3.65,0,landing*side)
+	_box(p+Vector3.UP*(WALK*.5-.06),Vector3(3.34,WALK-.12,2.18),STONE)
+	_box(p+Vector3.UP*(WALK-.065),Vector3(3.34,.13,2.18),PAVERS)
+	_box(p+Vector3(-1.48,WALK+.22,0),Vector3(.38,.48,2.22),CAP)
+	_box(p+Vector3(0,WALK+.22,1.0*side),Vector3(2.96,.48,.24),CAP)
+	const COUNT := 30
+	for i in COUNT:
+		var h := WALK*(COUNT-i)/COUNT
+		var step := p+Vector3(0,0,-side*(1.09+(i+.5)*.36))
+		_box(step+Vector3.UP*(h*.5-.05),Vector3(3.17,h-.1,.36),STONE)
+		_box(step+Vector3.UP*(h-.05),Vector3(3.19,.1,.36),PAVERS)
+	_cheek(-5.13,side*(landing-11.89),side*(landing-1.09),0.,WALK,.36)
+	# A paved landing on the inner side links the first step to the patrol street.
 	for i in 6:
-		for j in 2:
-			_box(p+Vector3((j-0.5)*1.58,4.47,-5+i*2),Vector3(1.57,0.06,1.984),_tint(Color("e0ccd3"),0.028))
+		_block(Vector3(-3.69-i*1.05,.003,side*(landing-12.88)),Vector3(1.045,.04,1.93),PAVERS,.018)
 
-# 城内一侧折返梯。下段从地面到墙道，上段沿塔背上闸楼。
-func _gate_landing(side: float) -> void:
-	var start := TOWER_Z + 2.30
-	var run := 20.0 - start
-	var center := (20.0 + start) * .5 * side
-	_box(Vector3(0,2.24,center),Vector3(4.0,4.48,run),LIMESTONE)
-	_box(Vector3(2.01,.24,center),Vector3(.34,.49,run),SLATE)
-	_box(Vector3(1.88,4.57,center),Vector3(.6,.28,run),LIMESTONE)
-	_box(Vector3(2.015,4.29,center),Vector3(.17,.18,run),SLATE)
-	_box(Vector3(2.054,4.40,center),Vector3(.22,.11,run),CAP)
-	for z: float in [15,17,19]:
-		_block(Vector3(1.88,5.02,side*z),Vector3(.67,.71,1.08),CAP,.088)
-	# 上平台避开圆塔的背面。
-	_box(Vector3(-3.06,DECK*.5,side*(HALF_GATE+.95)),Vector3(2.10,DECK,1.90),LIMESTONE)
-	_box(Vector3(-4.03,DECK+.2,side*(HALF_GATE+.95)),Vector3(.28,.45,1.90),CAP)
-	_box(Vector3(-3.12,DECK+.2,side*(HALF_GATE+.14)),Vector3(2.06,.45,.28),CAP)
-	for i in 22:
-		var top := DECK-(i+1)*(DECK-4.50)/22.0
-		var z := side*(HALF_GATE+1.90+.32*(i+.5))
-		_box(Vector3(-3.06,(top-.08)*.5,z),Vector3(2.10,top-.08,.32),SLATE)
-		_box(Vector3(-3.06,top-.045,z),Vector3(2.13,.09,.32),CAP)
-		_box(Vector3(-4.01,top+.16,z),Vector3(.19,.39,.32),LIMESTONE)
-	_box(Vector3(-3.87,2.25,side*(HALF_GATE+9.94)),Vector3(4.04,4.5,2.0),LIMESTONE)
-	_box(Vector3(-3.90,4.72,side*(HALF_GATE+10.85)),Vector3(4,.44,.24),CAP)
-	for i in 20:
-		var top := (20-i)*.225
-		var p := Vector3(-5.06,0,side*(HALF_GATE+8.94-.35*(i+.5)))
-		_box(p+Vector3.UP*(top-.08)*.5,Vector3(1.66,top-.08,.35),SLATE)
-		_box(p+Vector3.UP*(top-.045),Vector3(1.69,.09,.35),CAP)
-	# Mark the turn at the top of each stair, clear of the landing.
-	var pier := Vector3(-4.12,0,side*(HALF_GATE+.95))
-	_block(pier+Vector3.UP*.39,Vector3(.36,.78,1.98),SLATE,.055)
-	_block(pier+Vector3.UP*.80,Vector3(.43,.15,2.05),CAP,.045)
-	_block(pier+Vector3.UP*(DECK-.44),Vector3(.38,.32,2.02),SLATE,.045)
-	_block(pier+Vector3.UP*(DECK-.17),Vector3(.47,.25,2.10),CAP,.045)
-	_banner(pier+Vector3(-.15,DECK-.90,0),1.45,3.5,-1)
-	_lantern(Vector3(-5.25,0,side*(HALF_GATE+.57)))
-	# Stones framing the road stay outside the clear opening.
-	for i in 5:
-		_block(Vector3(3.15+i*1.26,.047,side*(HALF_GATE+.22)),Vector3(1.247,.13,.36),CAP,.035)
+# The parapet runs continuously up the flight, with a raised cap above the infill.
+func _cheek(x: float,z0: float,z1: float,y0: float,y1: float,width: float) -> void:
+	var a := Vector3(x-width*.5,y0-.20,z0)
+	var b := Vector3(x-width*.5,y1-.20,z1)
+	var across := Vector3.RIGHT*width
+	var up := Vector3.UP*.54
+	_quad(a,b,b+up,a+up,LIMESTONE)
+	_quad(b+across,a+across,a+across+up,b+across+up,LIMESTONE)
+	for v: Vector3 in [a,b]:
+		_quad(v,v+across,v+across+up,v+up,LIMESTONE)
+	a += up-Vector3.RIGHT*.03
+	b += up-Vector3.RIGHT*.03
+	across.x += .06
+	up = Vector3.UP*.14
+	_quad(a,b,b+up,a+up,RIM)
+	_quad(b+across,a+across,a+across+up,b+across+up,RIM)
+	_quad(a+up,b+up,b+across+up,a+across+up,RIM)
+	for v: Vector3 in [a,b]:
+		_quad(v,v+across,v+across+up,v+up,RIM)
 
-func _stairs(z: float, side: float) -> void:
-	_box(Vector3(-3.08,2.25,z),Vector3(2.3,4.5,2.15),SLATE)
-	for i in 20:
-		var y := (20-i)*0.225
-		var p := Vector3(-3.17,0,z+side*(1.27+0.35*i))
-		_box(p+Vector3.UP*(y*0.5),Vector3(2.08,y,0.4),_tint(SLATE))
-		_box(p+Vector3.UP*(y-0.05),Vector3(2.16,0.1,0.408),CAP)
-
-func _bastion(z: float) -> void:
-	var p := Vector3(0.55,0,z)
-	_ring(p,3.3,0.85,3.04,SLATE)
-	for i in 9:
-		_ring(p+Vector3.UP*(0.85+i*0.57),3.0,0.57,3.0,_tint(LIMESTONE.darkened(0.13-0.015*i),0.023))
-	_ring(p+Vector3.UP*.85,3.11,.15,3.07,CAP)
-	_ring(p+Vector3.UP*5.61,3.07,.16,3.07,LIMESTONE)
-	_ring(p+Vector3.UP*5.75,3.02,0.55,3.37,SLATE)
-	_ring(p+Vector3.UP*6.3,3.41,0.24,3.41,CAP)
-	for j in 4:
-		var b := Basis(Vector3.UP,j*PI/2)
-		for i in range(-1,2):
-			var v := p+b*Vector3(3.035,3.62,i*1.48)
-			_box(v,Vector3(0.09,1.05,0.18),DARK,j*PI/2)
-			_box(v-Vector3.UP*0.56,Vector3(0.22,0.11,0.43),CAP,j*PI/2)
+# 与门顶垛口、塔冠共享几何尺寸。返回站位地面坐标，后方留出贯通的楼梯和墙道。
+func gate_posts(body_radius: float) -> PackedVector3Array:
+	var posts := PackedVector3Array()
+	for i in BAYS:
+		var z := (i-(BAYS-1)*.5)*BAY_PITCH
+		posts.append(Vector3(.86,DECK,z))
+	# 塔顶沿前弧布防，相邻站位的直线距离取门楼垛口间距。
+	var radius := CROWN_R-INNER_RIM_WIDTH-body_radius-.18
+	var step := 2.*asin(BAY_PITCH/(2.*radius))
+	for side: float in [-1.,1.]:
+		var center := Vector3(TOWER_X,TOP,side*TOWER_Z)
 		for i in range(-2,3):
-			if j%2 != 0 and i == 0:
-				continue
-			var v := p+b*Vector3(3.07,6.52,i*1.18)
-			if absi(i)==2:
-				v -= b.x*0.26
-			_box(v+Vector3.UP*0.41,Vector3(0.62,0.87,0.66),LIMESTONE,j*PI/2)
-			_box(v+Vector3.UP*0.88,Vector3(0.73,0.15,0.79),CAP,j*PI/2)
+			posts.append(center+Vector3(cos(i*step),0,sin(i*step))*radius)
+	return posts
+
+func _wall_access(side: float) -> void:
+	# Stepped access at either end of each drum, linked by a clear level deck.
+	var outer := TOWER_Z+CROWN_R
+	_flight(side,REAR_STAIR,DECK_HALF,DECK,TOP,6,-2.03,0.)
+	_cheek(-1.98,side*REAR_STAIR,side*DECK_HALF,DECK,TOP,.50)
+	_cheek(0.,side*REAR_STAIR,side*DECK_HALF,DECK,TOP,.10)
+	# 半幅梯以外是塔台落差，用矮墙收住边缘。
+	_box(Vector3(.81,TOP+.14,side*(DECK_HALF+.15)),Vector3(1.64,.36,.30),CAP)
+	_flight(side,outer,18.90,TOP,WALK,19,-2.03,2.03)
+	for face: float in [-1.,1.]:
+		_cheek(face*1.88,side*outer,side*18.90,TOP,WALK,.50)
+		var reach := _rim_end(TOWER_X,CROWN_R,face)
+		for sign_z: float in [-1.,1.]:
+			var middle := TOWER_Z+sign_z*(CROWN_R+reach)*.5
+			_box(Vector3(face*1.88,TOP+.14,side*middle),Vector3(.56,.34,CROWN_R-reach+.035),CAP)
+	for i in 4:
+		_block(Vector3(4.41+i*1.26,.036,side*(ROAD_HALF+.16)),Vector3(1.246,.11,.33),CAP,.035)
+
+func _flight(side: float,start: float,end: float,y0: float,y1: float,count: int,x0: float,x1: float) -> void:
+	var x := (x0+x1)*.5
+	var width := x1-x0
+	var rise := (y1-y0)/count
+	var pitch := (end-start)/count
+	var bottom := minf(y0,y1)-.16
+	for i in count:
+		var h := y0+rise*i+maxf(rise,0.)
+		var z := side*(start+(i+.5)*pitch)
+		_box(Vector3(x,(bottom+h-.09)*.5,z),Vector3(width-.03,h-bottom-.09,pitch),STONE)
+		_box(Vector3(x,h-.05,z),Vector3(width,.10,pitch),PAVERS)
+
+# Intersection of straight parapet axis and the centreline of the curved cap.
+func _rim_end(x: float,radius: float,face: float) -> float:
+	var r := radius-.285
+	var dx := 1.88-x*face
+	return sqrt(r*r-dx*dx)
+
+func _gate_tower(z: float) -> void:
+	var p := Vector3(TOWER_X,0,z)
+	_drum(p,3.26,FOOT_R,CROWN_R,TOP)
+	# Keep clear landings under the two cut-outs in the crown.
 	for side: float in [-1,1]:
-		for i in 9:
-			var step := p+Vector3(-0.55,4.5,side*(3.26+i*0.32))
-			var h := (9-i)*0.227
-			_box(step+Vector3.UP*h*0.5,Vector3(1.2,h,0.34),SLATE)
-			_box(step+Vector3.UP*(h-0.04),Vector3(1.24,0.08,0.32),CAP)
-	# Keep both landings clear and frame the flag with a raised stone socket.
-	_ring(p+Vector3(-1.8,6.54,0),.47,.24,.34,SLATE)
-	_ring(p+Vector3(-1.8,6.78,0),.35,.19,.22,GOLD)
-	for j in [-1,1]:
-		for k in [-1,1]:
-			_block(p+Vector3(j*2.72,5.64,k*2.72),Vector3(.58,.92,.58),LIMESTONE,.08)
-	_banner(p+Vector3(3.49,6.44,0),1.48,2.81)
-	_standard(p+Vector3(-1.8,6.5,0),1.0)
+		var base := WALK-.16 if side*signf(z)>0. else DECK-.11
+		var joint := p+Vector3(-TOWER_X,0,side*(CROWN_R-1.24))
+		_box(joint+Vector3.UP*((TOP+base-.17)*.5),Vector3(4.03,TOP-base-.17,2.48),STONE)
+		_box(joint+Vector3.UP*(TOP-.10),Vector3(4.04,.186,2.48),PAVERS)
+	for angle: float in [-.76,.76]:
+		var slot := p+Vector3(cos(angle)*3.26,6.46,sin(angle)*3.26)
+		_block(slot,Vector3(.13,1.48,.52),SHADE,.03,-angle)
+		_box(slot+Vector3(cos(angle),0,sin(angle))*.071,Vector3(.087,1.15,.22),DARK,-angle)
+		_block(slot-Vector3.UP*.73,Vector3(.29,.16,.63),RIM,.037,-angle)
+	_banner(p+Vector3(3.38,TOP-1.52,0),1.80,3.90)
+
+func _flank_platform(z: float) -> void:
+	var battery := z==BATTERY_Z
+	var r := BATTERY_R if battery else FLANK_R
+	var p := Vector3(BATTERY_X if battery else FLANK_X,0,z)
+	_drum(p,r-.55,r-.18,r,WALK)
+
+func _drum(p: Vector3,body: float,foot: float,rim: float,height: float) -> void:
+	_base(p,Vector2.ONE*foot)
+	_lathe(p,[Vector2(foot,0),Vector2(foot,.68),Vector2(foot-.10,.88),
+			Vector2(body+.13,.88)],PLINTH)
+	_lathe(p,[Vector2(body+.13,.88),Vector2(body+.13,1.20)],BELT)
+	_lathe(p,[Vector2(body+.13,1.2),Vector2(body+.13,1.29),Vector2(body,1.36)],LIMESTONE)
+	_lathe(p,[Vector2(body,1.36),Vector2(body,height-.89)],STONE)
+	_lathe(p,[Vector2(body,height-.89),Vector2(body+.12,height-.81),
+			Vector2(rim-.08,height-.43),Vector2(rim-.08,height-.34)],SHADE)
+	_lathe(p,[Vector2(rim-.08,height-.34),Vector2(rim,height-.26),
+			Vector2(rim,height-.04),Vector2(rim-.05,height)],CAP)
+	_lathe(p,[Vector2(rim-.05,height),Vector2(0,height)],PAVERS)
+	# Corbels and parapets remain off the two axial approaches.
+	for i in 20:
+		var a := TAU*(i+.5)/20.
+		var u := Vector3(cos(a),0,sin(a))
+		if absf(p.x+u.x*body)>2.16:
+			_block(p+u*(body+.136)+Vector3.UP*(height-.83),Vector3(.45,.67,.45),LIMESTONE,.05,-a)
+	for face: float in [-1.,1.]:
+		var axis := 0. if face>0 else PI
+		var radius := rim-.285
+		var half_angle := acos((1.88-p.x*face)/radius)
+		var n := maxi(2,roundi(2.*half_angle*radius/1.93))
+		if height==WALK and face>0.:
+			# 两侧外垛口之间留出器械轴线。普通侧台三人按弧线展开，后侧留给通行。
+			var battery := p.z==BATTERY_Z
+			var angle := half_angle*(1.-2./n)
+			var distance := rim-INNER_RIM_WIDTH-.88
+			if not battery:
+				angle = maxf(angle,.70)
+				platform_posts.append(p+Vector3(distance,WALK,0))
+			for side: float in [-1.,1.]:
+				platform_posts.append(p+Vector3(distance*cos(angle),WALK,side*distance*sin(angle)))
+		for i in n:
+			var mid := axis+lerpf(-half_angle,half_angle,(i+.5)/n)
+			var u := Vector3(cos(mid),0,sin(mid))
+			_block(p+u*radius+Vector3.UP*(height+.60),Vector3(.64,.7,1.04),RIM,.054,-mid)
+		for i in n*4:
+			var a := axis+lerpf(-half_angle,half_angle,i/(n*4.))
+			var b := axis+lerpf(-half_angle,half_angle,(i+1)/(n*4.))
+			var u := Vector3(cos(a),0,sin(a))
+			var v := Vector3(cos(b),0,sin(b))
+			var deck := p+Vector3.UP*(height-.035)
+			var up := Vector3.UP*.34
+			var l := deck+u*rim
+			var m := deck+v*rim
+			var j := deck+u*(rim-INNER_RIM_WIDTH)
+			var k := deck+v*(rim-INNER_RIM_WIDTH)
+			_quad(l,m,m+up,l+up,LIMESTONE)
+			_quad(k,j,j+up,k+up,LIMESTONE)
+			_quad(l+up,m+up,k+up,j+up,CAP)
+			if i==0:
+				_quad(j,l,l+up,j+up,LIMESTONE)
+			if i==n*4-1:
+				_quad(m,k,k+up,m+up,LIMESTONE)
 
 # Y axis lathe. All profile points are (radius,height), from bottom to top.
 func _lathe(p: Vector3, profile: Array[Vector2], col: Color, count := 40) -> void:
 	for i in count:
 		var angle := TAU*i/count
+		var next := TAU*((i+1)%count)/count
 		var u := Vector3(cos(angle),0,sin(angle))
-		var v := Vector3(cos(angle+TAU/count),0,sin(angle+TAU/count))
+		var v := Vector3(cos(next),0,sin(next))
 		for j in range(1,profile.size()):
 			var a := profile[j-1]
 			var b := profile[j]
 			var low := p+Vector3.UP*a.y
 			var high := p+Vector3.UP*b.y
-			_quad(low+u*a.x,low+v*a.x,high+v*b.x,high+u*b.x,col)
+			var span := roundf(a.x*TAU/1.34)*1.34/count
+			_quad(low+u*a.x,low+v*a.x,high+v*b.x,high+u*b.x,col,Vector2(i*span,(i+1)*span))
 
-func _roof_course(p: Vector3, width: float, crown: float, rise: float, count: int) -> void:
-	# Each flared shingle curls at the lip and casts a shadow over the next tier.
-	for i in count:
-		var color := AZURE.lightened(0.015*float(i%3))
-		for j in 6:
-			var s := j/6.0
-			var t := (j+1.0)/6.0
-			var u := Vector3(cos(TAU*(i+s)/count),0,sin(TAU*(i+s)/count))
-			var v := Vector3(cos(TAU*(i+t)/count),0,sin(TAU*(i+t)/count))
-			var a := sin(s*PI)
-			var b := sin(t*PI)
-			var l := p+u*(width+0.08*a)-Vector3.UP*a*0.085
-			var r := p+v*(width+0.08*b)-Vector3.UP*b*0.085
-			var m := p+u*(lerpf(width,crown,0.49)+0.033*a)+Vector3.UP*(rise*0.36)
-			var n := p+v*(lerpf(width,crown,0.49)+0.033*b)+Vector3.UP*(rise*0.36)
-			var top := p+Vector3.UP*rise
-			# The outer bevel catches a short highlight along each scalloped edge.
-			var bevel_l := l.lerp(m,.072)
-			var bevel_r := r.lerp(n,.072)
-			_quad(l,r,bevel_r,bevel_l,color.lightened(.078))
-			_quad(bevel_l,bevel_r,n,m,color)
-			# Recessed line defining the edge of a shingle.
-			if j==0:
-				var offset := Vector3.UP*.009+u*.009
-				var apex := top+u*crown
-				_quad(l+offset,l.lerp(r,.17)+offset,m.lerp(n,.17)+offset,m+offset,color.darkened(.32))
-				_quad(m+offset,m.lerp(n,.17)+offset,apex.lerp(top+v*crown,.17)+offset,apex+offset,color.darkened(.29))
-			_quad(m,n,top+v*crown,top+u*crown,color.darkened(.115))
-			var e := l-Vector3.UP*0.13-u*0.04
-			var f := r-Vector3.UP*0.13-v*0.04
-			_quad(e,f,r,l,color.darkened(0.29))
-			_quad(f,e,p,p,Color("14204e"))
-
-func _gate_tower(z: float) -> void:
-	var p := Vector3(1.06,0,z)
-	var extra := DECK-6.2
-	_base(p,Vector2.ONE*2.82)
-	_lathe(p,[Vector2(2.78,0),Vector2(2.78,0.12),Vector2(2.68,0.71),Vector2(2.62,0.78),
-			Vector2(2.37,0.78),Vector2(2.37,5.26+extra),Vector2(2.60,5.47+extra),Vector2(2.60,6.12+extra),
-			Vector2(0,6.12+extra)],LIMESTONE)
-	_lathe(p,[Vector2(2.77,0.11),Vector2(2.82,.19),Vector2(2.81,.27),Vector2(2.75,.33)],SLATE)
-	_lathe(p,[Vector2(2.68,0.65),Vector2(2.73,.72),Vector2(2.70,.79),Vector2(2.37,.84)],CAP)
-	p.y += extra
-	_lathe(p,[Vector2(2.37,5.11),Vector2(2.47,5.19),Vector2(2.47,5.27),Vector2(2.38,5.31)],SLATE)
-	_lathe(p,[Vector2(2.08,6.1),Vector2(2.08,7.2)],Color("352439"))
-	for i in 10:
-		var a := TAU*i/10
-		var u := Vector3(cos(a),0,sin(a))
-		_block(p+u*2.24+Vector3.UP*6.61,Vector3(0.68,1.09,0.89),CAP,0.065,-a)
-	_roof_course(p+Vector3.UP*7.14,2.92,1.56,1.30,16)
-	_roof_course(p+Vector3.UP*8.05,2.32,0.18,1.92,14)
-	_lathe(p,[Vector2(0.18,9.59),Vector2(0.42,9.89),Vector2(0.42,9.98),Vector2(0.20,10.12),Vector2(0.13,10.34)],GOLD)
-	_banner(p+Vector3(2.49,5.28,0),2.35,4.83)
-	_standard(p+Vector3.UP*10.04,0.84)
-
-# 浅拱前后各一道，中间留贯通的升降槽。门体完全升起时仍在楼板以下。
-func _arch_point(t: float, x: float, band := 0.0) -> Vector3:
-	return Vector3(x,lerpf(CROWN,SPRING,t*t)+band,HALF_GATE*t)
+# Elliptic intrados and radial voussoirs. The central slot carries a single vertical grille.
+func _arch_point(angle: float,x: float,band := 0.) -> Vector3:
+	return Vector3(x,SPRING+(CROWN-SPRING+band)*cos(angle),(HALF_GATE+band)*sin(angle))
 
 func _arch() -> void:
-	const BLOCKS := 17
+	const BLOCKS := 15
 	for s: float in [-1,1]:
-		_box(Vector3(0,DECK*.5,s*(HALF_GATE+1.60)),Vector3(4.48,DECK,3.20),LIMESTONE)
+		_box(Vector3(0,DECK*.5-.125,s*(HALF_GATE+1.99)),Vector3(PASSAGE_HALF*2.,DECK-.25,3.98),STONE)
 	for face: float in [-1,1]:
 		for s: float in [-1,1]:
-			for i in 5:
-				_block(Vector3(face*2.42,.375+i*.75,s*(HALF_GATE+.42)),Vector3(.43,.745,.84),CAP,.042)
-			_block(Vector3(face*2.45,SPRING,s*(HALF_GATE+.51)),Vector3(.49,.24,1.02),CAP,.05)
-			_banner(Vector3(face*2.44,DECK-.76,s*(HALF_GATE-1.9)),1.75,2.83,face)
-			for slot: float in [2.23,4.16]:
-				var p := Vector3(face*2.25,7.54,s*slot)
-				_block(p,Vector3(.19,1.67,.76),SLATE,.056)
-				_box(p+Vector3(face*.11,0,0),Vector3(.056,1.20,.23),DARK)
-				for y: float in [-.76,.76]:
-					_block(p+Vector3(face*.06,y,0),Vector3(.29,.19,.91),CAP,.05)
+			for i in 4:
+				var h := SPRING/4
+				_block(Vector3(face*2.4,h*(i+.5),s*(HALF_GATE+.37)),Vector3(.48,h-.012,.74),CAP,.031)
+			_block(Vector3(face*2.4,SPRING-.04,s*(HALF_GATE+.44)),Vector3(.60,.22,.88),RIM,.042)
+			_block(Vector3(face*2.4,.32,s*(HALF_GATE+.47)),Vector3(.68,.64,.94),PLINTH,.042)
 		for i in BLOCKS:
-			var a := 2.0*i/BLOCKS-1.0
-			var b := 2.0*(i+1)/BLOCKS-1.0
-			var l := _arch_point(a,face*2.24)
+			var a := PI*(float(i)/BLOCKS-.5)
+			var b := PI*(float(i+1)/BLOCKS-.5)
+			var l := _arch_point(a,face*PASSAGE_HALF)
 			var r := _arch_point(b,face*2.24)
-			var u := _arch_point(a,face*.39)
-			var v := _arch_point(b,face*.39)
-			_quad(l,r,Vector3(r.x,DECK,r.z),Vector3(l.x,DECK,l.z),LIMESTONE)
-			_quad(l,u,v,r,SLATE)
-			_quad(v,u,Vector3(u.x,DECK,u.z),Vector3(v.x,DECK,v.z),SLATE)
-			var key := i*2+1==BLOCKS
-			var lip := face*(2.78 if key else 2.60)
-			var h := 1.84 if key else .81
-			a+=.0016
-			b-=.0016
-			var p := _arch_point(a,lip)
-			var q := _arch_point(b,lip)
-			var rise := Vector3.UP*h
+			var u := _arch_point(a,GRILLE_X+face*.34)
+			var v := _arch_point(b,GRILLE_X+face*.34)
+			_quad(l,r,Vector3(r.x,DECK-.26,r.z),Vector3(l.x,DECK-.26,l.z),STONE)
+			_quad(l,u,v,r,SHADE)
+			_quad(v,u,Vector3(u.x,DECK-.26,u.z),Vector3(v.x,DECK-.26,v.z),PLINTH)
+			var key := 2*i+1==BLOCKS
+			var lip := face*(2.79 if key else 2.61)
+			var band := 1.03 if key else .74
+			var p := _arch_point(a+.002,lip)
+			var q := _arch_point(b-.002,lip)
+			var m := _arch_point(a+.002,lip,band)
+			var n := _arch_point(b-.002,lip,band)
 			var back := Vector3.RIGHT*(face*2.23-lip)
-			_quad(p,q,q+rise,p+rise,CAP if key else _tint(CAP,.04))
+			_quad(p,q,n,m,RIM if key else _tint(CAP,.057))
 			_quad(p,p+back,q+back,q,LIMESTONE)
-			_quad(p+rise,q+rise,q+rise+back,p+rise+back,CAP)
-			for edge: Vector3 in [p,q]:
-				_quad(edge,edge+rise,edge+rise+back,edge+back,SLATE)
-		_box(Vector3(face*2.29,DECK-.42,0),Vector3(.23,.29,2*HALF_GATE+2.4),SLATE)
-		_box(Vector3(face*2.16,DECK+.17,0),Vector3(.60,.35,2*HALF_GATE+(0.0 if face<0 else 2.0)),LIMESTONE)
-		for i in range(-3,4):
-			_block(Vector3(face*2.15,DECK+.69,i*2.18),Vector3(.72,.84,1.19),CAP,.09)
-		_crest(face)
-	_box(Vector3(0,DECK-.13,0),Vector3(5.03,.26,2*HALF_GATE+2.60),CAP)
+			_quad(m,n,n+back,m+back,CAP)
+			_quad(p,m,m+back,p+back,SHADE)
+			_quad(n,q,q+back,n+back,SHADE)
+		_box(Vector3(face*2.26,DECK-.47,0),Vector3(.23,.22,2*HALF_GATE+2.1),SHADE)
+		for i in range(-4,5):
+			_block(Vector3(face*2.29,DECK-.68,i*1.32),Vector3(.38,.55,.42),LIMESTONE,.035)
+		var span := DECK_HALF if face>0 else REAR_STAIR
+		_box(Vector3(face*1.98,DECK+.14,0),Vector3(.58,.30,2.*span),LIMESTONE)
+		var count := BAYS+1 if face>0 else 3
+		var pitch := BAY_PITCH if face>0 else REAR_STAIR*2./count
+		for i in count:
+			var z := (i-(count-1)*.5)*pitch
+			_block(Vector3(face*1.98,DECK+.60,z),Vector3(.65,.7,MERLON if face>0 else 1.11),RIM,.06)
+	_box(Vector3(0,DECK-.135,0),Vector3(4.79,.27,2*HALF_GATE+3.55),PAVERS)
 
-# Iron-shod oak portcullis. All bars, pins and braces share one moving mesh.
 func _portcullis() -> void:
 	_grille.name = "Portcullis"
+	_grille.position.x = GRILLE_X
 	add_child(_grille)
-	const IRON := Color("46425b")
-	const OAK := Color("cb662d")
-	const COUNT := 20
-	var pitch := HALF_GATE*2.0/COUNT
-	for i in range(COUNT+1):
-		var z := (i-COUNT*.5)*pitch
-		if i<COUNT:
-			var board := Vector3(0,1.36,z+pitch*.5)
-			_box(board,Vector3(.22,2.32,pitch),_tint(OAK,.09))
-			_box(board+Vector3(.12,0,0),Vector3(.04,2.25,.044),TIMBER)
-		var p := Vector3(0,.40,clampf(z,-HALF_GATE+.22,HALF_GATE-.22))
-		_block(p+Vector3.UP*2.54,Vector3(.36,5.16,.24),TIMBER,.036)
-		_block(p,Vector3(.42,.49,.30),IRON,.045)
-		_ring(Vector3(p.x,0,p.z),.04,.22,.15,IRON)
-		for face: float in [-1,1]:
-			for y: float in [.56,2.36,3.56]:
-				if i%2==0:
-					_lathe(Vector3(face*.27,y,p.z),[Vector2(0,-.11),Vector2(.094,0),Vector2(0,.11)],GOLD,8)
-	for y: float in [.56,2.36,3.56,5.32]:
-		_block(Vector3(0,y,0),Vector3(.53,.24,HALF_GATE*2),IRON,.045)
-	_box(Vector3(0,2.58,0),Vector3(.43,.09,HALF_GATE*2),GOLD)
-	_finish(_grille,"OakAndIron")
+	for i in GATE_BARS:
+		_bar_colors.append(_tint(Color("d48748"),.08))
+		_gate_bar(i,.18,6.14)
+	_gate_rails(0,7,-HALF_GATE,HALF_GATE)
+	_intact = _finish(_grille,"OakAndIron")
+
+func _gate_bar(i: int, bottom: float, top: float) -> void:
+	var p := Vector3(0,0,(i-6)*GATE_PITCH)
+	_block(p+Vector3.UP*((bottom+top)*.5),Vector3(.29,top-bottom,.20),_bar_colors[i],.027)
+	if bottom<.2:
+		_block(p+Vector3.UP*.42,Vector3(.35,.40,.27),GATE_IRON,.025)
+		_ring(p,.024,.26,.132,GATE_IRON)
+	else:
+		_box(p+Vector3.UP*bottom,Vector3(.27,.022,.18),TIMBER)
+	for face: float in [-1,1]:
+		for h: float in [.81,2.5,4.19]:
+			if bottom<h and h<top:
+				_box(p+Vector3(.23*face,h,0),Vector3(.08,.104,.108),Color("d89d5c"))
+
+func _gate_rails(start: int, end: int, left: float, right: float) -> void:
+	for i in range(start,end):
+		var h := .81+.845*i
+		var tint := GATE_IRON if i%2==0 else Color("d48748")
+		_block(Vector3(0,h,(left+right)*.5),Vector3(RAIL_THICKNESS,.16,right-left),tint,.023)
+
+func _fracture() -> void:
+	_broken = GateBreak.new()
+	_broken.name = "Break"
+	_grille.add_child(_broken)
+	# 不重新抽取材质。断口位于第三、四根横撑之间，端柱保留在门洞的两侧。
+	var cuts := PackedFloat32Array()
+	for i in GATE_BARS:
+		var cutoff := .18 if i==0 or i==GATE_BARS-1 else 2.94+.223*sin(i*2.39)
+		cuts.append(cutoff)
+		_gate_bar(i,cutoff,6.14)
+	_gate_rails(3,7,-HALF_GATE,HALF_GATE)
+	var margin := HALF_GATE-.29
+	_gate_rails(0,3,-HALF_GATE,-margin)
+	_gate_rails(0,3,margin,HALF_GATE)
+	_finish(_broken,"Header")
+	for section: Vector2i in GateBreak.SECTIONS:
+		for i in range(section.x,section.y+1):
+			_gate_bar(i,.18,cuts[i])
+		var left := -margin if section.x==1 else (section.x-6.5)*GATE_PITCH
+		var right := margin if section.y==GATE_BARS-2 else (section.y-5.5)*GATE_PITCH
+		_gate_rails(0,3,left,right)
+		_broken.attach(_finish(_broken,"Section%d"%section.x))
 
 func _banner(p: Vector3,w: float,h: float,side_x := 1.0) -> void:
 	_box(p,Vector3(0.14,0.13,w+0.19),GOLD)
@@ -432,36 +660,6 @@ func _banner(p: Vector3,w: float,h: float,side_x := 1.0) -> void:
 	fabric.rotation.y = side_x*PI/2
 	add_child(fabric)
 
-func _standard(p: Vector3,s: float) -> void:
-	var mast := p+Vector3.UP*s*2.81
-	_lathe(p,[Vector2(0.095,0),Vector2(0.08,2.84*s)],GOLD,12)
-	_lathe(mast,[Vector2(0,-0.32),Vector2(0.23,-0.21),Vector2(0.31,0),Vector2(0.23,0.21),Vector2(0,0.32)],GOLD,20)
-	var flag := MeshInstance3D.new()
-	var sheet := PlaneMesh.new()
-	sheet.orientation = PlaneMesh.FACE_Z
-	sheet.size = Vector2(3.58*s,1.41*s)
-	sheet.subdivide_width = 28
-	sheet.subdivide_depth = 6
-	var wind := _cloth.duplicate() as ShaderMaterial
-	wind.set_shader_parameter("flag",true)
-	sheet.material = wind
-	flag.mesh = sheet
-	flag.rotation.y = 1.0
-	flag.position = p+Vector3.UP*s*1.90+flag.transform.basis.x*1.79*s
-	add_child(flag)
-
-func _crest(side_x := 1.0) -> void:
-	var badge := MeshInstance3D.new()
-	var mat := _cloth.duplicate() as ShaderMaterial
-	mat.set_shader_parameter("badge",true)
-	var sheet := QuadMesh.new()
-	sheet.size = Vector2(1.32,1.58)
-	sheet.material = mat
-	badge.mesh = sheet
-	badge.position = Vector3(side_x*2.82,CROWN+.94,0)
-	badge.rotation.y = side_x*PI/2
-	add_child(badge)
-
 func _lantern(base: Vector3) -> void:
 	_box(base+Vector3.UP*0.23,Vector3(0.42,0.46,0.42),SLATE)
 	_box(base+Vector3.UP*1.64,Vector3(0.22,2.86,0.22),TIMBER)
@@ -477,55 +675,10 @@ func _lantern(base: Vector3) -> void:
 		for b: float in [-0.21,0.21]:
 			_box(c+Vector3(a,0,b),Vector3(0.04,0.45,0.04),DARK)
 
-func _crate(p: Vector3, size: float) -> void:
-	_box(p+Vector3.UP*size*0.5,Vector3.ONE*size,Color("af6532"))
-	for side: float in [-1,1]:
-		for i in 3:
-			var offset := (i-1)*size*0.44
-			_box(p+Vector3(offset,size*0.5,side*size*0.5),Vector3(0.08,size,0.056),TIMBER)
-			_box(p+Vector3(side*size*0.5,size*0.5,offset),Vector3(0.056,size,0.08),TIMBER)
-	for j in [0.11,0.89]:
-		_box(p+Vector3.UP*size*j,Vector3(size+0.094,0.114,size+0.094),Color("dc924a"))
-
-func _fence(x: float,z: float,count: int) -> void:
-	for i in count+1:
-		var p := Vector3(x,0,z+i*1.76)
-		_box(p+Vector3.UP*0.51,Vector3(0.18,1.02,0.18),TIMBER)
-		_ring(p+Vector3.UP*1.02,0.124,0.12,0.06,Color("d09960"))
-		if i<count:
-			for y: float in [0.4,0.8]:
-				_box(p+Vector3(0.04,y,0.88),Vector3(0.13,0.15,1.76),Color("aa6034"))
-
-# Street-side basin and a gilded finial echo the gate towers.
-func _fountain(p: Vector3) -> void:
-	_lathe(p,[Vector2(1.25,0),Vector2(1.25,.11),Vector2(1.04,.21),Vector2(1.04,.47)],SLATE,12)
-	_lathe(p,[Vector2(1.04,.43),Vector2(1.17,.51),Vector2(1.17,.63),Vector2(1.09,.69),
-			Vector2(.91,.69),Vector2(.90,.52)],CAP,12)
-	_lathe(p,[Vector2(.95,.58),Vector2(0,.58)],Color("37cadf"),24)
-	_lathe(p,[Vector2(.43,.55),Vector2(.42,.78),Vector2(.20,.97),Vector2(.20,1.27),
-			Vector2(.59,1.51),Vector2(.60,1.61),Vector2(0,1.61)],LIMESTONE,12)
-	_lathe(p,[Vector2(.52,1.62),Vector2(.0,1.62)],Color("42dcff"),16)
-	_lathe(p,[Vector2(.20,1.61),Vector2(.11,1.82),Vector2(.21,2.0),Vector2(0,2.29)],GOLD,10)
-	for i in 4:
-		var u := Vector3(cos(i*PI*.5),0,sin(i*PI*.5))
-		var w := u.cross(Vector3.UP)*.058
-		for k in 6:
-			var t := k/6.0
-			var s := (k+1)/6.0
-			var a := p+u*(.40+.48*t)+Vector3.UP*(1.63+.47*t-1.54*t*t)
-			var b := p+u*(.40+.48*s)+Vector3.UP*(1.63+.47*s-1.54*s*s)
-			_quad(a-w,b-w,b+w,a+w,Color("76e8ff"))
-
 func _detail() -> void:
-	_fountain(Vector3(-13.5,0,-8.0))
 	for side: float in [-1.0,1.0]:
-		for z: float in [23.0,46.0,67.0]:
+		for z: float in [46.0,67.0]:
 			_lantern(Vector3(4.36,0,side*z))
-		for x: float in [-20.5,-29.0,-42.0,-50.6]:
-			_lantern(Vector3(x,0,side*3.38))
-			_fence(x,4.45 if side>0 else -6.21,1)
-			_crate(Vector3(x+0.92,0,side*4.29),0.91)
-			_crate(Vector3(x+0.72,0.91,side*4.17),0.53)
 
 # Curved leaves and tiny white blossoms share the ramparts surface.
 func _wildflowers() -> void:

@@ -1,6 +1,7 @@
 extends MeshInstance3D
 ## 东侧河谷。地面、浅滩、水线和植被避让按同一条岸线生成。
-const CROSSING := Vector2(62.0, -4.0)
+const Approach := preload("res://scripts/march_approach.gd")
+const CROSSING := Approach.CROSSING
 const HALF_SPAN := 7.0
 # Six files at the garrison's spacing plus a clear shoulder at each abutment.
 const FILES := 6
@@ -32,8 +33,8 @@ static func road_z(x: float) -> float:
 	# Keep the whole landing straight and turn gradually out on the plain.
 	if x>CROSSING.x:
 		return CROSSING.y+7.*smoothstep(10.,40.,x-CROSSING.x)
-	var bend := smoothstep(7.56,21.,x)*sin((x-7.)*.103)*3.15
-	return lerpf(CROSSING.y,bend,smoothstep(10.,30.,CROSSING.x-x))
+	var bend := smoothstep(10.,27.,x)*sin((x-10.)*.113)*.94
+	return lerpf(CROSSING.y,bend,smoothstep(12.,39.,CROSSING.x-x))
 
 static func clearance(x: float,z: float) -> float:
 	return absf(x-center(z))-width_at(z)
@@ -42,12 +43,14 @@ static func clearance(x: float,z: float) -> float:
 const OFFSETS := [0.,.45,.95,1.55,2.3,3.2,4.4,5.8,7.3,8.8,10.3,11.8,13.3,
 	14.8,16.3,17.8,19.3,20.8,22.3,23.8,25.3,26.8,28.3,29.8,31.3,33.,35.,36.5,38.,40.,42.,44.,46.,48.,56.,66.]
 # The west ramp leads to the north spur. Its south face overlooks the road.
+const RIDGE_Z := Approach.RIDGE_Z
 const CREST_Y := 4.6
-const CREST := Rect2(34.,-24.,10.,9.)
-const DROP_ZONE := Rect2(34.,-10.,10.,5.)
-const RAMP := Rect2(19.,-26.,15.,9.2)
+const CREST := Rect2(34.,RIDGE_Z-24.,10.,9.)
+const DROP_ZONE := Rect2(34.,RIDGE_Z-10.,10.,5.)
+const RAMP := Rect2(19.,RIDGE_Z-26.,15.,9.2)
 
 static func _headland(x: float,z: float) -> float:
+	z -= RIDGE_Z
 	if z < -42. or z > -9. or x>54.:
 		return 0.
 	# Almost linear climb, with rounded transitions at the toe and crown.
@@ -59,24 +62,25 @@ static func _headland(x: float,z: float) -> float:
 	var run := lerpf(2.15,1.7,face)
 	var front := lerpf(-16.75,lip,face)
 	var rise := 1.-lerpf(smoothstep(front,front+run,z),smoothstep(-20.,-10.65,z),shoulder)
-	var flank := 1.-smoothstep(45.8,53.2,x+.24*sin(z*.51))
-	return CREST_Y*climb*rise*flank*smoothstep(-42.,-27.,z)
+	var flank := 1.-smoothstep(44.8,50.1,x+.24*sin(z*.51))
+	return CREST_Y*climb*rise*flank*smoothstep(-33.,-26.5,z)
 
 # Ridge centres, half extents and heights. The central deployment area stays level.
 const SPURS := [
-	[37.,31.,17.,18.,3.65], [27.,42.,16.,13.,3.1], [43.,-37.,17.,16.,4.4],
-	[43.,18.,15.,12.,1.65], [82.,-21.,14.,13.,2.3], [93.,19.,19.,18.,1.85],
-	[79.,-35.,14.,19.,4.1], [94.,-40.,19.,14.,2.35], [84.,31.,17.,19.,3.7],
-	[49.,52.,12.,20.,3.4], [76.,62.,16.,15.,3.9], [36.,-65.,14.,17.,4.1],
-	[77.,-57.,18.,13.,3.5], [102.,-5.,12.,19.,1.7]]
+	[30.,27.5,14.,10.,.85], [42.,26.,11.,11.,.38],
+	[36.,-25.,14.,9.,.61], [37.,-72.,18.,12.,3.55], [66.,-52.,18.,16.,4.5],
+	[42.,53.,25.,16.,4.3], [62.,64.,16.,21.,6.8], [84.,50.,19.,16.,2.95],
+	[92.,-48.,14.,23.,3.3], [95.,25.,9.,15.,1.4],
+	[121.,-30.,14.,16.,4.1],[131.,-38.,21.,14.,3.3],[121.,32.,15.,15.,4.2],
+	[139.,24.,18.,19.,2.3], [149.,-18.,16.,24.,2.3]]
 var _rows: Array[PackedFloat32Array] = []
 # Half-metre cells over the west headland prevent long diagonal creases.
 var _west := PackedFloat32Array()
 var _east := PackedFloat32Array(OFFSETS)
 
 # Keep the steep end of the ridge on a world-aligned lattice even as the
-# bank meanders. Only the shallow strip from the water to X=48 stretches.
-const WEST_JOIN := 48.
+# bank meanders. Only the shallow strip from the water to WEST_JOIN stretches.
+const WEST_JOIN := CROSSING.x-14.
 const JOIN_D := 8.
 const SHELF_D := 1.55
 
@@ -93,7 +97,7 @@ static func shoal(z: float,side: float) -> float:
 	return smoothstep(-.54,.84,phase)*smoothstep(LANDING,10.0,absf(z-CROSSING.y))
 
 static func _height(x: float,z: float,d: float,bar: float) -> float:
-	if d>=56. or x<21. or absf(z)>92.:
+	if x<21. or absf(z)>92. or (x>CROSSING.x and d>=56.):
 		return 0.
 	var cut := smoothstep(LANDING,10.0,absf(z-CROSSING.y))*(1.-smoothstep(86.,92.,absf(z)))
 	var shelf := (.14-.78*bar+.09*sin(z*1.73))*cut*(1.-smoothstep(0.,1.6+bar*2.,d))
@@ -107,7 +111,15 @@ static func _height(x: float,z: float,d: float,bar: float) -> float:
 		hill += t*t*spur[4]
 	hill *= (1.+.055*sin(x*.47+z*.39)+.035*cos(z*.79))
 	hill *= smoothstep(0.,4.,d)*smoothstep(4.,9.,absf(z-road_z(x)))
-	hill *= smoothstep(21.5,25.,x)*(1.-smoothstep(48.,56.,d))
+	# 预留两翼直墙下的轮道。前场起伏在轮道前缓和落地，机位与桥头在平地上。
+	hill *= smoothstep(21.,29.5,x)
+	if x<CROSSING.x:
+		var lane := absf(absf(z)-Approach.WALL_GAP)
+		hill *= smoothstep(Approach.HALF_TRACK+1.,Approach.HALF_TRACK+7.,lane)
+		var apron := maxf(smoothstep(33.,45.,absf(z)),1.-smoothstep(43.,50.,x))
+		hill *= apron
+	else:
+		hill *= (1.-smoothstep(48.,56.,d))*smoothstep(12.,22.,absf(z-CROSSING.y))
 	var bluff := _headland(x,z)*smoothstep(0.,3.5,d)
 	return shelf+maxf(hill,bluff)
 
@@ -206,12 +218,12 @@ func _quad(st: SurfaceTool,a: Vector3,b: Vector3,c: Vector3,d: Vector3,tint: Col
 # Trace the actual south-facing contour. The cap returns inside the slope,
 # leaving the walking surface and both takeoff and landing rectangles intact.
 func _rock_section(x: float,bulge: float,split: float) -> PackedVector3Array:
-	var high := surface_y(x,-18.)
+	var high := surface_y(x,RIDGE_Z-18.)
 	var end_fade := smoothstep(25.,29.,x)*(1.-smoothstep(43.,47.4,x))
 	var points := PackedVector3Array()
 	for ratio: float in [.02,split-.125,split,split+.023,.70+.27*split,.94]:
-		var lo := -18.
-		var hi := -10.
+		var lo := RIDGE_Z-18.
+		var hi := RIDGE_Z-10.
 		for i in 11:
 			var mid := (lo+hi)*.5
 			if surface_y(x,mid)>high*ratio:
@@ -221,7 +233,7 @@ func _rock_section(x: float,bulge: float,split: float) -> PackedVector3Array:
 		points.append(Vector3(x,high*ratio,lo))
 	var jut := PackedFloat32Array([.95,.44,.22,.025,.095,-.75])
 	for i in points.size():
-		points[i].z = minf(-10.28,points[i].z+bulge+jut[i]-(1.-end_fade)*1.14)
+		points[i].z = minf(RIDGE_Z-10.28,points[i].z+bulge+jut[i]-(1.-end_fade)*1.14)
 		points[i].y *= .54+.46*end_fade
 	points[0].y = -.22
 	points[-1].z -= bulge
@@ -250,7 +262,7 @@ func _bluff() -> void:
 			# Wind the fractures away from vertical without shifting the rim.
 			for i in range(1,4):
 				next[i].x += .25*sin(p*.85+next[i].y*.72)
-				next[i].z = minf(-10.3,next[i].z+.18*cos(p*1.5+i*.86))
+				next[i].z = minf(RIDGE_Z-10.3,next[i].z+.18*cos(p*1.5+i*.86))
 			next[4].y -= .35*(.5+.5*sin(p*1.7))
 			for j in tones.size():
 				var color: Color = tones[j]*tone
@@ -267,7 +279,7 @@ func _bluff() -> void:
 			Vector3(30.6,-13.4,.74),Vector3(35.2,-11.5,.61),Vector3(36.3,-11.34,1.24),
 			Vector3(37.3,-11.1,.48),Vector3(40.3,-11.84,1.12),
 			Vector3(44.8,-11.87,.62),Vector3(45.9,-12.14,1.62),Vector3(47.,-12.81,1.16)]:
-		var base := Vector3(ledge.x,0.,ledge.y)
+		var base := Vector3(ledge.x,0.,RIDGE_Z+ledge.y)
 		var size := ledge.z
 		var ring := PackedVector3Array()
 		var cap := PackedVector3Array()
@@ -348,9 +360,12 @@ func _channel(st: SurfaceTool) -> void:
 
 func _ready() -> void:
 	_west = PackedFloat32Array([0.,.45,.95,1.55,2.3,3.2,4.,4.8,5.6,6.4,7.2])
-	for step in range(16,73):
-		_west.append(step*.5)
-	_west.append_array(PackedFloat32Array([38.,40.,44.,48.,56.,66.]))
+	# 河桥后移后，仍在北坡和岩壁保留半米采样，其余展开面用一米网格。
+	for x in range(int(WEST_JOIN),49,-1):
+		_west.append(JOIN_D+WEST_JOIN-x)
+	for step in range(99,35,-1):
+		_west.append(JOIN_D+WEST_JOIN-step*.5)
+	_west.append(JOIN_D+WEST_JOIN)
 	var plain := SurfaceTool.new()
 	var slope := SurfaceTool.new()
 	var water := SurfaceTool.new()
@@ -385,5 +400,6 @@ func _ready() -> void:
 	_attach(water,"Current",current,false)
 	material_override = material_override.duplicate()
 	var field := material_override as ShaderMaterial
+	Approach.bind_ground(field)
 	field.set_shader_parameter("crossing",CROSSING)
 	field.set_shader_parameter("rail",RAIL)

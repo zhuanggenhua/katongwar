@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Full3dUnitProfile" format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/units/character_5.tscn" id="1_2if8y"]
+[ext_resource type="PackedScene" path="res://scenes/units/spear_soldier.tscn" id="1_2if8y"]
 [ext_resource type="Script" path="res://experiments/full3d/full_3d_unit_profile.gd" id="2_u6i4j"]
 [ext_resource type="Resource" path="res://data/spears.tres" id="3_lst23"]
 

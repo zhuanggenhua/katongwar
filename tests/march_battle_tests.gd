@@ -205,8 +205,13 @@ func _march_contract(level: Node) -> void:
 	var origin := guards.center
 	var side := guards.facing.orthogonal()
 	check(guards.columns==8 and guards.soldiers.size()==16, "gate roster")
+	check(level.FILES==6 and level.RANKS==8 and level.column.size()==48,"patrol roster")
+	check(pitch.is_equal_approx(level.units.guard.stats.march_spacing),"gate vs F2 spacing")
 	for i in guards.soldiers.size():
-		var gate: Vector3 = level.column[i].position - level.column[0].position
+		if i % guards.columns >= level.FILES:
+			continue
+		var gate_index: int = (i / guards.columns) * level.FILES + i % guards.columns
+		var gate: Vector3 = level.column[gate_index].position - level.column[0].position
 		var soldier := guards.soldiers[i]
 		var d := soldier.position - guards.soldiers[0].position
 		check(Vector2(d.dot(side),-d.dot(guards.facing)).is_equal_approx(Vector2(gate.z,gate.x)*Sim.PX),"gate vs F2 offsets")
@@ -227,12 +232,30 @@ func _march_contract(level: Node) -> void:
 	check(is_equal_approx(Sim.clearance(a,b),contact) and is_equal_approx(Sim.clearance(b,a),contact),"mixed radii")
 	print("March contract: 8 x 2, F2 movement=", (guards.center-origin).length()/Sim.PX, " contact=",contact)
 
+func _check_train(level: Node,expected: bool) -> void:
+	var count := 0
+	check(level.get_node("SiegeTrain").is_visible_in_tree()==expected,"engine visibility")
+	for unit in level.units.get_children():
+		if unit.is_in_group("march_attack_formation") or unit.is_in_group("march_attack_crew"):
+			check(unit.is_visible_in_tree()==expected,"deployment visibility")
+			count += 1
+	check(count==208,"deployment roster")
+
 func _input_flow() -> void:
 	var level := Scene.instantiate()
 	root.add_child(level)
 	current_scene = level
 	var initial: Vector3 = level.target
+	_check_train(level,true)
+	_press(KEY_TAB)
+	_check_train(level,false)
+	_press(KEY_F3)
+	_press(KEY_ESCAPE)
+	_check_train(level,false)
+	_press(KEY_TAB)
+	_check_train(level,true)
 	_press(KEY_B)
+	_check_train(level,false)
 	if level.session == null:
 		check(false,"B did not start")
 		return
@@ -313,6 +336,7 @@ func _input_flow() -> void:
 	check(not session.view._fighters[0].shadow.visible, "dead shadow")
 	_press(KEY_B)
 	check(level.session == null and level.target == initial, "restore")
+	_check_train(level,true)
 	for side in [-1, 1]:
 		_local_pressure(level, side)
 		_live_gap(level, side)

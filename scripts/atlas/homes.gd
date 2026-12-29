@@ -7,6 +7,9 @@ const SLATE := Color("55798a")
 const ORIEL := Color("f5e6c8")
 const ASH := Color("89776a")
 const TRIM := Color("63463a")
+const DEPTH := 4.05
+const NARROW_WIDTH := 4.56
+const WINDOW_OFFSET := .297
 enum Form { COTTAGE, LOFT, MERCHANT, HALL, MILLER }
 const DISTRICT := [
     Form.LOFT,Form.COTTAGE,Form.HALL,Form.MERCHANT, Form.MILLER,
@@ -25,13 +28,18 @@ func _ready() -> void:
         _residence(Vector3(p.x,0,p.y),kind,roof,i)
     finish()
 
+# 前门踏步的外沿相对住宅中心的坐标，门前小径也由此起步。
+func _threshold(kind: int) -> Vector3:
+    var x := -NARROW_WIDTH*WINDOW_OFFSET if kind==Form.MILLER else 0.
+    return Vector3(x,0,DEPTH*.5+.48)
+
 func _residence(p: Vector3, kind: int, tile: Color, index: int) -> void:
     var plaster: Color=WALLS[kind]
     var wide:=kind in [Form.MERCHANT,Form.HALL]
     var oak:=kind in [Form.LOFT,Form.MERCHANT]
     var h: float=[2.97,4.58,4.94,4.41,3.88][kind]
-    var w:=5.36 if wide else 4.56
-    var d:=4.05
+    var w:=5.36 if wide else NARROW_WIDTH
+    var d:=DEPTH
     var pitch:=2.19 if wide else 2.56
     _box(p+Vector3.UP*h*.5,Vector3(w,h,d),plaster)
     _box(p+Vector3.UP*.22,Vector3(w+.18,.44,d+.18),Color("b4a294"))
@@ -72,7 +80,7 @@ func _residence(p: Vector3, kind: int, tile: Color, index: int) -> void:
 
 func _front(w: float,h: float,kind: int,k: int,oak: bool,index: int) -> void:
     var center_door:=kind!=Form.MILLER
-    var row:=w*.297
+    var row:=w*WINDOW_OFFSET
     var trim:=TRIM if oak else Color("ceb698")
     for s: float in [-1,1]:
         _box(Vector3(s*(w*.5-.08),h*.5,.018),Vector3(.18,h-.1,.13),trim)
@@ -87,7 +95,7 @@ func _front(w: float,h: float,kind: int,k: int,oak: bool,index: int) -> void:
                 drum(shrub,r*.73,r,.34,leaf.darkened(.10),7)
                 drum(shrub+Vector3.UP*.34,r,r*.64,.18+r*.25,leaf,7)
     if k==0:
-        var door:=Vector3(0 if center_door else -row,1.06,.06)
+        var door:=Vector3(_threshold(kind).x,1.06,.06)
         _box(door,Vector3(1.25,2.11,.2),TRIM)
         _box(door+Vector3(0,-.04,.12),Vector3(.96,1.97,.08),Color("95552f") if index%3 else Color("4c7366"))
         for y: float in [-.57,.59]: _box(door+Vector3(0,y,.18),Vector3(.88,.09,.072),TRIM)
