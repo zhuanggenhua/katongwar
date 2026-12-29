@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>晴钟城 · 两种检阅方式</title>
+<style>
+*{box-sizing:border-box}body{max-width:2960px;margin:auto;background:#0c1017;color:#f6f0df;padding:20px 2vw;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,.bar,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.bar,footer{justify-content:space-between}
+h1{font:700 25px 'SimSun',serif;margin:0;color:#f2d8a0}button{border:1px solid #465064;border-radius:5px;background:#1d2532;padding:7px 15px;cursor:pointer;color:#eee9df;font:inherit}button[aria-pressed=true]{color:#13141c;background:#ebc37e;border-color:#ffdf9f}button:hover{border-color:#e8c592}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px auto}
+a{color:#efd29a;text-decoration:none}figure{margin:0}img{width:100%;height:auto;display:block;max-height:calc(100vh - 195px);object-fit:contain}
+figcaption{display:flex;justify-content:space-between;color:#c5cddb;gap:10px;padding-bottom:7px}figcaption strong{color:#f6f1ea}footer{font-size:14px;color:#bec6cf}header{margin-bottom:18px}.single{grid-template-columns:1fr;max-width:1440px}figure[hidden]{display:none}
+@media(max-width:950px){main{grid-template-columns:1fr}button{font-size:14px;padding:5px 9px}h1{font-size:22px}}
+</style>
+<header><h1>晴钟城 · 部队检阅</h1><span>Godot 4.7.2　/　1440 × 900 实机　/　点图看原图</span></header>
+<div class="bar"><nav id="scenes"><button>第 17 队</button><button>第 2 页</button><button>3 队 98 人</button><button>阅兵场改前与改后</button></nav><nav id="modes"><button>并排</button><button>左图</button><button>右图</button></nav></div>
+<main><figure><figcaption><strong></strong><a target="_blank">原图 ↗</a></figcaption><a target="_blank"><img></a></figure><figure><figcaption><strong></strong><a target="_blank">原图 ↗</a></figcaption><a target="_blank"><img></a></figure></main>
+<footer><span id="note"></span><span>键盘 ← → 切图　·　空格交替查看</span></footer>
+<script>
+const sceneButtons=[...document.querySelectorAll('#scenes button')],modes=[...document.querySelectorAll('#modes button')],frames=[...document.querySelectorAll('figure')];
+const sets=[
+['inspection_field.png','inspection_trays.png','共 42 队 461 人，当前 18 队 201 人。两版都选中第 17 队林地弓手。'],
+['field_page2.png','army_page2.png','第 19 至 36 队。滚轮或 PageDown 到达第二页。'],
+['field_three.png','army_three.png','Shift + F7 的三队排练，选中第 1 队盾剑卫队。'],
+['改前阅兵场.png','inspection_field.png','相同编制与选择。调整了镜头俯角和前后排透视，选中标记落在草地上。']];
+let which=0,mode=0;
+function draw(i,m){
+which=(i+sets.length)%sets.length;mode=m;
+let pair=sets[which],names=which===3?['改前 · 阅兵场','改后 · 阅兵场']:['阅兵场 · 透视镜头','立体阵台 · 正交镜头'];
+document.querySelector('main').classList.toggle('single',mode!==0);
+frames.forEach((f,j)=>{f.hidden=mode!==0&&mode!==j+1;f.querySelector('strong').textContent=names[j];for(const a of f.querySelectorAll('a'))a.href=pair[j];const im=f.querySelector('img');im.src=pair[j];im.alt=names[j];modes[j+1].textContent=names[j].split(' · ')[0]});
+[sceneButtons,modes].forEach((group,j)=>group.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===[which,mode][j]))));document.querySelector('#note').textContent=pair[2];
+}
+sceneButtons.forEach((b,i)=>b.onclick=()=>draw(i,0));modes.forEach((b,i)=>b.onclick=()=>draw(which,i));
+document.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();draw(which+(e.key==='ArrowLeft'?-1:1),mode)}else if(e.code==='Space'){e.preventDefault();draw(which,mode===1?2:1)}};draw(0,0)
+</script></html>

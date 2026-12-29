@@ -1,0 +1,139 @@
+{
+  "army_views": [],
+  "engine": "4.7.2-stable (official)",
+  "height": 900,
+  "renderer": "gl_compatibility",
+  "scene": "res://scenes/atlas.tscn",
+  "valley_views": [
+    {
+      "camera": "[X: (0.997628, 0.0, -0.068841), Y: (-0.014578, 0.977321, -0.211263), Z: (0.06728, 0.211765, 0.975002), O: (-4.82, 2.72, -12.25)]",
+      "can_claim": true,
+      "clock": 4.70335341429126,
+      "coins": 60,
+      "dialog": "serve",
+      "file": "guild_desk.png",
+      "following": false,
+      "inside": true,
+      "kills": 3,
+      "paused": false,
+      "player": "(-4.0, -13.7)",
+      "quarry_visible": false,
+      "room": "guild",
+      "route": "",
+      "tongues": 3,
+      "zoom": 1.0
+    },
+    {
+      "camera": "[X: (0.999188, 0.0, -0.040297), Y: (-0.010014, 0.968628, -0.248312), Z: (0.039033, 0.248513, 0.967842), O: (-3.754582, 3.74, -7.436642)]",
+      "can_claim": false,
+      "clock": 4.70335341429126,
+      "coins": 120,
+      "dialog": "",
+      "file": "guild_reward.png",
+      "following": false,
+      "inside": true,
+      "kills": 3,
+      "paused": false,
+      "player": "(-4.0, -13.7)",
+      "quarry_visible": false,
+      "room": "guild",
+      "route": "",
+      "tongues": 0,
+      "zoom": 1.0
+    }
+  ],
+  "views": [
+    {
+      "claimable": false,
+      "coins": 60,
+      "file": "sighting.png",
+      "following": false,
+      "frame": 0,
+      "has_notice": false,
+      "hits": [],
+      "kills": 0,
+      "phase": "sighting",
+      "registered": false,
+      "required": 3,
+      "reward": 60,
+      "tongues": 0,
+      "winner": -1
+    },
+    {
+      "claimable": false,
+      "coins": 60,
+      "file": "tracking.png",
+      "following": true,
+      "frame": 1,
+      "has_notice": false,
+      "hits": [],
+      "kills": 0,
+      "phase": "tracking",
+      "registered": false,
+      "required": 3,
+      "reward": 60,
+      "tongues": 0,
+      "winner": -1
+    },
+    {
+      "claimable": false,
+      "coins": 60,
+      "file": "combat.png",
+      "following": false,
+      "frame": 290,
+      "has_notice": false,
+      "hits": [
+        1,
+        3
+      ],
+      "kills": 0,
+      "phase": "combat",
+      "registered": false,
+      "required": 3,
+      "reward": 60,
+      "tongues": 0,
+      "winner": -1
+    },
+    {
+      "claimable": false,
+      "coins": 60,
+      "file": "victory.png",
+      "following": false,
+      "frame": 840,
+      "has_notice": false,
+      "hits": [
+        15,
+        26
+      ],
+      "kills": 0,
+      "phase": "victory",
+      "registered": false,
+      "required": 3,
+      "reward": 60,
+      "tongues": 0,
+      "winner": 0
+    },
+    {
+      "claimable": true,
+      "coins": 60,
+      "companion": {
+        "health": 24.5,
+        "id": "guard_2",
+        "memory": "讨伐巨蛙时受了伤"
+      },
+      "file": "cleared.png",
+      "following": false,
+      "frame": 841,
+      "has_notice": false,
+      "hits": [],
+      "kills": 3,
+      "phase": "cleared",
+      "registered": false,
+      "required": 3,
+      "reward": 60,
+      "tongues": 3,
+      "winner": -1
+    }
+  ],
+  "width": 1440
+}

@@ -1,0 +1,359 @@
+{
+  "army_views": [],
+  "engine": "4.7.2-stable (official)",
+  "height": 900,
+  "renderer": "gl_compatibility",
+  "scene": "res://scenes/town.tscn",
+  "valley_views": [],
+  "views": [
+    {
+      "accepted": false,
+      "actions": [
+        "serve",
+        "notices",
+        "meal",
+        "party",
+        "map",
+        "home",
+        "exit"
+      ],
+      "camera": "[X: (1.0, 0.0, 0.0), Y: (0.0, 0.984888, -0.173193), Z: (0.0, 0.173193, 0.984888), O: (-4.0, 3.41, -2.74)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "",
+      "file": "hall.png",
+      "frame": 0,
+      "has_notice": false,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "path_size": 0,
+      "phase": "hall",
+      "player": "(-4.0, -6.9)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": false,
+      "actions": [
+        "board_back",
+        "board_hunt",
+        "board_delivery"
+      ],
+      "camera": "[X: (0.424209, 0.0, -0.905564), Y: (-0.069064, 0.997087, -0.032353), Z: (0.902927, 0.076267, 0.422973), O: (-5.77, 2.059, -13.0)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "notices",
+      "file": "board.png",
+      "frame": 135,
+      "has_notice": false,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "path_size": 0,
+      "phase": "board",
+      "player": "(-6.9, -13.7)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": false,
+      "actions": [
+        "board_back",
+        "delivery_accept"
+      ],
+      "camera": "[X: (0.456653, 0.0, -0.889645), Y: (-0.073006, 0.996627, -0.037474), Z: (0.886644, 0.082062, 0.455113), O: (-5.95, 2.059, -13.0)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "notices",
+      "file": "delivery.png",
+      "frame": 168,
+      "has_notice": false,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "path_size": 0,
+      "phase": "delivery",
+      "player": "(-6.9, -13.7)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": false,
+      "actions": [
+        "board_back",
+        "take_notice"
+      ],
+      "camera": "[X: (0.456653, 0.0, -0.889645), Y: (-0.073006, 0.996627, -0.037474), Z: (0.886644, 0.082062, 0.455113), O: (-5.95, 2.059, -13.0)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "notices",
+      "file": "detail.png",
+      "frame": 232,
+      "has_notice": false,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "path_size": 0,
+      "phase": "detail",
+      "player": "(-6.9, -13.7)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": false,
+      "actions": [
+        "cancel",
+        "hunt_accept"
+      ],
+      "camera": "[X: (0.997628, 0.0, -0.068841), Y: (-0.014578, 0.977321, -0.211263), Z: (0.06728, 0.211765, 0.975002), O: (-4.82, 2.72, -12.25)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "serve",
+      "file": "counter.png",
+      "frame": 350,
+      "has_notice": true,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "path_size": 0,
+      "phase": "counter",
+      "player": "(-4.0, -13.7)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": true,
+      "actions": [
+        "serve",
+        "notices",
+        "blocked",
+        "party",
+        "map",
+        "home",
+        "exit"
+      ],
+      "camera": "[X: (0.999172, 0.0, -0.040676), Y: (-0.010172, 0.968225, -0.249875), Z: (0.039384, 0.250082, 0.967423), O: (-3.7504, 3.74, -7.5688)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "",
+      "file": "accepted.png",
+      "frame": 383,
+      "has_notice": false,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "path_size": 0,
+      "phase": "accepted",
+      "player": "(-4.0, -13.7)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": true,
+      "actions": [
+        "heroes",
+        "army",
+        "board_back",
+        "member_0",
+        "member_1",
+        "equipment",
+        "quick_sword",
+        "quick_shield",
+        "quick_helmet",
+        "quick_chest"
+      ],
+      "camera": "[X: (0.999172, 0.0, -0.040676), Y: (-0.010172, 0.968225, -0.249875), Z: (0.039384, 0.250082, 0.967423), O: (-3.7504, 3.74, -7.5688)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "party",
+      "equipment": [
+        {
+          "action": "member_0",
+          "bag": [
+            "copper_sword",
+            "kite_shield",
+            "crested_helm"
+          ],
+          "companion_shield": "guard_2_dusk_shield",
+          "companion_sword": "guard_2_short_sword",
+          "file": "gear_hero.png",
+          "frame": 449,
+          "leader_shield": "guard_1_dawn_shield",
+          "player": "(-4.0, -13.7)"
+        },
+        {
+          "action": "gear_give",
+          "bag": [
+            "copper_sword",
+            "kite_shield",
+            "crested_helm",
+            "guard_2_dusk_shield"
+          ],
+          "companion_shield": "guard_1_dawn_shield",
+          "companion_sword": "guard_2_short_sword",
+          "file": "gear_given.png",
+          "frame": 482,
+          "leader_shield": "",
+          "player": "(-4.0, -13.7)"
+        },
+        {
+          "action": "member_next",
+          "bag": [
+            "copper_sword",
+            "kite_shield",
+            "crested_helm",
+            "guard_2_dusk_shield"
+          ],
+          "companion_shield": "guard_1_dawn_shield",
+          "companion_sword": "guard_2_short_sword",
+          "file": "gear_companion.png",
+          "frame": 515,
+          "leader_shield": "",
+          "player": "(-4.0, -13.7)"
+        },
+        {
+          "action": "bag_0",
+          "bag": [
+            "copper_sword",
+            "kite_shield",
+            "crested_helm",
+            "guard_2_dusk_shield"
+          ],
+          "companion_shield": "guard_1_dawn_shield",
+          "companion_sword": "guard_2_short_sword",
+          "file": "gear_preview.png",
+          "frame": 548,
+          "leader_shield": "",
+          "player": "(-4.0, -13.7)"
+        },
+        {
+          "action": "gear_equip",
+          "bag": [
+            "guard_2_short_sword",
+            "kite_shield",
+            "crested_helm",
+            "guard_2_dusk_shield"
+          ],
+          "companion_shield": "guard_1_dawn_shield",
+          "companion_sword": "copper_sword",
+          "file": "gear_equipped.png",
+          "frame": 581,
+          "leader_shield": "",
+          "player": "(-4.0, -13.7)"
+        },
+        {
+          "action": "army",
+          "bag": [
+            "guard_2_short_sword",
+            "kite_shield",
+            "crested_helm",
+            "guard_2_dusk_shield"
+          ],
+          "companion_shield": "guard_1_dawn_shield",
+          "companion_sword": "copper_sword",
+          "file": "gear_company.png",
+          "frame": 645,
+          "leader_shield": "",
+          "player": "(-4.0, -13.7)"
+        },
+        {
+          "action": "details",
+          "bag": [
+            "guard_2_short_sword",
+            "kite_shield",
+            "crested_helm",
+            "guard_2_dusk_shield"
+          ],
+          "companion_shield": "guard_1_dawn_shield",
+          "companion_sword": "copper_sword",
+          "file": "gear_issued.png",
+          "frame": 678,
+          "leader_shield": "",
+          "player": "(-4.0, -13.7)"
+        },
+        {
+          "action": "gear_remove",
+          "bag": [
+            "guard_2_short_sword",
+            "kite_shield",
+            "crested_helm",
+            "guard_2_dusk_shield",
+            "guard_1_winged_helm",
+            "guard_1_guard_coat"
+          ],
+          "companion_shield": "guard_1_dawn_shield",
+          "companion_sword": "copper_sword",
+          "file": "gear_casual.png",
+          "frame": 870,
+          "leader_shield": "",
+          "player": "(-4.0, -13.7)"
+        },
+        {
+          "action": "gear_equip",
+          "bag": [
+            "guard_2_short_sword",
+            "guard_2_dusk_shield",
+            "guard_1_winged_helm",
+            "guard_1_guard_coat"
+          ],
+          "companion_shield": "guard_1_dawn_shield",
+          "companion_sword": "copper_sword",
+          "file": "gear_alternate.png",
+          "frame": 997,
+          "leader_shield": "kite_shield",
+          "player": "(-4.0, -13.7)"
+        },
+        {
+          "action": "board_back",
+          "bag": [
+            "guard_2_short_sword",
+            "guard_2_dusk_shield",
+            "guard_1_winged_helm",
+            "guard_1_guard_coat"
+          ],
+          "companion_shield": "guard_1_dawn_shield",
+          "companion_sword": "copper_sword",
+          "file": "gear_roster.png",
+          "frame": 1030,
+          "leader_shield": "kite_shield",
+          "player": "(-4.0, -13.7)"
+        }
+      ],
+      "file": "party.png",
+      "frame": 416,
+      "has_notice": false,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "path_size": 0,
+      "phase": "party",
+      "player": "(-4.0, -13.7)",
+      "ready": 3,
+      "room": "guild",
+      "walk_to": "(-2.6, -12.5)"
+    }
+  ],
+  "width": 1440
+}

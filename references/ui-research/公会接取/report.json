@@ -1,0 +1,163 @@
+{
+  "army_views": [],
+  "engine": "4.7.2-stable (official)",
+  "height": 900,
+  "renderer": "gl_compatibility",
+  "scene": "res://scenes/town.tscn",
+  "valley_views": [],
+  "views": [
+    {
+      "accepted": false,
+      "actions": [
+        "serve",
+        "notices",
+        "meal",
+        "map",
+        "exit",
+        "home"
+      ],
+      "camera": "[X: (1.0, 0.0, 0.0), Y: (0.0, 0.984888, -0.173193), Z: (0.0, 0.173193, 0.984888), O: (-4.0, 3.41, -2.74)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "",
+      "file": "hall.png",
+      "frame": 0,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "phase": "hall",
+      "player": "(-4.0, -6.9)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": false,
+      "actions": [
+        "cancel",
+        "board_hunt",
+        "board_delivery"
+      ],
+      "camera": "[X: (0.931179, 0.0, -0.364562), Y: (-0.081056, 0.974969, -0.207037), Z: (0.355437, 0.222339, 0.907871), O: (-4.49775, 3.74, -7.5657)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "notices",
+      "file": "board.png",
+      "frame": 105,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "phase": "board",
+      "player": "(-6.9, -13.7)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": false,
+      "actions": [
+        "cancel",
+        "board_back",
+        "delivery_accept"
+      ],
+      "camera": "[X: (0.93119, 0.0, -0.364533), Y: (-0.081059, 0.974964, -0.207064), Z: (0.355407, 0.222365, 0.907877), O: (-4.498971, 3.74, -7.567382)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "notices",
+      "file": "delivery.png",
+      "frame": 106,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "phase": "delivery",
+      "player": "(-6.9, -13.7)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": false,
+      "actions": [
+        "cancel",
+        "board_back",
+        "review_party"
+      ],
+      "camera": "[X: (0.931196, 0.0, -0.364518), Y: (-0.081061, 0.97496, -0.207078), Z: (0.355391, 0.222378, 0.90788), O: (-4.499628, 3.74, -7.568287)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "notices",
+      "file": "detail.png",
+      "frame": 108,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "phase": "detail",
+      "player": "(-6.9, -13.7)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": false,
+      "actions": [
+        "cancel",
+        "board_back",
+        "hunt_accept"
+      ],
+      "camera": "[X: (0.931198, 0.0, -0.364513), Y: (-0.081061, 0.974959, -0.207083), Z: (0.355385, 0.222383, 0.907881), O: (-4.499843, 3.74, -7.568583)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "notices",
+      "file": "party.png",
+      "frame": 109,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "phase": "party",
+      "player": "(-6.9, -13.7)",
+      "ready": 3,
+      "room": "guild"
+    },
+    {
+      "accepted": true,
+      "actions": [
+        "forge",
+        "market",
+        "herbs",
+        "blocked",
+        "gate",
+        "map",
+        "gate",
+        "home"
+      ],
+      "camera": "[X: (0.970674, 0.0, -0.240401), Y: (-0.149984, 0.781512, -0.605594), Z: (0.187876, 0.62389, 0.758593), O: (1.46, 18.98, 16.85)]",
+      "coins": 60,
+      "delivery_available": true,
+      "dialog": "",
+      "file": "accepted.png",
+      "frame": 283,
+      "inside": true,
+      "party": {
+        "guard_1": 105.0,
+        "guard_2": 105.0,
+        "guard_3": 105.0
+      },
+      "phase": "accepted",
+      "player": "(-4.0, 1.0)",
+      "ready": 3,
+      "room": ""
+    }
+  ],
+  "width": 1440
+}

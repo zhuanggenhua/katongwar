@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晴钟河谷 · 草原遭遇战研究</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#1b3431;background:#f6f5ed;font:15px/1.75 "Microsoft YaHei UI","PingFang SC",sans-serif}main,header>div,footer>div{width:min(1330px,93%);margin:auto}
+header{background:#143630;color:#f6f5ed;padding:34px 0 29px;border-bottom:4px solid #c7d893}
+header>div,.line,.tools,nav,aside,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div,.line,.meta{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Songti SC","SimSun",serif;line-height:1.35}h1{font-size:clamp(26px,3.3vw,44px);margin:6px 0}h2{font-size:26px}h3{font-size:19px}header p{color:#c5d8ce}
+small,.k{font-size:12px;letter-spacing:.1em;color:#546e63;font-weight:600}.k{color:#c8df94;letter-spacing:.15em}a{color:#23624e;text-underline-offset:4px}header a{color:#f6f5ed;text-decoration:none}nav{gap:25px}
+section{padding:30px 0 25px;scroll-margin-top:20px}section+section{border-top:1px solid #cad6cb}.row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:17px}article,.panel{background:#fffef9;border:1px solid #d6ddd1;border-radius:13px;overflow:hidden}
+.panel{padding:20px}button,.jump{font:inherit;font-size:14px;line-height:1.5;cursor:pointer;border:1px solid #c8d5cb;background:transparent;border-radius:6px;padding:6px 13px;color:#225747;text-decoration:none}button:hover,.jump:hover,button[aria-pressed=true]{background:#235b4d;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #db8a24}
+.tools{gap:6px}#shot,canvas{display:block;width:100%;height:auto;margin:16px 0 10px;border-radius:8px}#shot{aspect-ratio:8/5;object-fit:contain}p{color:#475f56}.muted,.meta{font-size:13px;color:#587167}strong{color:#214c3d}output{font:600 17px/1.45 Consolas,monospace;color:#255841}
+input[type=range]{width:100%;accent-color:#276250;cursor:pointer}label{display:block;margin-top:12px}aside{padding:18px 24px;border-left:3px solid #6d9767;background:#e6ebd9;margin-top:15px;display:block}aside a{white-space:nowrap}
+#filters{margin:16px 0 4px}.set{margin:27px 0 38px}.set h3{font-size:20px}.set h3 span{display:inline-block;margin-right:12px;padding:1px 11px;background:#dfe8d2;color:#355540;border-radius:5px;font:600 17px/1.5 Georgia}.set>p{margin:5px 0 14px}
+.tiles,.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}article{display:flex;flex-direction:column}.photo{display:block;padding:0;background:#142623;border-radius:0;border:none;overflow:hidden;position:relative;width:100%}.photo img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}.photo span{position:absolute;top:9px;left:11px;background:#102822de;border-radius:4px;color:#fff;font:600 13px/1.7 Consolas;padding:0 7px}
+article>div{padding:15px 17px;flex-grow:1}article>div p{margin-top:4px;font-size:14px}article>.meta{flex-grow:0;border-top:1px solid #e3e7dd;padding:9px 17px}.meta a{font-weight:600}.meta i{font-style:normal;margin-right:auto}
+#takeaways{padding-top:24px}.steps{margin-top:14px}.steps h3{font-size:16px;margin-bottom:5px}footer{margin-top:18px;background:#e5e9dd;padding:20px 0;font-size:13px}
+dialog{width:min(1500px,97vw);padding:0;border:0;background:#112622;color:white;border-radius:10px;max-height:96vh}dialog::backdrop{background:#081410d9}dialog .line{padding:12px 16px}dialog img{width:100%;height:auto;max-height:72vh;object-fit:contain;display:block;background:#080f0c}dialog p{color:#f1f5ed;padding:10px 17px 16px}dialog button,dialog a{color:#fff}dialog button{border-color:#478170}dialog a{font-size:14px}
+@media(max-width:930px){.row{grid-template-columns:1fr}.tiles,.steps{grid-template-columns:1fr 1fr}header>div{align-items:flex-start;flex-direction:column}.panel{padding:13px}}@media(max-width:600px){.tiles,.steps{grid-template-columns:1fr}nav{gap:12px}h2{font-size:23px}.tools{gap:5px}button{padding:6px 9px}aside{padding:13px}section{padding-top:24px}}
+</style>
+<header><div><div><div class="k">FOREST LEGIONS &nbsp; / &nbsp; 晴钟河谷 &nbsp; · &nbsp; 讨伐巨蛙</div><h1>从小队讨伐到百人野战</h1><p>固定草原重构准备　·　8 款游戏　/　24 张全幅原图</p></div><nav><a href="规模推演.html">兵力推演 ↗</a><a href="#scale">体量对照</a><a href="#takeaways">场景建议</a><a href="#examples">游戏原图</a></nav></div></header>
+<main>
+<aside><strong>先看兵力怎样影响开场。</strong> 双方各自带队入场，三对三只验证近距离的体量和接触。切换到数十、数百人，检查各队的正面和纵深。　<a href="规模推演.html">打开编队与战区推演 ↗</a></aside><section id="scale">
+<div class="line"><h2>先把两个角色放在同一条线上</h2><a href="../巨蛙Spine动作台.html">项目双角色动作台 ↗</a></div>
+<div class="row">
+<div class="panel">
+<div class="line"><h3>当前战场</h3><div class="tools" id="shots"><button data-p="opening" aria-pressed="true">默认</button><button data-p="attack">吞咬</button><button data-p="slope">低角度检查</button></div></div>
+<a id="shotLink" href="../草原缓坡/opening.png" target="_blank"><img id="shot" alt="既有战场实机" src="../草原缓坡/opening.png"></a>
+<p id="why">默认开场俯角约 67°。角色背后还是同一块地表，难辨哪里是坡顶。</p><div class="meta"><a href="../草原缓坡/report.json">Godot 采集记录</a>旧版实机 1440 × 900</div>
+</div>
+<div class="panel">
+<div class="line"><h3>静态比例尺</h3><div class="tools" id="buttons"><button data-w="3">战场 3.00 米</button><button data-w="4.22" aria-pressed="true">动作台 4.22 米</button></div></div>
+<canvas width="960" height="430" id="ruler" aria-label="盾卫外形高度固定为一，等比调节巨蛙宽度"></canvas>
+<div class="line"><label for="width">巨蛙宽度（米）</label><output for="width" id="metrics">正在读取原始分件</output></div>
+<input id="width" type="range" min="2.80" max="4.80" step=".01" value="4.22">
+<p class="muted">虚线对齐盔顶。两者沿用双角色动作台 Swallow 第 0 帧，按可见外形下缘对齐，计装备、不计阴影。拖动只改变蛙的整体大小。此图用于量比例，未写入游戏。</p>
+</div></div>
+<aside><strong>第一轮建议先试 4.22 米。</strong> 现在蛙背刚到头盔附近，按动作台换算后会高出约半个盾卫。先留住这个身高差，再让三只蛙前后错开，检查张嘴时能否看见剑尖和受击者。<a href="重构准备.md">查看计算与验收顺序 ↗</a></aside>
+</section>
+<section id="takeaways"><h2>同一张固定草原，分三种距离检查</h2><div class="steps">
+<div class="panel"><small>01　全局指挥</small><h3>能看清阵线、两翼和坡向</h3><p>百人开场收全双方阵形和侧翼机动区。用长坡交代地势，用队旗和人数标明各队，保留地面下令空间。</p></div>
+<div class="panel"><small>02　选中一队</small><h3>能看清队伍朝向与空隙</h3><p>选中一队后可按需拉近，地面预览整队落位和方向。队伍过坡时检查前后排的遮挡和落脚。</p></div>
+<div class="panel"><small>03　近看吞咬</small><h3>能看出谁咬了谁</h3><p>用普通吞咬第 18 帧检查嘴沿与盾面，再看前后帧。先核对蛙嘴与身后的空间，保留现有射程和伤害规则。</p></div>
+</div></section>
+<section id="examples"><div class="line"><h2>参考截图</h2><p class="muted">点击图片放大 · 方向键切图 · Esc 返回</p></div>
+<div class="tools" id="filters"><button data-group="ABCDEFGH" aria-pressed="true">全部 24 张</button><button data-group="ABE">巨蛙与小队</button><button data-group="CDH">指挥视角</button><button data-group="AFGH">草原层次</button></div>
+<div id="gallery"></div>
+</section>
+</main>
+<dialog id="modal"><div class="line"><strong id="modalTitle" style="color:white"></strong><div class="tools"><a id="original" target="_blank" rel="noopener">原图 ↗</a>　<a id="source" target="_blank" rel="noopener">来源 ↗</a>　<button id="prev">上一张</button><button id="next">下一张</button><button id="dismiss">关闭</button></div></div><img id="big" alt=""><p id="detail"></p></dialog>
+<footer><div>本次自行检索的游戏截图仅用于目视研究。所有原图保留原画幅，未用于生成或导入工程。截图为独立样本，没有视频时码。对战、探索和特写的用途已分开标明。</div></footer>
+<script src="pose.js"></script><script src="scale.js"></script><script src="references.js"></script><script src="board.js"></script>
+</html>

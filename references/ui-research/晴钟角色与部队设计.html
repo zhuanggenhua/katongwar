@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晴钟河谷 · 角色与部队的成长设计</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding:25px}body{margin:0;background:#f5f3eb;color:#1e302e;font:16px/1.83 "Microsoft YaHei UI","PingFang SC",sans-serif}body:before{content:"";display:block;background:#175447;height:6px}
+main{max-width:1016px;margin:auto;padding:48px 42px 96px}header{margin-bottom:32px}small,.eyebrow,figcaption{font-size:13px;line-height:1.75;color:#586963}.eyebrow{font-weight:700;color:#936136;letter-spacing:2px}h1,h2,h3{font-family:"Noto Serif CJK SC","Songti SC",STZhongsong,SimSun,serif;line-height:1.35;color:#163e37}h1{font-size:clamp(30px,5vw,46px);margin:14px 0}h2{font-size:29px;margin:52px 0 18px;padding-top:22px;border-top:1px solid #b8c3b9}h3{font-size:21px;margin:26px 0 9px}p{margin:10px 0 15px}a{color:#126450;text-decoration:underline;text-decoration-color:#91b4a3;text-underline-offset:4px}a:hover{color:#99390b}b,strong{color:#104a40}.intro{font-size:19px;max-width:46em}nav{display:flex;gap:7px 24px;flex-wrap:wrap;padding-top:12px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65;margin:18px 0 12px}tr{border-bottom:1px solid #d4d9ce}th,td{text-align:left;padding:10px 12px;vertical-align:top}th{background:#e0e8dc;color:#224a40}td:first-child{min-width:7em;color:#234c41;font-weight:600}ol,ul{padding-left:23px}li{margin-bottom:9px}aside{padding:16px 21px;background:#fffcf2;border-left:4px solid #b57231;margin:21px 0}section{margin-top:16px}
+.calc{padding:20px 24px;background:#153f38;color:#f2f5eb;border-radius:5px;margin-top:20px}.calc b,.calc strong,.calc h3{color:#f6e0a7}.calc h3{margin:0 0 12px}.calc small{color:#c1d4c9}.calc tr{border-color:#376258}.calc th{background:#28564c;color:#eef7ed}.calc td:first-child{color:#ffeaaf}.calc p{margin:7px 0}.calc td,.calc th{font-variant-numeric:tabular-nums}.calc label{display:inline-flex;align-items:center;gap:10px;margin-right:22px;flex-wrap:wrap}input{accent-color:#edc588}input[type=range]{width:164px}output{font-weight:bold;color:#ffda90}.flow{font-size:17px;background:#e6ede2;padding:18px 22px}.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}figure{margin:0}img{width:100%;height:auto;display:block}figcaption{padding:8px 0}code{font: .94em Consolas,monospace;overflow-wrap:anywhere}details{margin:14px 0}summary{cursor:pointer;font-weight:bold;color:#18564b}.sw{overflow-x:auto}footer{margin-top:42px;border-top:1px solid #c2c9bd;padding-top:14px}
+@media(max-width:680px){main{padding:28px 16px 66px}body{font-size:15px}.figs{grid-template-columns:1fr}td,th{padding:9px 7px}table{font-size:14px;min-width:480px}.calc{padding:15px}h2{font-size:24px}}
+@media print{body{background:white;font-size:11pt}main{padding:0}.calc,.calc b,.calc td:first-child,.calc h3,.calc small,output{color:black;background:white}.calc th{background:#ddd;color:black}figure,tr,.calc{break-inside:avoid}nav,input{display:none}}
+</style></head><body><main>
+<header id="start"><div class="eyebrow">FOREST LEGIONS　 /　晴钟河谷　 ·　玩法研究草案</div>
+<h1>一个人怎么成才，一支队伍怎么成军</h1>
+<p class="intro">从三人讨伐巨蛙到数百人的军团，让玩家记得罗恩为什么值得信任，也能说出下一笔赏金应该用来补盾、添枪，还是请人教一门新本事。</p>
+<small>本页是设计分析与算例。工程现状、外部参考、建议规则分别标明。没有修改游戏，也没有制作新的游戏界面。</small>
+<nav><a href="#choice">设计取舍</a><a href="#abilities">属性与装备</a><a href="#jobs">职业与同伴</a><a href="#learn">成长与报酬</a><a href="#army">兵种与整编</a><a href="#check">落地顺序</a><a href="#library">参考与源码</a></nav></header>
+<section id="choice"><h2>01　玩家在两场仗之间决定什么</h2>
+<p><b>第一场。</b>你和罗恩带着一名盾卫，在晴钟城外撞见三只巨蛙。你绕侧，罗恩正面举盾，盾卫重伤。打倒一只后撤退，你有一条蛙舌，罗恩有一次有效的护盾实践，盾卫仍在队里。此时可以先去公会疗伤，也可以两人再战。</p>
+<p><b>第二场。</b>如果换成一名枪兵，罗恩身边少了并肩举盾的战友，却多了一根可以先触敌的长枪。若两人继续并排顶住，换回盾卫更稳。战后有人想学护卫，有人想练枪，公会则只查带回几条蛙舌。</p>
+<p><small>第一场中的凭证、伤势与再战已接通。练习记录、换兵和分工效果是拟议玩法。第二场用于比较阵容，正式旅程目前没有招募枪兵的入口。</small></p>
+<div class="sw"><table><thead><tr><th>路线</th><th>在这两场里会发生什么</th><th>取舍</th></tr></thead><tbody>
+<tr><td>固定职业与等级</td><td>选战士，升级拿一套强度，学法术需要转职。</td><td>同伴定位清楚。中途改行要重练，等级还能掩盖装备和站位的作用。</td></tr>
+<tr><td>全员逐人实练</td><td>每人都独立练剑、挨打、负重，个体经历非常鲜明。</td><td>三人有趣。扩到四十余队后，普通兵维护成本随人数增长，也偏离已确认的管理方式。</td></tr>
+<tr><td>推荐 · 个人练本领<br>部队按批训练</td><td>罗恩记住自己学会的招式。盾卫以兵种、人数、伤势和训练进度结算。同一支队伍允许两者协同。</td><td>保留个人差异和大规模指挥。成本集中在准确记录战斗贡献和拆并队，值得优先验证。</td></tr>
+</tbody></table></div>
+<p>沿用<a href="../../.spec/knowledge/features/project/game-design.md">项目原案</a>的一支队伍、多种营生、敌我共用规则和取消传统单位等级。保留此前确认的主角与同伴拥有个人档案、普通兵按兵种人数管理。训练进度只决定可学的动作或可换的兵种，避免再叠一层全属性等级。</p></section>
+<section id="abilities"><h2>02　属性应该改变哪一个决定</h2>
+<p>先把每个人能做到的事说清楚。若把一把剑从你手里交给罗恩，武器的伤害跟剑走，你练出来的剑术留在自己身上，罗恩已受的伤也继续保留。<b>人物、装备、兵种和临战状态各算一次。</b></p>
+<div class="sw"><table><thead><tr><th>人物禀赋 · 提案</th><th>唯一的首要作用</th><th>能够改变的选择</th></tr></thead><tbody>
+<tr><td>体魄</td><td>影响最大生命。第一轮用 95、105、115 三个样本比较。</td><td>谁先接敌。增加上限不赠送治疗，重伤仍须救治。</td></tr>
+<tr><td>身手</td><td>影响失手后再次进入可行动状态的时间。只改收招后的等待，保留动画命中帧。</td><td>谁适合短打游斗。只有接入收招计时后才启用。</td></tr>
+<tr><td>意志</td><td>影响被破盾、侧击或邻兵倒下后的稳定恢复速度。</td><td>谁能守住薄弱的一翼。与部队整体士气分开，不给全军叠加。</td></tr>
+<tr><td>灵性</td><td>首个法术上线后，决定受扰仍能维持的施法强度。</td><td>高灵性可贴近前线施法，低灵性需要保护。缺少施法与中断时暂缓这一项。</td></tr>
+</tbody></table></div>
+<p>第一轮只启用<b>体魄、意志</b>。用常人、偏强、偏弱描述初始差异，先不做四项自由加点。剑术、盾术、长兵、射术、术法与救护靠实践学。侦察、经商、带队属于可换人承担的工作，避免一项魅力同时决定价格、兵力和队友关系。普通兵直接读兵种定值。</p>
+<p>装备负责攻击、盾容量、护甲与武器距离。兵种负责制式配装、队形、行速和作战习惯。伤势与临时护盾分开。暂缓暴击、命中骰、闪避骰和全军百分比光环，先让既有朝向、武器距离、邻兵支撑真的影响选择。</p>
+<div class="calc" id="gear"><h3>用现有装备试算 · 哪一剑能少砍一刀</h3>
+<label>目标生命 <input type="range" id="hp" min="45" max="95" value="65"><output id="target" for="hp">65</output></label><label><input type="checkbox" id="hold"> 同排并肩固守，正面来袭</label>
+<div class="sw"><table><thead><tr><th>组合</th><th>攻击</th><th>盾容量</th><th>击倒需命中</th><th>第几击破盾</th></tr></thead><tbody id="hits"><tr><td>卫队短剑＋圆盾</td><td>13</td><td>45</td><td>5</td><td>5</td></tr><tr><td>赤铜剑＋圆盾</td><td>16</td><td>35</td><td>5</td><td>4</td></tr><tr><td>卫队短剑＋鸢形盾</td><td>11</td><td>60</td><td>6</td><td>7</td></tr></tbody></table></div>
+<p id="example">65 点生命时，赤铜剑四次命中造成 64 点，差 1 点。两把剑都要五次，赤铜剑却早一击破盾。</p>
+<small>默认值来自巨蛙。试算每次正面命中、目标无盾、无护甲差额。来袭基础伤害 14，盾耗为实际来袭的 70%，破盾当次仍拦截。满足固守条件时先将来袭乘 0.70。忽略时序、走位、队友输出与受击中断，计数不代表实战胜率。</small></div>
+<p>把目标调到 64，赤铜剑就有出手次数优势。换个例子，枪兵同伴先命中一枪造成 15 点伤害，剩 50 点，两种剑仍都需要四击。<b>应在不同敌人和队友组合里比较装备，保留能改变战术的代价。</b></p>
+<p><small>单次受击核算　14 点正面近战消盾 9.8、扣血 4.9，绕后无盾拦截时扣血 17.5。现有护甲按与配发基准 3 的差值处理。武器、盾牌已经含制式基数，不能另加一次盾卫的 13 攻和 45 盾。依据见 <a href="../../data/journey_gear.tres">装备</a>、<a href="../../scripts/atlas/journey_gear.gd">配装</a>、<a href="../../scripts/march_battle.gd">固守</a>、<a href="../../scripts/combat_damage.gd">伤害</a>。</small></p></section>
+<section id="jobs"><h2>03　职业给人一项拿手的本事</h2>
+<p><b>出身给起点，职业给独门技，装备决定现在能出什么招。</b>守桥人出身可以懂架枪，转去护商后仍会架枪。商人、佣兵、冒险者是当下营生。公会可以教技能，换营生不要求清空职业。将来让敌方同类角色也遵守同样的装备和动作条件。</p>
+<div class="sw"><table><thead><tr><th>战斗方向</th><th>能看见的行为</th><th>玩家必须承担的代价</th></tr></thead><tbody>
+<tr><td>冒险者</td><td>开局主角。可带两门已学的基础技，例如盾击与突刺，动作仍要求手上有对应器械。</td><td>能换打法，无法使用专职绝技。行装决定出战手段。</td></tr>
+<tr><td>护卫</td><td>罗恩的候选方向。同伴遭到正面攻击时，可用盾替相邻的同伴承接一击。</td><td>占用自己的出手机会，消耗自己的盾。无法拦截背后来袭或远处攻击。</td></tr>
+<tr><td>枪斗士</td><td>可对正面冲进枪尖范围的敌人优先迎刺，握枪守位才触发。</td><td>冲出去追击会失去架势，被贴身或绕侧后优势消失。</td></tr>
+<tr><td>游猎手</td><td>有真实弹道后，能瞄准脱离兽群的目标。野外可兼任斥候。</td><td>瞄准需要时间，近身就得换位置。视野与林地规则保持原样。</td></tr>
+<tr><td>术士</td><td>先试一道沿地面推进的阻滞法术，替前排争取收队时间。</td><td>起手可见，受扰会中断，预判失误会落空。先验一种法术再决定是否需要法力池。</td></tr>
+<tr><td>祭司</td><td>先试短时护佑，使一名同伴抵住一次击退，适合护住正在收队的后卫。</td><td>同时只护一人，施术者暴露。战后重伤仍交给公会治疗。</td></tr>
+</tbody></table></div>
+<p>建议主角与同伴都能改修。<b>冒险者能带两门基础技，专职能带一门本职绝技和一门已学基础技。</b>基础攻击、移动、普通盾挡和全队命令无需占位。学过的技能不会消失，换职业时保留上一次可用的组合。避免每次出城都重新选人或配技能。</p>
+<aside><b>同职业也能有不同的罗恩。</b>例如首次练成盾术，在“替身边的人接一下”和“守在原地，破盾后稳住自己”之间选一种专长。救人型适合保护术士，稳阵型适合带前排。只先做这一组有战术差异的选择，观察玩家会不会因为同伴的本事调整阵形。以上职业和招式均为提案。</aside></section>
+<section id="learn"><h2>04　让经历决定能学什么，让玩家决定学哪招</h2>
+<p>比较三条路。按击杀升总等级，抢最后一刀的人获利。按每次动作加经验，反复挨打会变得划算。建议采用<b>一次真正的威胁，最多留下一次相应的实战记录</b>，并在关键节点给选择。不要让玩家盯着十几条经验槽逐项练。</p>
+<div class="sw"><table><thead><tr><th>谁在成长</th><th>记什么</th><th>不能从哪里再领一遍</th></tr></thead><tbody>
+<tr><td>主角、同伴</td><td>伤害实际命中记相应武器，正面有效拦截记盾术，保护确实改变一次命中结果才记护卫。治疗只认敌方造成的有效伤情。</td><td>同一个敌人对同一人同一门技至多记一次。脱离和重进战场沿用同一野外敌人标识。挥空、自伤、站在后方不记。</td></tr>
+<tr><td>普通兵</td><td>按首次击倒的敌人种类和数量产生固定训练总量。按参战批次和人数分摊，记录哪些人够资格换装晋升。</td><td>新击倒目标只认一次。按临时战位判断，接敌、维持有效支撑或支援才分。缺席和旁观者不分。拆成十队不能得到十份。</td></tr>
+<tr><td>公会</td><td>收到 3 条蛙舌，一次付 60 金。将来可按履约记录开放更重要的差事。</td><td>先打后领同样有效。交付不再补发武器熟练或部队经验，不改变野外可否交战。</td></tr>
+</tbody></table></div>
+<h3>第一次成长，安排在现有一群巨蛙之内</h3>
+<p>先试两个不同敌人的有效记录即可解锁一次基础技选择。若罗恩先后挡过蛙甲、蛙乙，撤退也保留两次盾术经历。第二次只打蛙甲，不给第三次。玩家没练出盾术也能完成任务，首战后不强弹升级页。即便两只都由主角击倒，罗恩也按自己的贡献学习。</p>
+<p>新手先有基础动作可用，练出分支后再找导师学另一条路。更高阶段让训练需要新情境，例如在掩护队友时守住阵线。普通巨蛙只能教会入门，避免反复拖战成为最优解。首次门槛 2 是待试值。若三蛙战里很少有人达成，先查接敌分配和战斗时长。不要为发奖励强迫玩家重复跑图。</p>
+<p><b>保证可追溯。</b>交战中先记候选事件，战报验证通过才写入旅程。记在野外敌群的持久编号与成员编号下，遭遇流水号仅用于阻止重复提交。同队残敌再战沿用原编号。世界中真正新增的一批敌人另发编号。已领完的群组只需保留必要的结算状态。</p>
+</section>
+<section id="army"><h2>05　兵种树围绕战术分工生长</h2>
+<p>普通兵采用整批制式配装。兵种决定作战距离、动作、编队和装备成本。<b>晋升意味着能承担新任务</b>，新兵不必靠拿人头才有用，老兵也不会因为数值翻倍就无视侧击。</p>
+<div class="sw"><table><thead><tr><th>兵源与方向</th><th>现有兵种与基准<br><small>生命 / 攻击 / 盾 / 距离，工程单位</small></th><th>后续分支举例</th></tr></thead><tbody>
+<tr><td>城镇民兵 → 持盾</td><td>盾剑卫队　105 / 13 / 45 / 40<br>同阵横向邻兵配合正面固守。</td><td>重盾卫守路口，移动慢。突击剑士舍部分盾，擅长从侧面切入。用途分叉。</td></tr>
+<tr><td>城镇民兵 → 持枪</td><td>长枪阵列　90 / 15 / 32 / 58<br>距离较长，后排支撑时能更好地抵抗击退。</td><td>长枪卫强化整列拒冲，轻枪兵追逐散兵。离阵后放弃支撑。</td></tr>
+<tr><td>林地猎户 → 持弓</td><td>林地弓手　65 / 10 / 0 / 320<br>已有配置。正式河谷遭遇仍缺远程攻击流程。</td><td>长弓手远距压制，游弓手边撤边换位。先接入确实会飞行和命中的箭。</td></tr>
+<tr><td>公会学徒 → 支援</td><td>暂不开放。先用具名同伴验证法术能否改变前排存亡。</td><td>护佑或控场。若战斗里看不出两者的差别，保持少量具名施术者。</td></tr>
+</tbody></table></div>
+<p>表中的兵源、晋升方向和扩展技能都是建议。<b>第一轮只复用盾兵与枪兵，主角和罗恩保持原有身份。</b>没有招募系统前用验收名单验证，不凭空改正式开局。既有盾卫不降为民兵。招募接入后，可让同一批民兵按现有装备转成不同兵种。</p>
+<h3>训练跟人走，玩家只管理兵种和人数</h3>
+<p>同一队里，只有剩余生命和训练进度都相同的士兵才合成一条计数。无需姓名、独立背包或终身档案。补员从零开始。拆队遵循原有健康优先，同生命时按训练高低稳定取人。合并只累加相同状态的人数。治疗只改生命，满额资格保留。晋升扣掉门槛并带走余量，按原生命比例换算，不能将重伤升成可战。</p>
+<div class="calc" id="drill"><h3>推算一笔账 · 补两名新兵，老兵还能不能升</h3>
+<p>原有 6 名民兵，每人 80 点训练。3 人健康、2 人轻伤、1 人重伤。只有健康和轻伤者参战。门槛暂用 100，举例只升健康者。</p>
+<label>战前补入 <input type="range" min="0" max="5" value="2" id="reinforce"><output for="reinforce" id="reinforceLabel">2 人</output></label>
+<label>本场训练总量 <input type="range" min="0" max="240" step="10" value="140" id="xp"><output id="xpLabel" for="xp">140</output></label>
+<p id="division"></p><p id="promote"></p><p id="ledger"></p>
+<small>此处只算普通兵，假定全部可战者有效参战且物资充足。全体有效参战者先平分整数份额，零头在本场按训练高者优先、同进度时按生命高者优先，每人至多再得 1 点。同状态等价，余点不跨战囤积。训练量为示例，与 60 金赏金无兑换关系。</small></div>
+<p>多人一起晋升时，选择兵种与人数即可，按能负担的装备、金币与合格人数取最小值。将来商铺若只剩两面盾，就最多升两名盾兵。避免设置任意满编门槛，迫使玩家为升阶反复拆并。已重伤者等康复，轻伤者允许带伤转，收益和成本都按实际人数结算。</p>
+<p><b>防止补员和拆队刷经验。</b>每场只统计当场新击倒的敌人，全部可分训练先汇总、后按有效人数分。配额与队伍数量无关。若没有符合条件的普通兵，战果不留作以后招募时兑换。伤情和训练全部相同的人在归队时重新合计。</p>
+<h3>四十多队依然要好指挥</h3>
+<p>名册中的原队号永久保留。战场可把同兵种、同命令的几个小队并列成一条战线，一次让盾线固守，另一次让枪兵侧进。战后按来源队归还。不同武器距离的兵种各走自己的队形。三队与四队使用同一条规则。没有英雄带队的小队也能战斗，玩家无需先给每队任命将领。</p>
+<p>少数同伴靠实际位置发挥作用。罗恩在队伍左侧，就只能替附近的人挡击。重伤倒下，保护随之消失，其他编队仍可执行命令。这样从三人组到百人会战，同一个人仍能被认出来，也不会因为全军堆叠被动变得无法平衡。</p></section>
+<section id="check"><h2>06　正式工程先验证一场怎样的仗</h2>
+<div class="flow"><b>从 RunAtlas.cmd 的河谷入口开始</b><br>原三人旅程复测 → 换一份六人验收名单 → 盾、枪两队分别执行命令 → 打倒一只后撤退 → 带伤再战 → 带凭证回前台 → 疗伤后核对原队</div>
+<p>首个里程碑是<b>换一个人、换一种武器或换一支队，战斗与回程都能看出结果</b>。六人样本为主角、罗恩、两名盾卫、两名枪兵。先验证同一片草原和真实三只巨蛙。六人容易过快取胜，撤退与失能可另设带伤起点做边界测试，不给正式巨蛙偷偷加血。</p>
+<div class="sw"><table><thead><tr><th>现状和风险</th><th>建议验证的行为</th></tr></thead><tbody>
+<tr><td>01　来源身份</td><td><a href="../../scripts/atlas/journey_roster.gd">现名册</a>按队列展开临时 guard_N。出战时冻结个人编号，普通兵记录来源队号、兵种、训练批次与战位。即使两支同兵种换序，战报也不会串伤。名册只保存计数，临时战位结算后释放。</td></tr>
+<tr><td>02　分兵与指挥</td><td><a href="../../scripts/atlas/hunt_battle.gd">现有遭遇战</a>把我方部署为同一支盾卫，<a href="../../scripts/atlas/hunt_field.gd">命令只给首队</a>。复用<a href="../../scripts/march_deployment.gd">可控编队集合</a>，验证暂停时盾队固守、枪队侧进，恢复后两道命令都生效。首队失能后仍能指挥剩余队。</td></tr>
+<tr><td>03　个人差异</td><td><a href="../../scripts/legion_soldier.gd">入场生命上限</a>沿用兵种。检验 115 生命者不被截成 105，受伤至 70 再出战仍为 70。盾卫基准攻击 13，改持赤铜剑为 16。罗恩未换装的攻击保持原值。调整上限后同步核对治疗和生命条。</td></tr>
+<tr><td>04　真实远程</td><td><a href="../../scripts/march_battle.gd">当前攻击按近战发起</a>。需要远程选敌、放箭、飞行、遮挡与命中。<a href="../../scripts/battle_combat.gd">已有箭矢结算</a>还依赖地形接口。验证目标先倒下、前排友军挡路和射手被贴身。不能把射程 320 当成长距离近战。</td></tr>
+<tr><td>05　战果与凭证</td><td><a href="../../scripts/atlas/hunt_contract.gd">现有战报校验</a>先验双方再回写。保留未接单也能打，原地脱离，重伤不出场。重报不发第二份经验、蛙舌或钱。错报不得先扣兵或先发奖励。带治疗的法术上线前，需解决现校验禁止战后生命高于入场的问题。</td></tr>
+<tr><td>06　数量与成本</td><td><a href="../../scripts/atlas/army_review.gd">42 队样本</a>为 461 名士兵加两名个人，共 463 人。只用它复核筛选、拆并、训练和归队。百人会战仍是独立排练，不据此声称 463 人战场已实测。</td></tr>
+</tbody></table></div>
+<p>顺序建议先打通来源身份、盾枪指挥与两战回写，再用罗恩的两种盾术验证个人成长，随后接弓手与法术，最后将训练、装备消耗接到招募和经济。首个里程碑保留当前重伤与公会救治，不决定永久死亡、掉货或复活费用。</p>
+<p><small>核对范围为 ForestLegions / main 当前工作区，包含未提交改动。这里列的是待执行的玩法验收，未启动 Godot 或改动正式项目。数值计算仅验证本页假设。</small></p></section>
+<section id="library"><h2>07　参考如何改变了方案</h2>
+<p>选取标准是同一个人如何学习、在团队中做什么、普通兵怎样晋升。下列作品的规则各自独立。表格右栏是晴钟河谷的取舍，后面的截图只证明画面中能观察到的内容。</p>
+<div class="sw"><table><thead><tr><th>作品与依据</th><th>对照的机制</th><th>晴钟河谷的选择</th></tr></thead><tbody>
+<tr><td>骑马与砍杀 2</td><td><a href="https://www.gamersky.com/handbook/202004/1278808_2.shtml">早期角色实测</a>区分属性、专精、熟练。官方 1.3.4 <a href="https://apidoc.bannerlord.com/v/1.3.4/struct_tale_worlds_1_1_campaign_system_1_1_roster_1_1_troop_roster_element-members.html">名册接口</a>列出人数、伤员和经验，<a href="https://apidoc.bannerlord.com/v/1.3.4/class_tale_worlds_1_1_campaign_system_1_1_game_components_1_1_default_party_troop_upgrade_model.html">晋升接口</a>核对经验和金钱。</td><td>个人练本领，士兵按人数处理晋升。暂缓专精点和属性点双重投资。接口不足以证明具体经验分配公式。</td></tr>
+<tr><td>Kenshi</td><td><a href="https://store.steampowered.com/app/233860/Kenshi/">开发商介绍</a>强调无天生压倒性英雄。<a href="https://kenshi.wiki/statistics">属性分类</a>和<a href="https://kenshi.wiki/stronger-opponent-logic">社区机制研究</a>区分武器、攻防与对手强弱。</td><td>实际运用留下经历，敌我同规则。避免故意负重走圈、空耗时间和挨打刷成长，也不要求几百人逐肢治疗。</td></tr>
+<tr><td>部落与弯刀</td><td><a href="https://www.gamersky.com/handbook/202001/1253841_6.shtml">角色与兵种</a>分开培养，有导师与农民分支。<a href="https://www.gamersky.com/handbook/202001/1255889_15.shtml">部队养成</a>与<a href="https://www.taptap.cn/moment/470203627999333988?share_id=f70d58cb6a83">整编实例</a>可见部分进阶要求人数或资源。</td><td>借兵源分支、同类整编和资源约束。免去为晋升凑满编，也不把士兵转化成另一队的经验。</td></tr>
+<tr><td>素晴 · 迷宫两作</td><td><a href="https://www.entergram.co.jp/konosuba/system/">前作</a>把同伴、技能与公会活动联系起来。<a href="https://www.entergram.co.jp/konosuba_2/point/">续作</a>有转职，冒险者可跨职用已学技能。</td><td>冒险者保留跨职选择，专职有独门技。两项技能组合是本案试值。公会能教本领，不限制野外遭遇。</td></tr>
+<tr><td>无职转生 · 追忆任务</td><td><a href="https://store.steampowered.com/app/2459420/Mushoku_Tensei_jobless_reincarnation_Quest_of_Memories/?l=english">发行方说明</a>强调鲜明同伴与自由培养技能树。</td><td>罗恩可以学护人或稳阵，保留个人倾向。先用一次能影响站位的选择检验深度。</td></tr>
+<tr><td>转生史莱姆 · 坦派斯特故事</td><td><a href="https://ten-sura-t.bn-ent.net/system/">万代南梦宫系统说明</a>区分三名主战和两名支援。</td><td>分别承认输出与有效支援。采用角色贡献差异，舍弃固定上阵名额。</td></tr>
+<tr><td>来自深渊 · 朝向黑暗的双星</td><td><a href="https://www.spike-chunsoft.com/news/details-on-made-in-abyss-binary-star-falling-into-darkness-deep-in-abyss-mode/">发行方的深渊模式介绍</a>把探窟资格、差事和能深入的区域联系起来。</td><td>将来让公会信誉决定愿意托付的工作。怪物不随接单生成，也不要求先有资格才能攻击。</td></tr>
+<tr><td>圣兽之王</td><td><a href="https://asia.sega.com/unicorn-overlord/cn/system/reinforce/">官方兵种与转职</a>以破甲、对空、恢复等行为区分岗位。</td><td>每个分支要多解决一个战场问题。先用朝向和触敌距离形成优势，不预置全套克制倍率。</td></tr>
+<tr><td>火焰纹章 · 风花雪月</td><td><a href="https://samurai-gamers.com/fire-emblem-three-houses/information-on-certification-exams/">职业考试</a>能提前看到技能要求与通过率。</td><td>可以先练后转，条件达成后稳定取得，避免反复读档试概率。</td></tr>
+<tr><td>战争传说</td><td><a href="https://progameguides.com/wartales/wartales-tips-and-tricks-for-beginners/">新手指南与专精实图</a>把接敌行为和特定被动关联起来。</td><td>用技能触发条件塑造同伴的战斗习惯。暂不引入另一条全队资源。</td></tr></tbody></table></div>
+<h3>可以直接对着读的开源教程</h3>
+<ol><li><b>练习属性如何进入实际伤害。</b> <a href="https://github.com/gdquest-demos/godot-open-rpg">GDQuest Open RPG</a> 是 Godot 开源教学项目。按 <a href="https://github.com/gdquest-demos/godot-open-rpg/blob/d59f2f71bc046ac53239a4e590861269e7100a36/src/combat/battlers/battler.gd#L147-L160">战斗者初始化</a> → <a href="https://github.com/gdquest-demos/godot-open-rpg/blob/d59f2f71bc046ac53239a4e590861269e7100a36/src/combat/battlers/battler_stats.gd#L86-L145">属性修正与移除</a> → <a href="https://github.com/gdquest-demos/godot-open-rpg/blob/d59f2f71bc046ac53239a4e590861269e7100a36/src/combat/actions/battler_action_attack.gd#L35">攻击读取</a>阅读。这里借按来源撤销修正和隔离共享资源。避免把本项目已有的制式武器值重复相加。</li>
+<li><b>把晋升写成可检查的数据。</b> <a href="https://wiki.wesnoth.org/BuildingUnits">韦诺之战 · 创建单位教程</a>与<a href="https://wiki.wesnoth.org/UnitWML">字段表</a>。<a href="https://github.com/wesnoth/wesnoth/blob/master/data/core/units/humans/Loyalist_Spearman.cfg#L10-L14">长矛兵原始配置</a>列出剑士、长枪与投矛三个去向。沿<a href="https://github.com/wesnoth/wesnoth/blob/master/src/units/types.cpp#L335-L344">读取分支</a>查到<a href="https://github.com/wesnoth/wesnoth/blob/master/src/actions/advancement.cpp#L292-L343">晋升和经验溢出</a>。本案改为按合格人数批量处理，不复制单兵制。</li>
+<li><b>验证边界条件。</b> Roguelike Tutorials 的<a href="https://rogueliketutorials.com/tutorials/tcod/v2/part-11/">第 11 章</a>有经验阈值、扣除与选择，<a href="https://rogueliketutorials.com/tutorials/tcod/v2/part-13/">第 13 章</a>有装备与属性来源。保留可独立核算的做法。当前提案中恰好达到 100 即合格，累计 110 消耗 100 后余 10，不照搬示例升级条件。</li></ol>
+<p><small>以上是源码阅读与机制分析。没有安装外部插件、导入第三方美术或运行外部工程。商业作品未取得内部源码，区分官方资料、公开接口与社区实测。历史试稿，职业与成长规则已退回。源码链接指向本仓库的对应文件，具体实现可能已变更。</small></p>
+<h3>参考截图　·　7 款游戏，8 张原图或全幅选帧</h3>
+<p><small>来自已收集的本地图库，本轮重新逐图查看。点击图片看全幅，图注链接回来源。资料只作目视分析，不用于生成或导入。另列的异世界作品只引用发行方机制说明。续作官网的人物宣传插图不作转职界面证据。</small></p>
+<div class="figs"><figure><a href="界面全流程/banner/image010.jpg" target="_blank"><img src="界面全流程/banner/image010.jpg" loading="lazy" alt="骑马与砍杀 2 · 霸主　长杆武器的学习方式、当前熟练与特长门槛。"></a><figcaption><b>骑马与砍杀 2 · 霸主</b>　长杆武器的学习方式、当前熟练与特长门槛。<br><a href="https://www.gamersky.com/handbook/202004/1278808_2.shtml">游民星空 · 骑马与砍杀吧 艾辛格XYH · 2020 年攻略原图</a>　<a href="https://img1.gamersky.com/image2020/04/20200410_lc_221_8/image010.jpg">来源原图</a></figcaption></figure>
+<figure><a href="界面全流程/原图/19.webp" target="_blank"><img src="界面全流程/原图/19.webp" loading="lazy" alt="Kenshi　受伤与能力变化落在特定队员。原预告约 01:12，采用图库全幅帧。"></a><figcaption><b>Kenshi</b>　受伤与能力变化落在特定队员。原预告约 01:12，采用图库全幅帧。<br><a href="https://playcraft.space/gallery/kenshi/squad-hud-paused-body/">PlayCraft · 玩法预告 约 01:12</a>　<a href="https://img.playcraft.space/assets/library/kenshi/kenshi-3.webp">来源原图</a></figcaption></figure>
+<figure><a href="界面全流程/image028.jpg" target="_blank"><img src="界面全流程/image028.jpg" loading="lazy" alt="部落与弯刀　同伴有自己的技能分支与学习条件。"></a><figcaption><b>部落与弯刀</b>　同伴有自己的技能分支与学习条件。<br><a href="https://www.gamersky.com/handbook/202001/1253841_4.shtml">游民星空 · 界面功能介绍</a>　<a href="https://img1.gamersky.com/image2020/01/20200104_lzk_504_14/image028.jpg">来源原图</a></figcaption></figure>
+<figure><a href="界面全流程/原图/2.webp" target="_blank"><img src="界面全流程/原图/2.webp" loading="lazy" alt="部落与弯刀　同一兵种同时显示经验与实际人数。红框来自攻略。"></a><figcaption><b>部落与弯刀</b>　同一兵种同时显示经验与实际人数。红框来自攻略。<br><a href="https://www.taptap.cn/moment/470203627999333988?share_id=f70d58cb6a83">TapTap · 整编图解</a>　<a href="https://img2-tc.tapimg.com/moment/etag/Fl86w6BuHKzxRM6kRrcpT_SeWSGi.jpg/_tap_ugc.jpg">来源原图</a></figcaption></figure>
+<figure><a href="界面全流程/原图/5.png" target="_blank"><img src="界面全流程/原图/5.png" loading="lazy" alt="素晴 · 希望的迷宫与集结的冒险者们　游戏内提示明确区分获得技能点与自主选技。"></a><figcaption><b>素晴 · 希望的迷宫与集结的冒险者们</b>　游戏内提示明确区分获得技能点与自主选技。<br><a href="https://www.entergram.co.jp/konosuba/system/">ENTERGRAM · 官方系统页</a>　<a href="https://www.entergram.co.jp/konosuba/img/img_system_03.png">来源原图</a></figcaption></figure>
+<figure><a href="界面全流程/原图/8.png" target="_blank"><img src="界面全流程/原图/8.png" loading="lazy" alt="圣兽之王　破甲动作及物理防御下降反馈。"></a><figcaption><b>圣兽之王</b>　破甲动作及物理防御下降反馈。<br><a href="https://asia.sega.com/unicorn-overlord/cn/system/reinforce/">SEGA 中文官网 · 培养</a>　<a href="https://asia.sega.com/unicorn-overlord/cn/resources/img/system/reinforce/sec1_slider_chara1_ss_afe3dda778cb7beb9ca2d8489ec7d9ea.png">来源原图</a></figcaption></figure>
+<figure><a href="界面全流程/fire/exam.jpg" target="_blank"><img src="界面全流程/fire/exam.jpg" loading="lazy" alt="火焰纹章 风花雪月　转职前能查看剑术条件和通过率。"></a><figcaption><b>火焰纹章 风花雪月</b>　转职前能查看剑术条件和通过率。<br><a href="https://samurai-gamers.com/fire-emblem-three-houses/information-on-certification-exams/">Samurai Gamers</a>　<a href="https://samurai-gamers.com/wp-content/uploads/2019/07/Fire-Emblem-Three-Houses-Certification-Exams.jpg">来源原图</a></figcaption></figure>
+<figure><a href="界面全流程/原图/25.webp" target="_blank"><img src="界面全流程/原图/25.webp" loading="lazy" alt="战争传说　接敌触发的被动与个人专精层级。"></a><figcaption><b>战争传说</b>　接敌触发的被动与个人专精层级。<br><a href="https://progameguides.com/wartales/wartales-tips-and-tricks-for-beginners/">Pro Game Guides · 新手指南</a>　<a href="https://progameguides.com/wp-content/uploads/2023/04/wartales-level-up-tips.jpg?w=900">来源原图</a></figcaption></figure></div></section>
+<footer><a href="#start">回到开头</a>　·　下一次实作先看把一名盾卫换成枪兵后，玩家在交锋和回城时能看出什么区别。</footer></main>
+<script>
+const pick=id=>document.getElementById(id);
+const combos=[['卫队短剑＋圆盾',13,45],['赤铜剑＋圆盾',16,35],['卫队短剑＋鸢形盾',11,60]];
+function compare(life,wall){
+ const drain=14*(wall?0.7:1)*0.7;
+ return combos.map(([name,atk,shield])=>[name,atk,shield,Math.ceil(life/atk),Math.ceil(shield/drain)]);
+}
+function account(n,total){
+ const active=5+n,each=Math.floor(total/active),left=total%active;
+ let healthy=0,qualified=0;
+ for(let i=0;i<active;i++){
+  let points=(i<5?80:0)+each+(i<left?1:0);
+  if(points>=100){qualified++;if(i<3||i>=5)healthy++;}
+ }
+ return {active,each,left,qualified,healthy,balance:480+total-100*healthy};
+}
+function updateGear(){
+ const life=Number(pick("hp").value),wall=pick("hold").checked,rows=compare(life,wall);
+ pick("target").textContent=life;
+ pick("hits").innerHTML=rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ const gain=rows[0][3]-rows[1][3],loss=rows[0][4]-rows[1][4];
+ pick("example").textContent=(life===65?'赤铜剑四次命中共 64 点，差 1 点。':'')+(gain?'赤铜剑比短剑少打 '+gain+' 次。':'赤铜剑与短剑所需命中次数相同。')+'面对巨蛙，赤铜剑配圆盾会早 '+loss+' 击破盾。';
+}
+function updateArmy(){
+ const n=Number(pick('reinforce').value),total=Number(pick('xp').value),r=account(n,total);
+ pick('reinforceLabel').textContent=n+' 人';pick('xpLabel').textContent=String(total);
+ pick('division').textContent='共 '+(6+n)+' 人，'+r.active+' 人参战。每人获得 '+r.each+' 点。'+(r.left?'其中 '+r.left+' 人另得 1 点。':'')+'重伤者仍有 80 点。';
+ pick('promote').textContent='达到门槛 '+r.qualified+' 人。只晋升健康者 '+r.healthy+' 人，仍有 '+(6+n-r.healthy)+' 名民兵。其中 '+(r.qualified-r.healthy)+' 名轻伤者保留资格。';
+ pick('ledger').textContent='核账　原有 480 ＋ 本场 '+total+' ＝ 晋升消耗 '+(r.healthy*100)+' ＋ 各批次余量 '+r.balance+'。';
+}
+for(const id of ['hp','hold']) pick(id).addEventListener('input',updateGear);
+for(const id of ['reinforce','xp']) pick(id).addEventListener('input',updateArmy);
+updateGear();updateArmy();
+</script></body></html>

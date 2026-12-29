@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>编成总览 · 逐项核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#132d2c;color:#fff9ef;font:16px/1.52 "Microsoft YaHei",sans-serif}main{width:min(96%,1640px);margin:auto;padding:12px 0 42px}
+header,nav,.modes,.links{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+header,.links{justify-content:space-between}header{margin-bottom:10px}b{font-size:19px}small,p{color:#bad2c8}
+a{color:#edce8e;text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;border:0;cursor:pointer}nav button{background:#274747;color:#eef5eb;padding:7px 14px;border-radius:6px;font-size:15px}nav button[aria-pressed=true]{color:#113534;background:#ffe19b}nav button:hover{box-shadow:0 0 0 1px #9fbdb9}label{font-size:15px;cursor:pointer}input{accent-color:#e9bd56;vertical-align:middle;width:17px;height:17px}
+#canvas{width:min(100%,calc(79vh * 1.5988));margin:auto;aspect-ratio:1586/992;container-type:inline-size;position:relative;color:#143b32}
+#screen{width:100%;height:100%;display:block;object-fit:contain}
+#touch{position:absolute;inset:0}button.squad{padding:0;display:block;position:absolute;width:15.15%;height:22.45%;border-radius:1cqw;background:transparent;color:inherit;outline:none}
+button.squad:focus-visible,button.squad.lit{outline:.16cqw solid #c89224;outline-offset:-.08cqw;box-shadow:inset 0 0 1.2cqw #ffdc6945}button.squad.pinned{outline:.2cqw solid #936d1e}
+.loss{position:absolute;top:1.1%;left:2%;color:#a63922;font-size:1.21cqw;font-weight:800;line-height:1.4;display:none}.compare .loss{display:block}
+#readout{position:absolute;bottom:2.3%;left:3%;right:3%;padding-top:1.05cqw;border-top:.1cqw solid #67835970;display:flex;align-items:center;gap:2.6cqw;font-size:1.6cqw;font-weight:600}
+#readout b{font-size:1.9cqw}#readout span:last-child{color:#835228}#readout:empty{display:none}
+.links{margin:9px 0;color:#bcd3c9;font-size:14px}.links a{white-space:nowrap}h2{font-size:21px;margin:28px 0 12px;padding-top:18px;border-top:1px solid #426360}
+h3{margin:9px 0 0;font-size:17px}p{margin:6px 0}.audit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px}article{background:#1b3937;padding:14px 16px;border-radius:10px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(450px,100%),1fr));gap:14px;margin:14px 0}
+.gallery img{display:block;width:100%;height:auto}.gallery a{font-size:14px}.gallery p{font-size:15px}
+[hidden]{display:none!important}@media(max-width:900px){#canvas{width:100%}nav button{font-size:13px;padding:5px 10px}main{width:98%}}
+</style>
+<main><header><b>编成总览　/　设计评审</b>
+<nav><button>删减稿</button><button>上轮概念</button><button>当时实机</button><button>实机第 2 页</button></nav>
+<label id="option"><input type="checkbox" id="diff">试显可战缺额</label><a href="#refs">查看参考 ↓</a></header>
+<div id="canvas"><img id="screen" alt="全幅界面" src="编成总览-删减稿.png"><div id="touch"><div id="readout" aria-live="polite"></div></div></div>
+<div class="links"><span id="note"></span><a id="origin" target="_blank" rel="noopener">打开原图 ↗</a></div>
+<h2>三个能验证取舍的问题</h2>
+<div class="audit">
+<article><h3>能分清两支相同的队吗？</h3><p>02 和 15 都有 15 名满员弓手，15 也恰好是队号。浅色两位数固定表示队号，加“人”的粗体数表示人数。排序后队号不变。</p></article>
+<article><h3>两支八人队能上场的人一样多吗？</h3><p>01 队可战 7 人，14 队可战 8 人。参考中没有完全对应的伤情提示。试开上方的缺额提示，首屏只有 01、06、11、16 四处多一项。17 队的轻伤兵仍能出战。</p></article>
+<article><h3>“有伤员 18”是多少人？</h3><p>排练数据里，18 队共有轻伤 11 人、重伤 26 人。上轮概念左栏的 18 指队数，实际有 37 名伤员。删掉这条统计后，仍应能一键筛出有伤员的队伍。</p></article>
+</div>
+<h2>留在总览、按需出现、移出总览</h2>
+<div class="audit">
+<article><h3>留在总览</h3><p>标题与关闭对应《部落与弯刀》的队伍窗口。全军队数、总人头只出现一次。队号和阵台取自《圣兽之王》的组织方式，单个人数参照《英雄无敌 3》和《骑砍 2》。右侧滚动位置借鉴《皇家骑士团》。生图中滑块的位置不代表实际页码。</p></article>
+<article><h3>按需出现</h3><p>指向队伍时看兵种、可战人数与非零伤情。选定后才提供适用的分合操作。分队至少需两人，合并需要另一支同兵种部队。分合确认保留，避免在浏览其他队伍时误合并。</p></article>
+<article><h3>移出总览</h3><p>删掉大日出、重复图标、兵种计数栏、三项常驻排序、重复翻页控件和底部大旗。生命、射程等属于兵种资料，同兵种之间完全相同。筛选与排序暂时退出这张首屏试稿，保留现有游戏功能，后续须核对操作成本。</p></article>
+</div>
+<h2 id="refs">实际查看的参考截图</h2>
+<p>外部原图仅作目视分析。点击原图放大。删减稿只将本项目的 F7 实机截图送入内置 image_gen。</p>
+<section class="gallery"><article><a href="../皇家骑士团研究/unit_image01.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../皇家骑士团研究/unit_image01.jpg" alt="皇家骑士团 · 日常编成"></a><h3>皇家骑士团 · 日常编成　<a href="https://www.jp.square-enix.com/tor/battledesign/" target="_blank" rel="noopener">出处 ↗</a></h3><p>三排角色，焦点框跟着当前角色，细节在左下。左边的命令图标不能证明需要五项兵种统计。</p></article><article><a href="../阵台新版研究/用户原图.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../阵台新版研究/用户原图.jpg" alt="圣兽之王 · 队伍一览"></a><h3>圣兽之王 · 队伍一览　<a href="https://gameannaijo.com/unicorn_unit/" target="_blank" rel="noopener">出处 ↗</a></h3><p>你提供的参考。每个阵台下有队号和人数。图中 0/3 是空编制，不能用来说明伤员。</p></article><article><a href="../阵台精修/参考/部队操作.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../阵台精修/参考/部队操作.jpg" alt="圣兽之王 · 操作"></a><h3>圣兽之王 · 操作　<a href="https://gameannaijo.com/unicorn_unit/" target="_blank" rel="noopener">出处 ↗</a></h3><p>命令贴着操作对象显示。可参考出现时机，具体命令须由本作定义。</p></article><article><a href="../扎营设计/部落与弯刀.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../扎营设计/部落与弯刀.jpg" alt="部落与弯刀 · 队伍"></a><h3>部落与弯刀 · 队伍</h3><p>你提供的 3DM 截图。右侧可见部队数和总人数，未以五项独立计数反复展示。</p></article><article><a href="../队伍研究/r1.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../队伍研究/r1.jpg" alt="骑马与砍杀 2 · 队伍"></a><h3>骑马与砍杀 2 · 队伍　<a href="https://www.gamersky.com/handbook/202004/1278808_3.shtml" target="_blank" rel="noopener">出处 ↗</a></h3><p>普通兵每行末端是人数。角色条和兵种行有不同任务。</p></article><article><a href="../队伍研究/r2.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../队伍研究/r2.jpg" alt="骑马与砍杀 2 · 选中兵种"></a><h3>骑马与砍杀 2 · 选中兵种　<a href="https://www.gamersky.com/handbook/202004/1278808_3.shtml" target="_blank" rel="noopener">出处 ↗</a></h3><p>选中行下面有数量条和操作。画面只能支持按需展开，无法据此断言某个按钮的功能。</p></article><article><a href="../队伍研究/heroes/ex5.jpg" target="_blank" rel="noopener"><img loading="lazy" src="../队伍研究/heroes/ex5.jpg" alt="英雄无敌 3 · 兵格"></a><h3>英雄无敌 3 · 兵格　<a href="https://bloggingheroes3.blogspot.com/2011/04/devilish-plan.html" target="_blank" rel="noopener">出处 ↗</a></h3><p>七支部队分别标一个人数。具体的分合操作另见原版手册。</p></article></section>
+<p>动作依据另见 <a target="_blank" href="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/297000/manuals/BONUS_Heroes_of_Might_and_Magic_III_HDEdition_OldManual1999_EN.pdf?t=1699009789#page=29">《英雄无敌 3》原版手册第 29 页</a>。保留同兵种限制，确认方式按本项目处理。</p>
+<p>这是概念评审页面。只模拟首屏指向、选中和伤情对照。画中滚动条、关闭键和士兵为生成图内容，不承担实际编队操作。各队人数以阵台下的数字为准，图中的小人可能有出入。测试名册与正式存档隔离。　<a href="生图记录.json">提示词和来源</a></p></main><script>const data=[{"id": 1, "k": "盾", "c": 8, "l": 1, "h": 1, "up": 7}, {"id": 2, "k": "弓", "c": 15, "l": 0, "h": 0, "up": 15}, {"id": 3, "k": "枪", "c": 9, "l": 0, "h": 0, "up": 9}, {"id": 4, "k": "盾", "c": 16, "l": 0, "h": 0, "up": 16}, {"id": 5, "k": "弓", "c": 10, "l": 1, "h": 0, "up": 10}, {"id": 6, "k": "盾", "c": 17, "l": 0, "h": 1, "up": 16}, {"id": 7, "k": "弓", "c": 11, "l": 0, "h": 0, "up": 11}, {"id": 8, "k": "枪", "c": 5, "l": 0, "h": 0, "up": 5}, {"id": 9, "k": "盾", "c": 12, "l": 1, "h": 0, "up": 12}, {"id": 10, "k": "弓", "c": 6, "l": 0, "h": 0, "up": 6}, {"id": 11, "k": "盾", "c": 13, "l": 0, "h": 1, "up": 12}, {"id": 12, "k": "弓", "c": 7, "l": 0, "h": 0, "up": 7}, {"id": 13, "k": "枪", "c": 14, "l": 1, "h": 0, "up": 14}, {"id": 14, "k": "盾", "c": 8, "l": 0, "h": 0, "up": 8}, {"id": 15, "k": "弓", "c": 15, "l": 0, "h": 0, "up": 15}, {"id": 16, "k": "盾", "c": 9, "l": 0, "h": 1, "up": 8}, {"id": 17, "k": "弓", "c": 16, "l": 1, "h": 0, "up": 16}, {"id": 18, "k": "枪", "c": 10, "l": 0, "h": 0, "up": 10}];const files=["编成总览-删减稿.png", "../皇家骑士团研究/编成概念.png", "../皇家骑士团研究/inspection_trays.png", "../皇家骑士团研究/inspection_page2.png"];
+const by=id=>document.getElementById(id);
+const touch=by('touch'), info=by('readout'), filter=by('diff'), nav=[...document.querySelectorAll('nav button')];
+const names={'盾':'盾剑卫队','弓':'林地弓手','枪':'长枪阵列'};
+const notes=['这是构图试稿。悬停或点选 18 支队伍看实际名册数据，再点或按 Esc 解除。开关属于评审页。','上轮概念图 · 对照重复的数字和常驻工具。','Godot 实机 · 第 17 队，当前代码保持原样。','Godot 实机 · 32 队有 17 人，但可战 0 人。'];
+let pinned=-1,shown=-1,current=0;
+function describe(r){
+ return [String(r.id).padStart(2,'0')+'  '+names[r.k],'可战 '+r.up+' 人', [r.l?'轻伤 '+r.l+' 人':'',r.h?'重伤 '+r.h+' 人':''].filter(Boolean).join('　')];
+}
+const cells=data.map((r,i)=>{
+ const b=document.createElement('button');
+ b.className="squad";b.type='button';
+ b.style.left=(2.62+(i%6)*15.82)+'%';
+ b.style.top=([14.2,38.35,62.42][Math.floor(i/6)])+'%';
+ b.setAttribute('aria-label',describe(r).join('，'));
+ if(r.h){const add=document.createElement('span');add.className='loss';add.textContent='可战 '+r.up;b.append(add)}
+ touch.append(b);
+ b.onpointerenter=()=>{if(pinned<0)show(i)};
+ b.onpointerleave=()=>{if(pinned<0)show(-1)};
+ b.onfocus=()=>{if(pinned<0)show(i)};
+ b.onblur=()=>{if(pinned<0)show(-1)};
+ b.onclick=()=>{pinned=pinned===i?-1:i;show(pinned)};
+ return b;
+});
+function show(i){
+ shown=i;
+ cells.forEach((b,n)=>{b.classList.toggle('lit',n===shown);b.classList.toggle('pinned',n===pinned);b.setAttribute('aria-pressed',String(n===pinned))});
+ info.replaceChildren();
+ if(i<0)return;
+ const [label,ready,inj]=describe(data[i]);
+ for(const [tag,text] of [['b',label],['span',ready],['span',inj]]){
+  if(!text)continue;const elem=document.createElement(tag);elem.textContent=text;info.append(elem);
+ }
+}
+function mode(i){
+ current=i;
+ pinned=-1;show(-1);
+ touch.hidden=by('option').hidden=i!==0;
+ by('screen').src=by('origin').href=files[i];
+ by('note').textContent=notes[i];
+ nav.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+}
+nav.forEach((b,n)=>b.onclick=()=>mode(n));
+filter.onchange=()=>touch.classList.toggle('compare',filter.checked);
+document.addEventListener('keydown',e=>{if(current===0&&e.key==='Escape'){pinned=-1;show(-1)}});
+mode(0);
+</script></html>

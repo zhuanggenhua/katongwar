@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晴钟河谷 · 编队与战区推演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173832;background:#f6f5ed;font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+header{background:#143630;color:#f6f5ed;border-bottom:4px solid #c7d893;padding:25px 0}
+header>div,main{width:min(1320px,94%);margin:auto}header>div,.bar,nav,.row,.legend,.inputs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header>div,.bar,.row{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1,h2{font-family:SimSun,serif;line-height:1.35}h1{font-size:clamp(25px,3vw,39px);margin-top:6px}h2{font-size:22px}h3{font-size:16px}
+small{color:#c8df94;font-size:12px;letter-spacing:.13em}a{color:#215d4c;text-underline-offset:4px}header a{color:#f6f5ed}nav{gap:22px}main{padding:20px 0 40px}
+button,input,select{font:inherit;color:#204d40;border:1px solid #becfc5;background:#fffef9;border-radius:6px;padding:5px 12px}button,select,input[type=checkbox]{cursor:pointer}button:hover,button[aria-pressed=true]{background:#235b4d;color:white}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e2a245}
+input[type=number]{width:72px;font:bold 18px/1.4 Consolas,monospace;padding:7px}input[type=checkbox]{accent-color:#235b4d}
+#samples{display:flex;align-items:center;gap:7px;flex-wrap:wrap}#samples button{font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:18px;margin:18px 0}
+article,aside{background:#fffef9;border:1px solid #d6ddd1;border-radius:12px;padding:18px}
+.legend{font-size:13px;color:#476257;gap:15px}.legend i{display:inline-block;margin:0 6px 1px 0;vertical-align:middle}
+.dot{width:10px;height:10px;border-radius:50%;background:#145b50}.red{background:#b34d2b}.sample{width:22px;border-top:2px dashed #805e2a}
+svg{display:block;width:100%;height:auto;background:#e7eddd;border-radius:7px;margin:12px 0}
+p,.caption{font-size:14px;color:#506961}.caption{margin-top:7px}
+.inputs{margin:10px 0;justify-content:space-between;gap:5px}.inputs label:first-child{color:#145b50}.inputs select{padding:5px}
+.row{padding:7px 0;border-bottom:1px solid #e0e7dc}.row strong{font-size:17px;font-variant-numeric:tabular-nums}
+#stat{font-size:28px;color:#1c5543;font-weight:700;margin:4px 0 12px;line-height:1.25}
+hr{border:none;border-top:1px solid #d2dfce;margin:17px 0}.info{background:#e9efdc;color:#284d40;padding:11px 14px;border-left:3px solid #7a9864;margin-top:14px}.warn{color:#863e19;background:#f9ead7;border-color:#bd6331}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:10px 3px}.notes h3{margin-bottom:6px}
+@media(max-width:970px){.grid,.notes{grid-template-columns:1fr}.grid{gap:10px}.notes{gap:14px}article,aside{padding:13px}.inputs{justify-content:flex-start}}
+</style>
+<header><div><div><small>FOREST LEGIONS　 /　晴钟河谷　·　战场设计</small><h1>同一片草原，能展开多少人？</h1></div>
+<nav><a href="战场与巨蛙.html">巨蛙比例与参考图</a><a href="重构准备.md">重构说明</a></nav></div></header>
+<main>
+<div id="samples" aria-label="预设">
+<button data-pair="3,3,f">3 人对 3 蛙</button><button data-pair="30,3,f">30 人对 3 蛙</button>
+<button data-pair="20,20,h">20 对 20</button><button data-pair="48,48,h">48 对 48</button><button data-pair="100,100,h">100 对 100</button>
+<button data-pair="150,150,h">150 对 150</button><button data-pair="300,60,h">300 对 60</button><button data-pair="300,300,h">300 对 300</button><button data-pair="300,3,f">300 人对 3 蛙</button>
+</div>
+<div class="grid">
+<article>
+<div class="bar"><h2 id="title">开场部署</h2><label><input type="checkbox" id="fixed"> 固定图尺对比人数变化</label></div>
+<svg id="plot" viewBox="0 0 900 562.5" role="img" aria-label="编队俯视示意图"></svg>
+<div class="bar"><div class="legend"><span><i class="dot"></i>我方 →</span><span><i class="dot red"></i>← 敌方</span><span><i class="sample"></i>原战区 29 × 21.6 米</span></div><span class="caption" id="zoom"></span></div>
+<p class="caption">每个标记代表一个单位，浅色框表示一支队伍。图中按米绘制开场占地，巨蛙椭圆表示预留空间。此图不模拟坡面、透视或碰撞。</p>
+</article>
+<aside>
+<h2>双方独立布阵</h2>
+<div class="inputs"><label for="left">我方盾卫</label><input id="left" type="number" min="1" max="500" value="150"><span>对</span><input id="right" type="number" aria-label="敌方数量" min="1" max="500" value="150"><select id="type" aria-label="敌方类型"><option value="h">盾卫</option><option value="f">巨蛙</option></select></div>
+<p>每方可填 1 至 500，仅为本页试算范围。</p>
+<hr>
+<div aria-live="polite"><h3>建议起始战区 · 米</h3>
+<div id="stat"></div>
+<div class="row"><span>我方编队</span><strong id="a"></strong></div>
+<div class="row"><span>敌方编队</span><strong id="b"></strong></div>
+<div class="row"><span>前沿净距</span><strong id="gap"></strong></div>
+<div class="row"><span>总参战数</span><strong id="total"></strong></div>
+<p class="info" id="advice"></p>
+<p class="caption" id="old"></p></div>
+</aside>
+</div>
+<section class="notes">
+<div><h3>01　排开队伍</h3><p>按现有 1.465 米脚点间距，每队暂试最多 8 列 6 排，超出后均分成多队，队间留 2 米。巨蛙暂按 4.22 米体宽、3.8 米侧向间距排成小群，中间一只前出 1 米。</p></div>
+<div><h3>02　开场定边界</h3><p>开场按前沿、阵深与机动余量估算范围，最小沿用现战区。整场保持边界稳定，减员不缩场。图尺默认随部署调整，勾选后以 300 对 300 为基准，超大阵形会自动放宽。</p></div>
+<div><h3>03　指挥与近看</h3><p>大阵形先看两翼、预备队和移动方向，点选一队后可拉近看脚点与吞咬。角色的世界尺寸固定。此页仅供设计推演，未接入 Godot，不能据此判断帧率或可玩人数。</p></div>
+</section>
+</main>
+<script>
+'use strict'
+const step=31.5/21.5, frogWidth=4.22, sidePitch=3.8, aisle=2
+function pack(count,frog){
+  const teams=Math.ceil(count/(frog?3:48))
+  const blocks=[]
+  let sizeX=0,sizeZ=0
+  for(let i=0;i<teams;i++){
+    const n=Math.floor(count/teams)+(i<count%teams?1:0)
+    const files=frog?n:Math.min(n,8,Math.max(3,Math.ceil(Math.sqrt(n*4/3))))
+    const ranks=Math.ceil(n/files), pitch=frog?sidePitch:step
+    const x=frog?frogWidth+(n===3?1:0):ranks*step, z=files*pitch
+    const dots=[]
+    for(let j=0;j<n;j++){
+      const row=Math.floor(j/files),last=Math.min(files,n-row*files)
+      const u=frog?frogWidth/2+(n===3&&j!==1?1:0):(row+.5)*step
+      const v=(j%files-(last-1)/2)*pitch
+      dots.push({u,v})
+    }
+    sizeX=Math.max(sizeX,x)
+    sizeZ=Math.max(sizeZ,z)
+    blocks.push({n,x,z,dots})
+  }
+  const abreast=Math.min(teams,Math.ceil(Math.sqrt(teams*1.45)))
+  const lines=Math.ceil(teams/abreast)
+  for(const [i,block] of blocks.entries()){
+    const row=Math.floor(i/abreast),inRow=Math.min(abreast,teams-row*abreast)
+    block.u=row*(sizeX+aisle)
+    block.v=(i%abreast-(inRow-1)/2)*(sizeZ+aisle)
+  }
+  return {blocks,abreast,lines,frog,count,depth:lines*(sizeX+aisle)-aisle,front:abreast*(sizeZ+aisle)-aisle}
+}
+function plan(l,r,frog){
+  const a=pack(l,false),b=pack(r,frog)
+  const front=Math.max(a.front,b.front)
+  const gap=12+Math.min(18,Math.max(0,front-12)*.32)
+  const x=Math.max(29,Math.ceil(a.depth+b.depth+gap+2*Math.max(5,.18*front)))
+  const z=Math.max(21.6,Math.ceil(front+2*Math.max(4,.16*front)))
+  const mid=(a.depth-b.depth)/2
+  a.edge=mid-gap/2
+  b.edge=mid+gap/2
+  return {x,z,a,b,gap,mid}
+}
+function scaleFor(p){return Math.min(824/p.x,495/p.z)}
+const base=scaleFor(plan(300,300,false))
+function draw(p,lock){
+  const scale=lock?Math.min(base,scaleFor(p)):scaleFor(p)
+  const X=x=>450+x*scale,Z=z=>281.25+z*scale
+  function rect(x,z,w,h,style){
+    return '<rect x="'+X(x-w/2)+'" y="'+Z(z-h/2)+'" width="'+w*scale+'" height="'+h*scale+'" '+style+'/>'
+  }
+  let s=rect(0,0,p.x,p.z,'fill="#fbfcf3" stroke="#638168" stroke-width="1.6"')
+  const grid=scale>15?2:scale>5?5:10
+  for(let i=0;i<=p.x/2;i+=grid)for(const x of i?[i,-i]:[0])s+='<path d="M'+X(x)+' '+Z(-p.z/2)+'v'+p.z*scale+'" stroke="#dbe4d5"/>'
+  for(let i=0;i<=p.z/2;i+=grid)for(const z of i?[i,-i]:[0])s+='<path d="M'+X(-p.x/2)+' '+Z(z)+'h'+p.x*scale+'" stroke="#dbe4d5"/>'
+  for(const side of [p.a,p.b]){
+    const dir=side===p.a?-1:1, color=dir<0?'#145b50':'#b34d2b'
+    for(const team of side.blocks){
+      s+=rect(side.edge+dir*(team.u+team.x/2),team.v,team.x,team.z,'fill="'+color+'" fill-opacity=".11" stroke="'+color+'" stroke-opacity=".45" rx="2"')
+      for(const dot of team.dots){
+        const x=X(side.edge+dir*(team.u+dot.u)),z=Z(team.v+dot.v)
+        const rx=(side.frog?frogWidth/2:step*.36)*scale, ry=side.frog?scale*1.18:rx
+        s+='<ellipse cx="'+x+'" cy="'+z+'" rx="'+rx+'" ry="'+ry+'" fill="'+color+'"/>'
+      }
+    }
+  }
+  s+=rect(0,0,29,21.6,'fill="none" stroke="#805e2a" stroke-width="2" stroke-dasharray="7 5"')
+  const c=X(p.mid),y=Z(0), half=p.gap*scale/2
+  s+='<path d="M'+(c-half)+' '+y+'h'+2*half+'m0 -4v8m-'+2*half+' 0v-8" stroke="#617858" stroke-width="1.5"/>'
+  s+='<text text-anchor="middle" x="'+c+'" y="'+(y-7)+'" fill="#375644" font-size="14">'+p.gap.toFixed(1)+' m</text>'
+  s+='<path d="M28 535v6h'+grid*scale+'v-6" fill="none" stroke="#375644" stroke-width="2"/><text x="'+(38+grid*scale)+'" y="546" fill="#375644" font-size="15">'+grid+' m</text>'
+  return {s,scale,grid}
+}
+function oneRow(count,frog){return (count-1)*(frog?54/21.5:step)}
+function start(){
+  const el=id=>document.getElementById(id)
+  const presets=Array.from(document.querySelectorAll('[data-pair]'))
+  function update(){
+    const l=Number(el('left').value),r=Number(el('right').value),frog=el('type').value==='f'
+    if(![l,r].every(n=>Number.isInteger(n)&&n>0&&n<=500))return
+    const p=plan(l,r,frog),art=draw(p,el('fixed').checked)
+    const summary=side=>side.blocks.length+' 队 · '+(side.lines===1?'一线展开':'前排 '+side.abreast+' 队，纵深 '+side.lines+' 层')
+    el('a').textContent=summary(p.a)
+    el('b').textContent=summary(p.b)
+    el('stat').textContent=p.x+' × '+p.z
+    el('gap').textContent=p.gap.toFixed(1)+' 米'
+    el('total').textContent=l+r
+    el('title').textContent=l+' 名盾卫 对 '+r+(frog?' 只巨蛙':' 名盾卫')
+    el('plot').innerHTML=art.s
+    el('plot').setAttribute('aria-label',el('title').textContent+'，战区 '+p.x+' 米乘 '+p.z+' 米')
+    el('zoom').textContent='每格 '+art.grid+' 米'+(el('fixed').checked&&art.scale<base?' · 超出基准，已放宽图尺':'')
+    const overflow=Math.max(p.x,p.z)>=224
+    el('advice').className='info'+(overflow?' warn':'')
+    el('advice').textContent=overflow?'已触及或超出现有 224 米地表边长，需重排纵深并复核远景边界。':
+      Math.max(l,r)>=3*Math.min(l,r)?'双方悬殊。开场保留完整阵线，用目标标记定位少数敌人，近看时聚焦选中队伍。':
+      Math.max(l,r)>48?'先看各队朝向与两翼，近看选中队内的个体。减员时维持玩家当前取景。':'先看两边的接战通道，近看落脚与攻守距离。'
+    const u=oneRow(l,false),v=oneRow(r,frog)
+    el('old').textContent='若沿用讨伐单列，双方首尾脚点分别相距 '+u.toFixed(2)+' 和 '+v.toFixed(2)+' 米。'+(Math.max(u,v)>21.6?'已超过原战区 21.6 米。':'仅计脚点，未含身体。')
+    for(const b of presets)b.setAttribute('aria-pressed',String(b.dataset.pair===[l,r,el('type').value].join(',')))
+  }
+  for(const id of ['left','right']){
+    const box=el(id)
+    box.oninput=update
+    box.onchange=()=>{box.value=Math.max(1,Math.min(500,Math.round(Number(box.value)||1)));update()}
+  }
+  for(const b of presets)b.onclick=()=>{
+    const [l,r,t]=b.dataset.pair.split(',')
+    el('left').value=l;el('right').value=r;el('type').value=t;update()
+  }
+  el('fixed').onchange=el('type').onchange=update
+  update()
+}
+if(typeof document!=='undefined')start()
+</script>
+</html>

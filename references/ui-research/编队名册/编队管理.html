@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>晴钟河谷 · 编队管理实机图集</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e6;color:#103d3b;font-family:"Microsoft YaHei UI",sans-serif}main{margin:auto;width:min(1500px,95%);padding:21px 0}header,nav,footer,article{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:23px;margin:0}small{font-size:14px;color:#476863}nav{margin:19px 0 13px}button,a{font:inherit;color:inherit;cursor:pointer}button{border:0;border-radius:10px;background:#e3e9db;padding:9px 16px}button:hover{background:#fddd7b}button[aria-pressed=true]{background:#084947;color:white}article{display:grid;grid-template-columns:minmax(0,1fr) 225px;align-items:start;gap:18px}figure{margin:0}img{width:100%;display:block;max-height:calc(100vh - 195px);object-fit:contain}section{display:flex;flex-direction:column;gap:6px;overflow:auto;max-height:calc(100vh - 195px);padding-right:6px}section button{display:block;text-align:left;font-size:15px;background:transparent}section button[aria-pressed=true],footer button{background:#ffce4c;color:#093635;font-weight:bold}footer{margin-top:12px;font-size:14px}#caption{font-weight:bold;font-size:17px}#full{margin-left:auto}button:focus-visible{outline:3px solid #dc7731}a{color:#0d6263;text-underline-offset:4px} @media(max-width:900px){article{grid-template-columns:1fr}section{flex-direction:row;max-height:none}section button{white-space:nowrap}nav{gap:5px}button{padding:8px}#caption{font-size:14px}small{font-size:12px}}</style>
+<main><header><h1>晴钟河谷　·　编队管理实机图集</h1><small>Godot 4.7.2　 /　1440 × 900　 /　26 张完整视口　 /　← → 翻页</small></header><nav></nav><article><figure><a id="picture" target="_blank"><img id="shot"></a><footer><button id="prev" aria-label="上张">←</button><button id="next" aria-label="下张">→</button><span id="caption"></span><a id="full" target="_blank">查看原图</a><a id="report" target="_blank">运行记录</a></footer></figure><section></section></article></main>
+<script>
+const groups=[
+['四十二队','town','army_42 首屏18队|army_page2 第二页|army_last 末页六队|army_injured 筛选有伤员|army_sorted 伤员优先'],
+['分队与合并','town','army_stats 第42队详情|army_split 选择调出人数|army_split_done 分出第43队|army_merge 合并前核对'],
+['少量部队','town','army_three 三支部队排练|gear_company 旅程一队|gear_issued 制式军备'],
+['英雄与换装','town','party 英雄总览|gear_hero 领队装备|gear_given 转交圆盾|gear_companion 同伴装备|gear_preview 试穿赤铜剑|gear_equipped 确认换装|gear_casual 卸下装备|gear_alternate 备选装备|gear_roster 返回队伍|gear_walk 继续步行'],
+['旅程回写','wild','valley_army 追踪时查看队伍|victory 实战结算|gear_after_battle 同伴伤情|guild_reward 领赏']
+].map(([title,dir,items])=>[title,items.split('|').map(s=>{let [key,label]=s.split(' ');return [(key.includes('/')?key:dir+'/'+key)+'.png',label]})])
+const q=s=>document.querySelector(s),nav=q('nav'),list=q('section');let g=0,i=0
+function button(title,action){const b=document.createElement('button');b.textContent=title;b.onclick=action;return b}
+groups.forEach(([title],n)=>nav.append(button(title,()=>openTab(n,0))))
+function openTab(n,j){g=n;i=j;const items=groups[g][1];Array.from(nav.children).forEach((b,k)=>b.setAttribute('aria-pressed',g===k))
+list.replaceChildren(...items.map(([file,name],k)=>{let b=button(String(k+1).padStart(2,'0')+'　'+name,()=>openTab(g,k));b.setAttribute('aria-pressed',k===i);return b}))
+const [file,name]=items[i];q('#picture').href=q('#full').href=q('#shot').src=file;q('#shot').alt=name;q('#caption').textContent=name;q('#report').href=file.split('/')[0]+'/report.json';list.children[i].scrollIntoView({block:'nearest',inline:'nearest'});history.replaceState(null,'','#'+g+'-'+i)}
+function step(d){let t=groups[g][1].length;openTab(g,(i+d+t)%t)}
+q('#prev').onclick=()=>step(-1);q('#next').onclick=()=>step(1);document.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}};const [a,b]=location.hash.slice(1).split('-').map(Number);if(groups[a]?.[1]?.[b])openTab(a,b);else openTab(0,0)
+</script></html>

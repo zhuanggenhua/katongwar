@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晴钟城 · 公会实机截图</title>
+<style>
+*{box-sizing:border-box}body{background:#11171d;color:#faf0db;font:16px/1.6 "Microsoft YaHei UI",sans-serif;max-width:1480px;margin:auto;padding:16px 20px}
+header,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}h1{font-family:KaiTi,serif;font-size:30px;line-height:1;margin:5px 0}
+header span{margin-left:auto;color:#b8c5c5;font-size:14px}nav{gap:6px;margin:16px 0 12px}button{background:transparent;color:#c7d4d4;border:1px solid #4a5055;border-radius:4px;padding:6px 14px;font:inherit;cursor:pointer}
+button[aria-pressed=true],button:hover{border-color:#f7cc85;color:#f7cc85;background:#332a23}
+img{display:block;margin:auto;max-width:100%;max-height:calc(100dvh - 240px);height:auto}
+main{background:#0a1013}footer{margin:12px 0}p{margin:0 auto 0 0}a{color:#efc78d}aside{color:#a0afb9;font-size:14px}article{margin-top:10px}
+</style>
+<header><h1>晴钟城 · 冒险者公会</h1><span>Godot 4.7.2　实机截图　1440 × 900</span></header>
+<nav aria-label="实机画面"></nav>
+<main><a id="full" target="_blank"><img id="view" alt=""></a></main>
+<footer><p id="info" aria-live="polite"></p><button id="prev">←</button><button id="next">→</button></footer>
+<aside>左右方向键切换，点图打开原始 PNG。以上是 RunTown.cmd 的游戏视口截图。各画面按采集顺序排列，送货与查看名册均可跳过。</aside>
+<article><a href="实机记录.json">查看本次游戏的位置、操作和委托记录</a></article>
+<script>
+const shots=[
+['hall','公会大厅','任务板在前台左侧，随时可以走过去查看。'],
+['board','任务板','在木板上挑一张委托单，单击拿近阅读。'],
+['delivery','麦风急送','这次只看急送单，放回木板，保留送货委托。'],
+['detail','讨伐巨蛙','取下这张委托单后仍在板前，尚未接下讨伐。'],
+['counter','柜台对话','自己走到柜台。可以当面接下这份活，也可以带着纸离开。'],
+['accepted','登记后','接下委托，人仍站在柜台前。下一步去哪，由你自己决定。'],
+['party','同行名册','公会里按 P 可以随时查阅三名盾剑卫兵的生命与伤势。']
+]
+let index=0
+const nav=document.querySelector("nav")
+const buttons=shots.map((shot,i)=>{let b=document.createElement("button");b.textContent=shot[1];b.onclick=()=>show(i);nav.append(b);return b})
+function show(i){
+index=(i+shots.length)%shots.length
+const [name,title,line]=shots[index]
+document.getElementById('full').href=name+'.png'
+const img=document.getElementById('view')
+img.src=name+'.png'
+img.alt=title
+document.getElementById('info').textContent=line
+buttons.forEach((b,j)=>b.setAttribute('aria-pressed',index===j))
+}
+document.getElementById('prev').onclick=()=>show(index-1)
+document.getElementById('next').onclick=()=>show(index+1)
+document.onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}
+show(0)
+</script>
+</html>

@@ -1,0 +1,420 @@
+{
+  "camera_views": [
+    {
+      "actors": [
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 0.0591213354832001,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 1.1921837100188,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 0.4919126845544,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.59528266517846,
+          "team": 1
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.0859946664516801,
+          "team": 1
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.9100399977249,
+          "team": 1
+        }
+      ],
+      "attack": false,
+      "camera": "[X: (0.970296, 0.0, 0.241922), Y: (0.228742, 0.325568, -0.917433), Z: (-0.078762, 0.945519, 0.315897), O: (27.04256, 78.36987, 29.19936)]",
+      "file": "overview.png",
+      "fov": 42.9908828735352,
+      "frame": 0,
+      "hits": [
+        0,
+        0
+      ],
+      "phase": "paused",
+      "winner": -1
+    },
+    {
+      "actors": [
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 0.0591213354832001,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 1.1921837100188,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 0.4919126845544,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.59528266517846,
+          "team": 1
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.0859946664516801,
+          "team": 1
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.9100399977249,
+          "team": 1
+        }
+      ],
+      "attack": false,
+      "camera": "[X: (0.922268, 0.0, -0.38655), Y: (-0.287263, 0.669131, -0.685379), Z: (0.258653, 0.743145, 0.617118), O: (46.43262, 38.00724, 34.1559)]",
+      "file": "close.png",
+      "fov": 18.3662147521973,
+      "frame": 0,
+      "hits": [
+        0,
+        0
+      ],
+      "phase": "paused",
+      "winner": -1
+    },
+    {
+      "actors": [
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 0.0591213354832001,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 1.1921837100188,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 0.4919126845544,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.59528266517846,
+          "team": 1
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.0859946664516801,
+          "team": 1
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.9100399977249,
+          "team": 1
+        }
+      ],
+      "attack": false,
+      "camera": "[X: (0.851658, 0.0, 0.524097), Y: (0.173352, 0.943714, -0.281697), Z: (-0.494598, 0.330762, 0.803722), O: (17.5, 11.95, 28.5)]",
+      "diagnostic": true,
+      "file": "slope.png",
+      "fov": 34.0,
+      "frame": 0,
+      "hits": [
+        0,
+        0
+      ],
+      "phase": "paused",
+      "winner": -1
+    }
+  ],
+  "engine": "4.7.2-stable (official)",
+  "height": 900,
+  "renderer": "gl_compatibility",
+  "scene": "res://scenes/hunt_rehearsal.tscn",
+  "views": [
+    {
+      "actors": [
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 0.0591213354832001,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 1.1921837100188,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 105.0,
+          "seconds": 0.4919126845544,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.59528266517846,
+          "team": 1
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.0859946664516801,
+          "team": 1
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.9100399977249,
+          "team": 1
+        }
+      ],
+      "attack": false,
+      "camera": "[X: (0.970296, 0.0, 0.241922), Y: (0.223355, 0.384195, -0.895828), Z: (-0.092945, 0.923252, 0.372782), O: (28.29176, 52.58504, 24.18911)]",
+      "file": "opening.png",
+      "fov": 25.3117961883545,
+      "frame": 0,
+      "hits": [
+        0,
+        0
+      ],
+      "phase": "paused",
+      "winner": -1
+    },
+    {
+      "actors": [
+        {
+          "clip": "Walk",
+          "hp": 105.0,
+          "seconds": 0.54276308977395,
+          "team": 0
+        },
+        {
+          "clip": "Walk",
+          "hp": 105.0,
+          "seconds": 0.345159753378488,
+          "team": 0
+        },
+        {
+          "clip": "Walk",
+          "hp": 105.0,
+          "seconds": 0.0548787176817902,
+          "team": 0
+        },
+        {
+          "clip": "Walk",
+          "hp": 65.0,
+          "seconds": 0.0449746648215394,
+          "team": 1
+        },
+        {
+          "clip": "Walk",
+          "hp": 65.0,
+          "seconds": 0.45699733354832,
+          "team": 1
+        },
+        {
+          "clip": "Walk",
+          "hp": 65.0,
+          "seconds": 0.202419295326746,
+          "team": 1
+        }
+      ],
+      "attack": false,
+      "camera": "[X: (0.970296, 0.0, 0.241922), Y: (0.223355, 0.384195, -0.895828), Z: (-0.092945, 0.923252, 0.372782), O: (28.29176, 52.58504, 24.18911)]",
+      "file": "approach.png",
+      "fov": 25.3117961883545,
+      "frame": 48,
+      "hits": [
+        0,
+        0
+      ],
+      "phase": "battle",
+      "winner": -1
+    },
+    {
+      "actors": [
+        {
+          "clip": "Attack",
+          "hp": 105.0,
+          "seconds": 0.116666666666667,
+          "team": 0
+        },
+        {
+          "clip": "Attack",
+          "hp": 105.0,
+          "seconds": 0.15,
+          "team": 0
+        },
+        {
+          "clip": "Attack",
+          "hp": 105.0,
+          "seconds": 0.283333333333333,
+          "team": 0
+        },
+        {
+          "clip": "Attack",
+          "hp": 65.0,
+          "seconds": 0.0666666666666667,
+          "team": 1
+        },
+        {
+          "clip": "Attack",
+          "hp": 65.0,
+          "seconds": 0.0166666666666667,
+          "team": 1
+        },
+        {
+          "clip": "Attack",
+          "hp": 65.0,
+          "seconds": 0.166666666666667,
+          "team": 1
+        }
+      ],
+      "attack": true,
+      "camera": "[X: (0.970296, 0.0, 0.241922), Y: (0.223355, 0.384195, -0.895828), Z: (-0.092945, 0.923252, 0.372782), O: (28.29176, 52.58504, 24.18911)]",
+      "file": "attack.png",
+      "fov": 25.3117961883545,
+      "frame": 179,
+      "hits": [
+        0,
+        0
+      ],
+      "phase": "battle",
+      "winner": -1
+    },
+    {
+      "actors": [
+        {
+          "clip": "Attack",
+          "hp": 100.1,
+          "seconds": 0.833333333333334,
+          "team": 0
+        },
+        {
+          "clip": "Attack",
+          "hp": 100.1,
+          "seconds": 0.866666666666668,
+          "team": 0
+        },
+        {
+          "clip": "Attack",
+          "hp": 100.1,
+          "seconds": 1.0,
+          "team": 0
+        },
+        {
+          "clip": "Idle",
+          "hp": 52.0,
+          "seconds": 0.79356944917846,
+          "team": 1
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 0.22554257045168,
+          "team": 1
+        },
+        {
+          "clip": "Idle",
+          "hp": 65.0,
+          "seconds": 1.2188014377249,
+          "team": 1
+        }
+      ],
+      "attack": false,
+      "camera": "[X: (0.970296, 0.0, 0.241922), Y: (0.223355, 0.384195, -0.895828), Z: (-0.092945, 0.923252, 0.372782), O: (28.29176, 52.58504, 24.18911)]",
+      "file": "combat.png",
+      "fov": 25.3117961883545,
+      "frame": 222,
+      "hits": [
+        1,
+        3
+      ],
+      "phase": "battle",
+      "winner": -1
+    },
+    {
+      "actors": [
+        {
+          "clip": "Victory",
+          "hp": 38.5,
+          "seconds": 0.2,
+          "team": 0
+        },
+        {
+          "clip": "Victory",
+          "hp": 24.5,
+          "seconds": 0.2,
+          "team": 0
+        },
+        {
+          "clip": "Victory",
+          "hp": 24.5,
+          "seconds": 0.2,
+          "team": 0
+        },
+        {
+          "clip": "Dead",
+          "hp": 0.0,
+          "seconds": 0.35,
+          "team": 1
+        },
+        {
+          "clip": "Dead",
+          "hp": 0.0,
+          "seconds": 0.2,
+          "team": 1
+        },
+        {
+          "clip": "Dead",
+          "hp": 0.0,
+          "seconds": 1.0,
+          "team": 1
+        }
+      ],
+      "attack": false,
+      "camera": "[X: (0.970296, 0.0, 0.241922), Y: (0.223355, 0.384195, -0.895828), Z: (-0.092945, 0.923252, 0.372782), O: (28.29176, 52.58504, 24.18911)]",
+      "file": "victory.png",
+      "fov": 25.3117961883545,
+      "frame": 777,
+      "hits": [
+        15,
+        26
+      ],
+      "phase": "finished",
+      "winner": 0
+    }
+  ],
+  "width": 1440
+}

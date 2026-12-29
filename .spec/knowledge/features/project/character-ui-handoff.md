@@ -10,6 +10,30 @@ metadata:
 
 **本次上传仅保存旧原型。界面和职业方案均未通过。** 用户已停止本轮设计。新会话先看完整设计稿，得到用户认可后再改正式游戏。不要从旧图继续加控件、换配色或改字号。
 
+## 换电脑先看这里
+
+从 [katongwar 仓库](https://github.com/zhuanggenhua/katongwar) 的 `main` 获取完整工程，解压后双击 `references/ui-research/index.html`。GitHub 文件页会显示源码。在本地保留整个目录，离线即可浏览。只有打开外部出处才需要联网。旧原型对应提交 `657d9cc`，网页里的步骤和数值只供复盘。
+
+| 查什么 | 工程内位置 |
+| --- | --- |
+| 统一入口、25 个原网页与逐图出处 | [资料馆](../../../../references/ui-research/index.html) · [离线说明与逐页目录](../../../../references/ui-research/README.md) · [按文件查出处](../../../../references/ui-research/sources.json) |
+| 从大地图到角色、装备、任务和军队 | [界面图谱](../../../../references/ui-research/界面全流程/界面图谱.html) · [图谱清单](../../../../references/ui-research/界面全流程/catalog.json) · [队伍参考室](../../../../references/ui-research/队伍研究/队伍参考室.html) |
+| 对照退回的首屏和旧操作 | [14 张角色实机](../../../../references/ui-research/index.html#profile) · [技能首屏](../../../../references/ui-research/角色实机/profile-jobs.png) · [装备与职业下拉框](../../../../references/ui-research/角色实机/profile-before.png) · [晴钟实机图集](../../../../references/ui-research/晴钟界面/实机图集.html) |
+| 追溯未通过的试做 | [旧成长设计](../../../../references/ui-research/晴钟角色与部队设计.html) · [菜单网页稿](../../../../references/ui-research/晴钟菜单设计/晴钟菜单.html) · [军团编成](../../../../references/ui-research/皇家骑士团研究/军团编成对照.html) · [素材盘点与九切](../../../../references/ui-research/界面素材盘点/盘点报告.md) |
+
+### 先核对这几张原图
+
+| 对应问题 | 本地全图 | 原始来源 |
+| --- | --- | --- |
+| 技能树的图标、路径和学习条件 | [无职转生](../../../../references/ui-research/职业补图/skilltree.jpg) | [GameLine 技能树攻略](https://gameline.jp/mushokutensei-qom/kouryaku/skilltree/) |
+| 同职专精怎样区分 | [战争传说](../../../../references/ui-research/界面全流程/原图/25.webp) | [Pro Game Guides](https://progameguides.com/wartales/wartales-tips-and-tricks-for-beginners/) |
+| 查看职业和取得资格怎样分开 | [风花雪月](../../../../references/ui-research/界面全流程/fire/exam.jpg) | [SAMURAI GAMERS 资格考试](https://samurai-gamers.com/fire-emblem-three-houses/information-on-certification-exams/) |
+| 角色特长及特殊转训资格 | [骑砍Ⅱ角色页](../../../../references/ui-research/界面全流程/banner/image010.jpg) · [老兵的敬意](../../../../references/ui-research/职业补图/veterans.png) | [游民星空](https://www.gamersky.com/handbook/202004/1278808_2.shtml) · [Steam 社区实测](https://steamcommunity.com/sharedfiles/filedetails/?id=2074318401) |
+| 异世界成长与成员换装 | [素晴](../../../../references/ui-research/界面全流程/原图/5.png) · [二之国Ⅱ](../../../../references/ui-research/职业补图/equipment.png) | [Entergram 系统介绍](https://www.entergram.co.jp/konosuba/system/) · [Level-5 官方手册](https://ssl.level5.co.jp/game/ninokuni2/pc/manual/ja/menu02.html) |
+| 多队比较、阵位、兵种详情 | [部落与弯刀](../../../../references/ui-research/界面全流程/原图/2.webp) · [圣兽之王](../../../../references/ui-research/阵台新版研究/用户原图.jpg) · [皇家骑士团](../../../../references/ui-research/皇家骑士团研究/unit_image01.jpg) | [TapTap](https://www.taptap.cn/moment/470203627999333988) · [Gameannaijo 对照原文](https://gameannaijo.com/unicorn_unit/) · [Square Enix 官方](https://www.jp.square-enix.com/tor/battledesign/) |
+
+图谱收录 23 款游戏的 127 张图和 56 张项目实机。外部图中有 125 张记录了来源页。[奇迹时代 4](../../../../references/ui-research/界面全流程/原图/82.jpg)与[远行星号](../../../../references/ui-research/界面全流程/原图/83.png)仍缺可核实的原网页。队伍参考室另有 132 条记录，两库有重合。旧草稿、用户来图及其他待考图片见资料馆说明。静态截图只说明可见元素，前置、费用、保留和失效条件另查对应版本的规则。
+
 ## 为什么失败
 
 上版从程序里有哪些字段开始排版，再拿相近的截图解释。验收查了按钮、扣点、命中、伤势和付费，却漏掉了玩家首先面对的两个问题。玩家能靠图标读出路线吗？查看时会意外改变角色吗？

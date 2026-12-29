@@ -1,0 +1,324 @@
+[
+  {
+    "package": "2D Characters - Minimal Characters.unitypackage",
+    "entries": 96,
+    "ui_path_matches": 9,
+    "extensions": [
+      [
+        ".png",
+        64
+      ],
+      [
+        "[目录]",
+        14
+      ],
+      [
+        ".prefab",
+        8
+      ],
+      [
+        ".psb",
+        8
+      ],
+      [
+        ".unity",
+        1
+      ],
+      [
+        ".psd",
+        1
+      ]
+    ]
+  },
+  {
+    "package": "2D Minimal - Character Maker 1.1.0.unitypackage",
+    "entries": 1072,
+    "ui_path_matches": 77,
+    "extensions": [
+      [
+        ".png",
+        933
+      ],
+      [
+        "[目录]",
+        73
+      ],
+      [
+        ".cs",
+        29
+      ],
+      [
+        ".anim",
+        20
+      ],
+      [
+        ".asset",
+        4
+      ],
+      [
+        ".txt",
+        3
+      ],
+      [
+        ".asmdef",
+        3
+      ],
+      [
+        ".spriteatlasv2",
+        2
+      ]
+    ]
+  },
+  {
+    "package": "2D Minimal - Enemy Monster1.unitypackage",
+    "entries": 663,
+    "ui_path_matches": 68,
+    "extensions": [
+      [
+        ".png",
+        396
+      ],
+      [
+        "[目录]",
+        112
+      ],
+      [
+        ".anim",
+        85
+      ],
+      [
+        ".prefab",
+        50
+      ],
+      [
+        ".controller",
+        17
+      ],
+      [
+        ".mat",
+        1
+      ],
+      [
+        ".unity",
+        1
+      ],
+      [
+        ".txt",
+        1
+      ]
+    ]
+  },
+  {
+    "package": "2D Minimal - Enemy Monster2.unitypackage",
+    "entries": 709,
+    "ui_path_matches": 68,
+    "extensions": [
+      [
+        ".png",
+        442
+      ],
+      [
+        "[目录]",
+        112
+      ],
+      [
+        ".anim",
+        85
+      ],
+      [
+        ".prefab",
+        50
+      ],
+      [
+        ".controller",
+        17
+      ],
+      [
+        ".mat",
+        1
+      ],
+      [
+        ".unity",
+        1
+      ],
+      [
+        ".txt",
+        1
+      ]
+    ]
+  },
+  {
+    "package": "2D Minimal Characters.zip",
+    "entries": 204,
+    "ui_path_matches": 0,
+    "extensions": [
+      [
+        ".png",
+        158
+      ],
+      [
+        "[目录]",
+        31
+      ],
+      [
+        ".psd",
+        4
+      ],
+      [
+        ".pag",
+        4
+      ],
+      [
+        ".dir",
+        4
+      ],
+      [
+        ".ds_store",
+        2
+      ],
+      [
+        "._dav",
+        1
+      ]
+    ]
+  },
+  {
+    "package": "2D Minimal World - Forest Village.unitypackage",
+    "entries": 918,
+    "ui_path_matches": 423,
+    "extensions": [
+      [
+        ".prefab",
+        399
+      ],
+      [
+        ".png",
+        385
+      ],
+      [
+        "[目录]",
+        69
+      ],
+      [
+        ".cs",
+        17
+      ],
+      [
+        ".asset",
+        16
+      ],
+      [
+        ".mat",
+        10
+      ],
+      [
+        ".anim",
+        8
+      ],
+      [
+        ".controller",
+        5
+      ]
+    ]
+  },
+  {
+    "package": "FREE_SkeletonPack_ByPhewcumber.zip",
+    "entries": 32,
+    "ui_path_matches": 0,
+    "extensions": [
+      [
+        ".png",
+        17
+      ],
+      [
+        "[目录]",
+        15
+      ]
+    ]
+  },
+  {
+    "package": "GUI Pro - Minimal Game Light 2.0.0.unitypackage",
+    "entries": 3882,
+    "ui_path_matches": 3284,
+    "extensions": [
+      [
+        ".png",
+        3049
+      ],
+      [
+        ".prefab",
+        713
+      ],
+      [
+        "[目录]",
+        106
+      ],
+      [
+        ".asset",
+        7
+      ],
+      [
+        ".txt",
+        3
+      ],
+      [
+        ".cs",
+        2
+      ],
+      [
+        ".unity",
+        1
+      ],
+      [
+        ".unitypackage",
+        1
+      ]
+    ]
+  },
+  {
+    "package": "GUI Pro-MinimalGame.zip",
+    "entries": 3607,
+    "ui_path_matches": 3607,
+    "extensions": [
+      [
+        ".png",
+        2745
+      ],
+      [
+        ".prefab",
+        428
+      ],
+      [
+        ".svg",
+        300
+      ],
+      [
+        ".psd",
+        73
+      ],
+      [
+        "[目录]",
+        60
+      ],
+      [
+        ".unity",
+        1
+      ]
+    ]
+  },
+  {
+    "package": "街机骷髅分件.zip",
+    "entries": 9,
+    "ui_path_matches": 0,
+    "extensions": [
+      [
+        ".png",
+        8
+      ],
+      [
+        ".json",
+        1
+      ]
+    ]
+  }
+]
