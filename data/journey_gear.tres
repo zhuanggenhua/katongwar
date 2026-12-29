@@ -1,0 +1,25 @@
+[gd_resource type="Resource" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/atlas/journey_gear_list.gd" id="list"]
+[ext_resource type="AtlasTexture" path="res://assets/character_maker/atlas/fe680f77cf9c455a27b108729027dd67.tres" id="sword"]
+[ext_resource type="AtlasTexture" path="res://assets/character_maker/atlas/c5af30f8a123ec400dcfdd5c148a33b6.tres" id="round"]
+[ext_resource type="AtlasTexture" path="res://assets/character_maker/atlas/09ef9c254fcadac0858969b780b0c02e.tres" id="kite"]
+[ext_resource type="AtlasTexture" path="res://assets/character_maker/atlas/f045ae5acc29371a118e9b0333e8ec6f.tres" id="winged"]
+[ext_resource type="AtlasTexture" path="res://assets/character_maker/atlas/6c79605b1384a402760db32ad1275bd0.tres" id="crested"]
+[ext_resource type="AtlasTexture" path="res://assets/character_maker/atlas/14b019a6e9dbe79e0887d3040ae43e09.tres" id="chest"]
+
+[resource]
+script = ExtResource("list")
+designs = Dictionary[String, Dictionary]({
+"short_sword": {"slot": "sword", "name": "卫队短剑", "texture": ExtResource("sword")},
+"dawn_shield": {"slot": "shield", "name": "晨光圆盾", "texture": ExtResource("round")},
+"dusk_shield": {"slot": "shield", "name": "暮光圆盾", "texture": ExtResource("round"), "tint": Color(1, 0.64, 0.48, 1)},
+"winged_helm": {"slot": "helmet", "name": "金翼盔", "texture": ExtResource("winged"), "armor": 1},
+"guard_coat": {"slot": "chest", "name": "靛蓝战衣", "texture": ExtResource("chest"), "armor": 2},
+"copper_sword": {"slot": "sword", "name": "赤铜剑", "texture": ExtResource("sword"), "tint": Color(1.25, 0.62, 0.35, 1), "damage_bonus": 3, "shield_bonus": -10},
+"kite_shield": {"slot": "shield", "name": "鸢形盾", "texture": ExtResource("kite"), "damage_bonus": -2, "shield_bonus": 15},
+"crested_helm": {"slot": "helmet", "name": "赤缨盔", "texture": ExtResource("crested"), "damage_bonus": -1, "armor": 2}
+})
+leader = Array[String](["short_sword", "dawn_shield", "winged_helm", "guard_coat"])
+companion = Array[String](["short_sword", "dusk_shield", "winged_helm", "guard_coat"])
+reserve = Array[String](["copper_sword", "kite_shield", "crested_helm"])

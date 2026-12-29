@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/atlas/atlas.gd" id="atlas"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/Valley_Frog.tscn" id="frog"]
+[ext_resource type="PackedScene" path="res://scenes/hunt_field.tscn" id="encounter"]
 [ext_resource type="Script" path="res://scripts/atlas/region.gd" id="region"]
 [ext_resource type="Texture2D" path="res://assets/character_maker/guild.res" id="guild_cast"]
 [ext_resource type="Script" path="res://scripts/atlas/party.gd" id="party"]
@@ -38,6 +40,8 @@ fog_density = 0.73
 
 [node name="Atlas" type="Node3D" node_paths=PackedStringArray("camera", "region", "town", "travelers", "residents", "indoor_cast", "hud")]
 script = ExtResource("atlas")
+monster_scene = ExtResource("frog")
+encounter_scene = ExtResource("encounter")
 camera = NodePath("Camera")
 region = NodePath("Region")
 town = NodePath("Square")

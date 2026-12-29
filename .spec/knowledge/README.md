@@ -36,6 +36,7 @@ metadata:
 | [`features/project/siege-handoff.md`](features/project/siege-handoff.md) | 攻城战场当前进度、已锁定需求、已否决视觉方案与新会话续接要点 |
 | [`features/project/character-preview.md`](features/project/character-preview.md) | 统一动作预览、Hit/Stun分离、单假人试斩与露比动作验证 |
 | [`features/project/siege-handoff.md`](features/project/siege-handoff.md) | 攻城战场当前进度、已锁定需求、已否决视觉方案与新会话续接要点 |
+| [`features/project/character-ui-handoff.md`](features/project/character-ui-handoff.md) | 角色、职业、技能和部队训练原型的退回原因与重做交接 |
 
 ## skills/（项目流程 · 需要执行时读取）
 

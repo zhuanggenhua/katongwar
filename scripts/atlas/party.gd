@@ -20,6 +20,26 @@ func deploy(p: Vector3, in_town: bool) -> void:
     moving = _sample(guard,guard.walk_clip)
     hero.scale = Vector3.ONE*(1.06 if in_town else 1.84)
 
+# 三处主角面对同一套装备。只在实际换装时重新采样，驻军和巡逻兵的缓存保持原样。
+func wear(gear: Dictionary, others: Array = []) -> void:
+    var dress := _dress_leader.bind(gear)
+    var standing := _sample(guard, guard.idle_clip, false, dress)
+    var walking := _sample(guard, guard.walk_clip, false, dress)
+    _set_leader_poses(standing, walking)
+    for party in others:
+        party._set_leader_poses(standing, walking)
+
+func _dress_leader(visual: Node2D, _parts: Array[Sprite2D], gear: Dictionary) -> Callable:
+    LegionSoldier.dress_parts(visual, gear)
+    return Callable()
+
+func _set_leader_poses(standing: Poses, walking: Poses) -> void:
+    hero.poses = walking if hero.poses == moving else standing
+    idle = standing
+    moving = walking
+    hero.frame = -1
+    hero.update_pose(0.0, _camera_transform())
+
 func update_leader(p: Vector3, walking: bool, side: float) -> void:
     if absf(side)>.001: hero.facing = signf(side)
     hero.position = p

@@ -16,6 +16,8 @@ class Group:
 	var files: int
 	var count: int
 	var initial: Wing.Order
+	## 在加入场景树前按出生序绑定外观、登记身份，返回该成员的初始生命。独立实验用满血。
+	var prepare_member: Callable
 
 	func _init(job: Role, side: int, kind: TroopStats, position: Vector2, facing: Vector2,
 			width: int, size: int, order := Wing.Order.ADVANCE) -> void:

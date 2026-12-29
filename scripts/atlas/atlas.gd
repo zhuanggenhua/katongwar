@@ -10,7 +10,16 @@ const G := Plan.Guild
 const GuildCamera:=preload("res://scripts/atlas/guild_camera.gd")
 const Interior := preload("res://scripts/atlas/interior.gd")
 const Journey := preload("res://scripts/atlas/journey.gd")
+const Quarry := preload("res://scripts/atlas/valley_quarry.gd")
+const HuntField := preload("res://scripts/atlas/hunt_field.gd")
+@export var monster_scene: PackedScene
+@export var encounter_scene: PackedScene
+var quarry := Quarry.new()
+var quarry_body: Node2D
+var quarry_motion: AnimationPlayer
+var encounter: HuntField
 @export var start_in_town := false
+@export var start_at_hunt := false
 @export var camera: Camera3D
 @export var region: Region
 @export var town: Node3D
@@ -58,11 +67,18 @@ func _ready() -> void:
     get_viewport().msaa_3d = Viewport.MSAA_4X
     field_of_view=camera.fov
     hud.book = book
+    hud.requests.leader_changed.connect(_dress_leader)
     hud.march=march
     hud.scouting=scouting
     var terrain:=Terrain.new(region)
     sight=Sight.new(terrain)
     hud.sight=sight
+    quarry_body = monster_scene.instantiate() as Node2D
+    quarry_body.hide()
+    quarry_body.z_index = -12
+    hud.get_parent().add_child(quarry_body)
+    quarry_motion = quarry_body.get_node("AnimationPlayer") as AnimationPlayer
+    quarry_motion.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
     travelers_nav = Routes.new(false,region.walkable,[],false,Rect2(),Terrain.STEP,terrain)
     streets = Routes.new(true,Callable())
     travelers.deploy(_surface(player),false)
@@ -80,7 +96,16 @@ func _ready() -> void:
     indoor_cast.deploy(Vector3(0,.09,6),true)
     for p: Vector3 in [Vector3(-14.5,0,3.15),Vector3(12,0,2.5),Vector3(27,0,5),Vector3(30,0,3),Vector3(-29,0,19),Vector3(-4,0,-21),Vector3(1,0,26),Vector3(-4,0,29)]:
         residents.spawn("archer" if p.x<0 else "guard",p+Vector3.UP*.07,1,Vector3(1.7,0,0))
-    if start_in_town or "--town" in OS.get_cmdline_user_args(): _switch(true,Places.ENTRY)
+    if start_at_hunt and "--grass-battle" in OS.get_cmdline_user_args():
+        _switch(false, Places.START)
+        await _begin_army()
+    elif start_at_hunt:
+        # 只给独立排练入口预置交会点。沿用公会交易、实际战场和离场回写。
+        book.transact_hunt("master", "hunt_accept")
+        _switch(false, ValleyMarch.at(Quarry.PATROL, march.clock))
+        await _begin_hunt()
+        if encounter: encounter.toggle_pause()
+    elif start_in_town or "--town" in OS.get_cmdline_user_args(): _switch(true,Places.ENTRY)
     elif "--pursuit" in OS.get_cmdline_user_args():
         _start_pursuit()
     elif "--scout" in OS.get_cmdline_user_args():
@@ -91,10 +116,17 @@ func _ready() -> void:
     else:
         _switch(false,Places.START)
         if "--mill" in OS.get_cmdline_user_args(): travel(Vector2.ZERO,"mill",true)
+        if "--army" in OS.get_cmdline_user_args(): _army_review()
+
+func _army_review(small: bool=false) -> void:
+    if hud.dialog!="" or overview or encounter or march.choosing: return
+    _action("party")
+    if hud.dialog=="party": hud.requests.dossier.review_army(small)
 
 func _switch(city: bool, start: Vector2) -> void:
     overview=false
     hud.overview=false
+    quarry.stop_tracking()
     march.clear()
     scouting.inspecting=false
     inside = city
@@ -153,6 +185,7 @@ func _room_change(id: String) -> void:
     if id=="guild":
         company=GuildCompany.new()
         company.fill(indoor_cast,guests,interior.lighting)
+        hud.requests.mount(interior,camera,book)
     else:
         guests.append(indoor_cast.spawn("archer" if id!="forge" else "raider",Vector3(-.82,.35,-4.91),1))
         guests[0].scale=Vector3.ONE*1.22
@@ -202,12 +235,20 @@ func _camera() -> void:
         var upper_visible:=not overview or hud.upper_map
         for guest in guests:
             guest.visible=not overview or (guest.position.y>=G.RAIL_LEVEL)==upper_visible
-        if not hall_view: active.hero.visible=not overview or hud.upper_map==upper_floor
+        if not hall_view: active.hero.visible=hud.dialog!="party" and (not overview or hud.upper_map==upper_floor)
         hud.show_leader=active.hero.visible
         if street:
             var door:=Vector3(G.AXIS,1.38,G.EXTERIOR.y-5.55)
             camera.position=door+Vector3(5.3,17.6,21.4)
             camera.look_at(door)
+        elif hud.dialog in ["notices","master","serve"] and company:
+            interior.frame_hall(false,false,upper_floor,Vector3.ZERO,active.hero.global_position)
+            active.hero.visible=false
+            hud.show_leader=false
+            if hud.dialog=="notices":
+                hud.requests.frame_board()
+            else:
+                GuildCamera.converse(camera,company.attendants[hud.dialog].global_position,upper_floor)
         elif hall_view:
             interior.frame_hall(false,false,false)
             interior.vault.frame_camera(camera,hall_view)
@@ -251,6 +292,9 @@ func _ground(at: Vector2, flat:=false) -> Vector2:
     return Vector2(hit.x,hit.z)
 
 func _unhandled_input(event: InputEvent) -> void:
+    if encounter:
+        encounter.input(event)
+        return
     if crossing!=Threshold.NONE: return
     if room=="guild" and hud.dialog=="" and event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_V:
         _stop()
@@ -263,21 +307,45 @@ func _unhandled_input(event: InputEvent) -> void:
         if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_RIGHT:
             _view(0)
         return
+    if hud.dialog=="party" and hud.requests.dossier.list_input(event): return
     if event is InputEventKey and event.pressed and not event.echo:
+        if hud.dialog=="party":
+            match event.keycode:
+                KEY_C,KEY_P: _action("party")
+                KEY_ESCAPE: _action("board_back")
+                KEY_ENTER,KEY_KP_ENTER,KEY_E: _action("confirm")
+                KEY_LEFT,KEY_RIGHT: _action("member_prev" if event.keycode==KEY_LEFT else "member_next")
+                KEY_TAB: _action("switch_tab")
+                KEY_UP,KEY_DOWN: _action("row_up" if event.keycode==KEY_UP else "row_down")
+                KEY_PAGEUP,KEY_PAGEDOWN: _action("prev_page" if event.keycode==KEY_PAGEUP else "next_page")
+            return
         match event.keycode:
+            KEY_C:
+                if hud.dialog=="": _action("party")
+            KEY_F7:
+                if OS.is_debug_build(): _army_review(event.shift_pressed)
+            KEY_F6:
+                if start_at_hunt: _begin_army()
             KEY_ESCAPE:
-                if hud.dialog!="": hud.dialog=""
+                if hud.requests.visible: _action("board_back")
+                elif hud.dialog!="": hud.dialog=""
                 elif overview: _toggle_map()
                 elif room!="": travel(Vector2.ZERO,"exit")
                 else: _stop()
             KEY_ENTER, KEY_KP_ENTER:
                 if hud.dialog!="": _action("confirm")
+            KEY_LEFT, KEY_RIGHT:
+                if hud.requests.visible: hud.requests.focus_poster(event.keycode == KEY_RIGHT)
             KEY_F:
                 if room=="guild" and overview: _toggle_floor()
             KEY_M:
                 if inside and room in ["","guild"] and hud.dialog=="": _toggle_map()
             KEY_E:
-                if room!="" and hud.dialog=="": travel(Vector2.ZERO,"serve")
+                if hud.requests.visible: _action("confirm")
+                elif room=="guild" and hud.dialog in ["serve","master"]:
+                    var offer:=book.hunt.action_at(hud.dialog)
+                    if not offer.is_empty(): _action(offer)
+                elif room!="" and hud.dialog=="": travel(Vector2.ZERO,"serve")
             KEY_1,KEY_2,KEY_3,KEY_4,KEY_5:
                 if room=="guild" and event.keycode==KEY_2 and hud.dialog=="":
                     travel(Vector2.ZERO,"meal")
@@ -291,12 +359,14 @@ func _unhandled_input(event: InputEvent) -> void:
                 if not inside and hud.dialog=="": _march_action("scout")
             KEY_P:
                 if not inside and hud.dialog=="": _march_action("pause")
+                elif room=="guild" and not overview and hud.dialog in ["","party"]: _action("party")
             KEY_SPACE: _stop()
             KEY_H: hud.hud_hidden=not hud.hud_hidden
             KEY_TAB: hud.show_names=not hud.show_names
             KEY_HOME: tracking=true
         return
     if event is InputEventMouseMotion:
+        if hud.requests.visible: hud.requests.point()
         if dragging and hud.dialog=="" and not overview:
             tracking=false
             var a:=_ground(pointer,true)
@@ -314,16 +384,25 @@ func _unhandled_input(event: InputEvent) -> void:
     if not event is InputEventMouseButton: return
     pointer=event.position
     if event.button_index==MOUSE_BUTTON_RIGHT:
+        if event.pressed and hud.dialog!="":
+            _action("board_back" if hud.requests.visible else "cancel")
+            return
         dragging=event.pressed
         return
     if not event.pressed: return
+    if hud.dialog=="party" and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+        _action("prev_page" if event.button_index==MOUSE_BUTTON_WHEEL_UP else "next_page")
+        return
     if event.button_index==MOUSE_BUTTON_LEFT:
         var key := hud.hit(pointer)
         if hud.dialog!="":
             if key!="": _action(key)
             return
         if key=="blocked": return
-        if not inside and key in ["pause","speed","wait","direct","detour","stop","scout"]:
+        if key=="party":
+            _action(key)
+            return
+        if not inside and key in ["pause","speed","wait","direct","detour","stop","scout","hunt_route"]:
             _march_action(key)
             return
         if key=="floor":
@@ -411,8 +490,18 @@ func _pick(at: Vector2) -> String:
     return result
 
 func _march_action(key: String) -> void:
-    if inside or hud.dialog!="": return
+    if inside or hud.dialog!="" or encounter: return
     match key:
+        "hunt_route":
+            if not book.hunt.can_fight(): return
+            # 登记后可按公告找草地。路遇时只能跟随目击坐标，脱离视野不透露当前位置。
+            if not book.hunt.active() and not sight.sees(quarry.pursuit.pos): return
+            if player.distance_to(quarry.pursuit.pos) <= ValleyMarch.REACH and not march.paused:
+                _begin_hunt()
+                return
+            # 暂停时只登记追踪意图，不解除离场保护。停步和改令均可取消。
+            quarry.stop_tracking()
+            travel(quarry.observe_target(sight), "", false, true)
         "scout": scouting.inspecting=not scouting.inspecting
         "stop": _stop()
         "pause": march.paused=not march.paused
@@ -421,11 +510,13 @@ func _march_action(key: String) -> void:
     _markers()
 
 func _stop() -> void:
+    quarry.stop_tracking()
     if not inside: march.clear()
     path.clear()
     destination=""
 
-func travel(p: Vector2, key := "", shortest:=false) -> void:
+func travel(p: Vector2, key := "", shortest:=false, pursue:=false) -> void:
+    if encounter: return
     var nav := room_nav if room!="" else streets if inside else travelers_nav
     var end:=p
     if key!="":
@@ -436,26 +527,55 @@ func travel(p: Vector2, key := "", shortest:=false) -> void:
     if not inside and Region.outside(end):
         hud.say("河谷之外暂未开放")
         return
+    var adjusting := pursue and quarry.following
     var candidate: PackedVector2Array
     if room=="guild":
         var target_upper:=G.UPPER.has(key) if key!="" else (hud.upper_map if overview else upper_floor)
         if key.is_empty() and not G.ARCADE.has_point(end):
             target_upper=G.STAIR.has_point(end) and end.y<=G.TRANSFER.y
         candidate=_hall_route(end,target_upper)
+    elif adjusting and not path.is_empty():
+        # 先走完当前半格，避免追踪重算把队伍拉回刚离开的格心。
+        var next := path[0]
+        candidate = nav.route(next, end, shortest)
+        if not candidate.is_empty() and candidate[0] != next: candidate.insert(0, next)
     else: candidate=nav.route(player,end,shortest)
     if candidate.is_empty():
+        if pursue: _stop()
         hud.say("此处无法通行")
         return
     if overview: _toggle_map()
+    if pursue: quarry.following = true
+    else: quarry.stop_tracking()
     if not inside:
         march.plan(player,candidate,key,travelers_nav,_enemy_visible(),shortest)
+        if pursue: march.label = _quarry_label()
         if march.choosing:
             hud.hud_hidden=false
             hud.until=0
     path = candidate
-    tracking=true
+    if not adjusting: tracking=true
     destination=key
-    if not inside: _markers()
+    if not inside and not adjusting: _markers()
+
+func _quarry_label() -> String:
+    if not quarry.last_sighting.is_finite(): return book.hunt.AREA
+    return "追踪巨蛙" if sight.sees(quarry.pursuit.pos) else "最后发现处"
+
+func _follow_quarry() -> void:
+    if not quarry.following or not book.hunt.can_fight(): return
+    var goal := quarry.observe_target(sight)
+    march.label = _quarry_label()
+    # 不覆盖玩家选定的绕行、等候或劫匪交会决策。与原落点差两格才重算。
+    if march.choosing or march.holding > 0.: return
+    if not path.is_empty():
+        if march.detouring or is_finite(march.contact_in()): return
+        if path[-1].distance_to(goal) < Terrain.STEP * 2.: return
+    elif player.distance_to(goal) <= Terrain.STEP:
+        quarry.stop_tracking()
+        hud.say("已抵达，附近暂未发现巨蛙")
+        return
+    travel(goal, "", false, true)
 
 # 上下层在楼梯下段共享一小段通道，不能从接待台直接穿楼板到达议事室。
 func _hall_route(end: Vector2,to_upper: bool) -> PackedVector2Array:
@@ -475,8 +595,37 @@ func _sync_floor() -> void:
         upper_floor=player.y<=G.TRANSFER.y+.02
     elif player.y>=G.EDGE: upper_floor=false
 
+func _dress_leader(gear: Dictionary) -> void:
+    indoor_cast.wear(gear, [residents, travelers])
+
 func _action(key: String) -> void:
+    if encounter: return
+    if key=="party" and hud.dialog in ["","party"] and not overview:
+        if hud.dialog.is_empty():
+            if not inside and march.choosing: return
+            dragging=false
+            hud.dialog="party"
+        else: hud.dialog=""
+        return
+    if hud.requests.visible:
+        var action: String = hud.requests.choose(key)
+        hud.clear_targets()
+        hud.queue_redraw()
+        if action.is_empty(): return
+        if action == "take_notice":
+            if not book.hunt.take_notice(): return
+            hud.say("收好委托单，交给柜台的接待员登记。")
+        elif action == "delivery_accept":
+            if book.stage != Journey.Stage.AVAILABLE: return
+            hud.say(book.transact(hud.dialog))
+        hud.dialog = ""
+        return
     match key:
+        "hunt_accept", "hunt_claim", "hunt_heal":
+            var line := book.transact_hunt(hud.dialog, key)
+            if not line.is_empty():
+                hud.say(line)
+                hud.dialog = ""
         "confirm":
             var id := hud.dialog
             if id=="city": _switch(true,Places.ENTRY)
@@ -533,8 +682,10 @@ func _advance_region(delta:float) -> bool:
         if not _advance(tick): return false
         var elapsed:=march.clock-clock
         _sync_patrols(elapsed,start!=player)
+        if encounter: return false
         if march.scouting and not path.is_empty() and _enemy_visible():
             march.plan(player,path,destination,travelers_nav,true,march.shortest)
+            if quarry.following: march.label = _quarry_label()
             if march.choosing:
                 hud.hud_hidden=false
                 hud.until=0
@@ -544,16 +695,17 @@ func _advance_region(delta:float) -> bool:
     return true
 
 func _process(delta: float) -> void:
+    if encounter: return
     if company:
         var order:=destination
         if hud.dialog=="meal" and order.is_empty():
             order="dine" if player==G.DINE_STOP else "meal"
         company.advance(delta,order)
     var before := player
-    if inside:
-        if not _advance(delta): return
-    else:
-        if not _advance_region(delta): return
+    if hud.dialog!="party":
+        if inside:
+            if not _advance(delta): return
+        elif not _advance_region(delta): return
     _sync_floor()
     var delta_x := Vector3(player.x-before.x,0,player.y-before.y).dot(camera.basis.x)
     active.update_leader(_surface(player),not path.is_empty() and (inside or before!=player),delta_x)
@@ -620,8 +772,126 @@ func _sync_patrols(seconds:=0.,moving:=false) -> void:
         unit.start=unit.position
         var side:=heading.dot(Vector2(camera.basis.x.x,camera.basis.x.z))
         if not is_zero_approx(side): unit.facing=signf(side)
+    # 蛙群始终沿草地巡游，只有可交战时才会追击或触发遭遇。
+    if book.hunt.present():
+        if quarry.advance(travelers_nav, sight, march.clock, seconds, player, book.hunt.can_fight()):
+            _begin_hunt()
+            return
+        if seconds > 0.: _follow_quarry()
+        var motion := &"Walk" if quarry.pursuit.walking else &"Idle"
+        if quarry_motion.current_animation != motion: quarry_motion.play(motion)
+        quarry_motion.advance(seconds)
+
+func _begin_hunt() -> void:
+    if encounter or inside or not hud.dialog.is_empty(): return
+    var serial := book.hunt.begin()
+    if serial <= 0: return
+    _enter_meadow()
+    encounter.leaving.connect(_end_hunt.bind(serial), CONNECT_ONE_SHOT)
+    if not await encounter.open(book.hunt, monster_scene):
+        book.hunt.cancel(serial)
+        _leave_quarry()
+        push_error("讨伐战未能建立，会话已取消")
+        hud.say("未能开战，委托和队伍已保留")
+
+func _begin_army() -> void:
+    # 排练使用独立名册，不接取、结算或改写旅程中的委托。
+    if not start_at_hunt or encounter or inside or not hud.dialog.is_empty(): return
+    _enter_meadow()
+    encounter.leaving.connect(_end_army, CONNECT_ONE_SHOT)
+    if not await encounter.open_army():
+        _restore_valley()
+        push_error("百人会战未能建立")
+        return
+    encounter.toggle_pause()
+
+func _end_army(_report: Dictionary) -> void:
+    _restore_valley()
+    hud.say("草原会战排练结束。按 F6 再次列阵")
+
+func _enter_meadow() -> void:
+    _stop()
+    dragging = false
+    scouting.clear(region)
+    hud.hide()
+    travelers.hide()
+    quarry_body.hide()
+    # 野战沿用东门的世界坐标，暂时撤下河谷布景、轮廓通道和日光。
+    region.hide()
+    camera.get_node("Outline").hide()
+    $Sun.hide()
+    encounter = encounter_scene.instantiate() as HuntField
+    add_child(encounter)
+
+func _end_hunt(report: Dictionary, serial: int) -> void:
+    var before := book.hunt.proof_count()
+    if not book.hunt.resolve(serial, report):
+        push_error("讨伐战果与出战记录不一致")
+        book.hunt.cancel(serial)
+        _leave_quarry()
+        hud.say("战果未能核对，已保留原队伍")
+        return
+    _leave_quarry()
+    var drops := book.hunt.proof_count()-before
+    if book.hunt.ready_to_claim():
+        hud.say("获得%s × %d · 回公会交付领赏" % [book.hunt.PROOF_NAME,drops])
+    elif drops > 0:
+        hud.say("获得%s × %d · 已收进背包" % [book.hunt.PROOF_NAME,drops])
+    elif not book.hunt.can_fight():
+        hud.say("小队已撤回 · 前台可免费疗伤")
+    elif report.winner < 0:
+        hud.say("已撤出战斗 · 伤势和进度已保留")
+    else:
+        hud.say("仍有巨蛙存活 · 可继续追踪")
+
+func _leave_quarry() -> void:
+    # 只有实际接触过蛙群才进入分离冷却，百人排练不触碰正在进行的追击。
+    if book.hunt.present(): quarry.disengage(travelers_nav, march.clock, player)
+    _restore_valley()
+
+func _restore_valley() -> void:
+    # 不重建河谷，也不消耗战场时间。保留交会坐标、侦察记录与委托。
+    encounter.hide()
+    encounter.queue_free()
+    encounter = null
+    region.show()
+    camera.get_node("Outline").show()
+    $Sun.show()
+    camera.make_current()
+    travelers.show()
+    travelers.update_leader(_surface(player), false, 0)
+    hud.show()
+    hud.hud_hidden = false
+    tracking = true
+    target = _focus()
+    _camera()
+    _markers()
+
+func _quarry_marker() -> void:
+    hud.quarry_point = Vector2.INF
+    hud.quarry_anchor = Vector2.INF
+    hud.quarry_state = ValleyMarch.Pursuit.State.PATROL
+    hud.following_frogs = quarry.following
+    hud.quarry_alert = not inside and book.hunt.can_fight() and quarry.detected
+    quarry_body.hide()
+    if inside or encounter or not book.hunt.present(): return
+    var trace := quarry.pursuit
+    if not sight.sees(trace.pos): return
+    hud.quarry_state = trace.state
+    var foot := _surface(trace.pos)
+    if camera.is_position_behind(foot): return
+    var base := camera.unproject_position(foot)
+    var height := base.distance_to(camera.unproject_position(foot + camera.basis.y * 3.1))
+    var right := Vector2(camera.basis.x.x, camera.basis.x.z)
+    hud.quarry_anchor = base
+    hud.quarry_height = height
+    hud.quarry_point = hud.quarry_display_point(base)
+    quarry_body.position = hud.quarry_point
+    quarry_body.scale = Vector2(-1.0 if trace.facing.dot(right)>0.0 else 1.0, 1.0) * (height/130.)
+    quarry_body.show()
 
 func _markers() -> void:
+    if inside: _quarry_marker()
     hud.markers.clear()
     hud.staff_labels.clear()
     if room=="guild" and overview and hud.upper_map:
@@ -677,6 +947,9 @@ func _markers() -> void:
         hud.space_registry_pins()
     for id: String in places:
         var pin: Vector3 = places[id][1]+Vector3.UP*(float(places[id][3]) if Places.NEIGHBORHOODS.has(id) else float(Places.PIN_HEIGHT[id]))
+        # 贴近广场时屋脊会离开视口。近景用入口上方的门楣，全城图仍用屋顶。
+        if id=="guild" and not overview:
+            pin=Vector3(G.AXIS,4.7,G.FRONT)
         if not camera.is_position_behind(pin):
             hud.markers[id]=camera.unproject_position(pin)
     if room=="guild":
@@ -696,6 +969,7 @@ func _markers() -> void:
     if not inside:
         var half_width:=34./zoom
         hud.leader_bounds=Rect2(hud.leader-Vector2(half_width,17.),Vector2(half_width*2.,91./zoom+24.))
+        _quarry_marker()
         var aim:=_ground(pointer)
         hud.hover_wood=aim.is_finite() and sight.terrain.kind_at(aim)==Terrain.Kind.WOOD and travelers_nav.valid(Terrain.cell(aim))
         hud.alternate.clear()

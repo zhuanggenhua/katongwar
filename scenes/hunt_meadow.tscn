@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/atlas/hunt_meadow.gd" id="meadow"]
+[ext_resource type="Shader" path="res://scripts/atlas/hunt_meadow.gdshader" id="grass"]
+[ext_resource type="Shader" path="res://scripts/march_foliage.gdshader" id="foliage"]
+[ext_resource type="Texture2D" path="res://assets/world/tiles/Forest_Field.png" id="tiles"]
+[ext_resource type="Texture2D" path="res://assets/world/nature/Grass_03_YellowGreen.png" id="tuft"]
+[ext_resource type="Texture2D" path="res://assets/world/nature/Grass_07_YellowGreen.png" id="blades"]
+[ext_resource type="Texture2D" path="res://assets/world/nature/Tree_04_Green.png" id="ash"]
+[ext_resource type="Texture2D" path="res://assets/world/nature/Tree_07_YellowGreen.png" id="oak"]
+[ext_resource type="Texture2D" path="res://assets/world/nature/Tree_10_Green.png" id="elm"]
+
+[sub_resource type="ShaderMaterial" id="turf"]
+shader = ExtResource("grass")
+shader_parameter/meadow = ExtResource("tiles")
+shader_parameter/short_grass = ExtResource("tuft")
+
+[node name="Ground" type="MeshInstance3D"]
+script = ExtResource("meadow")
+material_override = SubResource("turf")
+cast_shadow = 0
+tuft = ExtResource("tuft")
+blades = ExtResource("blades")
+foliage = ExtResource("foliage")
+grove = Array[Texture2D]([ExtResource("ash"), ExtResource("oak"), ExtResource("elm")])
+
+[node name="Verge" type="Node3D" parent="."]
+
+[node name="Skyline" type="Node3D" parent="."]

@@ -1,0 +1,58 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/atlas/adventurer_catalog.gd" id="1_profiles"]
+
+[resource]
+script = ExtResource("1_profiles")
+baseline = Dictionary[String, int]({"力量": 10, "体质": 10, "敏捷": 10, "灵巧": 10, "智力": 10, "精神": 10, "魅力": 10, "统率": 10, "幸运": 10})
+races = Dictionary[String, Dictionary]({
+"human": {"name": "人类", "bonus": {"魅力": 1}},
+"elf": {"name": "精灵", "bonus": {"灵巧": 2, "智力": 1, "体质": -2}},
+"dwarf": {"name": "矮人", "bonus": {"体质": 2, "精神": 1, "敏捷": -2}},
+"beastkin": {"name": "兽人", "bonus": {"力量": 2, "敏捷": 1, "灵巧": -2}}
+})
+origins = Dictionary[String, Dictionary]({
+"commoner": {"name": "平民", "bonus": {"幸运": 1, "灵巧": 1}, "job": "adventurer"},
+"noble": {"name": "贵族", "bonus": {"魅力": 1, "统率": 1}, "job": "officer"},
+"mercenary": {"name": "佣兵", "bonus": {"精神": 1, "统率": 1}, "job": "adventurer"},
+"wanderer": {"name": "流浪者", "bonus": {"敏捷": 1, "幸运": 1}, "job": "scout"},
+"mage_family": {"name": "魔法世家", "bonus": {"智力": 2}, "job": "mage"},
+"traveler": {"name": "异界旅客", "bonus": {"智力": 1, "灵巧": 1}, "job": "adventurer"},
+"reborn": {"name": "转生者", "bonus": {"精神": 1, "智力": 1}, "job": "adventurer"},
+"blessed": {"name": "神选者", "bonus": {"精神": 2}, "job": "priest", "story_only": true},
+"chosen": {"name": "勇者", "bonus": {"精神": 1, "幸运": 1}, "job": "hero", "story_only": true}
+})
+talents = Dictionary[String, Dictionary]({
+"fleet": {"name": "轻足", "bonus": {"敏捷": 2}},
+"steadfast": {"name": "稳立", "impact_scale": 0.8},
+"vigorous": {"name": "强健", "bonus": {"体质": 2}},
+"precise": {"name": "巧手", "bonus": {"灵巧": 2}},
+"resolute": {"name": "坚毅", "bonus": {"精神": 2}}
+})
+skills = Dictionary[String, Dictionary]({
+"opening": {"name": "先手", "icon":"sword", "text":"攻击满生命的敌人时，伤害 +4。"},
+"execute": {"name": "追斩", "icon":"axe", "text":"目标生命不高于一半时，伤害 +6。"},
+"brace": {"name": "坚守", "icon":"shield", "text":"正面格挡时少受 2 点伤害，至少承受 1 点。"},
+"ambush": {"name": "伏击", "icon":"boot", "text":"从敌人侧后方命中时，额外造成 6 点伤害。"},
+"cover": {"name":"援护", "icon":"shield", "summary":"持盾替队友挡击", "text":"每场替 3 米内的友军挡一次正面攻击，需有盾。","level":1, "other":"riposte"},
+"riposte": {"name":"还击", "icon":"fight", "summary":"格挡后近战增伤", "text":"格挡后下一次近战命中伤害 +5，不叠加。","level":1, "other":"cover"},
+"cover_plus": {"name":"援护精通", "icon":"armor", "text":"每场战斗能替友军挡下两次攻击。","level":2, "requires":"cover"},
+"riposte_plus": {"name":"还击精通", "icon":"sword", "text":"格挡后的额外伤害从 5 提高到 8。","level":2, "requires":"riposte"},
+"heavy": {"name":"重盾教习", "icon":"helmet", "text":"在队伍中将盾剑卫队训练为重盾卫。","level":2, "requires":"cover"},
+"assault": {"name":"突击教习", "icon":"flag", "text":"在队伍中将盾剑卫队训练为突击剑士。","level":2, "requires":"riposte"}
+})
+jobs = Dictionary[String, Dictionary]({
+"adventurer": {"name": "冒险者", "skill":"opening", "bonus": {"灵巧": 2, "幸运": 2}},
+"warrior": {"name": "战士", "skill":"execute", "bonus": {"力量": 2, "体质": 2}},
+"guardian": {"name": "护卫", "skill":"brace", "bonus": {"体质": 2, "精神": 2}},
+"scout": {"name": "斥候", "skill":"ambush", "bonus": {"敏捷": 2, "灵巧": 2}},
+"hunter": {"name": "猎人", "bonus": {"灵巧": 2, "精神": 2}},
+"mage": {"name": "魔法师", "bonus": {"智力": 2, "精神": 2}},
+"priest": {"name": "牧师", "bonus": {"精神": 2, "魅力": 2}},
+"summoner": {"name": "召唤师", "bonus": {"精神": 2, "统率": 2}},
+"officer": {"name": "军官", "bonus": {"统率": 2, "魅力": 2}},
+"artisan": {"name": "工匠", "bonus": {"灵巧": 2, "智力": 2}},
+"hero": {"name": "勇者", "bonus": {"力量": 2, "精神": 2}, "requires_origin": "chosen"}
+})
+leader = {"id": "guard_1", "name": "你", "race": "human", "origin": "commoner", "talent": "fleet", "world": "本世界", "arrival": "本土出生", "learned": ["warrior", "scout"]}
+companion = {"id": "guard_2", "name": "罗恩", "race": "human", "origin": "mercenary", "talent": "steadfast", "world": "本世界", "arrival": "本土出生", "learned": ["guardian", "warrior"]}

@@ -4,7 +4,7 @@ const Commander := preload("res://scripts/march_commander.gd")
 var commander := Commander.new()
 const PX := 21.5
 const STEP := 1.0 / 60.0
-const CENTER_Z := 2.5 # 北侧崖脚的装饰岩石在 z=-10 一线。
+const CENTER_Z := 2.5 # 城外独立会战的场地中线。
 const ARENA := Rect2(19.0, CENTER_Z - 10.8, 29.0, 21.6)
 const CELL := 135.0
 # 指挥 AI 的观察区尺度与单兵半径无关。
@@ -110,8 +110,9 @@ func _deploy(field: Node2D, spec: Deployment.Group) -> void:
 	roster.bind_group(spec, w)
 	for i in spec.count:
 		var a := r.stats.visual_scene.instantiate() as LegionSoldier
+		var hp: float = spec.prepare_member.call(a, i) if spec.prepare_member.is_valid() else INF
 		field.add_child(a)
-		a.initialize(r, w.anchor + Wing.offset(r, i), i)
+		a.initialize(r, w.anchor + Wing.offset(r, i), i, hp)
 		a.strike_ready.connect(_strike)
 		r.soldiers.append(a)
 		_index[a] = actors.size()
@@ -281,7 +282,7 @@ func _focus(a: LegionSoldier, w: Wing, near: Array[LegionSoldier]) -> void:
 
 # 坚守需要盾卫身旁仍有同阵士兵。只在起手时锁定正面的支援减伤。
 func _attack_damage(a: LegionSoldier, b: LegionSoldier) -> float:
-	var damage := a.regiment.stats.damage
+	var damage := a.base_damage
 	var line := b.regiment
 	if wings[line.id].order != Order.HOLD or line.stats.role != TroopStats.Role.GUARD:
 		return damage
@@ -326,7 +327,7 @@ func _plan(i: int) -> Vector2:
 			# 沿用行军阵距。只争取有空间的真实攻击位，不把整列后排强行往两翼拨。
 			if wing.order == Order.ADVANCE and gap < r.stats.reach + r.stats.march_spacing.y and gap > r.stats.reach + 9.0:
 				goal = _reserve(enemy, n, a, near, i)
-	var speed := r.stats.speed * (1.21 if r.routing or r.running or r.team == 1 else 0.95)
+	var speed := r.stats.speed * a.move_scale * (1.21 if r.routing or r.running or r.team == 1 else 0.95)
 	if wing.order == Order.GIVE_GROUND:
 		# 全队沿原正面的反向同步移位，不追击、不换列，仍可向身前出手。
 		speed = r.stats.speed * Wing.WITHDRAW_SPEED
@@ -410,7 +411,7 @@ func _separate() -> void:
 		var a := actors[i]
 		if not a.alive:
 			continue
-		_strain[i] = maxf(0.0, _strain[i] - a.regiment.stats.cohesion_recovery * STEP)
+		_strain[i] = maxf(0.0, _strain[i] - a.regiment.stats.cohesion_recovery * a.recovery_scale * STEP)
 		_yield[i] = _yield_factor(a) * (1.0 + _strain[i]) / a.regiment.stats.body_mass
 		for b in _neighbours(a):
 			var j: int = _index[b]
@@ -548,7 +549,7 @@ func _resolved(strike: LegionStrike, hit: LegionSoldier.HitResult) -> void:
 	if b.alive:
 		var i: int = _index[b]
 		var force := 10.0 if hit.blocked else (46.0 if hit.flank else 32.0)
-		force *= (1.0 + _strain[i]) / b.regiment.stats.body_mass
+		force *= (1.0 + _strain[i]) / b.regiment.stats.body_mass * b.impact_scale
 		if _braced(b, strike.attacker.position):
 			force /= b.regiment.stats.brace_factor
 		_shove[i] = (_shove[i] + strike.attacker.position.direction_to(b.position) * force).limit_length(52.0)

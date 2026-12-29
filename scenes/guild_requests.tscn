@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/atlas/guild_requests.gd" id="requests"]
+[ext_resource type="Script" path="res://scripts/atlas/guild_stationery.gd" id="print"]
+[ext_resource type="Script" path="res://scripts/atlas/commission_landscape.gd" id="landscape"]
+[ext_resource type="PackedScene" path="res://scenes/units/guard_soldier.tscn" id="member"]
+[ext_resource type="Script" path="res://scripts/atlas/guild_dossier.gd" id="dossier"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/dock.png" id="dock"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/muster.png" id="land"]
+
+[ext_resource type="Script" path="res://scripts/atlas/parade.gd" id="army_roll"]
+[ext_resource type="PackedScene" path="res://scenes/parade.tscn" id="parade"]
+
+[node name="GuildRequests" type="Control"]
+visible = false
+mouse_filter = 2
+script = ExtResource("requests")
+
+[node name="Hunt" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(900, 1200)
+render_target_update_mode = 0
+
+[node name="Ink" type="Node2D" parent="Hunt"]
+script = ExtResource("print")
+kind = 0
+
+[node name="Etching" type="Control" parent="Hunt/Ink"]
+offset_left = 80.0
+offset_top = 285.0
+offset_right = 820.0
+offset_bottom = 614.0
+mouse_filter = 2
+script = ExtResource("landscape")
+delivery = false
+
+[node name="Delivery" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(900, 1200)
+render_target_update_mode = 0
+
+[node name="Ink" type="Node2D" parent="Delivery"]
+script = ExtResource("print")
+kind = 1
+
+[node name="Etching" type="Control" parent="Delivery/Ink"]
+offset_left = 80.0
+offset_top = 285.0
+offset_right = 820.0
+offset_bottom = 614.0
+mouse_filter = 2
+script = ExtResource("landscape")
+delivery = true
+
+[node name="Dossier" type="Node2D" parent="."]
+visible = false
+script = ExtResource("dossier")
+landscape = ExtResource("land")
+dock = ExtResource("dock")
+
+[node name="Guard1" parent="Dossier" instance=ExtResource("member")]
+
+[node name="Guard2" parent="Dossier" instance=ExtResource("member")]
+
+[node name="Figure" parent="Dossier" instance=ExtResource("member")]
+
+[node name="Squad" type="Node2D" parent="Dossier"]
+script = ExtResource("army_roll")
+stage_scene = ExtResource("parade")

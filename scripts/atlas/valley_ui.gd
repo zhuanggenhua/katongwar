@@ -7,6 +7,10 @@ const CREAM := Color("fff4d9")
 const HONEY := Color("ffca39")
 const MINT := Color("67e6b0")
 
+static func health_text(hp: float) -> String:
+    if hp <= 0.: return "0"
+    return "<0.01" if hp < .01 else String.num(hp,2).trim_suffix(".0")
+
 static func icon(canvas: CanvasItem, key: String, box: Rect2, tint := Color.WHITE) -> void:
     var tex := ART.get_icon(key, &"Valley")
     var extent := tex.get_size()

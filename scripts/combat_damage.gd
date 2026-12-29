@@ -11,7 +11,8 @@ class Resolution:
     var killed: bool = false
     var impact_morale_loss: float = 0.0
 
-static func resolve(health: float, shield: float, amount: float, front: bool, ranged: bool) -> Resolution:
+static func resolve(health: float, shield: float, amount: float, front: bool, ranged: bool,
+        armor_delta := 0.0, health_bonus := 0.0) -> Resolution:
     var result: Resolution = Resolution.new()
     result.health = health
     result.shield = shield
@@ -28,6 +29,11 @@ static func resolve(health: float, shield: float, amount: float, front: bool, ra
     elif not front:
         dealt *= 1.25
         result.impact_morale_loss = 0.7
+    # 盾耗和侧击倍率结算后，再应用装备护甲与固定生命伤害修正。
+    if (armor_delta != 0.0 or health_bonus != 0.0) and dealt > 0.0:
+        dealt = maxf(1.0, dealt - armor_delta + health_bonus)
     result.health -= dealt
+    # 比例换职和多次格挡会留下约 1e-14 的尾差。战场判定与名册共用精确的零。
+    if absf(result.health) < 1e-9: result.health = 0.0
     result.killed = result.health <= 0.0
     return result

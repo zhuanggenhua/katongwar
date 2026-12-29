@@ -1,0 +1,293 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/valley/panel.png" id="panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/button.png" id="button"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/flag.png" id="flag"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/axe.png" id="axe"]
+[ext_resource type="Texture2D" path="res://assets/characters/valley_frog/Body.png" id="frog"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/timer.png" id="timer"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/heart.png" id="heart"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/target.png" id="target"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/fight.png" id="fight"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/shield.png" id="shield"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/pause.png" id="pause"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/play.png" id="play"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/back.png" id="back"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/goal_flag.png" id="white_flag"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/bag.png" id="bag"]
+[ext_resource type="Texture2D" path="res://assets/ui/valley/medal.png" id="medal"]
+
+[sub_resource type="SystemFont" id="font"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC")
+font_weight = 700
+
+[sub_resource type="StyleBoxTexture" id="bar"]
+texture = ExtResource("panel")
+texture_margin_left = 12.0
+texture_margin_right = 12.0
+texture_margin_top = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(0.02745, 0.24314, 0.26275, 0.97)
+content_margin_left = 16.0
+content_margin_right = 16.0
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="title"]
+texture = ExtResource("panel")
+texture_margin_left = 12.0
+texture_margin_right = 12.0
+texture_margin_top = 12.0
+texture_margin_bottom = 12.0
+modulate_color = Color(1, 0.95686, 0.85098, 1)
+content_margin_left = 18.0
+content_margin_right = 18.0
+content_margin_top = 4.0
+content_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("button")
+texture_margin_left = 19.0
+texture_margin_right = 19.0
+texture_margin_top = 19.0
+texture_margin_bottom = 19.0
+modulate_color = Color(1, 0.95686, 0.85098, 1)
+content_margin_left = 15.0
+content_margin_right = 15.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="accent"]
+texture = ExtResource("button")
+texture_margin_left = 19.0
+texture_margin_right = 19.0
+texture_margin_top = 19.0
+texture_margin_bottom = 19.0
+modulate_color = Color(1, 0.79216, 0.22353, 1)
+content_margin_left = 15.0
+content_margin_right = 15.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = ExtResource("button")
+texture_margin_left = 19.0
+texture_margin_right = 19.0
+texture_margin_top = 19.0
+texture_margin_bottom = 19.0
+modulate_color = Color(0.40392, 0.90196, 0.6902, 1)
+content_margin_left = 15.0
+content_margin_right = 15.0
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+
+[sub_resource type="Theme" id="theme"]
+default_font = SubResource("font")
+default_font_size = 19
+Battle/icons/axe = ExtResource("axe")
+Battle/icons/target = ExtResource("target")
+Battle/icons/medal = ExtResource("medal")
+Battle/icons/bag = ExtResource("bag")
+Battle/icons/pause = ExtResource("pause")
+Battle/icons/play = ExtResource("play")
+PanelContainer/styles/panel = SubResource("bar")
+Label/colors/font_color = Color(1, 0.95686, 0.85098, 1)
+Button/styles/normal = SubResource("normal")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("accent")
+Button/colors/font_color = Color(0.02745, 0.188, 0.21, 1)
+Button/colors/font_hover_color = Color(0.014, 0.112, 0.12, 1)
+Button/colors/font_pressed_color = Color(0.014, 0.112, 0.12, 1)
+Button/constants/icon_max_width = 32
+Button/constants/h_separation = 5
+Navigation/base_type = &"Button"
+Navigation/colors/icon_normal_color = Color(0.02745, 0.188, 0.21, 1)
+Navigation/colors/icon_hover_color = Color(0.014, 0.112, 0.12, 1)
+Navigation/colors/icon_pressed_color = Color(0.014, 0.112, 0.12, 1)
+Navigation/constants/icon_max_width = 23
+Navigation/styles/normal = SubResource("accent")
+
+[node name="Interface" type="CanvasLayer"]
+layer = 3
+
+[node name="Layout" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("theme")
+
+[node name="Header" type="PanelContainer" parent="Layout"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = 16.0
+offset_bottom = 74.0
+grow_horizontal = 2
+mouse_filter = 0
+
+[node name="Score" type="HBoxContainer" parent="Layout/Header"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Banner" type="TextureRect" parent="Layout/Header/Score"]
+custom_minimum_size = Vector2(37, 37)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("flag")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Allies" type="Label" parent="Layout/Header/Score"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.98, 0.78, 1)
+theme_override_font_sizes/font_size = 21
+
+[node name="Title" type="PanelContainer" parent="Layout/Header/Score"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("title")
+
+[node name="Action" type="HBoxContainer" parent="Layout/Header/Score/Title"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Caption" type="Label" parent="Layout/Header/Score/Title/Action"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(222, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.02745, 0.188, 0.21, 1)
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 1
+
+[node name="Hourglass" type="TextureRect" parent="Layout/Header/Score/Title/Action"]
+custom_minimum_size = Vector2(27, 27)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("timer")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Clock" type="Label" parent="Layout/Header/Score/Title/Action"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(57, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.047, 0.33, 0.34, 1)
+horizontal_alignment = 1
+
+[node name="Opposition" type="Label" parent="Layout/Header/Score"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.46, 1)
+theme_override_font_sizes/font_size = 21
+horizontal_alignment = 2
+
+[node name="EnemyIcon" type="TextureRect" parent="Layout/Header/Score"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 37)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("frog")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Footer" type="PanelContainer" parent="Layout"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -84.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 0
+
+[node name="Row" type="HBoxContainer" parent="Layout/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="StatusIcon" type="TextureRect" parent="Layout/Footer/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Status" type="VBoxContainer" parent="Layout/Footer/Row"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Info" type="Label" parent="Layout/Footer/Row/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="FollowUp" type="Label" parent="Layout/Footer/Row/Status"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.98, 0.78, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="Orders" type="HBoxContainer" parent="Layout/Footer/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 7
+alignment = 1
+
+[node name="Advance" type="Button" parent="Layout/Footer/Row/Orders"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "进攻 Z"
+icon = ExtResource("fight")
+
+[node name="Hold" type="Button" parent="Layout/Footer/Row/Orders"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "坚守 X"
+icon = ExtResource("shield")
+
+[node name="Pause" type="Button" parent="Layout/Footer/Row/Orders"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Navigation"
+text = "继续 空格"
+icon = ExtResource("play")
+
+[node name="Retreat" type="Button" parent="Layout/Footer/Row/Orders"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+tooltip_text = "保留双方伤势，撤出战场"
+text = "撤退"
+icon = ExtResource("white_flag")
+
+[node name="Back" type="Button" parent="Layout/Footer/Row"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"Navigation"
+text = "返回河谷 Enter"
+icon = ExtResource("back")

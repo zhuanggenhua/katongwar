@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/atlas/parade_stage.gd" id="stage"]
+[ext_resource type="Script" path="res://scripts/march_garrison.gd" id="garrison"]
+[ext_resource type="Resource" path="res://data/smm_reference/shield_guard.tres" id="guard"]
+[ext_resource type="Resource" path="res://data/smm_reference/archers.tres" id="archer"]
+[ext_resource type="Resource" path="res://data/smm_reference/spears.tres" id="spear"]
+[ext_resource type="Resource" path="res://data/smm_reference/raiders.tres" id="raider"]
+[ext_resource type="Shader" path="res://scripts/atlas/parade_studio.gdshader" id="backdrop"]
+
+[sub_resource type="QuadMesh" id="plane"]
+size = Vector2(34, 21.5)
+
+[sub_resource type="ShaderMaterial" id="mist"]
+resource_local_to_scene = true
+shader = ExtResource("backdrop")
+
+[sub_resource type="Environment" id="studio"]
+background_mode = 1
+background_color = Color(0.044, 0.093, 0.119, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.87, 0.95, 1, 1)
+ambient_light_energy = 0.8
+
+[node name="Parade" type="SubViewport"]
+own_world_3d = true
+size = Vector2i(1600, 1000)
+msaa_3d = 2
+render_target_update_mode = 0
+script = ExtResource("stage")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+projection = 1
+size = 35.0
+near = 0.2
+far = 100.0
+environment = SubResource("studio")
+
+[node name="Studio" type="MeshInstance3D" parent="Camera3D"]
+position = Vector3(0, 0, -67)
+cast_shadow = 0
+mesh = SubResource("plane")
+material_override = SubResource("mist")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-44, -133, 0)
+light_color = Color(1, 0.958, 0.882, 1)
+light_energy = 0.72
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.34
+directional_shadow_max_distance = 65.0
+
+[node name="Stands" type="Node3D" parent="."]
+
+[node name="Garrison" type="Node3D" parent="."]
+script = ExtResource("garrison")
+guard = ExtResource("guard")
+archer = ExtResource("archer")
+spear = ExtResource("spear")
+raider = ExtResource("raider")

@@ -2,9 +2,16 @@ extends RefCounted
 ## 单兵战斗状态。不保存节点、场景和动画对象。时长由动作资源提供。
 var health := 100.0
 var shield := 0.0
+var armor_delta := 0.0
+var profession_skill: String = ""
+var specialty: String = ""
+var mastered: bool = false
+var riposte_ready: bool = false
+var cover_remaining: int = 0
 var alive: bool:
 	get: return health > 0.0
 var cooldown := 0.0
+var cooldown_scale := 1.0
 var attack_time := 0.0
 var hit_time := 0.0
 var rhythm := 0.0
@@ -17,6 +24,8 @@ var charge := false
 func reset(hp: float, guard: float, group_id: int, index: int) -> void:
 	health = hp
 	shield = guard
+	riposte_ready = false
+	cover_remaining = (2 if mastered else 1) if specialty == "cover" else 0
 	phase = float(index) * 0.41
 	rhythm = fposmod(float(index + 1) * 0.618034 + float(group_id + 1) * 0.414214, 1.0)
 	cooldown = fmod(phase, 1.3)
@@ -31,7 +40,9 @@ func start_attack(duration: float, is_ranged: bool, await_contact: bool, amount 
 	ranged = is_ranged
 	damage = amount
 	charge = is_charge
-	cooldown = maxf(duration + lerpf(0.08, 0.36, rhythm), 1.8 if ranged else 1.15)
+	# 只调整两次起手的最短间隔，命中事件与动作时长仍由原动作负责。
+	var interval := maxf(duration + lerpf(0.08, 0.36, rhythm), 1.8 if ranged else 1.15)
+	cooldown = maxf(duration, interval * cooldown_scale)
 	_contact_pending = await_contact
 	return true
 
@@ -57,11 +68,20 @@ func finish_step(delta: float) -> void:
 	if attack_time <= 0.0:
 		_contact_pending = false
 
+static func is_front(facing: Vector2, to_source: Vector2) -> bool:
+	return facing.dot(to_source) > 0.45
+
 func receive_hit(amount: float, facing: Vector2, to_source: Vector2, is_ranged: bool,
-		reaction_duration: float, initial_count: int) -> CombatDamage.Resolution:
+		reaction_duration: float, initial_count: int, health_bonus := 0.0) -> CombatDamage.Resolution:
 	if not alive:
 		return CombatDamage.Resolution.new()
-	var result := CombatDamage.resolve(health, shield, amount, facing.dot(to_source) > 0.45, is_ranged)
+	var front := is_front(facing, to_source)
+	# 坚守只减穿盾后的生命伤害，不减盾耗；本击破盾也算一次有效格挡。
+	if front and shield > 0.0 and profession_skill == "brace":
+		health_bonus -= 2.0
+	var result := CombatDamage.resolve(health, shield, amount, front, is_ranged, armor_delta, health_bonus)
+	if result.blocked and amount > 0.0 and specialty == "riposte":
+		riposte_ready = true
 	health = result.health
 	shield = result.shield
 	hit_time = reaction_duration

@@ -712,6 +712,9 @@ func arrive(key: String) -> void:
 
 func visit(key: String) -> void:
     arrive(key)
+    if host.hud.dialog=="notices":
+        host._action("board_delivery")
+        verify(host.book.stage==Journey.Stage.AVAILABLE and host.hud.dialog=="notices","阅读送货详情尚未接取")
     host._action("confirm")
     if host.room!="":
         host.travel(Vector2.ZERO,"exit")
@@ -847,6 +850,8 @@ func run() -> void:
     verify(host.company==null and not is_instance_valid(staff.keeper),"Guild staff removed on exit")
     verify(host.town.get_node("Guild/AdventurersGuild").is_visible_in_tree() and host.residents.hero.visible and not host.indoor_cast.visible,"Restore exterior and street party")
     verify(host.book.coins==56 and host.book.potions==1 and host.book.rations==12,"Town purchases")
+    var hunt_flow := preload("res://tests/atlas_hunt_flow.gd").new()
+    await hunt_flow.run(host, verify)
     print("ATLAS checks=",count," errors=",errors.size())
     quit(0 if errors.is_empty() else 1)
 

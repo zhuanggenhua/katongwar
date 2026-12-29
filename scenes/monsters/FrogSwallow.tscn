@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/atlas/frog_swallow.gd" id="motion"]
+[ext_resource type="PackedScene" path="res://scenes/monsters/Valley_Frog.tscn" id="frog"]
+[ext_resource type="PackedScene" path="res://scenes/units/guard_soldier.tscn" id="guard"]
+
+[node name="FrogSwallow" type="Node2D"]
+script = ExtResource("motion")
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Sky" type="ColorRect" parent="Backdrop"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.745, 0.812, 0.82, 1)
+
+[node name="MouthMask" type="Polygon2D" parent="."]
+clip_children = 1
+
+[node name="Guard" parent="MouthMask" instance=ExtResource("guard")]
+
+[node name="Frog" parent="." instance=ExtResource("frog")]
+scale = Vector2(0.84, 0.84)

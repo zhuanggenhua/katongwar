@@ -30,6 +30,12 @@ static func follow(camera: Camera3D, focus: Vector3, zoom: float) -> void:
     var lead:=lerpf(25.,12.,progress)
     camera.rotation=Vector3(-maxf(.095,pitch-deg_to_rad(lerpf(lead,14.,upstairs))),-angle,0.)
 
+static func converse(camera: Camera3D, foot: Vector3, office: bool) -> void:
+    var aim:=foot+Vector3(0,.92,0)
+    camera.fov=50.
+    camera.position=aim+(Vector3(1.31,.65,3.24) if office else Vector3(G.BAY*.50,.74,4.42))
+    camera.look_at(aim+Vector3(.22 if office else .46,-.22,0.))
+
 static func plan(camera: Camera3D, fov: float, upper:=false) -> void:
     var focus:=Vector3(G.AXIS,2.15,G.MID)
     if upper:

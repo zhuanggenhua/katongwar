@@ -7,6 +7,13 @@ if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & 'D:\GodotEngine\Godot_v4.7.2-stable_win64_console.exe' --headless --path $PSScriptRoot --script res://tests/march_battle_tests.gd --log-file (Join-Path $env:TEMP 'ForestLegions-march-battle-tests.log') -- --no-mcp
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+foreach ($suite in 'adventurer', 'training', 'profession_battle', 'journey_gear', 'hunt_contract', 'hunt_battle') {
+    $suiteLog = Join-Path $env:TEMP "ForestLegions-${suite}-tests.log"
+    & 'D:\GodotEngine\Godot_v4.7.2-stable_win64_console.exe' --headless --path $PSScriptRoot --script "res://tests/${suite}_tests.gd" --log-file $suiteLog -- --no-mcp
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    # 脚本方法中途退出时 Godot 仍可能返回 0。
+    if (Select-String -LiteralPath $suiteLog -Pattern '^(SCRIPT ERROR|ERROR):' -Quiet) { throw "Godot error in $suiteLog" }
+}
 & 'D:\GodotEngine\Godot_v4.7.2-stable_win64_console.exe' --headless --path $PSScriptRoot --script res://tests/command_tests.gd --log-file (Join-Path $env:TEMP 'ForestLegions-command-tests.log') -- --no-mcp
 if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 & 'D:\GodotEngine\Godot_v4.7.2-stable_win64_console.exe' --headless --path $PSScriptRoot --script res://tests/crossing_tests.gd --log-file (Join-Path $env:TEMP 'ForestLegions-crossing-tests.log') -- --no-mcp

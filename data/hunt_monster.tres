@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="TroopStats" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/troop_stats.gd" id="stats"]
+[ext_resource type="PackedScene" path="res://scenes/units/hunt_monster.tscn" id="monster"]
+
+[resource]
+script = ExtResource("stats")
+title = "河谷巨蛙"
+role = 3
+health = 65.0
+damage = 14.0
+speed = 67.0
+reach = 40.0
+shield = 0.0
+march_spacing = Vector2(96.75, 54)
+march_radius = 21.5
+body_mass = 1.4
+visual_scene = ExtResource("monster")

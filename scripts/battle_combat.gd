@@ -33,6 +33,8 @@ class FlyingRamArrow:
         remaining = flight_time
 
 var _field: LegionBattlefield
+## 仅在遭遇有个人能力时绑定。通过死亡、射程复核的命中才可改向或消耗能力。
+var before_strike: Callable
 var _pending_hits: Array[LegionStrike] = []
 var _arrows: Array[FlyingArrow] = []
 var _ram_arrows: Array[FlyingRamArrow] = []
@@ -116,16 +118,22 @@ func apply_ready_strikes() -> void:
         if not strike.ranged and attacker.position.distance_to(defender.position) > attacker.regiment.stats.reach + MELEE_REACH_ALLOWANCE:
             continue
 
-        var source: Vector2 = attacker.position
+        var health_bonus := 0.0
+        # 援护者接住原本朝向友军的这一击。保留来袭方向，避免把横向站位算成侧击。
+        var source := attacker.position
+        if before_strike.is_valid():
+            health_bonus = before_strike.call(strike)
+            if strike.target != defender: source += strike.target.position - defender.position
+            defender = strike.target
         var damage: float = strike.damage
         if strike.ranged:
             damage *= _field.ranged_damage_at(defender.position)
         elif strike.charge and not attacker.regiment.charge_spent and attacker.regiment.charge_cooldown <= 0.0:
             damage = _apply_charge(attacker.regiment, defender, source, damage)
 
-        var result: LegionSoldier.HitResult = defender.receive_hit(damage, source, strike.ranged)
+        var result: LegionSoldier.HitResult = defender.receive_hit(damage, source, strike.ranged, health_bonus)
         strike_resolved.emit(strike, result)
-        hit_resolved.emit(source, defender.position, strike.ranged, result)
+        hit_resolved.emit(attacker.position, defender.position, strike.ranged, result)
 
 func _apply_charge(attacking_regiment: LegionRegiment, defender: LegionSoldier, source: Vector2, damage: float) -> float:
     var defending_regiment: LegionRegiment = defender.regiment

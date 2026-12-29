@@ -6,6 +6,9 @@ signal strike_ready(strike: LegionStrike)
 ## 项目新作独立Hit，原20动作库和Stun曲线不改；时长以Animation资源为准。
 const HIT_REACTION_CLIP: StringName = &"reactions/Hit"
 
+## 血条中心到单位脚点的距离，使用战场本地像素。
+@export var health_bar_height: float = 53.0
+
 @export_group("Directional attack presentation")
 @export var directional_attack_weapon: Node2D
 ## 可选功能轴挂点；组合武器用实际箭轴/枪管，省略时使用整件贴图的+X轴。
@@ -21,6 +24,21 @@ const HitResult := CombatDamage.Resolution
 
 var regiment: LegionRegiment
 var combat_state := CombatState.new()
+# 同一列中的特训兵使用自己的兵种定义，不领取个人装备，也不改整队的制式参数。
+var assigned_troop: TroopStats
+var troop: TroopStats:
+    get: return assigned_troop if assigned_troop != null else regiment.stats
+var _gear: Dictionary = {}
+var base_damage: float:
+    get: return troop.damage if _gear.is_empty() else _gear.damage
+var shield_capacity: float:
+    get: return troop.shield if _gear.is_empty() else _gear.shield
+var _personal_health := 0.0
+var max_health: float:
+    get: return _personal_health if _personal_health > 0.0 else troop.health
+var move_scale := 1.0
+var impact_scale := 1.0
+var recovery_scale := 1.0
 # 共享的 2D、东门和角色预览入口都读取同一份状态。
 var health: float:
     get: return combat_state.health
@@ -67,16 +85,60 @@ var _directional_rest_grip: Vector2:
 var _directional_applied: bool:
     get: return _weapon_direction.applied
 @onready var visual: Node2D = $Visual
-@onready var animation: AnimationPlayer = $AnimationPlayer
-@onready var hit_reaction: Animation = animation.get_animation(HIT_REACTION_CLIP)
-@onready var shield_sprite: Sprite2D = $Visual/HandLeft/Shield
-@onready var cape: Sprite2D = $Visual/Body/Chest
+var animation: AnimationPlayer
+var hit_reaction: Animation
+var shield_sprite: Sprite2D
+var cape: Sprite2D
+
+func _ready() -> void:
+    animation = $AnimationPlayer
+    hit_reaction = animation.get_animation(HIT_REACTION_CLIP)
+    shield_sprite = $Visual/HandLeft/Shield
+    cape = $Visual/Body/Chest
+
+func _face(facing_x: float) -> void:
+    visual.scale.x = -0.60 if facing_x < 0.0 else 0.60
+
+## 名册展示和部署前调用。进入战斗后盾耐久只由命中结算改变。
+func wear(gear: Dictionary) -> void:
+    _gear = gear.duplicate()
+    _personal_health = _gear.get("max_health", 0.0)
+    move_scale = _gear.get("move_scale", 1.0)
+    impact_scale = _gear.get("impact_scale", 1.0)
+    recovery_scale = _gear.get("recovery_scale", 1.0)
+    combat_state.cooldown_scale = _gear.get("cooldown_scale", 1.0)
+    combat_state.profession_skill = _gear.get("profession_skill", "")
+    combat_state.specialty = _gear.get("specialty", "")
+    combat_state.mastered = _gear.get("mastered", false)
+    shield = shield_capacity
+    combat_state.armor_delta = _gear.armor_delta
+    dress_parts($Visual, _gear)
+
+## 站姿、行军采样与实时战斗共用原角色挂点。未穿戴时使用角色 1 的发型和便服。
+static func dress_parts(rig: Node2D, gear: Dictionary) -> void:
+    var helmet := rig.get_node("Body/Head/Helmet") as Sprite2D
+    var hair := rig.get_node("Body/Head/Hair") as Sprite2D
+    var chest := rig.get_node("Body/Chest") as Sprite2D
+    var sword := rig.get_node("HandRight/Sword") as Sprite2D
+    var buckler := rig.get_node("HandLeft/Shield") as Sprite2D
+    helmet.texture = gear.helmet
+    helmet.visible = helmet.texture != null
+    hair.texture = null if helmet.visible else preload("res://assets/character_maker/atlas/07fefde70e5dee028e1829b5e5623c10.tres")
+    hair.visible = hair.texture != null
+    chest.texture = gear.chest if gear.chest != null else preload("res://assets/character_maker/atlas/845a38c5d0779e12ebe54419ec2839f5.tres")
+    sword.texture = gear.sword
+    sword.modulate = gear.get("sword_tint", Color.WHITE)
+    buckler.texture = gear.shield_texture
+    buckler.modulate = gear.get("shield_tint", Color.WHITE)
+    buckler.visible = gear.shield > 0.0 and buckler.texture != null
 
 func initialize(owner_regiment: LegionRegiment, point: Vector2, index: int, initial_health := INF) -> void:
     slot_index = index
     regiment = owner_regiment
-    var hp := clampf(initial_health, 0.0, regiment.stats.health)
-    combat_state.reset(hp, regiment.stats.shield, regiment.id, index)
+    if assigned_troop != null:
+        move_scale = assigned_troop.speed / regiment.stats.speed
+    var hp := clampf(initial_health, 0.0, max_health)
+    combat_state.reset(hp, shield_capacity, regiment.id, index)
     position = point
     attack_target = null
     _death_finished = not alive
@@ -225,7 +287,7 @@ func _present(delta: float, attack_step: float) -> void:
     elif moving and velocity.length_squared() > 64.0:
         facing_x = velocity.normalized().x
     if absf(facing_x) > 0.13:
-        visual.scale.x = -0.60 if facing_x < 0.0 else 0.60
+        _face(facing_x)
     if shield_sprite != null:
         shield_sprite.visible = shield > 0.0
     var state: StringName = &"Idle"
@@ -256,9 +318,9 @@ func _present(delta: float, attack_step: float) -> void:
         animation.advance(delta * lerpf(0.92,1.08,rhythm) if state == &"Idle" else delta)
     queue_redraw()
 
-func receive_hit(amount: float, source: Vector2, ranged: bool = false) -> HitResult:
+func receive_hit(amount: float, source: Vector2, ranged: bool = false, health_bonus := 0.0) -> HitResult:
     var result := combat_state.receive_hit(amount, regiment.facing, position.direction_to(source), ranged,
-            hit_reaction.length, regiment.initial_count)
+            hit_reaction.length, regiment.initial_count, health_bonus)
     if not alive and not result.killed:
         return result
     if result.impact_morale_loss > 0.0:
@@ -278,12 +340,13 @@ func _draw() -> void:
     var color: Color = Color("68d9ee") if regiment.team == 0 else Color("ef977a")
     color.a = 0.85 if regiment.selected else 0.43
     draw_arc(Vector2(0,-tower_height), 12.5, 0.0, TAU, 20, color, 2.0 if regiment.selected else 1.0, true)
-    if shield <= 0.0 and regiment.stats.shield > 0.0:
+    if shield <= 0.0 and shield_capacity > 0.0:
         draw_line(Vector2(7, -13), Vector2(14, -6), Color("ffcc79"), 2.0, true)
         draw_line(Vector2(7, -6), Vector2(14, -13), Color("ffcc79"), 2.0, true)
     if regiment.routing:
         draw_line(Vector2(0, -48), Vector2(0, -72), Color("333a35"), 2.0)
         draw_polygon(PackedVector2Array([Vector2(0, -72), Vector2(17, -68), Vector2(0, -60)]), PackedColorArray([Color.WHITE]))
-    if health < regiment.stats.health:
-        draw_line(Vector2(-12, -53), Vector2(12, -53), Color("29342c"), 3.0)
-        draw_line(Vector2(-12, -53), Vector2(-12 + 24 * maxf(health, 0) / regiment.stats.health, -53), color, 3.0)
+    if health < max_health:
+        var start := Vector2(-12, -health_bar_height)
+        draw_line(start, Vector2(12, -health_bar_height), Color("29342c"), 3.0)
+        draw_line(start, Vector2(-12 + 24 * maxf(health, 0) / max_health, -health_bar_height), color, 3.0)

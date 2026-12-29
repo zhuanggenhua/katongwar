@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="TroopStats" load_steps=3 format=3]
+[ext_resource type="Script" path="res://scripts/troop_stats.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/units/guard_soldier.tscn" id="2"]
+[resource]
+script = ExtResource("1")
+title = "突击剑士"
+role = 0
+health = 105.0
+damage = 19.0
+speed = 96.0
+reach = 40.0
+shield = 20.0
+training = 0.85
+body_mass = 1.0
+brace_factor = 1.6
+cohesion_recovery = 0.35
+visual_scene = ExtResource("2")

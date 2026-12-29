@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/atlas/hunt_field.gd" id="field"]
+[ext_resource type="PackedScene" path="res://scenes/hunt_meadow.tscn" id="ground"]
+[ext_resource type="PackedScene" path="res://scenes/hunt_interface.tscn" id="ui"]
+[ext_resource type="Script" path="res://scripts/atlas/hunt_orders.gd" id="markers"]
+[ext_resource type="Script" path="res://scripts/march_garrison.gd" id="units"]
+[ext_resource type="Resource" path="res://data/smm_reference/shield_guard.tres" id="guard"]
+[ext_resource type="Resource" path="res://data/smm_reference/raiders.tres" id="raider"]
+
+[sub_resource type="ProceduralSkyMaterial" id="horizon"]
+sky_top_color = Color(0.24, 0.65, 0.944, 1)
+sky_horizon_color = Color(0.85, 0.948, 1, 1)
+sky_curve = 0.1
+ground_horizon_color = Color(0.60, 0.847, 0.99, 1)
+ground_bottom_color = Color(0.942, 0.991, 1, 1)
+ground_curve = 0.056
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("horizon")
+
+[sub_resource type="Environment" id="Air"]
+resource_local_to_scene = true
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.89, 0.91, 1, 1)
+ambient_light_energy = 0.51
+reflected_light_source = 1
+fog_enabled = true
+fog_mode = 1
+fog_depth_curve = 1.15
+fog_light_color = Color(0.50, 0.738, 0.915, 1)
+fog_density = 0.92
+fog_sky_affect = 0.22
+
+[node name="HuntField" type="Node3D"]
+script = ExtResource("field")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-44, -133, 0)
+light_color = Color(1, 0.958, 0.882, 1)
+light_energy = 0.32
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.45
+directional_shadow_max_distance = 86.0
+directional_shadow_blend_splits = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+near = 0.18
+far = 310.0
+environment = SubResource("Air")
+
+[node name="Ground" parent="." instance=ExtResource("ground")]
+
+[node name="Garrison" type="Node3D" parent="."]
+script = ExtResource("units")
+guard = ExtResource("guard")
+raider = ExtResource("raider")
+
+[node name="Fighters" type="Node3D" parent="."]
+
+[node name="Simulation" type="Node2D" parent="."]
+visible = false
+
+[node name="Markers" type="Node2D" parent="."]
+script = ExtResource("markers")
+
+[node name="Interface" parent="." instance=ExtResource("ui")]
