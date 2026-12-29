@@ -122,6 +122,10 @@ func _formations() -> void:
 		var label: String
 		if battle.time-s.merged_at<3.:
 			label = "#%d + #%d 合编"%[i,s.merged_from]
+		elif s.mission.ride.active():
+			label = "#%d  %s"%[i,s.mission.ride.label()]
+		elif s.mission.local_control():
+			label = "#%d  %s"%[i,s.decision]
 		elif s.action==Kind.WHEEL:
 			label = "#%d %s #%d"%[i,["外移","绕进","内切","侧压"][s.flank_stage],s.flank_mark]
 		elif s.action==Kind.PURSUE:

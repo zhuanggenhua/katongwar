@@ -73,14 +73,17 @@ static func largest_cluster(group: Array, link: float) -> Array:
 
 func sense(s, pitch: float, fleeing: Dictionary, dt: float) -> void:
 	var n: int = s.members.size()
-	main = largest_cluster(s.members,CLUSTER_LINK*pitch).size()
+	var cluster: Array = largest_cluster(s.members,CLUSTER_LINK*pitch)
+	main = cluster.size()
 	cohesion = 100.*main/n
 	var hostile := {}
 	var support := {}
 	var rear := {}
 	var panic := {}
 	var forward: Vector2 = s.formation.forward if s.formation.ready else Vector2(s.members[0].dir,0.)
+	var centre: Vector2 = s.body.origin(s.centre)
 	for b in s.members:
+		var in_cluster: bool = main==n or cluster.has(b)
 		for a in b.near:
 			if a.man.hp<=0. or not a.man.deployed or not a.active: continue
 			var delta: Vector2 = a.p-b.p
@@ -88,7 +91,9 @@ func sense(s, pitch: float, fleeing: Dictionary, dt: float) -> void:
 			if a.team!=s.team:
 				if fleeing.has(a.company): continue
 				hostile[a.id] = true
-				if delta.dot(forward)<-.8*pitch: rear[a.id] = true
+				# 全员报告近敌，只有主群身边、越过队心且处在本兵后方的敌人才算整队侧后威胁。
+				if in_cluster and delta.dot(forward)<-.8*pitch and (a.p-centre).dot(forward)<0.:
+					rear[a.id] = true
 			elif a.company!=b.company:
 				if fleeing.has(a.company): panic[a.company] = true
 				else: support[a.id] = true

@@ -41,6 +41,7 @@ func select(b: Field.Foot, all: Array[Field.Foot], pitch: float) -> int:
 	for id in b.opposition:
 		var foe := all[id]
 		if foe.man.hp<=0. or not foe.man.deployed: continue
+		if b.leaving_contact(foe): continue
 		var d := foe.p-b.p
 		if d.length_squared()>reach*reach: continue
 		var length := d.length()

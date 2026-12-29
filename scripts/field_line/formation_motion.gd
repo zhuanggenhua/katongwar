@@ -17,9 +17,23 @@ static func execute(s: Sector, army: Director, time: float) -> void:
 	if s.request>=0 or not s.discipline.is_empty():
 		# 军令已采纳。近敌时不领阵位的人也必须解除旧待命点，回归局部自卫。
 		for b in s.members: b.release_staging()
+	if s.mission.local_control() and s.mission.owns(s.action,s.revision):
+		for b in s.members: b.release_companies = s.mission.departed
+		s.mission.local.defend(s,pitch,time)
+		return
+	if s.action==Kind.MASS and s.mission.purpose==s.mission.Purpose.FOLLOW and s.mission.owns(s.action,s.revision):
+		for b in s.members: b.preferred_company = s.mission.support_mark
 	if s.action==Kind.WHEEL and s.mission.owns(Kind.WHEEL,s.revision):
+		if s.mission.reviewing():
+			# 保持当前阵位，贴身者仍按近战求解。此刻没有有效追击目标。
+			for b in s.members: b.release_companies = s.mission.departed
+			s.formation.update(s,pitch,time,s.formation.forward)
+			s.formation.order(s,s.centre,true)
+			return
 		# 侧击令和手动指定攻击共用近身选敌，只有实际够得着的目标才会被优先选择。
-		for b in s.members: b.preferred_company = s.flank_mark
+		for b in s.members:
+			b.preferred_company = s.flank_mark
+			b.release_companies = s.mission.departed
 	if not s.discipline.is_empty() and s.action<0:
 		face = s.normal
 		goal = s.bearing
@@ -34,6 +48,10 @@ static func execute(s: Sector, army: Director, time: float) -> void:
 				goal = s.start if s.assemble_here else Vector2(-dir*pitch*4.4,s.start.y)
 			Kind.RELIEF,Kind.MASS:
 				goal = s.mission.approach(s.target,dir,pitch)
+				# 侧肩在偏前方时朝同一交锋端点转向。阵位仍从原入口进入，不能穿越先锋。
+				if s.mission.purpose==s.mission.Purpose.FOLLOW and s.mission.supported_edge.is_finite():
+					var toward := s.mission.supported_edge-s.centre
+					if toward.x*dir>0.: face = toward.normalized()
 				# 接应和接防都可能先看见邻段敌人。已贴身、正在挥击者仍由近战接管。
 				direct = s.action==Kind.RELIEF or s.mission.purpose==s.mission.Purpose.FOLLOW or s.distance>2.1
 			Kind.WHEEL:
@@ -66,9 +84,7 @@ static func execute(s: Sector, army: Director, time: float) -> void:
 	if s.mission.owns(s.action,s.revision) and s.mission.engaged():
 		goal = s.mission.contact_goal(s.centre,s.formation.depth,pitch)
 	var collecting := s.nerve.cohesion<55. and s.engaged*4<s.members.size() and s.members.size()>=6 and s.action!=Kind.PURSUE
-	# 是否抵达只依据军令本身。整队用的短步不能让远处的接防或突击提前完成。
-	if s.action==Kind.PURSUE and goal.is_finite() and s.centre.distance_to(goal)<2.*pitch:
-		s.arrived = true
+	# 追击按当前距离逐拍派位，不写入其他军令的到达记录。
 	if collecting:
 		if not goal.is_finite(): goal = s.centre+s.formation.forward*(.3*pitch)
 		direct = true
@@ -82,3 +98,7 @@ static func execute(s: Sector, army: Director, time: float) -> void:
 	# 接防和补线按目标横移。进攻整队时沿转动中的队列轴碎步推进，保持排面。
 	var face_step := collecting and s.discipline.is_empty() and not s.mission.owns(s.action,s.revision)
 	s.formation.order(s,goal,direct,.3*pitch if collecting else INF,face_step)
+	if s.action==Kind.RELIEF and s.mission.owns(s.action,s.revision) and s.mission.purpose==s.mission.Purpose.ORDINARY and not s.mission.engaged():
+		for b in s.members:
+			if b.intent==Field.Intent.FORM and b.column_move:
+				b.travel = Field.Travel.RELIEF

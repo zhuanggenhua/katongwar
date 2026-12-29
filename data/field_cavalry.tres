@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/field_line/reserve_roster.gd" id="roster"]
+[ext_resource type="Script" path="res://experiments/full3d/full_3d_unit_profile.gd" id="unit"]
+[ext_resource type="Resource" path="res://data/field_light_cavalry.tres" id="horse"]
+
+[resource]
+script = ExtResource("roster")
+left = Dictionary[int, ExtResource("unit")]({
+0: ExtResource("horse"),
+7: ExtResource("horse")
+})

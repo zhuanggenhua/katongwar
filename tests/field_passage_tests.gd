@@ -9,6 +9,8 @@ func _run() -> void:
 		side = team
 		dir = 1.-2.*side
 		_cross()
+		_relief_motion()
+		for entry: float in [-1.,1.]: _handoff_lane(entry)
 		_exchange()
 		_entry()
 		_turn()
@@ -68,6 +70,116 @@ func _cross() -> void:
 	_expect(a.passage_for<0,"让位抢占了玩家命令")
 	v.near.clear()
 
+# 走接防的实际阵位下达和寻路分支。不能只调用局部绕行动作，绕过正式列进行为。
+func _relief_motion() -> void:
+	_setup()
+	lead = _group(side,0.,0.,1)
+	help = _group(side,-1.,0.,3,true)
+	help.centre = help.home
+	help.request = Kind.RELIEF
+	help.action = Kind.RELIEF
+	help.target = Vector2(dir*3.,0.)
+	var army := command.directors[side]
+	army.front.width = 1.
+	army.front.dir = dir
+	var v := help.members[2]
+	var a := lead.members[2]
+	v.near.append(a)
+	var field := Field.new()
+	field.begin(1./60.,1.,0.,0.,INF)
+	Command.Motion.execute(help,army,NOW)
+	var seat := v.seat
+	_expect(v.column_move and v.intent==Field.Intent.FORM and is_zero_approx(seat.y),"接防兵没有获得中列阵位")
+	field._seek(v)
+	_expect(absf(v.step.y)>.1 and v.seat==seat,"接防兵直撞没有让开的邻队")
+	a.passage_for = _number(help)
+	field._seek(v)
+	_expect(v.step.x*dir>0. and is_zero_approx(v.step.y),"接防兵绕开了正在为自己让行的友军")
+	a.passage_for = -1
+	a.man.velocity = Vector3(dir*v.pace,0.,0.)
+	field._seek(v)
+	_expect(v.step.x*dir>0. and is_zero_approx(v.step.y),"同向行进仍强行绕行")
+	a.man.velocity = Vector3.ZERO
+	v.near.clear()
+	enemy = _group(1-side,0.,0.,1)
+	v.foe = enemy.members[2]
+	v.near.append(v.foe)
+	field._seek(v)
+	_expect(v.step.x*dir>0. and is_zero_approx(v.step.y),"接防兵把敌方拦截者当作友军避让")
+	v.near.clear()
+	v.foe = enemy.members[3]
+	v.contact = true
+	field._seek(v)
+	_expect(v.facing.is_equal_approx(v.p.direction_to(v.foe.p)),"接防列进覆盖了贴身自卫朝向")
+	v.contact = false
+	v.foe = null
+	var rear := help.members[7]
+	rear.near.append(v)
+	field._seek(rear)
+	_expect(rear.step.x*dir>0. and is_zero_approx(rear.step.y),"接防后排试图绕过本队前排")
+	rear.near.clear()
+	v.near.append(a)
+	v.offer(Field.Intent.FORM,seat,Vector2(dir,0.),true)
+	field._seek(v)
+	_expect(v.step.x*dir>0. and is_zero_approx(v.step.y),"其他列进任务继承了接防绕行")
+	help.mission.purpose = Purpose.GAP
+	Command.Motion.execute(help,army,NOW+.25)
+	field._seek(v)
+	_expect(v.step.x*dir>0. and is_zero_approx(v.step.y),"缺口拦截被当成普通接防绕行")
+	help.mission.purpose = Purpose.ORDINARY
+	help.mission.phase = Sector.Order.Phase.CONTACT
+	help.mission.pivot = help.target
+	help.mission.facing = Vector2(dir,0.)
+	Command.Motion.execute(help,army,NOW+.5)
+	field._seek(v)
+	_expect(v.step.x*dir>0. and is_zero_approx(v.step.y),"已经接战仍在绕行友队")
+	v.near.clear()
+	field.dispose()
+
+func _handoff_lane(entry: float) -> void:
+	_setup()
+	plan.yield_files = true
+	lead = _group(side,0.,0.,2)
+	help = _group(side,-2.,0.,2,true)
+	help.centre = help.home
+	help.movement_goal = Vector2.ZERO
+	help.nerve.covering = _number(lead)
+	help.nerve.replacing = true
+	help.nerve.entry_side = entry
+	help.nerve.handoff_line = Vector2.ZERO
+	lead.nerve.escort = _number(help)
+	var v := help.members[2]
+	var a := lead.members[7]
+	var first := lead.members[2]
+	first.contact = true
+	a.p.y = .25*entry
+	v.offer(Field.Intent.SAFETY,Vector2.ZERO,Vector2(dir,0.))
+	v.near.append(a)
+	v.near.append(first)
+	Passage.arrange(command.sections,command.doctrine,1.)
+	a.step = Vector2(dir,0.)
+	a.steer_file(1.)
+	_expect(a.passage_for==_number(help) and a.step.y*entry<0.,"交班后排挤向接替队的入口")
+	_expect(first.passage_for<0 and not lead.nerve.planned and is_equal_approx(a.step.x,dir),"交班让路提前抽走前排或覆盖纵向移动")
+	# 同拍有另一队从邻段经过，同一个脚点的让位方向以当前交班为准。
+	var passing := _group(side,-2.,entry,2,true)
+	passing.request = Kind.RELIEF
+	passing.action = Kind.RELIEF
+	passing.centre = passing.home
+	passing.movement_goal = Vector2(0.,entry)
+	var neighbor := passing.members[2]
+	neighbor.offer(Field.Intent.FORM,passing.movement_goal,Vector2(dir,0.),true)
+	neighbor.near.append(a)
+	a.passage_for = -1
+	v.near.clear()
+	Passage.arrange(command.sections,command.doctrine,1.)
+	_expect(a.passage_for==_number(passing),"未挡住接替兵时也禁止正常通行")
+	v.near.append(a)
+	Passage.arrange(command.sections,command.doctrine,1.)
+	_expect(a.passage_for==_number(help) and a.passage_shift.y*entry<0.,"相同脚点让位权被邻段抢走")
+	neighbor.near.clear()
+	v.near.clear()
+
 func _exchange() -> void:
 	_setup()
 	lead = _contact(0.,0.,5,2)
@@ -83,6 +195,7 @@ func _exchange() -> void:
 	_expect(h.replacing and not lead.nerve.planned,"只到队心便让前排撤退")
 	help.members[2].p.x = -dir
 	help.members[2].contact = true
+	help.members[2].foe = enemy.members[2]
 	Rotation.handoff(lead,help,NOW+.25,1.)
 	_expect(h.replacing and not lead.nerve.planned,"单人接触就令整队撤退")
 	help.members[3].p.x = -dir

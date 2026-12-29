@@ -113,7 +113,9 @@ func _intercept() -> void:
 	south = _group(side,0.,22.,2,true)
 	var original := _group(1-side,0.,21.,2)
 	var blocked := _group(1-side,0.,22.,2)
-	var next := _group(1-side,0.,23.,2)
+	_contact(-1.,23.,2,2)
+	var next := enemy
+	var front := _front()
 	south.revision = 1
 	south.request = Kind.WHEEL
 	south.flank_stage = Sector.Order.Leg.TURN
@@ -129,9 +131,13 @@ func _intercept() -> void:
 	south.engaged = 4
 	var task := south.mission
 	task.observe(south,NOW,1.,command.sections)
-	_expect(task.phase==task.Phase.ABORT and task.outcome=="拦截","已被邻队阻住却继续冲向原目标")
+	_expect(task.local_control() and task.owns(Kind.WHEEL,1) and task.outcome.is_empty(),"已被邻队阻住却继续冲向原目标")
 	_expect(task.original_side_peak==1 and task.actual_side_peak==3 and task.side_peak==0,"把原目标、非目标及实际军令的接触混在一起")
 	_expect(task.interceptor_id==_number(blocked) and task.peak==0,"错误登记拦截对象或将自卫当成完成指定攻击")
+	south.expiry = NOW+12.
+	south.target = next.home
+	_expect(not March.track(south,command.sections,front,NOW+task.WHEEL_CONTACT_LIMIT) and task.loss_reason=="被邻队截住，转入自卫","长期被截没有交回局部战线")
+	task.finish(task.loss_reason)
 	south.revision += 1
 	south.request = Kind.MASS
 	_expect(task.previous_result.revision==1 and task.previous_result.actual_side_peak==3 and task.previous_result.outcome=="拦截","同拍重派丢失终态")

@@ -9,6 +9,7 @@ const Rotation := preload("res://scripts/field_line/rotation.gd")
 const Push := preload("res://scripts/field_line/push_support.gd")
 const Thrust := preload("res://scripts/field_line/thrust.gd")
 const Guard := preload("res://scripts/field_line/gap_guard.gd")
+const ReliefDispatch := preload("res://scripts/field_line/relief_dispatch.gd")
 const Kind := Plan.Branch.Kind
 const Purpose := Sector.Order.Purpose
 enum Mode { HOLD, ATTACK, REPAIR, FLANK }
@@ -34,6 +35,7 @@ var plan: Plan
 var units: Array[Sector]
 var available: Array[Sector] = []
 var occupied: Array[Vector2] = []
+var _cover_posts: Dictionary[int,Sector] = {}
 var minimum: int
 var dispatch: bool
 var defenders := 0
@@ -48,6 +50,7 @@ var contracting := false
 var awarded: Array[Dictionary] = []
 var _best: Bid
 var _rear: Thrust
+var _relief: ReliefDispatch
 
 func _init(team: int, report: Front, policy: Plan, troops: Array[Sector], time: float, enabled: bool, size: int) -> void:
 	side = team
@@ -64,7 +67,7 @@ func reserve_posts(attack: Thrust) -> void:
 		_claim_rear(attack)
 	for s in units:
 		if s.team!=side or s.controlled() or s.members.is_empty(): continue
-		if s.nerve.covering>=0 and s.nerve.intercept.is_finite(): occupied.append(s.nerve.intercept)
+		if s.nerve.covering>=0 and s.nerve.intercept.is_finite(): _reserve_cover(s,s.nerve.intercept)
 		if s.assigned>=0 and s.movement_goal.is_finite(): occupied.append(s.movement_goal)
 
 func register(s: Sector) -> void:
@@ -74,6 +77,8 @@ func register(s: Sector) -> void:
 		wing = 0 if s.target.y<0. else 4
 		front.flank = front.band(s.target.y)
 	elif s.request==Kind.RELIEF:
+		# 途中被截仍归原令管，不能再调；但它尚未守住入口，允许另一队接防。
+		if not emergency.is_finite() and ReliefDispatch.intercepted(s,units,front): return
 		occupied.append(s.target)
 		if not emergency.is_finite() or s.target.distance_to(emergency)<8.*front.width:
 			defenders += 1
@@ -86,9 +91,18 @@ func _claim_rear(attack: Thrust) -> void:
 	occupied.append(attack.company.thrust)
 	occupied.append(attack.rear_anchor(front.width))
 
-func _claimed(at: Vector2) -> bool:
-	for goal in occupied:
-		if goal.distance_squared_to(at)<16.*front.width*front.width: return true
+func _reserve_cover(s: Sector, point: Vector2) -> void:
+	_cover_posts[occupied.size()] = s
+	occupied.append(point)
+
+func _claimed(at: Vector2, rear := false) -> bool:
+	for i in occupied.size():
+		var goal := occupied[i]
+		if goal.distance_squared_to(at)>=16.*front.width*front.width: continue
+		# 掩护队的预订仍独占本入口。邻列尚未赶到的掩护队无法替穿插队守住后路。
+		if rear and _cover_posts.has(i) and not front.in_post(goal,at):
+			if _cover_posts[i].centre.distance_to(at)>=4.*front.width: continue
+		return true
 	return false
 
 # 尽早抵达的收益按本军承诺期折算。普通增援只在主攻方向有需求时参与比较。
@@ -124,16 +138,19 @@ func _request_line(defend: bool, reserves: int) -> void:
 	var weight := plan.weights[Mode.REPAIR if defend else Mode.ATTACK]
 	if weight<=0.: return
 	var demand := weight*signal_value/maxf(.01,gate)
+	var promised := 0
+	if defend and not urgent:
+		if not _relief: _relief = ReliefDispatch.new(front,aim)
+		promised = _relief.inbound(units,side,front,now)
 	# 已在路上的前排占据阵段宽度。中心已补齐时仅比较两侧仍有敌人的位置。
 	for i in 3:
 		var offset := 0. if i==0 else (-1. if i==1 else 1.)
-		var post := aim+Vector2.DOWN*offset*5.25*front.width
+		var post := aim+Vector2.DOWN*offset*Front.POST_SPAN*front.width
 		if not urgent: post = front.local_line(post)
+		var required := _relief.need(i,promised) if defend and not urgent else front.local_need(post,defend)
+		if required<=0. and not (urgent and defend and i==0): continue
 		if defend: post.x -= front.dir*front.width*1.5
 		if _claimed(post): continue
-		var required := front.local_need(post,defend)
-		# 接防可以提前堵住空缺。进攻必须在所选位置有对手，全段占优不能替空地报需求。
-		if required<=0. and (not defend or i>0): continue
 		var goal := post+Vector2(front.dir*front.width*(.9 if defend else 2.5),0.)
 		for s in available:
 			if s.rejected==kind or (s.standby and (not dispatch or reserves<=keep or urgent)): continue
@@ -142,14 +159,17 @@ func _request_line(defend: bool, reserves: int) -> void:
 			if contracting and absf(travel.y)>8.: continue
 			if defend and not repair and not Pool.local_reach(travel): continue
 			if not Pool.requires_move(s,goal,post,kind,front.width,now,urgent): continue
+			# 进攻只检查到受命接战面。前压落点在敌阵内，守住该处的对手正是本次进攻目标。
+			if not urgent and not Pool.can_reach_post(s,goal if defend else post,units,front.width): continue
 			var eta := Pool.travel_time(s,goal,units,front.width)
 			var cost := Pool.exposure(s,front,band)
 			if s.standby: cost += .2
-			# 进攻按落点的敌我接战比例折算。接防保留原来的阵段保底需求和中路优先。
+			# 保留原战术表的修补优先级，普通接防先有缺额才参与比较。
 			var priority := demand*required/(1.+cost)
 			if defend:
 				priority = demand*(1.+required)/(1.+cost)
 				if i==0: priority *= 1.2
+				if not urgent: _relief.option(s,post,eta,priority)
 			_offer(Job.RELIEF if defend else Job.MASS,s,post,signal_value,priority,eta)
 
 func _gap() -> Guard.Proposal:
@@ -187,7 +207,7 @@ func _request_rear(surplus: bool) -> void:
 	if not _rear or not _rear.company: return
 	var goal := _rear.company.thrust
 	var anchor := _rear.rear_anchor(front.width)
-	if _claimed(goal) or _claimed(anchor): return
+	if _claimed(goal,true) or _claimed(anchor,true): return
 	var helper := _rear.propose(units,available,front.width,surplus)
 	if not helper: return
 	if _rear.guarded_by_others(units,helper,front.width): return
@@ -218,7 +238,7 @@ func _commit(item: Bid) -> bool:
 		Job.ROTATE:
 			if not Rotation.commit(item.exchange,now): return false
 			available.erase(item.exchange.ward)
-			occupied.append(item.goal)
+			_reserve_cover(s,item.goal)
 		Job.REAR:
 			_rear.commit(s)
 			_claim_rear(_rear)
@@ -233,6 +253,7 @@ func _commit(item: Bid) -> bool:
 	if s.request>=0: register(s)
 	available.erase(s)
 	awarded.append({"unit":units.find(s),"task":LABELS[item.job],"eta":item.eta,"score":item.score,"band":front.band(item.goal.y)})
+	if item.job==Job.RELIEF and _relief: _relief.accept(s,awarded.back())
 	return true
 
 # 每次只批准一个最高可用请求。批准后用剩余可调人数、未占入口和剩余需求重新配对。
@@ -242,6 +263,7 @@ func resolve(strategy: int, sector: int, breach: Vector2, shrink: bool, attack: 
 	emergency = breach
 	contracting = shrink
 	_rear = attack
+	_relief = null
 	var keep := Pool.floor_size(plan,front)
 	while not available.is_empty():
 		_best = null
@@ -261,3 +283,4 @@ func resolve(strategy: int, sector: int, breach: Vector2, shrink: bool, attack: 
 		if not _commit(_best):
 			push_error("候选分队在同一次分配中失效")
 			break
+	if _relief: _relief.pair(front,plan,now)

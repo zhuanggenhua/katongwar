@@ -336,6 +336,12 @@ func _task(side: int) -> void:
 	_expect(s.flank_stage==0 and not s.mission.owns(Kind.WHEEL,1),"新军令沿用了旧进度")
 	s.flank_stage = 2
 	s.mission.observe(s,2.,1.,groups)
+	_expect(not s.mission.engaged() and s.mission.target_side_peak==3,"三人围住同一名散兵被误报成整队交战")
+	for i in 3:
+		target.members[i].id = 7+i
+		target.members[i].begin_order()
+		s.members[i].foe = target.members[i]
+	s.mission.observe(s,2.05,1.,groups)
 	_expect(s.mission.engaged() and s.flank_stage==3 and s.mission.side_peak==3,"过肩接敌后没有继续施压")
 	s.revision += 1
 	s.request = Kind.WHEEL

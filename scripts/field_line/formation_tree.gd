@@ -40,7 +40,7 @@ static func _sequence(test: Callable, act: Callable) -> BT.Sequence:
 	return BT.Sequence.new(sequence)
 
 static func _close(bb: Dictionary, role: int) -> bool:
-	return bb.near_line and bb.role==role
+	return bb.near_line and not bb.mounted and bb.role==role
 
 static func _stance(bb: Dictionary, posture: int) -> int:
 	bb.stance = posture
@@ -98,7 +98,9 @@ func decide(s: Sector, army: Director, fixed: String, now: float) -> void:
 	var bb := runner.blackboard
 	bb.stance = Stance.FREE
 	bb.near_line = not s.standby and s.members.size()>=3 and (s.engaged>0 or s.distance<4.)
-	bb.role = s.members[0].man.profile.stats.role if not s.members.is_empty() else -1
+	var stats: TroopStats = s.members[0].man.profile.stats if not s.members.is_empty() else null
+	bb.role = stats.role if stats else -1
+	bb.mounted = stats != null and stats.is_mounted()
 	bb.phase = s.nerve.phase
 	bb.covering = s.nerve.covering
 	bb.rescue = s.nerve.rescue
@@ -120,7 +122,7 @@ func decide(s: Sector, army: Director, fixed: String, now: float) -> void:
 	var title := s.nerve.label() if bb.action==SAFETY else fixed
 	if bb.action==DIRECT:
 		title = s.mission.caption()
-		if bb.near_line and bb.role==TroopStats.Role.GUARD and army_plan.shield_wall and s.mission.mode!=Sector.Order.Mode.CHARGE:
+		if _close(bb,TroopStats.Role.GUARD) and army_plan.shield_wall and s.mission.mode!=Sector.Order.Mode.CHARGE:
 			s.stance = Stance.WALL
 	elif bb.action==ANCHOR:
 		title = s.discipline
@@ -128,11 +130,18 @@ func decide(s: Sector, army: Director, fixed: String, now: float) -> void:
 		title = Branch.NAMES[bb.action]
 		if s.mission.owns(bb.action,s.revision) and s.mission.purpose!=s.mission.Purpose.ORDINARY:
 			title = s.mission.PURPOSE_NAMES[s.mission.purpose]
-		if bb.action==Kind.WHEEL and s.mission.engaged(): title = "侧翼施压"
+		if bb.action==Kind.WHEEL and not s.mission.departed.is_empty() and s.flank_stage>=s.mission.Leg.TURN: title = "转攻邻队"
+		if bb.action==Kind.WHEEL and s.mission.engaged():
+			title = "保持接战"
+			if s.mission.clash.formed():
+				title = "侧翼施压" if s.mission.clash.side_formed() else "正面交锋"
+		if bb.action==Kind.WHEEL and s.mission.reviewing(): title = "稳住侧翼"
+		if bb.action==Kind.WHEEL and s.mission.ride.active(): title = s.mission.ride.label()
 	elif bb.action==DEFAULT:
 		title = "预备待命" if s.standby else ("阵前接战" if s.engaged>0 else "随阵推进")
 		if s.stance==Stance.WALL: title = "并盾推进"
 		if s.stance==Stance.ASSAULT: title = "牵制破阵"
+	if bb.action in [DIRECT,Kind.WHEEL,Kind.RELIEF,Kind.MASS] and s.mission.local_control(): title = "局部迎战"
 	# 分队每拍决策，军团可能隔拍才评估。拒令由军团完成下一次分配后消费。
 	if assigned and bb.action != s.request and bb.action not in [SAFETY, DIRECT, FIXED, ANCHOR]:
 		s.rejected = s.request

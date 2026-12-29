@@ -4,6 +4,7 @@ const Sector := preload("res://scripts/field_line/sector.gd")
 const Pool := preload("res://scripts/field_line/reserve_pool.gd")
 const Plan := preload("res://scripts/field_line/army_plan.gd")
 const Phase := Sector.Resolve.Phase
+const Front := Sector.Order.Engagement.Front
 
 class Proposal:
 	var helper: Sector
@@ -59,6 +60,7 @@ static func propose(groups: Array[Sector], side: int, plan: Plan, now: float, pi
 			for entry: float in [near,-near]:
 				var goal := _meet(line,helper,pitch,entry)
 				if occupied.any(func(at: Vector2)->bool: return at.distance_to(goal)<4.*pitch): continue
+				if not Pool.can_reach_post(helper,goal,groups,pitch,enemy): continue
 				var eta := Pool.arrival(helper,goal)+Pool.lane_cost(helper,goal,groups,pitch)
 				var cost := eta+absf(delta.y)*pitch/maxf(.1,helper.members[0].pace)-pressure
 				if cost>=best: continue
@@ -97,16 +99,22 @@ static func commit(choice: Proposal, now: float) -> bool:
 static func offer(groups: Array[Sector], side: int, plan: Plan, now: float, pitch: float, keep: int) -> void:
 	commit(propose(groups,side,plan,now,pitch,keep),now)
 
+# 选敌、交班线和接替兵共用实际交手对象。近敌偏好不能取代尚未落下的挥击。
+static func _enemy_id(b: Sector.Field.Foot, groups: Array[Sector] = []) -> int:
+	var foe := Front.touching_enemy(b)
+	if not foe or foe.giving_way_to(b): return -1
+	if not groups.is_empty() and not Front.standing(groups[foe.company]): return -1
+	return foe.company
+
 # 取当前防段实际接触最多的在列敌队。交班途中只在原对手退出时接管同段的新对手。
 static func _opponent(ward: Sector, groups: Array[Sector], pitch: float, previous: int = -1, line: Vector2 = Vector2.INF) -> int:
 	var counts := {}
 	var winner := -1
 	for b in ward.members:
-		if not b.contact or not b.foe or not b.foe.active or b.foe.man.hp<=0. or not b.foe.man.deployed: continue
+		var id := _enemy_id(b,groups)
+		if id<0: continue
 		if b.p.distance_squared_to(ward.centre)>16.*pitch*pitch: continue
 		if line.is_finite() and b.p.distance_squared_to(line)>9.*pitch*pitch: continue
-		var id: int = b.foe.company
-		if not groups.is_empty() and groups[id].nerve.phase!=Phase.LINE: continue
 		if id==previous: return id
 		counts[id] = counts.get(id,0)+1
 		if winner<0 or counts[id]>counts[winner]: winner = id
@@ -116,7 +124,7 @@ static func _line(ward: Sector,pitch: float,enemy: int) -> Vector2:
 	var point := Vector2.ZERO
 	var n := 0
 	for b in ward.members:
-		if not b.contact or not b.foe or b.foe.company!=enemy or b.foe.man.hp<=0.: continue
+		if _enemy_id(b)!=enemy: continue
 		if b.p.distance_squared_to(ward.centre)>16.*pitch*pitch: continue
 		point += b.p
 		n += 1
@@ -159,12 +167,13 @@ static func handoff(ward: Sector,helper: Sector,now: float,pitch: float,groups: 
 	var centre_covered := false
 	for b in helper.members:
 		var d := (b.p-h.handoff_line)/pitch
-		if not b.active or absf(d.y)>2.75 or absf(d.x)>1.5: continue
+		if not Front.live(b) or absf(d.y)>2.75 or absf(d.x)>1.5: continue
 		# 邻段自卫者不能同时占住本段前排。不要求敌人留下来配合轮换。
-		if b.contact and b.foe and b.foe.company!=h.handoff_enemy: continue
+		var opponent := _enemy_id(b,groups)
+		if opponent>=0 and opponent!=h.handoff_enemy: continue
 		arrivals += 1
 		if absf(d.y)<=1.: centre_covered = true
-		if b.contact: fighting += 1
+		if opponent>=0: fighting += 1
 	if arrivals<2 or (fighting==0 and (arrivals<3 or not centre_covered)): return true
 	h.intercept = h.handoff_line-Vector2(dir*helper.formation.depth*.5,0.)
 	ward.nerve.rotate_out(ward,now,pitch)

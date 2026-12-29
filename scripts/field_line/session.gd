@@ -8,6 +8,8 @@ const TacticsPanel := preload("res://scripts/field_line/tactics_panel.gd")
 const CommandPanel := preload("res://scripts/field_line/command_panel.gd")
 @export_group("战术表")
 @export var doctrine: Encounter.Command.Doctrine
+@export_group("第二梯队")
+@export var reserves: Encounter.Roster
 @onready var lens: Camera3D = $View
 @onready var library: Garrison = $Library
 @onready var cast: Cast = $Ranks
@@ -44,7 +46,12 @@ func _ready() -> void:
 	# 对照演练可预先完成双方部署；正常启动仍由场景资源及命令行创建会战。
 	var prepared := not battle.army.is_empty()
 	if not prepared:
-		battle.deploy(library.guard,library.raider,doctrine,not "--no-wing" in args,Encounter.WING_TIME,seed_value,"--breach" in args)
+		if reserves and not reserves.valid():
+			push_error("第二梯队配置无效，请检查位置 0–7、兵种数据、角色场景和攻击动作")
+			process_mode = Node.PROCESS_MODE_DISABLED
+			return
+		battle.deploy(library.guard,library.raider,doctrine,not "--no-wing" in args,
+			Encounter.WING_TIME,seed_value,"--breach" in args,reserves)
 	if "--no-reserves" in args: battle.command.doctrine.dispatch = false
 	hud.bind(battle)
 	$Overlay.add_child(orders)
@@ -58,6 +65,11 @@ func _ready() -> void:
 	command_panel.close_requested.connect(_toggle_command)
 	_camera()
 	cast.bind_army(battle.army,library,lens)
+	if reserves and not prepared:
+		var mounted := 0
+		for man in battle.army:
+			if man.profile.stats.is_mounted(): mounted += 1
+		print("field_line roster ",reserves.resource_path," mounted=",mounted)
 	print("field_line ready ",battle.alive," width=",battle.line_length," drill=",battle.breach_drill,
 		" preconfigured" if prepared else " seed=%d"%seed_value)
 

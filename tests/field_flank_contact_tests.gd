@@ -6,6 +6,10 @@ func _run() -> void:
 	for team: int in 2:
 		side = team
 		dir = 1.-2.*team
+		_pin_clock(2,2)
+		_pin_clock(8,2)
+		_pin_clock(8,6)
+		_pin_clock(8,8)
 		for z: float in [-1.,1.]:
 			_stale_edge(z)
 			_turn_now(z)
@@ -86,7 +90,7 @@ func _mixed(z: float, locked: int) -> void:
 	task.observe(lead,NOW,1.,command.sections)
 	_expect(task.interceptor_id==_number(opposing) and task.target_side_peak==locked and task.actual_side_peak==5,"异队与指定队的物理接触相混")
 	if locked==1:
-		_expect(task.outcome=="拦截" and not task.owns(Kind.WHEEL,1) and task.side_peak==0,"仅一名指定接触掩盖主力被邻队截停")
+		_expect(task.local_control() and task.owns(Kind.WHEEL,1) and task.side_peak==0,"仅一名指定接触掩盖主力被邻队截停")
 	else:
 		_expect(task.engaged() and task.side_peak==2 and lead.flank_mark==_number(enemy),"指定队已有接战面，仍被邻队改写攻击令")
 
@@ -122,3 +126,57 @@ func _retarget(z: float) -> void:
 	_expect(March.track(lead,command.sections,f,NOW+.5) and lead.flank_mark==_number(enemy),"失效后未选同翼牵制目标")
 	_expect(lead.target.distance_to(enemy.centre)<4. and lead.target!=first.members[2].p,"续接仍沿用旧敌近身落点")
 	_expect(lead.revision==1 and lead.expiry==NOW+12. and not March.track(lead,command.sections,f,NOW+12.),"续接延长了原有军令或吞掉到期")
+
+# 前排先在原阵面接敌，再由邻队接战。保持原目标期间也要记住最后一次友军牵制。
+# 每拍输入真实距离内的交手关系，军令评估、降级和恢复仍经过完整指挥流程。
+func _pin_clock(held_ticks: int, interruption: int) -> void:
+	_setup()
+	lead = _group(side,0.,25.,2,true)
+	help = _group(side,0.,20.,3)
+	enemy = _group(1-side,1.,22.,3)
+	var blocker := _group(1-side,6.,27.,3)
+	for tick in range(-held_ticks,5):
+		var local := tick in [1,2]
+		var guarded := tick<=2-interruption or tick>2
+		_line_at(lead,0. if tick<=2 else -2.)
+		_line_at(help,0. if guarded else -3.)
+		_line_at(enemy,4. if local else 1.)
+		_line_at(blocker,1. if local else 6.)
+		if guarded and not local:
+			for k in 3: _pair(help.members[2+k],enemy.members[k])
+		if tick<=0:
+			for k in 2: _pair(lead.members[k],enemy.members[k+3])
+		elif local:
+			for k in 3: _pair(lead.members[2+k],blocker.members[k])
+		if tick== -held_ticks:
+			_front()
+			_order(enemy,1.)
+			lead.mandate = 10.
+		var now := NOW+(tick+held_ticks)*.25
+		command.step(soldiers,now)
+		var m := lead.mission
+		if tick==0: _expect(m.engaged() and m.clash.formed(),"换班之前未形成原阵面接战")
+		if tick==1: _expect(m.local_control(),"没有遭遇邻队阻击")
+		if tick==2:
+			if interruption>6:
+				_expect(not m.owns(Kind.WHEEL,1) and m.reason.contains("脱离牵制"),"无牵制时因本队正面交战而无限续令")
+				return
+			_expect(m.owns(Kind.WHEEL,1) and m.local_control(),"短暂停顿被错误追溯到本队接战前，过早撤令")
+		if tick==4:
+			_expect(m.owns(Kind.WHEEL,1) and not m.local_control() and lead.flank_mark==_number(enemy) and lead.expiry==NOW+12.,"换班后没有按原目标、原期限恢复")
+
+func _line_at(s: Sector, x: float) -> void:
+	for i in s.members.size():
+		var b := s.members[i]
+		b.contact = false
+		b.foe = null
+		b.sensed_axis = Vector2(b.dir,0.)
+		b.p.x = x*dir-floori(i/5.)*b.dir
+		b.man.pos = Vector3(b.p.x,0.,b.p.y)
+
+func _pair(a: Field.Foot,b: Field.Foot) -> void:
+	_expect(a.p.distance_to(b.p)<=minf(a.man.melee_reach(),b.man.melee_reach()),"换班演练双方不在武器距离内")
+	a.contact = true
+	b.contact = true
+	a.foe = b
+	b.foe = a

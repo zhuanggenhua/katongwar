@@ -7,6 +7,21 @@ const WATCH := &"观察通路"
 const BLOCK := &"正面拦截"
 const CLOSE := &"截后夹击"
 const RELEASE := &"撤销任务"
+const ADVANCE := .05
+
+# 仅保留已结束预警的空间边界，不持有原任务、分队或岗位。
+class Exit:
+	var throat: Vector2
+	var forward: Vector2
+	var depth: float
+	var rear: float
+
+	func cleared(centre: Vector2, book: Doctrine, pitch: float) -> bool:
+		var d := forward.dot(centre-throat)/pitch
+		return d>=depth+ADVANCE or outside(d,(centre.y-throat.y)/pitch,rear,book)
+
+	static func outside(d: float, lateral: float, back: float, book: Doctrine) -> bool:
+		return d<back or d>book.reserve_depth+6. or absf(lateral)>book.shoulder_span
 
 class Approach extends GFState:
 	func update(_delta: float) -> void:
@@ -129,6 +144,14 @@ func begin(id: int, squad: Sector, at: Vector2, width: float) -> void:
 	fsm.blackboard.approach = forward.dot(squad.centre-at)/pitch
 	fsm.start(WATCH)
 
+func exit_point() -> Exit:
+	var mark := Exit.new()
+	mark.throat = throat
+	mark.forward = forward
+	mark.depth = depth
+	mark.rear = fsm.blackboard.rear
+	return mark
+
 func observe(book: Doctrine, trigger: float, dt: float) -> void:
 	var bb := fsm.blackboard
 	bb.minimum = book.minimum_column
@@ -145,10 +168,11 @@ func observe(book: Doctrine, trigger: float, dt: float) -> void:
 		if x>=trigger: bb.crossed += 1
 		if x>1.: bb.passed += 1
 	depth = forward.dot(source.centre-throat)/pitch
-	bb.stalled = float(bb.get("stalled",0.))+dt if depth<float(bb.get("peak",depth))+.05 else 0.
+	bb.stalled = float(bb.get("stalled",0.))+dt if depth<float(bb.get("peak",depth))+ADVANCE else 0.
 	bb.depth = depth
 	bb.peak = maxf(bb.get("peak",-INF),depth)
-	bb.lost = source.members.is_empty() or depth< (-book.response_radius-1. if open_lane and bb.peak< -3. else -4.) or depth>book.reserve_depth+6. or absf(source.centre.y-throat.y)>book.shoulder_span*pitch
+	bb.rear = -book.response_radius-1. if open_lane and bb.peak< -3. else -4.
+	bb.lost = source.members.is_empty() or Exit.outside(depth,(source.centre.y-throat.y)/pitch,bb.rear,book)
 	priority = source.members.size()*(1.+clampf(depth,0.,10.)*.15)
 	fsm.update(dt)
 

@@ -26,10 +26,15 @@ func plan(side: int, units: Array[Sector], guards: Array, enemies: Array, book: 
 	if company and (company.controlled() or company.request>=0): cancel(company)
 	if company:
 		var depth := (company.centre.x-company.thrust.x)*dir/p
-		if depth>peak+.25:
+		var limit := policy.leash*.75
+		# 越过限深后只履行已经批准的交接。挤出上限或退回后再探头都不计新进展。
+		if depth>=limit:
+			peak = maxf(peak,limit)
+		elif depth>peak+.25:
 			peak = depth
 			progress = now
-		if enabled and not company.nerve.unavailable() and company.members.size()>=book.minimum_column and now-progress<PROGRESS_TIMEOUT and depth<policy.leash*.75 and company.dispersion<4.:
+		var linked := peak<limit or _support_valid()
+		if enabled and linked and not company.nerve.unavailable() and company.members.size()>=book.minimum_column and now-progress<PROGRESS_TIMEOUT and company.dispersion<4.:
 			return
 		cancel(company)
 		ready = now+1.5
@@ -75,9 +80,13 @@ func _release() -> void:
 	if support: support.thrust = Vector2.INF
 	support = null
 
+func _support_valid() -> bool:
+	if not support or support.controlled() or support.request>=0 or support.nerve.unavailable(): return false
+	return support.members.size()>=5 and support.engaged*2<support.members.size()
+
 # 先释放不再有效的在途关系。新后跟队和普通接应需要竞争同一批机动队。
 func maintain() -> void:
-	if support and (not company or support.controlled() or support.request>=0 or support.nerve.unavailable() or support.members.size()<5 or support.engaged*2>=support.members.size()):
+	if support and (not company or not _support_valid()):
 		_release()
 
 # 只在刚穿插或确实刷新推进里程的这一拍允许远援。倒退后小幅回弹不能续期。
@@ -117,6 +126,7 @@ func propose(units: Array[Sector], pool: Array[Sector], p: float, allow_standby 
 		if offset.dot(axis)>lead-1. or absf(offset.y)>5.: continue
 		# 原来的同段范围只管入围，派哪队按真实接应点和沿路友军判断。
 		if offset.length()+absf(offset.y)*.6>=10.: continue
+		if not Pool.can_reach_post(s,post,units,p): continue
 		var eta := Pool.travel_time(s,post,units,p)
 		if eta<best:
 			best = eta
@@ -135,6 +145,30 @@ func rear_anchor(p: float) -> Vector2:
 	var lead := (company.centre-company.thrust).dot(axis)/p
 	return company.thrust+axis*minf(.5,lead-3.5)*p
 
+# 限深看本地支撑，派后跟则看入口值守。仍在并肩接战的友队可以托住侧肩，
+# 即便已受命远调。脱离交手后按该队有效目标判断，沿用原支援半径。
+func _local_support(units: Array[Sector], p: float) -> Array:
+	for ally in units:
+		if ally==company or not ally.in_support_range(company.centre,company.team,p): continue
+		if ally.engaged>=2: return [ally]
+		var goal := ally.centre
+		if ally.controlled():
+			var task := ally.mission
+			if task.phase==task.Phase.HOLD: goal = task.destination
+			elif task.mode==task.Mode.WITHDRAW: continue
+			elif task.mode==task.Mode.FLANK and task.leg<task.Leg.TURN: goal = ally.target
+			else:
+				var id := task.mark if task.mark>=0 else ally.prey
+				if id<0 or id>=units.size(): continue
+				goal = units[id].centre
+		elif ally.nerve.covering>=0: goal = ally.nerve.intercept
+		elif ally.request>=0: goal = ally.target
+		elif ally.assigned>=0: goal = ally.movement_goal
+		elif not ally.discipline.is_empty(): goal = ally.bearing
+		elif ally.pursuit_target.is_finite(): goal = ally.pursuit_target
+		if company.in_support_range(goal,company.team,p): return [ally]
+	return []
+
 func advance(p: float,units: Array[Sector],book: Doctrine,now: float) -> void:
 	var s := company
 	if not s or s.controlled() or s.nerve.unavailable(): return
@@ -148,7 +182,11 @@ func advance(p: float,units: Array[Sector],book: Doctrine,now: float) -> void:
 		support.formation.update(support,p,now,axis)
 		support.formation.order(support,anchor,true)
 	var stalled := lead>3. and s.engaged*2>=s.members.size()
-	var stride := s.supported_step(units,p,lead,book.plans[s.team].leash*.5,.18 if stalled else 1.75)
+	var leash := book.plans[s.team].leash
+	var stride := s.supported_step(_local_support(units,p),p,lead,leash*.5,.18 if stalled else 1.75)
+	if support:
+		var limit := leash*.75
+		stride = minf(0. if peak>=limit else stride,limit-lead)
 	var point := s.thrust+axis*(lead+stride)*p
 	s.breach_order = "收拢待援" if stalled else "穿插突击"
 	if stride<=0.: s.breach_order = "稳住缺口"

@@ -6,7 +6,31 @@ const Variants := preload("res://tests/field_variants.gd")
 const Observer := preload("res://tests/field_observer.gd")
 const STAGE := "res://scenes/field_line.tscn"
 const FPS := 30
-enum Programme { ORDERS, TACTICS, REINFORCED, MANOEUVRES, SUPPORT, RESERVES, PASSAGE, DISPATCH }
+enum Programme { ORDERS, TACTICS, REINFORCED, MANOEUVRES, SUPPORT, RESERVES, PASSAGE, DISPATCH, CONTINUATION, DISENGAGE, CONTACT }
+const CONTACT_SHOTS := [
+	["base","常规长阵  ·  从行军到接触",4,21,-4.,45.,46.,31,23,true],
+	["units","交换兵种  ·  转攻受阻",13,24,-4.,42.,50.,31,23,true],
+	["plans","交换战术  ·  贴住外肩",12,22,2.,-46.,43.,24,12,true],
+	["delay","交换动员  ·  正面拦截",18,27,-1.,-40.,43.,32,1,true],
+	["slots","交换部署  ·  接应先锋",48,59,8.,20.,45.,38,39,false],
+	["mirror","四项互换  ·  邻队接战",19,31,-3.,-34.,45.,32,1,true],
+]
+const DISENGAGE_SHOTS := [
+	["base","常规长阵  ·  接应前队",52,65,-3.,-4.,42.,29,26,false],
+	["units","交换兵种  ·  接管侧翼",16,26,-3.,-22.,42.,15,33,false],
+	["plans","交换战术  ·  连续转攻",16,32,6.,-44.,48.,24,12,true],
+	["delay","交换动员  ·  先锋与后队",20,32,-4.,40.,43.,23,39,false],
+	["slots","交换部署  ·  贴近邻队",13,25,1.,44.,46.,31,23,true],
+	["mirror","四项互换  ·  侧翼施压",13,31,-5.,42.,50.,39,11,true],
+]
+const CONTINUATION_SHOTS := [
+	["base","常规长阵  ·  侧翼接战",4,21,0.,-45.,48.,24,12,true],
+	["units","交换兵种  ·  接应中断",55,65,6.,12.,43.,29,31,false],
+	["plans","交换战术  ·  转向受阻",14,26,5.,-43.,46.,24,12,true],
+	["delay","交换动员  ·  守住后路",50,62,2.,-11.,42.,33,35,false],
+	["slots","交换部署  ·  途中改接",12,25,1.,44.,46.,31,23,true],
+	["mirror","四项互换  ·  侧击与接应",13,56,-5.,42.,50.,39,11,true],
+]
 const DISPATCH_SHOTS := [
 	["base","常规长阵  ·  正面增援",2,25,0,6,53,30,37],
 	["units","交换兵种  ·  前排交接",9,21,-10,-3,38,27,5],
@@ -54,6 +78,84 @@ var title: String
 var label: Control
 var show_stock := false
 var show_passage := false
+var show_continuation := false
+var show_disengage := false
+var show_contact := false
+var last_revision := -1
+var marks := PackedStringArray()
+var tracks := Vector2i()
+var flank := false
+
+func _observe_orders() -> void:
+	var b := scene.battle
+	if not show_contact and shot[0]=="mirror" and b.time>=35.:
+		tracks = Vector2i(30,31)
+		flank = false
+	if not flank: return
+	var s := b.command.sections[tracks.x]
+	if s.request!=Session.Encounter.Command.Director.Kind.WHEEL or s.flank_mark<0: return
+	if show_contact and s.revision!=last_revision:
+		marks.clear()
+		last_revision = s.revision
+	if marks.is_empty() or s.flank_mark!=tracks.y:
+		tracks.y = s.flank_mark
+		marks.append("#%02d"%tracks.y)
+
+func _touching(foot: Session.Encounter.Contact.Foot) -> bool:
+	return foot.contact and foot.man.hp>0. and foot.man.deployed and foot.foe!=null and foot.foe.man.hp>0. and foot.foe.man.deployed
+
+func _order_caption() -> void:
+	var b := scene.battle
+	var lead := b.command.sections[tracks.x]
+	var other := b.command.sections[tracks.y]
+	var msg := "观察    先锋 #%02d    后队 #%02d"%[tracks.x,tracks.y]
+	if flank:
+		var current := lead.request==Session.Encounter.Command.Director.Kind.WHEEL
+		msg = "观察    侧击队 #%02d"%tracks.x if marks.is_empty() else ("目标    " if current else "已结束    ")+" → ".join(marks)
+		if show_disengage and current:
+			var touching := 0
+			var old := 0
+			for foot in lead.members:
+				if not _touching(foot): continue
+				if foot.foe.company==tracks.y: touching += 1
+				elif lead.mission.departed.has(foot.foe.company): old += 1
+			label.draw_rect(Rect2(1166,74,410,38),INK)
+			var line := "触及指定队  %d 人      仍贴旧敌  %d 人"%[touching,old]
+			label.draw_string(font,Vector2(1176,98),line,HORIZONTAL_ALIGNMENT_CENTER,390,18,Color.WHITE)
+		elif show_contact and current: _contact_caption(lead)
+	else:
+		if show_contact and other.mission.lead_id==tracks.x and other.mission.owns(other.request,other.revision):
+			_contact_caption(other)
+		if show_disengage and other.mission.lead_id==tracks.x and other.mission.owns(other.request,other.revision):
+			var foes := {}
+			for foot in lead.members:
+				if _touching(foot):
+					foes[foot.foe.company] = true
+			var shared := 0
+			for foot in other.members:
+				if _touching(foot) and foes.has(foot.foe.company):
+					shared += 1
+			label.draw_rect(Rect2(1166,74,410,38),INK)
+			label.draw_string(font,Vector2(1176,98),"后队与先锋接触同一敌队    %d 人"%shared,HORIZONTAL_ALIGNMENT_CENTER,390,18,Color.WHITE)
+		for attack in b.command.attacks:
+			if attack.company==lead and attack.support==other:
+				var gap := other.centre.distance_to(attack.rear_anchor(b.pitch))/b.pitch
+				msg = "后队距接应点    %.1f 个兵位"%gap
+	label.draw_rect(Rect2(1166,22,410,52),INK)
+	label.draw_string(font,Vector2(1176,57),msg,HORIZONTAL_ALIGNMENT_CENTER,390,21,COLORS[1])
+
+func _contact_caption(s: Session.Encounter.Command.Sector) -> void:
+	var task := s.mission
+	var clash := task.clash
+	var text := "整队接近"
+	if task.reviewing(): text = "目标退出"
+	elif task.engaged():
+		text = "保持接战"
+		if clash.formed(): text = "侧翼接战" if clash.side_formed() else "主体接战"
+	elif not clash.members.is_empty(): text = "局部接触"
+	var row := "#%02d    %s     主体接触 %d 人"%[s.members[0].company,text,clash.members.size()]
+	label.draw_rect(Rect2(1166,74,410,38),INK)
+	label.draw_string(font,Vector2(1176,98),row,HORIZONTAL_ALIGNMENT_CENTER,390,18,Color.WHITE)
 
 func _track(s: Session.Encounter.Command.Sector, tint: Color) -> void:
 	for b in s.members:
@@ -66,6 +168,7 @@ func _track(s: Session.Encounter.Command.Sector, tint: Color) -> void:
 
 func _caption() -> void:
 	var b := scene.battle
+	if show_continuation: _order_caption()
 	if show_passage:
 		var count := 0
 		for foot in b.field.soldiers:
@@ -86,16 +189,21 @@ func _caption() -> void:
 	label.draw_string(font,Vector2(46,57),title,HORIZONTAL_ALIGNMENT_LEFT,385,24,Color.WHITE)
 	label.draw_string(font,Vector2(46,91),"局内 %05.2f 秒     可战   %03d  /  %03d"%[b.time,b.capable[0],b.capable[1]],HORIZONTAL_ALIGNMENT_LEFT,380,20,Color("b9d7e9"))
 	for k in 2:
-		var index: int = shot[7+k]
+		var index: int = tracks[k] if show_continuation else shot[7+k]
 		var s := b.command.sections[index]
 		_track(s,COLORS[k])
 		var x := 24.+k*376.
 		label.draw_rect(Rect2(x,924.,368,52),INK)
 		label.draw_rect(Rect2(x,924.,5,52),COLORS[k])
 		var msg := s.decision if not s.members.is_empty() else "已离场"
-		var army := ("左 " if s.team==0 else "右 ") if show_stock or show_passage else ""
+		var army := ("左 " if s.team==0 else "右 ") if show_stock or show_passage or show_continuation else ""
 		label.draw_string(font,Vector2(x+18,958),army+"#%02d   %s"%[index,msg],HORIZONTAL_ALIGNMENT_LEFT,235,21,COLORS[k])
-		label.draw_string(font,Vector2(x+236,958),"接敌 %d 人"%s.engaged,HORIZONTAL_ALIGNMENT_RIGHT,113,18,Color.WHITE)
+		var touching := s.engaged
+		if show_disengage or show_contact:
+			touching = 0
+			for foot in s.members:
+				if _touching(foot): touching += 1
+		label.draw_string(font,Vector2(x+236,958),"接敌 %d 人"%touching,HORIZONTAL_ALIGNMENT_RIGHT,113,18,Color.WHITE)
 
 func _new_scene(value: int, variant: String) -> bool:
 	var tree := get_tree()
@@ -142,6 +250,13 @@ func start(original: Session, dst: String, programme: Programme) -> void:
 	var variants := ["current","together"] if reinforced else ["off","together"]
 	if manoeuvres: variants = ["together"]
 	show_stock = programme==Programme.RESERVES
+	show_disengage = programme==Programme.DISENGAGE
+	show_contact = programme==Programme.CONTACT
+	show_continuation = programme==Programme.CONTINUATION or show_disengage or show_contact
+	if show_continuation:
+		list = DISENGAGE_SHOTS if show_disengage else CONTINUATION_SHOTS
+		if show_contact: list = CONTACT_SHOTS
+		variants = ["current"]
 	var dispatch := programme==Programme.DISPATCH
 	show_passage = programme==Programme.PASSAGE or dispatch
 	if show_passage:
@@ -162,7 +277,11 @@ func start(original: Session, dst: String, programme: Programme) -> void:
 			title = "%s   %02d    %s"%["A  关闭三项" if variant=="off" else "B  开启三项",index+1,shot[1]]
 			if manoeuvres: title = "新路线   %02d    %s"%[index+1,shot[1]]
 			if show_stock: title = "第二梯队   %02d    %s"%[index+1,shot[1]]
-			if show_passage: title = "%02d    %s"%[index+1,shot[1]]
+			if show_passage or show_continuation: title = "%02d    %s"%[index+1,shot[1]]
+			if show_continuation:
+				marks.clear()
+				tracks = Vector2i(shot[7],shot[8])
+				flank = shot[9]
 			if support:
 				title = "仅开接应  ·  "+shot[1]
 				var cuts := [[19,"待命"],[22.5,"接令"],[25.5,"撤令"]] if index==0 else [[22,"接近"],[24.75,"接触"],[25.5,"转补线"]]
@@ -185,11 +304,22 @@ func start(original: Session, dst: String, programme: Programme) -> void:
 					return
 				b.advance()
 				probe.sample(b)
+				if show_continuation and b.tick_count%15==1: _observe_orders()
 				if b.tick_count<=shot[2]*60 or b.tick_count%2!=0: continue
 				# 先交代梯队纵深，再顺着第二梯队的行程拉近。仅移动录制镜头。
-				if dispatch and index==0:
+				if show_disengage and index==0:
+					var zoom := smoothstep(52.,57.,b.time)
+					_frame_line(Vector3(0.,.8,0.).lerp(Vector3(shot[4],.8,shot[5]),zoom),lerpf(164.,shot[6],zoom))
+				elif (dispatch or show_continuation) and index==0:
 					var zoom := smoothstep(5.,14.,b.time)
 					_frame_line(Vector3(0.,.8,0.).lerp(Vector3(shot[4],.8,shot[5]),zoom),lerpf(164.,shot[6],zoom))
+				if show_disengage and shot[0]=="plans":
+					var pan := smoothstep(18.,31.,b.time)
+					_frame_line(Vector3(6.,.8,lerpf(-46.,-28.,pan)),shot[6])
+				if programme==Programme.CONTINUATION and shot[0]=="mirror":
+					var shift := smoothstep(29.,42.,b.time)
+					var wide := smoothstep(29.,35.,b.time)-smoothstep(36.,44.,b.time)
+					_frame_line(Vector3(-5.,.8,42.).lerp(Vector3(-3.,.8,29.),shift),lerpf(50.,44.,shift)+29.*wide)
 				if show_stock and shot[0]=="units":
 					var zoom := smoothstep(8.,20.,b.time)
 					_frame_line(Vector3(0.,.8,4.),lerpf(158.,59.,zoom))

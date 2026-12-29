@@ -18,7 +18,7 @@ static func assign(side: int, troops: Array[Sector], plan: Plan, front: Front, s
 		if s.members.is_empty() or not s.members[0].active: continue
 		if s.team!=side:
 			if s.nerve.phase!=Phase.LOST and (scattered or (s.engaged<2 and (s.nerve.phase!=Phase.LINE or s.members.size()*2<s.strength))):
-				targets.append(i)
+				if scattered or not _sheltered(s,troops,front.width): targets.append(i)
 			continue
 		if s.controlled(): continue
 		s.pursuit_target = Vector2.INF
@@ -57,6 +57,12 @@ static func assign(side: int, troops: Array[Sector], plan: Plan, front: Front, s
 		pool.erase(chosen)
 		for j in range(targets.size()-1,-1,-1):
 			if troops[targets[j]].centre.distance_to(chosen.pursuit_target)<4.*front.width: targets.remove_at(j)
+
+# 局部撤离时只追落单者。敌方仍有成建制的邻队接应时，追击不能把本队带进敌阵。
+static func _sheltered(enemy: Sector,troops: Array[Sector],pitch: float) -> bool:
+	for other in troops:
+		if other!=enemy and other.in_support_range(enemy.centre,enemy.team,pitch): return true
+	return false
 
 # 从旁边还能接应本队的友军测量。行进中脱离支援时下次评估即撤销许可。
 static func _supported(s: Sector,troops: Array[Sector],pitch: float) -> bool:

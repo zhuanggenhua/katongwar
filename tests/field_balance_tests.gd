@@ -1,6 +1,7 @@
 extends SceneTree
 ## 常规对照左右各 360 人。仅 reinforced 允许原有的右侧翼增援。各战例重新部署。
 ## Godot --headless --path . --script res://tests/field_balance_tests.gd -- --no-mcp --seed=7349 --cases=base,units,plans,both,reach
+## cavalry 仅将左军两翼第二梯队换成轻骑兵，布阵资源与 field_line_cavalry 相同。
 ## units / plans / both 交换兵种、军团计划、两者。reach 仅将战斧武器距离临时调为盾剑值。
 ## delay / slots 分别交换第二梯队时刻、待命编制。mirror 四项全换，左右仍保留自身行速随机序列与处理顺序。
 ## equal 两侧第二梯队同时动员。guard / axe 两侧使用同一兵种。结果中的数组均按左、右排列。
@@ -10,9 +11,10 @@ extends SceneTree
 const Battle := preload("res://scripts/field_line/encounter.gd")
 const Variants := preload("res://tests/field_variants.gd")
 const Observer := preload("res://tests/field_observer.gd")
+const ContactAudit := preload("res://tests/field_contact_audit.gd")
 const Setup := preload("res://tests/field_battle_setup.gd")
 const MATCHED := Setup.MATCHED
-const CASES := ["base","wall","edge","off","units","plans","both","reach","delay","slots","equal","mirror","guard","axe","power","uniform","scale","reinforced"]
+const CASES := ["base","cavalry","wall","edge","off","units","plans","both","reach","delay","slots","equal","mirror","guard","axe","power","uniform","scale","reinforced"]
 
 # --timing 只读同一物理步的出手与伤亡。计入达到命中时刻却先阵亡、未释放的挥击。
 # 未重新判断距离或目标是否仍在场，所以计数是可能受先后顺序影响的上界。
@@ -52,6 +54,8 @@ func _battle(id: String, value: int) -> bool:
 	var b := Setup.deploy(id,value)
 	var variant := Variants.read_variant()
 	var observer := Observer.new()
+	var mounted := preload("res://tests/field_mounted_observer.gd").new() if id=="cavalry" else null
+	var audit := "--contacts" in OS.get_cmdline_user_args()
 	if not Variants.apply(b,variant):
 		b.close()
 		return false
@@ -67,6 +71,8 @@ func _battle(id: String, value: int) -> bool:
 		if timing: timing.before(b)
 		b.advance()
 		observer.sample(b)
+		if mounted: mounted.sample(b)
+		if audit: ContactAudit.sample(b,observer.active_wheels())
 		if timing: timing.after()
 		# 起手当步距离由双方真实脚点量取。处于对方攻击半径之外只表示先手机会，未必命中。
 		if b.time<=20.:
@@ -93,9 +99,13 @@ func _battle(id: String, value: int) -> bool:
 	result["contact"] = b.combat.summary()
 	result["variant"] = variant
 	result["coordination"] = observer.summary(b)
+	if mounted: result["mounted"] = mounted.runs
 	result["fills"] = b.command.ranks.replacements
 	result["rounds"] = b.command.ranks.outflanked
 	if timing: result["cancelled_on_release_tick"] = timing.cancelled
 	print("balance ",JSON.stringify(result))
 	b.close()
-	return b.first_hit>0. and b.combat.melee_hits.min()>0 and observer.overlaps==0
+	var valid_orders := observer.overlaps==0 and observer.expired==0 and observer.unexecuted==0
+	if not valid_orders:
+		push_error("军令冲突 %d，过期仍持有 %d，持有但未执行 %d"%[observer.overlaps,observer.expired,observer.unexecuted])
+	return b.first_hit>0. and b.combat.melee_hits.min()>0 and valid_orders

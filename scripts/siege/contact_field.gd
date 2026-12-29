@@ -9,6 +9,8 @@ class Body:
 	var man: Man
 	var p: Vector2
 	var goal: Vector2
+	# 野战感知时确定的单步位移上限（米），含碰撞让位。城门与坡道另有通道限制。
+	var open_step_limit: float
 	var dir: float
 	# 队伍转向后前后排沿新正面投影。城门沿用固定通道方向。
 	var axis := Vector2.ZERO

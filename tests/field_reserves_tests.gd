@@ -35,6 +35,14 @@ func _candidates() -> Array[Sector]:
 func _compete(defend: bool) -> void:
 	var pool := _candidates()
 	var d := command.directors[side]
+	# 同时提供真实的侧肩缺额和原有的前突先锋，两种偏好共用同一份脚点。
+	var open := Vector2(4.*dir,-d.front.POST_SPAN)
+	_group(1-side,4.,open.y,2)
+	var ranks := [[],[]]
+	for b in soldiers: ranks[b.team].append(b)
+	d.front.read(ranks[side],ranks[1-side],dir,1.,command.sections,side)
+	d.front.danger = d.lane
+	_expect(d.front.local_need(open,true)>0.,"竞争测试中缺少需要接防的空位")
 	d.front.pressure[d.lane] = 12. if defend else maxf(1.,Pool.threshold(plan,Kind.RELIEF))
 	d.front.advantage[d.lane] = Pool.threshold(plan,Kind.MASS)+.5 if defend else 12.
 	var occupied: Array[Vector2] = []

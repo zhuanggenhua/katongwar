@@ -11,10 +11,13 @@ const OrdersTree := preload("res://scripts/field_line/formation_tree.gd")
 const Seams := preload("res://scripts/field_line/front_seams.gd")
 const Relief := preload("res://scripts/field_line/relief.gd")
 const Withdrawal := preload("res://scripts/field_line/withdraw_motion.gd")
+const MountedMotion := preload("res://scripts/field_line/mounted_motion.gd")
 const Motion := preload("res://scripts/field_line/formation_motion.gd")
 const Passage := preload("res://scripts/field_line/formation_passage.gd")
 const Direct := preload("res://scripts/field_line/direct_motion.gd")
 const Mode := Sector.Order.Mode
+const Front := Sector.Order.Engagement.Front
+const CONTACT_OPENING := 6
 var directors: Array[Director] = []
 var trees: Array[OrdersTree] = []
 var pending := [false,false]
@@ -29,6 +32,8 @@ const NAMES := ["侧翼转向","封口","正面拦截","重新整队"]
 var doctrine: Doctrine
 var sections: Array[Sector] = []
 var threats: Array[Incursion] = []
+# 同一突破结束后，只有再次进入或继续向前推进才能重新触发，不能原地续锁。
+var _released: Dictionary[int,Incursion.Exit] = {}
 var last := ""
 var changed := 0.
 var _sides := [[],[]]
@@ -135,13 +140,16 @@ func step(soldiers: Array[Field.Foot], time: float) -> void:
 		if b.man.hp<=0. or not b.man.deployed: continue
 		_sides[b.team].append(b)
 		sections[b.company].members.append(b)
+		Front.refresh(b)
 		b.begin_order()
 		if b.contact: _front[b.team].append(b)
 	for section in sections:
 		section.observe(_sides[1-section.team],_pitch,doctrine.screen_depth)
 		if section.engaged>0: section.clear_since = time
 	Relief.observe(sections,doctrine,time,_pitch)
-	for s in sections: Direct.prepare(s,sections,_pitch,time)
+	for s in sections:
+		s.review_order(time)
+		Direct.prepare(s,sections,_pitch,time)
 	regroup.combine(sections,threats,doctrine,time,_pitch,_sides)
 	var queue: Array[Rule] = []
 	for rule in doctrine.rules:
@@ -150,6 +158,8 @@ func step(soldiers: Array[Field.Foot], time: float) -> void:
 		while i<queue.size() and queue[i].priority>=rule.priority: i += 1
 		queue.insert(i,rule)
 		_precedence[rule.kind] = rule.priority
+	# 武器长度不同，任一军先形成有效接触都能开启机动，判据对双方相同。
+	if maxi(_front[0].size(),_front[1].size())>=CONTACT_OPENING: _engaged = true
 	if _engaged:
 		for k in 2: attacks[k].plan(k,sections,_front[1-k],_sides[1-k],doctrine,_pitch,time)
 		for attack in attacks: attack.maintain()
@@ -165,8 +175,8 @@ func step(soldiers: Array[Field.Foot], time: float) -> void:
 	for op in threats:
 		reserves.cover_advance(op,sections)
 		var side := 1-op.source.team
-		# 撤离中的纵队保留原有盯防，不再抢占全军的进攻时机。
-		if op.source.nerve.phase!=Sector.Resolve.Phase.LINE: continue
+		# 低于成队门槛或正在撤离时保留观察与原有盯防，停止全军应急调度。
+		if not Front.standing(op.source) or op.source.members.size()<doctrine.minimum_column: continue
 		if not op.open_lane and op.phase==Incursion.WATCH: continue
 		var priority: float = op.priority / (1.+op.tasks.size())
 		if priority>danger[side]:
@@ -183,12 +193,14 @@ func step(soldiers: Array[Field.Foot], time: float) -> void:
 		if s.request>=0 and not s.mission.owns(s.request,s.revision):
 			s.request = -1
 	var ready := [[],[]]
+	# 双方看到同一拍开始时的在列兵力，不把先决策一方的新令当成敌军已经到场。
+	var roster := Director.Report.deployed(sections)
 	for s in sections:
 		if s.nerve.phase==Sector.Resolve.Phase.LINE: ready[s.team].append_array(s.members)
 	for k in 2:
 		directors[k].thrust = attacks[k]
 		if pending[k]: directors[k].reconsider()
-		directors[k].think(doctrine.plans[k],time,ready[k],ready[1-k],sections,emergency[k],doctrine.dispatch,doctrine.minimum_column)
+		directors[k].think(doctrine.plans[k],time,ready[k],ready[1-k],sections,emergency[k],doctrine.dispatch,doctrine.minimum_column,roster)
 		attacks[k].advance(_pitch,sections,doctrine,time)
 		directors[k].coordinate(doctrine.plans[k],sections,time,doctrine.dispatch)
 		pending[k] = false
@@ -196,8 +208,7 @@ func step(soldiers: Array[Field.Foot], time: float) -> void:
 	for i in sections.size():
 		var s := sections[i]
 		if s.members.is_empty():
-			s.decision = "已离场" if s.nerve.retired>0 else "已阵亡"
-			if s.absorbed_by>=0: s.decision = "编入 #%d"%s.absorbed_by
+			s.decision = s.departure()
 			s.request = -1
 			s.chosen = OrdersTree.FIXED
 			s.action = OrdersTree.FIXED
@@ -207,7 +218,9 @@ func step(soldiers: Array[Field.Foot], time: float) -> void:
 		if s.mission.owns(s.request,s.revision) and s.action!=s.mission.kind:
 			s.mission.finish("分队拒绝任务" if s.rejected==s.request else "军令被抢占")
 			s.request = -1
-		if s.action==OrdersTree.DIRECT:
+		if s.action in [OrdersTree.DIRECT,Director.Kind.WHEEL] and s.mission.ride.active():
+			MountedMotion.execute(s,_pitch,time)
+		elif s.action==OrdersTree.DIRECT:
 			Direct.execute(s,sections,director.front,time)
 		elif s.action==OrdersTree.SAFETY:
 			Withdrawal.apply(s,_pitch,time)
@@ -227,6 +240,7 @@ func step(soldiers: Array[Field.Foot], time: float) -> void:
 	for k in 2: Seams.cover(_front[k],sections,_pitch,time)
 	for s in sections: Seams.regroup(s,_pitch)
 	Passage.arrange(sections,doctrine,_pitch)
+	for b in soldiers: b.exchanged.clear()
 
 func _commitment(s: Sector) -> String:
 	if not s.members[0].active: return "尚未动员"
@@ -242,7 +256,6 @@ func _threats() -> void:
 	for rule in doctrine.rules:
 		if rule.enabled and rule.kind in [Rule.Kind.SEAL,Rule.Kind.WRAP]:
 			trigger = minf(trigger,rule.threshold)
-	if _front[0].size()>=6: _engaged = true
 	var enabled := trigger<INF
 	for i in range(threats.size()-1,-1,-1):
 		var op := threats[i]
@@ -251,6 +264,8 @@ func _threats() -> void:
 		if before!=op.phase:
 			report += "%.2f #%d %s %s count=%d depth=%.2f "%[_time,op.company,before,op.phase,op.source.members.size(),op.depth]
 		if not enabled or op.phase==Incursion.RELEASE or op.source.nerve.phase==Sector.Resolve.Phase.LOST:
+			if enabled and op.phase==Incursion.RELEASE:
+				_released[op.company] = op.exit_point()
 			reserves.disband(op)
 			threats.remove_at(i)
 			continue
@@ -259,10 +274,16 @@ func _threats() -> void:
 			if not doctrine.dispatch or not _precedence.has(kind): reserves.release(op,role)
 		reserves.reduce(op,_time)
 		active[op.company] = true
-	if not enabled: return
+	if not enabled:
+		_released.clear()
+		return
+	# 依据原通道和纵队的实际位移解锁。两肩一拍未交锋并不意味着纵队已经退出。
+	for id: int in _released.keys():
+		var unit := sections[id]
+		if unit.members.is_empty() or _released[id].cleared(unit.centre,doctrine,_pitch): _released.erase(id)
 	for i in sections.size():
 		var squad := sections[i]
-		if squad.nerve.unavailable() or squad.standby or squad.members.is_empty() or not squad.members[0].active or active.has(i): continue
+		if squad.nerve.unavailable() or squad.standby or squad.members.is_empty() or not squad.members[0].active or active.has(i) or _released.has(i) or not Front.standing(squad): continue
 		# 调往本阵的接防队和在外翼机动的队伍，不能被自己的前进速度改派为突击纵队。
 		if not squad.discipline.is_empty() or squad.assigned>=0 or squad.request==Director.Kind.WHEEL: continue
 		var at := Incursion.crossing(squad,_front[1-squad.team],_pitch,doctrine,_sides)
@@ -276,6 +297,7 @@ func _threats() -> void:
 	threats.sort_custom(func(a: Incursion,b: Incursion)->bool: return a.priority>b.priority)
 
 func dispose() -> void:
+	_released.clear()
 	for op in threats: reserves.disband(op)
 	threats.clear()
 

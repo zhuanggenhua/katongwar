@@ -21,14 +21,14 @@ func _prepare(count: int) -> void:
 func solve_open(field: Field) -> void:
 	var group := field.bodies
 	var pitch := field._pitch
-	var step := field._dt*MAX_STEP_SPEED
-	var horizon := pitch+2.*step
 	_prepare(group.size())
 	for i in group.size():
 		var b := group[i]
-		_points[i] = b.p.move_toward(b.goal,step)
+		_points[i] = b.p.move_toward(b.goal,b.open_step_limit)
 		for a in b.near:
-			if a.index>=i or b.p.distance_squared_to(a.p)>horizon*horizon: continue
+			if a.index>=i: continue
+			var horizon := pitch+(a.open_step_limit+b.open_step_limit)
+			if b.p.distance_squared_to(a.p)>horizon*horizon: continue
 			_pairs.append(a.index)
 			_pairs.append(i)
 			_gap.append(pitch)
@@ -39,7 +39,7 @@ func solve_open(field: Field) -> void:
 		if _project(iteration,pitch)<.0005: break
 	for i in group.size():
 		var b := group[i]
-		b.goal = b.p.move_toward(_points[i],step)
+		b.goal = b.p.move_toward(_points[i],b.open_step_limit)
 
 func solve(field: Field,ramp: bool) -> void:
 	var group := field.bodies

@@ -2,6 +2,7 @@ extends RefCounted
 ## 一个岗位委派给一个整队。效用只用于比较合格队伍，任务保留到释放或严重减员。
 const Breach := preload("res://scripts/field_line/incursion.gd")
 const Sector := preload("res://scripts/field_line/sector.gd")
+const Front := Sector.Order.Engagement.Front
 const Rule := preload("res://scripts/field_line/order_rule.gd")
 const Doctrine := preload("res://scripts/field_line/doctrine.gd")
 const Field := preload("res://scripts/field_line/open_contact.gd")
@@ -74,7 +75,8 @@ func respond(op: Breach, rule: Rule, pool: Array[Sector], send: Callable, now: f
 		release(op,role)
 		squad = null
 	if not squad:
-		if op.source.nerve.phase!=Sector.Resolve.Phase.LINE: return
+		# 玩家撤退令不改变士气阶段。撤退中保留原岗，停止增派。
+		if not Front.standing(op.source): return
 		if op.source.members.size()<book.minimum_column: return
 		# 同一缺口已有整队奉命前往，不在预警阶段再派第二支正面队。穿透后仍可纵深拦截。
 		if not rear and op.phase==Breach.WATCH:

@@ -3,6 +3,7 @@ extends RefCounted
 const Sector := preload("res://scripts/field_line/sector.gd")
 const Plan := preload("res://scripts/field_line/army_plan.gd")
 const Front := preload("res://scripts/field_line/front_report.gd")
+const Access := preload("res://scripts/field_line/maneuver_access.gd")
 const Kind := Plan.Branch.Kind
 
 # 同一梯队从己方纵深横移的范围沿用局部接防，接应也按真实入口计算。
@@ -13,6 +14,10 @@ static func available(s: Sector, now: float) -> bool:
 	if not s.mobile or s.request>=0 or s.column or s.assigned>=0 or s.nerve.escort>=0: return false
 	if s.thrust.is_finite() or not s.breach_order.is_empty() or s.discipline in ["护翼","补线"]: return false
 	return s.can_redeploy(now) and s.members[0].active
+
+# 可调是一支队伍的状态。能否出发还取决于这次任务的入口，不能因一路受阻就禁用全队。
+static func can_reach_post(s: Sector, goal: Vector2, groups: Array[Sector], pitch: float, intended := -1) -> bool:
+	return Access.can_leave(s,groups,intended) and Access.clear_path(s,groups,PackedVector2Array([goal]),pitch,intended)
 
 static func count(side: int, troops: Array[Sector], now: float) -> int:
 	var n := 0

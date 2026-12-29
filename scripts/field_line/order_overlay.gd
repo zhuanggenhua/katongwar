@@ -96,6 +96,8 @@ func _draw() -> void:
 	var demo := not chapter.is_empty()
 	var top: float = 24. if demo else size.y-184.
 	var title := chapter if demo else "分队指挥"
+	if not demo and not s.members.is_empty() and s.members[0].man.profile.stats.is_mounted():
+		title = "骑兵指挥"
 	var state: String = order.caption() if s.controlled() else s.decision
 	if demo and not chapter_scope.is_empty() and not s.controlled(): state = "推进中，等待停步令"
 	if not notice.is_empty(): state = notice

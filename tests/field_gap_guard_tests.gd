@@ -169,6 +169,12 @@ func _covered() -> void:
 
 func _command(enabled: bool) -> void:
 	_setup()
+	for i in [0,2]:
+		for j in 2:
+			var a := units[i].members[j]
+			var b := units[i+1].members[j]
+			a.foe = b
+			b.foe = a
 	var command: Command = Command.new()
 	command.setup(Book,1.)
 	command.doctrine.plans[side].guard_lane = enabled
@@ -179,7 +185,7 @@ func _command(enabled: bool) -> void:
 	command.step(own+foes,NOW)
 	if not enabled:
 		_expect(helper.mission.purpose!=Sector.Order.Purpose.GAP,"关闭接防仍产生缺口接防任务")
-		command.dispose()
+		_release(command)
 		return
 	_expect(helper.mission.purpose==Sector.Order.Purpose.GAP and helper.mission.owns(Guard.Kind.RELIEF,helper.revision),"军团未发布正式缺口接防令")
 	_expect(helper.mission.lead_id==column.members[0].company,"未标明接防所拦截的敌队")
@@ -190,4 +196,8 @@ func _command(enabled: bool) -> void:
 	command.doctrine.plans[side].guard_lane = false
 	command.step(own+foes,NOW+.5)
 	_expect(helper.revision==revision and helper.action==Guard.Kind.RELIEF,"关闭接防时抢占或重发在途任务")
+	_release(command)
+
+func _release(command: Command) -> void:
+	for b: Field.Foot in own+foes: b.foe = null
 	command.dispose()

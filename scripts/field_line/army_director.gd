@@ -51,14 +51,14 @@ func reconsider() -> void:
 	_next = 0.
 	_forced = true
 
-func think(plan: Plan, time: float, own: Array, enemy: Array, units: Array[Sector], breach: Vector2, dispatch: bool, minimum: int) -> void:
+func think(plan: Plan, time: float, own: Array, enemy: Array, units: Array[Sector], breach: Vector2, dispatch: bool, minimum: int, roster := PackedByteArray()) -> void:
 	var emergency := breach!=Vector2.INF
 	if time<_next and breach==_breach: return
 	var new_threat := emergency and (not _hot or _breach.distance_to(breach)>4.*_pitch)
 	allocations = []
 	_breach = breach
 	_next = time+.5
-	front.read(own,enemy,1. if team==0 else -1.,_pitch,units,team)
+	front.read(own,enemy,1. if team==0 else -1.,_pitch,units,team,roster)
 	# 系统门槛与成队突破共用，任一阵段仍有成队敌兵便继续正常会战。
 	var dispersed: bool = front.enemy_capable<2*minimum and Array(front.hostiles).max()<minimum
 	var last_group := front.enemy_capable<2*minimum and front.own_count>=8*front.enemy_capable
@@ -85,6 +85,7 @@ func think(plan: Plan, time: float, own: Array, enemy: Array, units: Array[Secto
 	for s in units:
 		if s.team!=team or s.controlled() or s.members.is_empty(): continue
 		if s.nerve.unavailable():
+			if s.request>=0: s.mission.finish(s.nerve.label())
 			s.request = -1
 			continue
 		var cause := ""
@@ -92,8 +93,10 @@ func think(plan: Plan, time: float, own: Array, enemy: Array, units: Array[Secto
 		elif not dispatch and s.standby: cause = "停止预备队调度"
 		# 只收回仍在本段行军、能够回援的普通命令。已交战和远翼任务仍由原分队完成。
 		var recall := new_threat and s.request>=0 and s.request!=Kind.RELIEF
-		recall = recall and not s.mission.engaged() and s.engaged==0 and absf(s.centre.y-breach.y)<=10.*_pitch
+		var nearby := emergency and absf(s.centre.y-breach.y)<=10.*_pitch
+		recall = recall and not s.mission.engaged() and not s.mission.local_control() and s.engaged==0 and nearby
 		if s.rejected>=0: cause = "分队拒绝任务"
+		elif nearby and s.mission.reviewing(): cause = "侧翼目标已撤，交回军团应急"
 		elif recall and (s.request!=Kind.WHEEL or s.flank_stage==0): cause = "召回处理突破"
 		elif s.request==Kind.WHEEL and not March.track(s,units,front,time): cause = s.mission.loss_reason
 		elif s.request==Kind.MASS and s.mission.purpose==Purpose.FOLLOW and PushSupport.released(s,units,front):
@@ -108,6 +111,8 @@ func think(plan: Plan, time: float, own: Array, enemy: Array, units: Array[Secto
 				var anchor := front.local_line(Vector2(front.line[band],s.target.y))
 				s.target.x = move_toward(s.target.x,anchor.x-front.dir*_pitch*1.5,_pitch)
 		if time>=s.expiry and cause.is_empty(): cause = "军令期满"
+		if s.request>=0 and cause.is_empty() and not s.mission.review_post(s,units,_pitch,time):
+			cause = "被邻队截住，转入自卫"
 		if s.request>=0 and not cause.is_empty():
 			s.mission.finish(cause)
 			s.request = -1
@@ -158,14 +163,18 @@ func _decide(plan: Plan, time: float, emergency: bool, breach: Vector2, mobiles:
 	var opening := front.advantage[front.opening]
 	var wing := front.advantage[front.flank]
 	var contact := minf(1.,front.joined/20.)
-	scores[Mode.HOLD] = plan.weights[0]*(2.25-.55*contact+front.loss-.4*margin)
+	# 四项全关时按默认守势计分，结阵仍由分队树按本方开关和阈值决定。
+	var hold_weight := 1. if plan.weights.count(0.)==plan.weights.size() else plan.weights[Mode.HOLD]
+	scores[Mode.HOLD] = hold_weight*(2.25-.55*contact+front.loss-.4*margin)
 	scores[Mode.ATTACK] = plan.weights[1]*maxf(.1,1.32+opening+.55*margin+front.enemy_loss)
 	scores[Mode.REPAIR] = plan.weights[2]*(.35+danger*1.45+(5. if emergency else 0.))
 	scores[Mode.FLANK] = plan.weights[3]*(.4+wing*.8+contact+minf(.7,mobiles*.2)+minf(1.6,.9*_fresh_wing)) if mobiles>0 else 0.
 	var candidate := scores.find(Array(scores).max())
 	if Array(scores).max()<=0.: candidate = Mode.HOLD
-	var urgent := emergency and (not _hot or front.band(breach.y)!=lane)
-	if mode>=0 and not _forced and not urgent:
+	# 进入或解除应急时立即复评，解除后不再沿用紧急补防的最短保持期。
+	var reassess := emergency and (not _hot or front.band(breach.y)!=lane)
+	if _hot and not emergency and mode==Mode.REPAIR: reassess = true
+	if mode>=0 and not _forced and not reassess:
 		if time-changed<plan.commitment and scores[mode]>0.: candidate = mode
 		if candidate!=mode and scores[candidate]<scores[mode]+plan.switch_margin and scores[mode]>0.:
 			candidate = mode
@@ -174,7 +183,7 @@ func _decide(plan: Plan, time: float, emergency: bool, breach: Vector2, mobiles:
 		Mode.REPAIR: target = front.band(breach.y) if emergency else front.danger
 		Mode.ATTACK: target = front.opening
 		Mode.FLANK: target = front.flank
-	if mode==candidate and not urgent and not _forced:
+	if mode==candidate and not reassess and not _forced:
 		if time-changed<plan.commitment: target = lane
 		elif mode==Mode.FLANK and (_wheel>0 or (_fresh_wing==0 and front.advantage[target]<front.advantage[lane]+.45)): target = lane
 		elif mode==Mode.ATTACK and front.advantage[target]<front.advantage[lane]+.35: target = lane

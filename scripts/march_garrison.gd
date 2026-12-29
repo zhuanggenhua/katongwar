@@ -164,7 +164,7 @@ func _sample(profile: Full3dUnitProfile, clip: StringName, stowed := false, cost
     # 与 LegionSoldier 的原始装备槽、肤色和阵营色保持一致。
     var shield := visual.get_node("HandLeft/Shield") as Sprite2D
     shield.visible = profile.stats.shield > 0.0 and shield.texture != null
-    visual.get_node("Mount").hide()
+    visual.get_node("Mount").visible = profile.stats.is_mounted()
     visual.get_node("Tool_Fishing_Point").hide()
     visual.get_node("Body").self_modulate = Color(1, 0.81, 0.61)
     visual.get_node("Body/Head").self_modulate = Color(1, 0.81, 0.61)

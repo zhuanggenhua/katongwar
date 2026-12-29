@@ -34,14 +34,16 @@ func bind_army(army: Array[Man],library: Garrison,camera: Camera3D,crew: Array[M
 	for unit in army:
 		var profile := unit.profile
 		var helper := unit in crew
-		var key := int(profile.stats.role)+(10 if helper else 0)
+		# 同种武器可配不同角色和动作。外层与单动作缓存均按配置实例隔离。
+		var key := "%d/%d" % [profile.get_instance_id(),int(helper)]
+		var bare_key := key + "/bare"
 		if not samples.has(key):
 			samples[key] = _sample(profile,helper,false)
-			if profile.stats.shield>0.: samples[key+20] = _sample(profile,helper,true)
+			if profile.stats.shield>0.: samples[bare_key] = _sample(profile,helper,true)
 		var b := Body.new()
 		b.unit = unit
 		b.clips = samples[key]
-		if samples.has(key+20): b.bare = samples[key+20]
+		if samples.has(bare_key): b.bare = samples[bare_key]
 		b.seed = fposmod(.618034*bodies.size(),1.)
 		b.shadow.mesh = b.clips[0].shadow
 		for node in [b.sprite,b.shadow]:

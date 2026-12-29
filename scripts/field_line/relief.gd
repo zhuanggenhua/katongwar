@@ -18,10 +18,12 @@ static func observe(groups: Array[Sector], book: Doctrine, now: float, pitch: fl
 		var n := s.nerve
 		n.sense(s,pitch,fleeing,.25)
 		n.assess(s,book.plans[s.team].resolve,now,pitch)
+		# 在读取上拍的近战关系时保留真实退让。归队后清掉上次撤离的残留状态。
+		if Sector.Order.Engagement.Front.standing(s) or s.mission.ride.recovering():
+			for b in s.members: b.yielding = false
 		if n.phase!=Phase.LINE and not s.controlled():
 			s.standby = false
 			s.column = false
-			s.request = -1
 
 static func assign(groups: Array[Sector], breaches: Array[Breach], book: Doctrine, now: float, pitch: float, floors: Array = [], with_rotation: bool = true) -> void:
 	if floors.is_empty(): floors = [book.plans[0].keep,book.plans[1].keep]
@@ -55,7 +57,7 @@ static func assign(groups: Array[Sector], breaches: Array[Breach], book: Doctrin
 			if ward.nerve.escort==i: ward.nerve.escort = -1
 			h.release_cover()
 		else:
-			if h.handoff_enemy>=0 and groups[h.handoff_enemy].nerve.phase==Phase.LINE:
+			if h.handoff_enemy>=0 and Sector.Order.Engagement.Front.standing(groups[h.handoff_enemy]):
 				for b in helper.members: b.preferred_company = h.handoff_enemy
 			if not h.replacing:
 				h.reason = ("接应受阻的 #%d" if h.rescue else "接替撤离的 #%d")%h.covering

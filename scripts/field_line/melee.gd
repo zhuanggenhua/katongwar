@@ -103,6 +103,8 @@ func _settle(target: Field.Foot, incoming: Array, tick: int, dt: float, pitch: f
 			primary = b
 	var total := 0.
 	for b: Field.Foot in incoming:
+		b.exchange(target)
+		target.exchange(b)
 		var power := b.man.profile.stats.damage
 		var axis := target.p.direction_to(b.p)
 		var absorbed := Shield.intercept(target,axis,power,tick,dt) if b==primary else 0.

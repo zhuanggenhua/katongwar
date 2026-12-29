@@ -9,6 +9,7 @@ const Duty := preload("res://scripts/field_line/field_duty.gd").Kind
 enum Stance { FREE, WALL, ASSAULT }
 # 值越高越优先。每次军令重新竞选；近战自卫在感知拍临时接管，不删除军令。
 enum Intent { FREE, DEPTH, DRESS, POST, FORM, SEAM, SPECIAL, SAFETY }
+enum Travel { LOCAL, COLUMN, RELIEF }
 class Foot extends Body:
 	var stance := Stance.FREE
 	var protected_id := -1
@@ -61,9 +62,23 @@ class Foot extends Body:
 	var support := Vector2.ZERO
 	var has_support := false
 	var preferred_company: int = -1
+	# 两次指挥之间真正结算过的对手。格挡也属于交锋，单纯进入攻击半径不写入。
+	var exchanged := PackedInt32Array()
+
+	func exchange(other: Foot) -> void:
+		if not exchanged.has(other.company): exchanged.append(other.company)
+
+	func trading_with(other: Foot) -> bool:
+		return exchanged.has(other.company) or (man.swing>=0. and not man.released and man.focus==other.id)
+
+	# 仅当分队交回或更换侧击目标时，允许脱离这支旧队。仍保留脚点和受击。
+	var release_companies := PackedInt32Array()
 	var reserve := false
 	var screening := false
-	var column_move := false
+	# 列进要求保留阵位。接防途中仍可绕开没有让行的其他友队。
+	var travel := Travel.LOCAL
+	var column_move: bool:
+		get: return travel!=Travel.LOCAL
 	var penetrating := false
 	var seam_until := 0.
 	var seam_point := Vector2.ZERO
@@ -78,9 +93,17 @@ class Foot extends Body:
 
 	func begin_order() -> void:
 		preferred_company = -1
+		if not release_companies.is_empty(): release_companies = PackedInt32Array()
 		passage_for = -1
 		passage_shift = Vector2.ZERO
 		clear_order()
+
+	# 断后兵、正在朝本兵出手的退兵仍可阻拦。已出手者由近战结算正常收招。
+	func giving_way_to(other: Foot) -> bool:
+		return yielding and (man.swing<0. or man.released or man.focus!=other.id)
+
+	func leaving_contact(other: Foot) -> bool:
+		return not release_companies.is_empty() and release_companies.has(other.company) and other.giving_way_to(self)
 
 	func steer_file(pitch: float) -> void:
 		if contact or not active or job>=0 or duty>=0 or man.swing>=0. or intent>=Intent.SEAM:
@@ -103,7 +126,7 @@ class Foot extends Body:
 	func clear_order() -> void:
 		intent = Intent.FREE
 		screening = false
-		column_move = false
+		travel = Travel.LOCAL
 		penetrating = false
 		axis = Vector2(dir,0.)
 		weight = 0.
@@ -114,7 +137,7 @@ class Foot extends Body:
 		seat = point
 		axis = face.normalized() if face.length_squared()>.001 else Vector2(dir,0.)
 		screening = priority<Intent.SPECIAL
-		column_move = direct
+		travel = Travel.COLUMN if direct else Travel.LOCAL
 
 	func release_staging() -> void:
 		if intent in [Intent.DEPTH,Intent.POST]: clear_order()
@@ -136,16 +159,18 @@ func deploy(man: Man,team: int,group: int,pace: float) -> void:
 	b.axis = b.facing
 	b.pace = pace
 	soldiers.append(b)
+	_rebuild = true
 
 func _scan() -> void:
-	# 单元宽度包括两次感知之间迎头接近的最远距离。
 	clear()
-	var reach := _pitch*3.1+2.*_dt*INTERVAL*Solver.MAX_STEP_SPEED
-	var grid := {}
+	# 本轮感知和之后的每个物理步使用同一上限，保留步兵原有的碰撞让位余量。
+	var longest := 0.
 	for b in soldiers:
 		if b.man.hp<=0. or not b.man.deployed: continue
 		b.index = bodies.size()
 		bodies.append(b)
+		b.open_step_limit = _dt*maxf(Solver.MAX_STEP_SPEED,b.pace)
+		longest = maxf(longest,b.open_step_limit)
 		b.sensed_axis = b.forward()
 		b.opposition.clear()
 		b.load = 0.
@@ -153,12 +178,18 @@ func _scan() -> void:
 		b.exposed = 0
 		b.room = INF
 		b.fighting = true
-		var key := Vector2i((b.p/reach).floor())
+	# 用最快两人迎面接近的上界分桶。实际邻域只由这一对决定，骑兵不会扩大步兵之间的感知。
+	var base := _pitch*3.1
+	var cell_width := base+2.*longest*INTERVAL
+	var grid := {}
+	for b: Foot in bodies:
+		var key := Vector2i((b.p/cell_width).floor())
 		for z in range(key.y-1,key.y+2):
 			for x in range(key.x-1,key.x+2):
 				var cell := Vector2i(x,z)
 				if not grid.has(cell): continue
 				for a: Foot in grid[cell]:
+					var reach := base+(a.open_step_limit+b.open_step_limit)*INTERVAL
 					if a.p.distance_squared_to(b.p)>reach*reach: continue
 					a.near.append(b)
 					b.near.append(a)
@@ -169,8 +200,18 @@ func _scan() -> void:
 		grid[key].append(b)
 	for b: Foot in bodies:
 		_observe(b,true)
+		# 原敌在退，也可能有另一名敌人在近处断后。先处理仍可交手的人。
+		if b.contact and b.leaving_contact(b.foe):
+			var distance := b.man.melee_reach()**2
+			for index in b.opposition:
+				var opponent := soldiers[index]
+				if b.leaving_contact(opponent): continue
+				var gap := b.p.distance_squared_to(opponent.p)
+				if gap<=distance:
+					distance = gap
+					b.foe = opponent
 		# 已贴身时只在实际武器范围内优先受命目标，远处的指定队不能压过眼前的自卫。
-		if b.preferred_company>=0 and b.contact and b.foe.company!=b.preferred_company:
+		if b.preferred_company>=0 and b.contact and b.foe.company!=b.preferred_company and not _threatening(b.foe,b):
 			var reach_sq: float = b.man.melee_reach()**2
 			for index in b.opposition:
 				var other := soldiers[index]
@@ -200,6 +241,9 @@ func _scan() -> void:
 		b.step = _resolve(b,b.step,b.pace,INTERVAL*_dt,correction)
 	_rebuild = false
 
+static func _threatening(foe: Foot, b: Foot) -> bool:
+	return foe.man.swing>=0. and not foe.man.released and foe.man.focus==b.id
+
 # 多余的进攻者可绕过被牵制的近敌。若横截面被重新占住，立刻停下拦截。
 # 以被绕过的敌人作为参考点，深入四个肩宽后合击，避免侧身可达就掉头。
 func _pass(b: Foot,enemy: Foot) -> bool:
@@ -227,11 +271,14 @@ func _pass(b: Foot,enemy: Foot) -> bool:
 func _steer_order(b: Foot) -> void:
 	var delta := b.seat-b.p
 	var speed := minf(b.pace,delta.length()*3.1)
-	var move := delta.normalized()*speed
+	var relief := b.travel==Travel.RELIEF
+	var move := (delta*3.1).limit_length(b.pace) if relief else delta.normalized()*speed
 	var closest := INF
 	var blocker: Body
 	var direction := move.normalized()
 	for a in b.near:
+		# 接防不超越本队前排，也不绕开拦截者。近战与脚点碰撞按原逻辑处理。
+		if relief and (not a is Foot or a.team!=b.team or a.company==b.company): continue
 		# 让路者已经在横移，接替兵继续朝空出的阵位靠近。实体间距仍由 _resolve 保证。
 		if a is Foot and b.company>=0 and a.passage_for==b.company and a.team==b.team and not a.contact: continue
 		var d := a.p-b.p
@@ -248,7 +295,7 @@ func _steer_order(b: Foot) -> void:
 		var share := smoothstep(.94,1.7,sqrt(closest)/_pitch)
 		move = move*share+tangent*(1.-share)*speed*.95
 	b.step = move
-	b.facing = b.axis if speed<.5 else move.normalized()
+	if not relief: b.facing = b.axis if speed<.5 else move.normalized()
 
 func _seek(b: Foot) -> void:
 	var m := b.man
@@ -289,9 +336,14 @@ func _seek(b: Foot) -> void:
 			b.pressing = true
 			_steer_order(b)
 			return
+	if b.screening and b.job<0 and b.contact and b.leaving_contact(enemy) and m.swing<0.:
+		# 旧敌虽在攻击半径内，仍要沿其身体外缘绕开。保留碰撞和队列间距。
+		b.pressing = false
+		_steer_order(b)
+		return
 	if b.screening and b.job<0 and not b.contact:
 		b.pressing = false
-		if b.column_move:
+		if b.travel==Travel.COLUMN:
 			b.step = ((b.seat-b.p)*3.1).limit_length(b.pace)
 		else:
 			_steer_order(b)

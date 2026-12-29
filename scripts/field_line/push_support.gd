@@ -6,6 +6,7 @@ const Plan := preload("res://scripts/field_line/army_plan.gd")
 const Kind := Plan.Branch.Kind
 const Purpose := Sector.Order.Purpose
 const Pool := preload("res://scripts/field_line/reserve_pool.gd")
+const ContactFront := preload("res://scripts/field_line/engagement_front.gd")
 
 class Proposal:
 	var helper: Sector
@@ -54,8 +55,10 @@ static func _shoulder(lead: Sector, helper: Sector, units: Array[Sector], f: Fro
 	var high := -INF
 	for foot in lead.members:
 		if not foot.contact or foot.p.distance_to(lead.centre)>5.*f.width: continue
-		if not foot.foe or not foot.foe.active or foot.foe.man.hp<=0. or not foot.foe.man.deployed: continue
-		if units[foot.foe.company].nerve.phase!=Sector.Resolve.Phase.LINE: continue
+		var other := ContactFront.opponent(foot)
+		if not other: continue
+		var foe := units[other.company]
+		if not ContactFront.standing(foe) or not lead.body.contains(foot) or not foe.body.contains(other): continue
 		front += foot.p
 		low = minf(low,foot.p.y)
 		high = maxf(high,foot.p.y)
@@ -71,6 +74,7 @@ static func _shoulder(lead: Sector, helper: Sector, units: Array[Sector], f: Fro
 		var travel := (at-helper.centre)/f.width
 		if travel.x*f.dir<1. or not Pool.local_reach(travel): continue
 		if occupied.any(func(goal: Vector2)->bool: return goal.distance_to(at)<4.*f.width): continue
+		if not Pool.can_reach_post(helper,at,units,f.width): continue
 		var cost := at.distance_to(helper.centre)/f.width
 		cost += Pool.lane_cost(helper,at,units,f.width)*helper.members[0].pace/f.width
 		var crowd := 0
@@ -127,15 +131,14 @@ static func commit(proposal: Proposal, plan: Plan, now: float) -> void:
 	chosen.expiry = now+proposal.eta+plan.commitment
 
 static func released(s: Sector, units: Array[Sector], f: Front) -> bool:
-	if s.mission.engaged(): return false
 	var i := s.mission.lead_id
 	s.mission.loss_reason = "接应对象已退出该阵段"
 	if i<0 or i>=units.size(): return true
 	var lead := units[i]
 	if lead.members.is_empty() or lead.controlled() or lead.nerve.unavailable(): return true
 	# 先锋的侧端仍在原入口打，不因其余人向前展开、拉远队心就撤掉接应。
-	if lead.engaged==0 and f.contact[f.band(s.target.y)]==0: return true
-	if lead.centre.distance_to(s.target)>f.width*6.:
+	if not s.mission.engaged() and lead.engaged==0 and f.contact[f.band(s.target.y)]==0: return true
+	if not s.mission.engaged() and lead.centre.distance_to(s.target)>f.width*6.:
 		var near := false
 		for foot in lead.members:
 			if foot.active and foot.contact and foot.p.distance_to(s.target)<=4.*f.width:
@@ -155,22 +158,28 @@ static func _track(s: Sector, lead: Sector, units: Array[Sector], f: Front) -> v
 	var point := Vector2.INF
 	var seen := {}
 	var present := false
+	var at_entry := false
+	s.mission.supported_edge = Vector2.INF
+	s.mission.support_mark = -1
+	var common := Sector.Order.Engagement.supporting(lead,units)
 	for ally in lead.members:
-		if not ally.active or not ally.contact or not ally.foe: continue
-		if not ally.foe.active or ally.foe.man.hp<=0. or not ally.foe.man.deployed: continue
+		var other := ContactFront.opponent(ally)
+		if not other: continue
 		if ally.p.distance_squared_to(lead.centre)>25.*p*p: continue
-		var id: int = ally.foe.company
+		var id: int = other.company
 		if seen.has(id) or id<0 or id>=units.size(): continue
 		seen[id] = true
 		var enemy := units[id]
-		if enemy.team==s.team or enemy.nerve.phase!=Sector.Resolve.Phase.LINE: continue
+		if enemy.team==s.team or not common.has(id): continue
 		present = true
 		# 沿先锋当前对手的实际前沿寻找入口，优先同一翼、没有被己方站住的接触点。
 		for foot in enemy.members:
-			if not foot.active or foot.man.hp<=0. or not foot.man.deployed: continue
+			if not ContactFront.live(foot) or not enemy.body.contains(foot): continue
 			var delta := (foot.p-s.target)/p
-			if delta.length_squared()>16. or delta.x*f.dir<0.: continue
+			if delta.length_squared()>16.: continue
 			if (foot.p.y-lead.centre.y)*(s.target.y-lead.centre.y)<0.: continue
+			at_entry = true
+			if delta.x*f.dir<0.: continue
 			var approach := foot.p-axis*p
 			var congestion := 0
 			for neighbor in foot.near:
@@ -179,14 +188,23 @@ static func _track(s: Sector, lead: Sector, units: Array[Sector], f: Front) -> v
 			var score := delta.length_squared()+congestion*4.
 			if score>=best: continue
 			best = score
+			s.mission.support_mark = id
+			s.mission.supported_edge = foot.p
 			# 让内侧士兵接触对手，不把整队队心带进先锋背后。外侧仍走派令时选中的入口。
 			point = foot.p-axis*(s.formation.depth*.5)
 			var inside := signf(s.target.y-lead.centre.y)*maxf(0.,s.formation.width*.5-p)
 			point.y = clampf(point.y+inside,s.target.y-p,s.target.y+p)
-	# 对手退出接触时收回临时偏移，仍按原令接应，不追随撤离的敌兵。
-	s.mission.threat_left = not present and not seen.is_empty()
+	# 先锋另一肩仍有交锋，不代表接应入口仍有敌军。未接触过本肩时不凭空记作撤离。
+	var previous := s.mission.rendezvous
+	var tracked := previous.is_finite() or s.mission.threat_left
+	s.mission.threat_left = not at_entry and (tracked or (not present and not seen.is_empty()))
 	if not point.is_finite():
-		s.mission.rendezvous = Vector2.INF
+		# 近敌越过原路标时仍守原点，不掉头追赶。保留本肩已有接触的事实。
+		s.mission.rendezvous = s.target if at_entry else Vector2.INF
+		# 敌队明确撤退立即取消前移。若接触点刚越出本肩，按原步长退回受命区域，
+		# 防止边界附近的轻微位移把同一队的行军点瞬间拉回数个肩距。
+		if present and not at_entry and previous.is_finite() and previous.distance_to(s.target)>p:
+			s.mission.rendezvous = previous.move_toward(s.target,p)
 		return
-	var previous := s.mission.rendezvous if s.mission.rendezvous.is_finite() else s.target
+	if not previous.is_finite(): previous = s.target
 	s.mission.rendezvous = previous.move_toward(point,p)

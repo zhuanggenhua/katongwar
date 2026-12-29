@@ -98,14 +98,20 @@ func _thresholds(scene: Session) -> void:
 	var n := planner.doctrine.minimum_column+1
 	for i in n:
 		tips.append(_place(samples,left,0,Vector2(9.8,1.*i-(n-1)*.5),scene))
-	for z in [-6.,6.]:
-		var flank := _place(samples,right,1,Vector2(0.,z),scene)
-		flank.contact = true
 	for i in 5:
 		var section := planner.add_section(1)
 		planner.sections[section].standby = true
 		for j in 6:
 			shields.append(_place(samples,section,1,Vector2(12.+j*.4,(i-2.)*4.),scene))
+	# 两肩各一对确实在武器范围内的交锋者，避免用孤立的接敌标志模拟战线。
+	var screen := planner.add_section(0)
+	for z in [-6.,6.]:
+		var flank := _place(samples,right,1,Vector2(0.,z),scene)
+		var rival := _place(samples,screen,0,Vector2(-1.,z),scene)
+		flank.contact = true
+		rival.contact = true
+		flank.foe = rival
+		rival.foe = flank
 	const breach := Session.Encounter.Command.Incursion
 	# 高阈值下从观察范围内进入，尚未达标时允许预置，禁止收口。
 	planner.doctrine.plans[1].keep = 4
@@ -178,6 +184,8 @@ func _place(field: Session.Encounter.Contact, section: int, team: int, at: Vecto
 	var m := Session.Encounter.Man.new(Vector3(at.x,0.,at.y),scene.library.guard,Vector3.RIGHT)
 	field.deploy(m,team,0,3.)
 	var b := field.soldiers[-1]
+	# 本测试直接提供感知结果，交给场地的正常销毁路径解除对手的双向引用。
+	field.bodies.append(b)
 	b.active = true
 	b.committed = true
 	b.company = section

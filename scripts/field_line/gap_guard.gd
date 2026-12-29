@@ -75,6 +75,7 @@ static func propose(side: int, pool: Array[Sector], units: Array[Sector], f: Fro
 				if travel.x*f.dir<0. or absf(travel.y)>8. or travel.length()>12.: continue
 				var cost: float = travel.length()+(2. if s.standby else 0.)
 				if local==pressure and cost>=best: continue
+				if not Pool.can_reach_post(s,aim,units,f.width,enemy.members[0].company): continue
 				pick = s
 				lead = enemy.members[0].company
 				pressure = local

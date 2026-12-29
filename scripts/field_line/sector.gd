@@ -4,6 +4,7 @@ const Field := preload("res://scripts/field_line/open_contact.gd")
 const Rule := preload("res://scripts/field_line/order_rule.gd")
 const Resolve := preload("res://scripts/field_line/resolve.gd")
 var nerve := Resolve.new()
+var body := preload("res://scripts/field_line/formation_body.gd").new()
 var formation := preload("res://scripts/field_line/formation_shape.gd").new()
 const Order := preload("res://scripts/field_line/field_order.gd")
 var mission := Order.new()
@@ -26,7 +27,7 @@ var request := -1:
 			mission.start(value,revision)
 		request = value
 var target := Vector2.ZERO
-var expiry := 0.
+var expiry := INF
 var chosen := -1
 var duty := -1
 var stance := Field.Stance.FREE
@@ -108,6 +109,15 @@ func live_centre() -> Vector2:
 		count += 1
 	return sum/count if count>0 else Vector2.INF
 
+func departure() -> String:
+	if absorbed_by>=0: return "编入 #%d"%absorbed_by
+	return "已离场" if nerve.retired>0 else "已阵亡"
+
+# 决策前收回已经终止的自动令，避免继续占着目标或机动岗位。玩家令由 Direct.prepare 单独裁决。
+func review_order(now: float) -> void:
+	if request>=0 and not mission.validate_order(self,now):
+		request = -1
+
 func can_redeploy(now: float) -> bool:
 	if controlled() or nerve.unavailable() or engaged>0 or members.size()<4: return false
 	return not fought or (now-clear_since>=2. and members.size()*2>=strength and dispersion<=3.8 and distance>=3.)
@@ -119,9 +129,11 @@ func observe(enemies: Array, pitch: float, depth: float) -> void:
 	distance = INF
 	free.clear()
 	ready = false
+	var face := formation.forward if formation.ready else Vector2(1. if team==0 else -1.,0.)
+	var bounds := formation.extent(members.size(),formation.frontage(members.size(),wing),pitch)
+	body.capture(members,face,bounds.x,bounds.y,pitch)
 	if members.is_empty(): return
 	strength = maxi(strength,members.size())
-	var face := formation.forward if formation.ready else Vector2(members[0].dir,0.)
 	var lead := -INF
 	for b in members:
 		centre += b.p

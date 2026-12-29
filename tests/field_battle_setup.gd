@@ -4,6 +4,7 @@ const Battle := preload("res://scripts/field_line/encounter.gd")
 const GUARD := preload("res://data/smm_reference/shield_guard.tres")
 const AXE := preload("res://data/smm_reference/raiders.tres")
 const ORDERS := preload("res://data/field_orders.tres")
+const CAVALRY := preload("res://data/field_cavalry.tres")
 const MATCHED := ["common","reverse","twins"]
 
 static func _copy_unit(author: Full3dUnitProfile) -> Full3dUnitProfile:
@@ -42,7 +43,7 @@ static func deploy(id: String, value: int) -> Battle:
 		right.stats.reach = GUARD.stats.reach
 	if id in ["guard","twins"]: right = GUARD
 	if id=="axe": left = AXE
-	b.deploy(left,right,plans,id=="reinforced",Battle.WING_TIME,value,false)
+	b.deploy(left,right,plans,id=="reinforced",Battle.WING_TIME,value,false,CAVALRY if id=="cavalry" else null)
 	if id in ["delay","mirror"]:
 		# 右军先动时按相对时刻激活，不能把倒序时刻塞进要求递增的派遣队列。
 		for foot in b.field.soldiers:

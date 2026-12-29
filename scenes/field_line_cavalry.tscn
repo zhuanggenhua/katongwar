@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/field_line.tscn" id="field"]
+[ext_resource type="Resource" path="res://data/field_cavalry.tres" id="roster"]
+
+[node name="FieldLineCavalry" instance=ExtResource("field")]
+reserves = ExtResource("roster")

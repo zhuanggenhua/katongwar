@@ -27,9 +27,15 @@ func finish(why: String, completed := false) -> void:
 func caption() -> String:
 	if not directed(): return ""
 	if phase==Phase.HOLD and mode!=Mode.HOLD: return reason+" · 坚守"
+	if ride.active(): return ride.label()+" #%d"%ride.mark
 	return LABELS[mode]+(" #%d"%mark if mark>=0 else "")
 
 func secure(point: Vector2, axis: Vector2, why: String) -> void:
+	ride.reset()
+	clash.reset()
+	local.reset()
+	interceptor_id = -1
+	pivot = Vector2.INF
 	phase = Phase.HOLD
 	facing = axis
 	destination = point

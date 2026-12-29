@@ -10,6 +10,7 @@ func _run() -> void:
 		_allocation()
 		_entry_lane()
 		_same_front()
+		_swing_focus()
 		_split_approach()
 		_vacated()
 		_fallback()
@@ -70,7 +71,7 @@ func _send() -> bool:
 
 func _same_front() -> void:
 	if not _send(): return
-	var neighbor := _group(1-side,0.,3.,1)
+	var neighbor := _group(1-side,0.,1.5,1)
 	for i in [1,2,3]:
 		var b := help.members[i]
 		b.p = Vector2(-dir,i-2.)
@@ -89,6 +90,38 @@ func _same_front() -> void:
 	_expect(help.nerve.intercept==post and help.nerve.covering==_number(lead),"接替队随旧守队后移")
 	_advance(NOW+7.)
 	_expect(help.nerve.covering<0 and lead.nerve.escort<0,"掩护结束后残留交班关系")
+
+func _swing_focus() -> void:
+	_prepare()
+	var neighbor := _group(1-side,1.,.5,1)
+	for i in 3:
+		var b := lead.members[i]
+		b.man.swing = .1
+		b.man.focus = neighbor.members[i].id
+		b.near.append(neighbor.members[i])
+	var a := _propose()
+	_expect(a!=null and a.enemy==_number(neighbor),"交班候选未按旧守队实际挥击的敌队选择")
+	_expect(a!=null and a.line.is_equal_approx(Vector2(0.,-1.)),"交班线未取实际交手的三名守兵脚点")
+
+	if not _send(): return
+	neighbor = _group(1-side,1.,.5,1)
+	help.centre = Vector2(-dir*2.,0.)
+	for i in [1,2]:
+		var b := help.members[i]
+		b.p = Vector2(0.,i-2.)
+		b.contact = true
+		b.foe = enemy.members[i]
+		b.near.append(neighbor.members[i])
+		b.near.append(enemy.members[i])
+		b.man.swing = .1
+		b.man.focus = neighbor.members[i].id
+	_advance(NOW+.25)
+	_expect(help.nerve.replacing and not lead.nerve.planned,"仍在挥击邻段敌兵却提前交班")
+	for i in [1,2]:
+		help.members[i].foe = neighbor.members[i]
+		help.members[i].man.focus = enemy.members[i].id
+	_advance(NOW+.5)
+	_expect(not help.nerve.replacing and lead.nerve.planned,"实际挥击本段敌兵却受感知偏好阻止交班")
 
 func _split_approach() -> void:
 	if not _send(): return

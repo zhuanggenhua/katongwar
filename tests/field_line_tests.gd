@@ -37,7 +37,8 @@ func _run() -> void:
 	var seed_value := 7349
 	for arg in args:
 		if arg.begins_with("--seed="): seed_value = arg.get_slice("=",1).to_int()
-	battle.deploy(LEFT,RIGHT,settings,wing,send,seed_value,"--breach" in args)
+	var reserves := preload("res://data/field_cavalry.tres") if "--cavalry" in args else null
+	battle.deploy(LEFT,RIGHT,settings,wing,send,seed_value,"--breach" in args,reserves)
 	if "--no-contract" in args:
 		for plan in battle.command.doctrine.plans: plan.resolve.contract = false
 	if "--no-reserves" in args: battle.command.doctrine.dispatch = false

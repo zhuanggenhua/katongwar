@@ -15,8 +15,11 @@ static func apply(s: Sector, pitch: float, now: float) -> void:
 	_move(s,pitch,now,aim,guard,running,leaving,n.onset,Vector2(dir,0.))
 
 static func ordered(s: Sector, pitch: float, now: float) -> void:
+	pull_back(s,pitch,now,s.mission.destination,s.mission.issued,s.mission.facing)
+
+static func pull_back(s: Sector, pitch: float, now: float, aim: Vector2, onset: float, face: Vector2) -> void:
 	s.duty = Duty.FALL
-	_move(s,pitch,now,s.mission.destination,false,false,false,s.mission.issued,s.mission.facing)
+	_move(s,pitch,now,aim,false,false,false,onset,face)
 
 static func _move(s: Sector,pitch: float,now: float,aim: Vector2,guard: bool,running: bool,leaving: bool,onset: float,face: Vector2) -> void:
 	s.movement_goal = aim
