@@ -1,0 +1,54 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/field_line/army_plan.gd" id="plan"]
+[ext_resource type="Script" path="res://scripts/field_line/branch.gd" id="branch"]
+
+[ext_resource type="Script" path="res://scripts/field_line/resolve_policy.gd" id="policy"]
+
+[sub_resource type="Resource" id="Resolve"]
+resource_name = "士气与撤退"
+script = ExtResource("policy")
+
+[sub_resource type="Resource" id="Branch0"]
+resource_name = "驰援薄弱段"
+script = ExtResource("branch")
+kind = 0
+threshold = 1.45
+
+[sub_resource type="Resource" id="Branch1"]
+resource_name = "向翼外迂回"
+script = ExtResource("branch")
+kind = 1
+threshold = 1.1
+
+[sub_resource type="Resource" id="Branch2"]
+resource_name = "集中突击"
+script = ExtResource("branch")
+kind = 2
+threshold = 1.1
+
+[sub_resource type="Resource" id="Branch5"]
+resource_name = "整队追击"
+script = ExtResource("branch")
+kind = 5
+threshold = 6
+
+[sub_resource type="Resource" id="Branch3"]
+resource_name = "结阵固守"
+script = ExtResource("branch")
+kind = 3
+threshold = 1.55
+
+[sub_resource type="Resource" id="Branch4"]
+resource_name = "梯次跟进"
+script = ExtResource("branch")
+kind = 4
+threshold = 4
+
+[resource]
+resource_name = "战斧 · 进攻偏好"
+script = ExtResource("plan")
+resolve = SubResource("Resolve")
+keep = 2
+weights = PackedFloat32Array(0.8, 1.2, 1, 1.5)
+branches = Array[ExtResource("branch")]([SubResource("Branch0"), SubResource("Branch1"), SubResource("Branch2"), SubResource("Branch5"), SubResource("Branch3"), SubResource("Branch4")])

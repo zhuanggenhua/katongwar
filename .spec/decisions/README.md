@@ -28,3 +28,4 @@
 | 0014 | [播放完整动作后判断核心机制](0014-motion-reference-playback-before-selection.md) | 采用；选定8帧挥镰制作新旧对比 |
 | 0015 | [东门城防采用卡通 3D 环境与原 2D 士兵](0015-east-march-3d-environment.md) | 采用，限东门原型 |
 | 0016 | [东门军团作战与 GF 会话](0016-east-march-battle.md) | 采用 |
+| 0017 | [长阵分队指挥权](0017-field-orders.md) | 采用 |

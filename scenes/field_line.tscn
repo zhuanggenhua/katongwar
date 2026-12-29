@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/field_line/session.gd" id="session"]
+[ext_resource type="Resource" path="res://data/field_orders.tres" id="orders"]
+[ext_resource type="Script" path="res://scripts/field_line/overview.gd" id="hud"]
+[ext_resource type="Script" path="res://scripts/march_garrison.gd" id="poses"]
+[ext_resource type="Script" path="res://scripts/siege/cast.gd" id="cast"]
+[ext_resource type="Resource" path="res://data/smm_reference/shield_guard.tres" id="guard"]
+[ext_resource type="Resource" path="res://data/smm_reference/raiders.tres" id="raider"]
+[ext_resource type="Texture2D" path="res://assets/world/tiles/Forest_Field.png" id="grass"]
+[ext_resource type="Shader" path="res://scripts/field_line/grass.gdshader" id="shader"]
+
+[sub_resource type="TileSetAtlasSource" id="Atlas"]
+texture = ExtResource("grass")
+texture_region_size = Vector2i(256, 256)
+4:3/0 = 0
+
+[sub_resource type="TileSet" id="Tiles"]
+tile_size = Vector2i(256, 256)
+sources/0 = SubResource("Atlas")
+
+[sub_resource type="ShaderMaterial" id="Lawn"]
+resource_local_to_scene = true
+shader = ExtResource("shader")
+
+[sub_resource type="PlaneMesh" id="Field"]
+size = Vector2(480, 480)
+
+[node name="FieldLine" type="Node3D"]
+script = ExtResource("session")
+doctrine = ExtResource("orders")
+
+[node name="GrassAtlas" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(512, 512)
+render_target_update_mode = 1
+
+[node name="MeadowTiles" type="TileMapLayer" parent="GrassAtlas"]
+scale = Vector2(0.5, 0.5)
+tile_set = SubResource("Tiles")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+material_override = SubResource("Lawn")
+mesh = SubResource("Field")
+
+[node name="View" type="Camera3D" parent="."]
+current = true
+fov = 39.0
+
+[node name="Library" type="Node3D" parent="."]
+script = ExtResource("poses")
+guard = ExtResource("guard")
+raider = ExtResource("raider")
+
+[node name="Ranks" type="Node3D" parent="."]
+script = ExtResource("cast")
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+
+[node name="Overview" type="Control" parent="Overlay"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("hud")

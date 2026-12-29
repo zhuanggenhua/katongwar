@@ -1,0 +1,57 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/field_line/doctrine.gd" id="doctrine"]
+[ext_resource type="Script" path="res://scripts/field_line/order_rule.gd" id="rule"]
+
+[ext_resource type="Script" path="res://scripts/field_line/army_plan.gd" id="plan"]
+[ext_resource type="Resource" path="res://data/guard_command.tres" id="guard"]
+[ext_resource type="Resource" path="res://data/axe_command.tres" id="axe"]
+
+[sub_resource type="Resource" id="Turn"]
+resource_name = "侧翼转向 · 侧向接应邻段"
+script = ExtResource("rule")
+kind = 0
+priority = 40
+threshold = 3.2
+limit = 20
+hold = 2.0
+
+[sub_resource type="Resource" id="Seal"]
+resource_name = "封口 · 隔断后续部队"
+script = ExtResource("rule")
+kind = 1
+priority = 90
+threshold = 1.0
+limit = 15
+hold = 1.5
+
+[sub_resource type="Resource" id="Wrap"]
+resource_name = "正面拦截 · 阻止纵队继续深入"
+script = ExtResource("rule")
+kind = 2
+priority = 80
+threshold = 1.0
+limit = 15
+hold = 1.2
+
+[sub_resource type="Resource" id="Rally"]
+resource_name = "重新整队 · 以现有队员重排行列"
+script = ExtResource("rule")
+kind = 3
+priority = 55
+threshold = 2.2
+limit = 20
+hold = 3.2
+
+[resource]
+script = ExtResource("doctrine")
+plans = Array[ExtResource("plan")]([ExtResource("guard"), ExtResource("axe")])
+rules = Array[ExtResource("rule")]([SubResource("Turn"), SubResource("Seal"), SubResource("Wrap"), SubResource("Rally")])
+response_radius = 11.0
+pursuit = 8.0
+screen_depth = 6.0
+dispatch = true
+minimum_column = 8
+reserve_depth = 11.0
+shoulder_span = 9.0
+strength_weight = 5.0
